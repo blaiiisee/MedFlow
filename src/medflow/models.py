@@ -29,3 +29,17 @@ class PromptRequest(BaseModel):
         pattern=r"\S",
         examples=["Give me one follow-up question for a mock billing call."],
     )
+
+class CallContext(BaseModel):
+    job_listing: str
+    recruitment_flow: str
+    resume: str
+
+class PreparednessResponse(BaseModel):
+    rating: int = Field(ge=1, le=10)
+    notes: list[str]
+
+class AIPreparationResponse(BaseModel):
+    status: str
+    context_prepared: bool
+    message: str
