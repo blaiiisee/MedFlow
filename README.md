@@ -1,9 +1,8 @@
 # MedFlow backend
 
 A local FastAPI foundation for testing MedFlow's live-call workflow with
-synthetic transcript text and deterministic suggestions. It does not require a
-GPU, model download, API key, or network access after dependencies are
-installed.
+synthetic transcript text and deterministic suggestions. The WebSocket demo
+runs offline after dependencies are installed.
 
 ## Setup on Windows
 
@@ -33,6 +32,21 @@ Expected output:
 
 ```text
 {"status":"ok"}
+```
+
+## Send a prompt to Hermes Agent
+
+Start MedFlow with `HERMES_API_URL` and `HERMES_API_KEY` in its environment or
+in the project's ignored `.env` file. `HERMES_API_URL` accepts the Hermes
+server URL with or without `/v1`. `HERMES_MODEL` defaults to `hermes-agent`.
+Hermes selects the underlying model on the inference server.
+
+Open [MedFlow API docs](http://127.0.0.1:8000/docs), expand `POST /hermes`, and
+choose **Try it out**. Enter a synthetic prompt and click **Execute** to see the
+plain-text reply.
+
+```json
+{"prompt":"Give me one follow-up question for a mock billing call."}
 ```
 
 ## Try the live WebSocket

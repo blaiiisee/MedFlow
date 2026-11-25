@@ -1,4 +1,4 @@
-"""Validated messages exchanged by the live-assistance WebSocket."""
+"""Validated requests and messages for the MedFlow API."""
 
 from typing import Literal
 
@@ -22,8 +22,8 @@ class Suggestion(BaseModel):
     source: str
 
 
-class GeminiPrompt(BaseModel):
-    """Text to send to Gemini for a synthetic MedFlow test."""
+class PromptRequest(BaseModel):
+    """Text to send for a synthetic MedFlow inference test."""
 
     prompt: str = Field(
         pattern=r"\S",

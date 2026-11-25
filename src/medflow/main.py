@@ -13,7 +13,7 @@ from google.genai.errors import APIError
 from pydantic import ValidationError
 from starlette.websockets import WebSocketDisconnect
 
-from medflow.models import GeminiPrompt, TranscriptTurn
+from medflow.models import PromptRequest, TranscriptTurn
 from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerator
 
 app = FastAPI(title="MedFlow", version="0.1.0")
@@ -28,7 +28,7 @@ async def healthcheck() -> dict[str, str]:
 
 
 @app.post("/gemini", response_class=PlainTextResponse)
-def ask_gemini(request: GeminiPrompt) -> str:
+def ask_gemini(request: PromptRequest) -> str:
     """Send a synthetic prompt to Gemini 3.6 Flash and return its reply as text."""
 
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
@@ -68,6 +68,55 @@ def ask_gemini(request: GeminiPrompt) -> str:
     if not interaction.output_text:
         raise HTTPException(status_code=502, detail="Gemini returned no text.")
     return interaction.output_text
+
+
+@app.post("/hermes", response_class=PlainTextResponse)
+async def ask_hermes(request: PromptRequest) -> str:
+    """Send one synthetic prompt to Hermes Agent and return its text reply."""
+
+    settings = {**dotenv_values(".env"), **os.environ}
+    api_url = (settings.get("HERMES_API_URL") or "").strip().rstrip("/")
+    api_key = (settings.get("HERMES_API_KEY") or "").strip()
+    model = (settings.get("HERMES_MODEL") or "").strip() or "hermes-agent"
+    if not api_url or not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Set HERMES_API_URL and HERMES_API_KEY on the MedFlow backend.",
+        )
+    if not api_url.endswith("/v1"):
+        api_url = f"{api_url}/v1"
+
+    try:
+        async with httpx2.AsyncClient(timeout=60.0) as client:
+            response = await client.post(
+                f"{api_url}/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}"},
+                json={
+                    "model": model,
+                    "messages": [{"role": "user", "content": request.prompt}],
+                    "stream": False,
+                },
+            )
+            response.raise_for_status()
+    except httpx2.TimeoutException:
+        raise HTTPException(status_code=504, detail="Hermes timed out.") from None
+    except httpx2.HTTPStatusError as error:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Hermes returned HTTP {error.response.status_code}.",
+        ) from None
+    except (httpx2.RequestError, httpx2.InvalidURL):
+        raise HTTPException(status_code=502, detail="Could not reach Hermes.") from None
+
+    try:
+        reply = response.json()["choices"][0]["message"]["content"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=502, detail="Hermes returned an invalid reply."
+        ) from None
+    if not isinstance(reply, str) or not reply.strip():
+        raise HTTPException(status_code=502, detail="Hermes returned no text.")
+    return reply
 
 
 def _validation_issues(error: ValidationError) -> list[dict[str, Any]]:
