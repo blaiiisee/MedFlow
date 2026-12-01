@@ -63,11 +63,22 @@ for this endpoint.
 
 ## Prepare a recruiting call
 
-In the API docs, call `POST /evaluate-preparedness` with the text of the three
-synthetic documents in `job_listing`, `recruitment_flow`, and `resume`. The
-response body contains `rating`, `notes`, and a detailed, source-attributed
-`summary`. The response's `X-Hermes-Session-Id` header identifies a separate
-Hermes session seeded with the summary.
+In the API docs, send the text of the three synthetic documents in
+`job_listing`, `recruitment_flow`, and `resume`. Both pre-call endpoints take
+this body.
+
+- `POST /prepare-ai-tool` initializes a fresh Hermes session directly from
+  the three documents. It returns `session_id` in the body and
+  `X-Hermes-Session-Id` in the response headers. Live inference can begin as
+  soon as this request completes.
+- `POST /evaluate-preparedness` independently returns `rating`, `notes`, and
+  a source-attributed `summary`. The recruiter can request it before or after
+  session initialization.
+
+For live `POST /hermes` requests, use the initialized session ID,
+`reasoning_effort: "none"`, and the standard prompt in [AGENTS.md](AGENTS.md).
+A `reply` of `None` means that the turn added context and the client has no
+suggestion to display.
 
 Connect to `/ws/live?session_id=<live-session-id>` using that header value.
 Each remote transcript turn triggers a suggestion. Local turns are included
@@ -122,6 +133,19 @@ memory and is not logged by the application.
 
 ```powershell
 uv run pytest
+```
+
+To replay the synthetic recruiter screens through Hermes, install Poppler's
+`pdftotext`, configure Hermes, and run:
+
+```powershell
+uv run python scripts/recruiter_benchmark.py --output (Join-Path $env:TEMP 'recruiter-replay.json')
+```
+
+To run just the New Jersey anesthesia screens, select both scenarios:
+
+```powershell
+uv run python scripts/recruiter_benchmark.py --scenario nj-crna --scenario nj-anesthesiologist --output (Join-Path $env:TEMP 'nj-anesthesia-replay.json')
 ```
 
 ## Run the Gemini smoke test

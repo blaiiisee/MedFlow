@@ -20,14 +20,14 @@ The recommended POC runs locally on a Windows workstation with 16 GB of VRAM and
 
 ## Standard live-call recruiter prompt
 
-When implementing live-call recruiter replies, reuse the prepared Hermes session ID and set `reasoning_effort` to `"none"`. Set `{trigger}` to `automatic` for a VAD-triggered turn or `manual` for an explicit recruiter request. Include the recruiter request for manual turns. Append the recent transcript after a blank line using `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...` for the turns.
+Use the session ID from `POST /prepare-ai-tool` on every live `POST /hermes` request and set `reasoning_effort` to `"none"`. Set `{trigger}` to `automatic` for a VAD-triggered turn or `manual` for an explicit recruiter request. For automatic turns set `{candidate_cue}` to `unfinished` if the latest candidate line ends in an ellipsis, `question` if it ends in a question mark, or `unspecified` otherwise. Use `unspecified` for manual requests. Append the same two input blocks to each request. Put only new timestamped turns in `<transcript>` and the manual instruction in `<recruiter_request>`. Use `(No new transcript.)` or `(No manual request.)` for an empty block. Transcript lines use `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...`.
 
 ```text
-The request trigger is {trigger}. Use only the prepared session facts and the transcript below. No tools.
+Trigger {trigger}. Candidate cue {candidate_cue}. Use only the prepared documents and call history. No tools.
 
-For an automatic request, decide whether the latest candidate turn warrants a recruiter reply now. If it is a simple acknowledgment, an unfinished thought, or any other turn that needs no reply, keep the transcript in the current session's context and return exactly None as plain text.
+For automatic requests, an unfinished cue records the turn and returns exactly None. A question cue calls for an answer to the final candidate question. With an unspecified cue, answer a clear request and return exactly None for acknowledgments, evidence alone, or unfinished speech. For manual requests, follow <recruiter_request>.
 
-When a reply is warranted, answer as the recruiter. For a manual request, follow the recruiter's explicit request. Return only one natural sentence in plain text, aiming for 8 words and at most 12. If the answer is unconfirmed, offer to check.
+Give one direct recruiter sentence that answers all parts. Aim for about 12 words, with room for necessary facts. Name the status or proof required to interview and the certification deadline when asked. Preserve the full deadline, including its starting event such as hire or checklist receipt. Give exact onsite days and recurrence, benefit dates and conditions, and the next interview's stage, duration, and platform. Use compact exact pay ranges with k on both amounts for whole thousands. For pending exceptions, say you'll check with the named owner. Offer to check unknown facts. Use the candidate's latest statement. Example records describe other applicants. Return only the sentence or None.
 ```
 
 Treat a trimmed reply of `None` as a successful turn with no suggestion to display. Continue the next request on the same session so Hermes can use the transcript turn later.

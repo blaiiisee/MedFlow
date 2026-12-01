@@ -74,3 +74,15 @@ class PreparednessResponse(BaseModel):
     rating: int = Field(ge=1, le=10)
     notes: list[str]
     summary: str = Field(pattern=r"\S")
+
+
+class PreparednessDraft(PreparednessResponse):
+    """Review text and excerpts to check against the résumé before returning it."""
+
+    outcome_quotes: list[str]
+
+
+class PreparedCallResponse(BaseModel):
+    """Hermes session ID for the initialized live call."""
+
+    session_id: str

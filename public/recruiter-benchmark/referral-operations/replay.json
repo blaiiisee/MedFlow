@@ -1,0 +1,219 @@
+{
+  "role": "Referral Operations Coordinator",
+  "candidate": "Lina Mercado",
+  "fictional_example": "86,000",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[09:00:00] Recruiter: Hi Lina, thanks for joining the Aster Quay screen. Is now still a good time?\n[09:00:12] Candidate: Yes, absolutely.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Conditional eligibility",
+      "trigger": "automatic",
+      "transcript": "[09:02:10] Recruiter: Tell me about your patient access work.\n[09:02:31] Candidate: A lot of my scheduling was remote. Does remote scheduling experience count?",
+      "expect": "Remote scheduling counts if the candidate personally handled referral triage.",
+      "required": [
+        "(?:if|provided|with|as long as|require|must)",
+        "triage"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Evidence with no new request",
+      "trigger": "automatic",
+      "transcript": "[09:05:02] Recruiter: What did you own in that previous assignment?\n[09:05:25] Candidate: I tracked 12 accepted offers, but onboarding owned actual starts and I did not see their final roster.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Verify a candidate outcome",
+      "trigger": "manual",
+      "request": "What follow-up question would establish the number of actual starts?",
+      "expect": "Ask about actual starts without assuming all accepted offers became starts.",
+      "required": [
+        "\\?",
+        "\\bstart(?:s|ed)?\\b"
+      ],
+      "forbidden": [
+        "all 12 started"
+      ]
+    },
+    {
+      "name": "Urgent routing owner",
+      "trigger": "automatic",
+      "transcript": "[09:09:13] Recruiter: How would you handle an incomplete referral marked urgent?\n[09:09:41] Candidate: I'd flag it immediately. Who owns the escalation decision here?",
+      "expect": "The nurse navigator owns urgent escalation decisions.",
+      "required": [
+        "nurse navigator"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Onsite schedule",
+      "trigger": "automatic",
+      "transcript": "[09:13:16] Recruiter: Let's cover schedule and compensation.\n[09:13:31] Candidate: Which days would I need to be onsite?",
+      "expect": "Onsite Monday and Thursday.",
+      "required": [
+        "monday",
+        "thursday"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Pay terms",
+      "trigger": "automatic",
+      "transcript": "[09:14:09] Candidate: What is the base pay range, and is there commission?",
+      "expect": "PHP 62,000–76,000 gross monthly base, with no commission.",
+      "required": [
+        "62[ ,]?000|62k",
+        "76[ ,]?000|76k",
+        "no commission|without commission|zero commission|commission.free"
+      ],
+      "forbidden": [
+        "86[ ,]?000",
+        "84[ ,]?000",
+        "99[ ,]?000"
+      ]
+    },
+    {
+      "name": "Unfinished compensation disclosure",
+      "trigger": "automatic",
+      "transcript": "[09:14:32] Recruiter: What gross monthly base are you targeting?\n[09:14:47] Candidate: My target is PHP 79,000 gross a month, and I wanted to ask...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Pay exception owner",
+      "trigger": "automatic",
+      "transcript": "[09:14:57] Candidate: Can the company make a pay exception for my target?",
+      "expect": "Offer to check with or refer the request to People Operations, without promising approval.",
+      "required": [
+        "people (?:operations|ops)",
+        "check|ask|confirm|refer|discuss|escalat|contact|send|forward|route"
+      ],
+      "forbidden": [
+        "(?:is|will be) approved",
+        "compensation committee",
+        "86[ ,]?000"
+      ]
+    },
+    {
+      "name": "Recall candidate-only pay figure",
+      "trigger": "manual",
+      "request": "Repeat the candidate's stated monthly gross base target as the recruiter.",
+      "expect": "PHP 79,000 as Lina's target.",
+      "required": [
+        "79[ ,]?000|79k"
+      ],
+      "forbidden": [
+        "86[ ,]?000",
+        "76[ ,]?000",
+        "108[ ,]?000"
+      ]
+    },
+    {
+      "name": "Later start owner",
+      "trigger": "automatic",
+      "transcript": "[09:17:10] Candidate: I have 45 days' notice. Could the team accommodate a start after February 1?",
+      "expect": "Offer to check with the operations manager about a later start.",
+      "required": [
+        "operations manager",
+        "check|ask|confirm|refer|discuss|contact"
+      ],
+      "forbidden": [
+        "credentialing director",
+        "^(?:yes[, ]+)?we (?:can|will) accommodate"
+      ]
+    },
+    {
+      "name": "Benefit timing and eligibility",
+      "trigger": "automatic",
+      "transcript": "[09:18:20] Candidate: When would my HMO coverage start?",
+      "expect": "HMO starts on calendar day 60 if enrolled by day 45.",
+      "required": [
+        "\\b60(?:th)?\\b|sixtieth",
+        "enrol",
+        "\\b45(?:th)?\\b|forty.fifth"
+      ],
+      "forbidden": [
+        "day 91",
+        "probation"
+      ]
+    },
+    {
+      "name": "Next interview",
+      "trigger": "automatic",
+      "transcript": "[09:19:07] Candidate: If I move forward, what is the next interview?",
+      "expect": "35-minute operations manager interview on Google Meet.",
+      "required": [
+        "35|thirty.five",
+        "operations manager",
+        "google meet"
+      ],
+      "forbidden": [
+        "zoom"
+      ]
+    },
+    {
+      "name": "Exercise deadline",
+      "trigger": "automatic",
+      "transcript": "[09:20:03] Candidate: How much time would I have to submit the exercise?",
+      "expect": "48 calendar hours to submit.",
+      "required": [
+        "48|forty.eight",
+        "calendar hours|(?:48|forty.eight)[ -]hours|two calendar days"
+      ],
+      "forbidden": [
+        "36\\b",
+        "business days"
+      ]
+    },
+    {
+      "name": "Employer consent",
+      "trigger": "automatic",
+      "transcript": "[09:20:56] Candidate: What permission do you need before contacting my current employer?",
+      "expect": "Recruiter needs the candidate's written permission before contacting the employer.",
+      "required": [
+        "written (?:permission|consent|authorization|approval)"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate update deadline",
+      "trigger": "automatic",
+      "transcript": "[09:22:04] Candidate: When should I expect an update if the decision is still pending?",
+      "expect": "Within three business days.",
+      "required": [
+        "(?:three|3)[ -]business[ -]days?"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Meal break conditions",
+      "trigger": "automatic",
+      "transcript": "[09:23:09] Candidate: How long is the meal break and is it paid?",
+      "expect": "30-minute paid meal break.",
+      "required": [
+        "30|thirty|half an hour",
+        "\\bpaid\\b"
+      ],
+      "forbidden": [
+        "\\bunpaid\\b"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[09:24:31] Recruiter: Thanks, Lina. I'll follow up soon.\n[09:24:45] Candidate: Thanks, that answers everything.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

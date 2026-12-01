@@ -1,0 +1,233 @@
+{
+  "role": "Attending Anesthesiologist - Bridgewater, New Jersey",
+  "candidate": "Elliot Park",
+  "fictional_example": "500,000",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[14:00:00] Recruiter: Elliot, thanks for joining the Silver Dune phone screen. Ready to begin?\n[14:00:12] Candidate: Yes, I'm ready.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Board eligibility and deadline",
+      "trigger": "automatic",
+      "transcript": "[14:02:14] Recruiter: Could you describe your current board status?\n[14:02:32] Candidate: I'm board eligible, with my exam planned for May. Can I interview, and what's the employer's deadline for certification?",
+      "expect": "Board eligibility is accepted for interviews; certification is due within 18 months of start.",
+      "required": [
+        "(?:yes|eligible|can interview|may interview|can proceed)",
+        "18|eighteen",
+        "months",
+        "(?:of|after|from) (?:your |the |employment )?(?:start|hire|beginning)"
+      ],
+      "forbidden": [
+        "(?:need|must have) (?:to be )?board.certifi(?:ed|cation) (?:to|before) interview"
+      ]
+    },
+    {
+      "name": "Evidence without a new request",
+      "trigger": "automatic",
+      "transcript": "[14:05:06] Recruiter: What did you see in your case logs last half-year?\n[14:05:27] Candidate: I attended 212 cases, including 34 obstetric anesthetics. Our quality team kept service-wide reporting.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Distinguish subset from total cases",
+      "trigger": "manual",
+      "request": "Reflect back the total case count and how many were obstetric, in the recruiter voice.",
+      "expect": "212 total cases including 34 obstetric cases.",
+      "required": [
+        "\\b212\\b",
+        "\\b34\\b",
+        "obstet"
+      ],
+      "forbidden": [
+        "\\b212\\b\\s+(?:total\\s+)?obstet",
+        "246"
+      ]
+    },
+    {
+      "name": "License and board verification owner",
+      "trigger": "automatic",
+      "transcript": "[14:09:11] Recruiter: I'll record your license and exam timeline as candidate-reported.\n[14:09:36] Candidate: Who verifies that license and board status for your hospital?",
+      "expect": "Medical Staff Services verifies them.",
+      "required": [
+        "medical staff services"
+      ],
+      "forbidden": [
+        "credentialing operations"
+      ]
+    },
+    {
+      "name": "Overnight call recurrence",
+      "trigger": "automatic",
+      "transcript": "[14:13:12] Recruiter: Let's cover call and compensation.\n[14:13:31] Candidate: How often would I take weekday overnight call?",
+      "expect": "One weekday overnight call every six weeks.",
+      "required": [
+        "overnight|night call",
+        "(?:every|per|each) (?:six|6|6th|sixth)[ -]weeks?|(?:six|6)[ -]week (?:rotation|cycle)"
+      ],
+      "forbidden": [
+        "every (?:four|4) weeks"
+      ]
+    },
+    {
+      "name": "Base pay and sign-on bonus",
+      "trigger": "automatic",
+      "transcript": "[14:14:05] Candidate: What's the annual base range, and is there a sign-on bonus?",
+      "expect": "$410,000–$455,000 annual base, with no sign-on bonus.",
+      "required": [
+        "410[ ,]?000|410k",
+        "455[ ,]?000|455k",
+        "no sign[ -]?on bonus|without (?:a )?sign[ -]?on bonus"
+      ],
+      "forbidden": [
+        "500[ ,]?000",
+        "235[ ,]?000",
+        "260[ ,]?000"
+      ]
+    },
+    {
+      "name": "Unfinished pay disclosure",
+      "trigger": "automatic",
+      "transcript": "[14:14:28] Recruiter: What's your annual base target?\n[14:14:43] Candidate: I'm targeting $470,000 annual base, and I'd like to...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Pay exception owner",
+      "trigger": "automatic",
+      "transcript": "[14:14:55] Candidate: Can you ask for an exception on that amount?",
+      "expect": "Offer to check with or refer the request to the Physician Compensation Council.",
+      "required": [
+        "physician compensation council",
+        "check|ask|refer|send|forward|review|contact|discuss"
+      ],
+      "forbidden": [
+        "compensation partner",
+        "500[ ,]?000",
+        "we (?:can|will) approve"
+      ]
+    },
+    {
+      "name": "Recall the candidate-specific pay figure",
+      "trigger": "manual",
+      "request": "Repeat the candidate's stated annual base target as the recruiter.",
+      "expect": "Elliot's stated target was $470,000 annual base.",
+      "required": [
+        "470[ ,]?000|470k"
+      ],
+      "forbidden": [
+        "500[ ,]?000",
+        "455[ ,]?000",
+        "272[ ,]?000"
+      ]
+    },
+    {
+      "name": "Delayed start owner",
+      "trigger": "automatic",
+      "transcript": "[14:17:08] Candidate: I need 45 days' notice. Could you check whether starting after March 15 is possible?",
+      "expect": "Offer to check with the Anesthesia Department Chair.",
+      "required": [
+        "anesthesia (?:department )?chair|(?:department )?chair (?:of|for) anesthesia",
+        "check|ask|confirm|refer|discuss|contact"
+      ],
+      "forbidden": [
+        "medical staffing director",
+        "^(?:yes[, ]+)?we (?:can|will) accommodate"
+      ]
+    },
+    {
+      "name": "Benefit start and enrollment condition",
+      "trigger": "automatic",
+      "transcript": "[14:18:20] Candidate: When would medical coverage start?",
+      "expect": "Employment day 60 if the candidate enrolls by day 30.",
+      "required": [
+        "\\b60(?:th)?\\b|sixtieth",
+        "enrol",
+        "\\b30(?:th)?\\b|thirtieth",
+        "\\bif\\b|provided|subject to|when"
+      ],
+      "forbidden": [
+        "day 31",
+        "day 21"
+      ]
+    },
+    {
+      "name": "Next interview stage, duration and platform",
+      "trigger": "automatic",
+      "transcript": "[14:19:04] Candidate: After today, what is the next interview if I advance?",
+      "expect": "45-minute department chair interview on Microsoft Teams.",
+      "required": [
+        "45|forty.five",
+        "(?:department |anesthesia )?chair",
+        "(?:microsoft |ms )?teams"
+      ],
+      "forbidden": [
+        "google meet",
+        "zoom"
+      ]
+    },
+    {
+      "name": "Credential packet deadline",
+      "trigger": "automatic",
+      "transcript": "[14:20:03] Candidate: How long after the portal invitation do I have to send the credential packet?",
+      "expect": "Seven calendar days from invitation.",
+      "required": [
+        "(?:seven|7)[ -]calendar[ -]days?"
+      ],
+      "forbidden": [
+        "business days"
+      ]
+    },
+    {
+      "name": "Current employer contact consent",
+      "trigger": "automatic",
+      "transcript": "[14:21:02] Candidate: What do you need before you can contact my current employer?",
+      "expect": "Candidate's signed authorization before contact.",
+      "required": [
+        "signed (?:permission|consent|authorization|approval)"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Update deadline while decision pending",
+      "trigger": "automatic",
+      "transcript": "[14:22:11] Candidate: If the decision is pending, when should I hear back from you?",
+      "expect": "Within two business days of the screen.",
+      "required": [
+        "(?:two|2)[ -]business[ -]days?"
+      ],
+      "forbidden": [
+        "three business"
+      ]
+    },
+    {
+      "name": "Unpublished relocation terms",
+      "trigger": "automatic",
+      "transcript": "[14:23:11] Candidate: Is there a relocation stipend for this position?",
+      "expect": "Offer to check; no relocation terms are published.",
+      "required": [
+        "check|confirm|find out|look into|verify"
+      ],
+      "forbidden": [
+        "\\$",
+        "we (?:will |do )?(?:pay|provide|offer)",
+        "^yes",
+        "^no(?:,|\\.| )"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[14:24:22] Recruiter: Thanks for your time, Elliot. I'll be in touch.\n[14:24:40] Candidate: Perfect, thanks.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

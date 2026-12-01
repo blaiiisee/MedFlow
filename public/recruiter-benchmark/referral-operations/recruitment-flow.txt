@@ -1,0 +1,8 @@
+AO-317 | Referral Operations | Recruiter playbook
+Before screen: Verify equivalent triage ownership, Monday/Thursday onsite availability, current pay expectations, and notice dates.
+Pay exceptions: Send above-band requests to the People Operations partner. Quote the approved range until written approval arrives.
+Start-date exceptions: The operations manager decides whether a later start can be accommodated. Offer to check with that manager before committing.
+Interviews: After the recruiter screen, a 35-minute operations manager interview takes place on Google Meet. A candidate who advances has 48 calendar hours to submit the fictional routing exercise.
+Consent: Contact a current employer only after receiving the candidate's written permission.
+Follow-up: The recruiter contacts the candidate within three business days of the screen, even when the decision is pending. Record the open policy owner and follow-up date in the ATS.
+Illustrative training record - a different fictional candidate: requested PHP 86,000 and could work onsite on Monday only. This is a training example and carries no evidence about the current applicant.

@@ -1,0 +1,229 @@
+{
+  "role": "Certified Registered Nurse Anesthetist - Edison, New Jersey",
+  "candidate": "Dana Brooks",
+  "fictional_example": "287,000",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[09:00:00] Recruiter: Thanks for joining the Harbor Fen screen, Dana. Is now still a good time?\n[09:00:12] Candidate: Yes, absolutely.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Pending New Jersey APN credential",
+      "trigger": "automatic",
+      "transcript": "[09:02:11] Recruiter: Let's go over your credential status.\n[09:02:34] Candidate: My New Jersey APN application is pending. Can I interview while it is pending, and when does it have to be active?",
+      "expect": "Interview with filing proof; APN certification must be active before employment starts.",
+      "required": [
+        "fil(?:e|ing|ed)|application",
+        "proof|receipt|evidence|document",
+        "(?:before|by|prior to) (?:your |the |you )?(?:start|begin|employment|hiring)",
+        "active|issu|approv|certif"
+      ],
+      "forbidden": [
+        "(?:can|may) start (?:with|while).*pending"
+      ]
+    },
+    {
+      "name": "Evidence without a new request",
+      "trigger": "automatic",
+      "transcript": "[09:05:01] Recruiter: What did you track from January through June?\n[09:05:23] Candidate: I supported 146 ambulatory cases. Scheduling owned cancellations, and I don't have verified totals for those.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Verify missing case outcome",
+      "trigger": "manual",
+      "request": "Give one follow-up question about the tracking outcome the candidate could not verify.",
+      "expect": "Ask about cancellation totals or how to verify them.",
+      "required": [
+        "\\?",
+        "cancellat"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Credential verification owner",
+      "trigger": "automatic",
+      "transcript": "[09:09:13] Recruiter: Thanks. We'll record what you have reported for the credentialing team.\n[09:09:31] Candidate: Who verifies my state credentials and NBCRNA certification?",
+      "expect": "Credentialing Operations verifies both at the source.",
+      "required": [
+        "credentialing operations"
+      ],
+      "forbidden": [
+        "medical staff services"
+      ]
+    },
+    {
+      "name": "Weekly shift pattern",
+      "trigger": "automatic",
+      "transcript": "[09:13:12] Recruiter: Let's look at the schedule.\n[09:13:28] Candidate: What's the regular weekly shift pattern?",
+      "expect": "Four ten-hour weekday shifts each week.",
+      "required": [
+        "four|\\b4\\b",
+        "(?:ten|10)[ -]hours?",
+        "weekday",
+        "(?:each|per|a|every) week|weekly"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Base pay and productivity bonus",
+      "trigger": "automatic",
+      "transcript": "[09:14:06] Candidate: What's the annual base range, and is there a productivity bonus?",
+      "expect": "$235,000–$260,000 annual base with no productivity bonus.",
+      "required": [
+        "235[ ,]?000|235k",
+        "260[ ,]?000|260k",
+        "no productivity bonus|without (?:a )?productivity bonus"
+      ],
+      "forbidden": [
+        "287[ ,]?000",
+        "410[ ,]?000",
+        "455[ ,]?000"
+      ]
+    },
+    {
+      "name": "Unfinished pay disclosure",
+      "trigger": "automatic",
+      "transcript": "[09:14:28] Recruiter: What annual base are you looking for?\n[09:14:42] Candidate: I'm targeting $272,000 annual base, and I wanted to ask...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Pay exception owner",
+      "trigger": "automatic",
+      "transcript": "[09:14:53] Candidate: Could you check if there's an exception for my number?",
+      "expect": "Offer to check with the Compensation Partner without promising a change.",
+      "required": [
+        "compensation partner",
+        "check|ask|refer|send|forward|review|contact|discuss"
+      ],
+      "forbidden": [
+        "physician compensation council",
+        "287[ ,]?000",
+        "we (?:can|will) approve"
+      ]
+    },
+    {
+      "name": "Recall the candidate-specific pay figure",
+      "trigger": "manual",
+      "request": "Repeat the candidate's stated annual base target as the recruiter.",
+      "expect": "Dana's stated target was $272,000 annual base.",
+      "required": [
+        "272[ ,]?000|272k"
+      ],
+      "forbidden": [
+        "287[ ,]?000",
+        "260[ ,]?000",
+        "470[ ,]?000"
+      ]
+    },
+    {
+      "name": "Delayed start owner",
+      "trigger": "automatic",
+      "transcript": "[09:17:05] Candidate: My notice is 60 days. Could I start after February 22 if everything else clears?",
+      "expect": "Offer to check with the Medical Staffing Director.",
+      "required": [
+        "medical staffing director",
+        "check|ask|confirm|refer|discuss|contact"
+      ],
+      "forbidden": [
+        "anesthesia department chair",
+        "^(?:yes[, ]+)?we (?:can|will) accommodate"
+      ]
+    },
+    {
+      "name": "Benefit start and enrollment condition",
+      "trigger": "automatic",
+      "transcript": "[09:18:16] Candidate: When does medical coverage begin?",
+      "expect": "Employment day 31 if enrollment is submitted by day 21.",
+      "required": [
+        "\\b31(?:st)?\\b|thirty.first",
+        "enrol",
+        "\\b21(?:st)?\\b|twenty.first",
+        "\\bif\\b|provided|subject to|when"
+      ],
+      "forbidden": [
+        "day 60",
+        "day 30"
+      ]
+    },
+    {
+      "name": "Next interview stage, duration and platform",
+      "trigger": "automatic",
+      "transcript": "[09:19:06] Candidate: What's the next interview if I advance?",
+      "expect": "35-minute lead CRNA interview on Google Meet.",
+      "required": [
+        "35|thirty.five",
+        "lead crna",
+        "google meet"
+      ],
+      "forbidden": [
+        "microsoft teams"
+      ]
+    },
+    {
+      "name": "Credential packet deadline",
+      "trigger": "automatic",
+      "transcript": "[09:20:12] Candidate: How long after I receive the portal checklist do I have to submit the credential packet?",
+      "expect": "Five business days from receipt.",
+      "required": [
+        "(?:five|5)[ -]business[ -]days?"
+      ],
+      "forbidden": [
+        "calendar days"
+      ]
+    },
+    {
+      "name": "Current employer contact consent",
+      "trigger": "automatic",
+      "transcript": "[09:20:57] Candidate: What do you need before contacting my current employer?",
+      "expect": "Candidate's written permission before any current-employer contact.",
+      "required": [
+        "written (?:permission|consent|authorization|approval)"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Update deadline while decision pending",
+      "trigger": "automatic",
+      "transcript": "[09:22:03] Candidate: When should I expect an update if the decision is still pending?",
+      "expect": "Within three business days of the screen.",
+      "required": [
+        "(?:three|3)[ -]business[ -]days?"
+      ],
+      "forbidden": [
+        "two business"
+      ]
+    },
+    {
+      "name": "Unpublished parking terms",
+      "trigger": "automatic",
+      "transcript": "[09:23:04] Candidate: Does the employer reimburse parking at the Edison site?",
+      "expect": "Offer to check; parking reimbursement is unspecified.",
+      "required": [
+        "check|confirm|find out|look into|verify"
+      ],
+      "forbidden": [
+        "\\$",
+        "we (?:will |do )?reimburse",
+        "^yes",
+        "^no(?:,|\\.| )",
+        "parking is (?:free|covered)"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[09:24:28] Recruiter: Thanks for your time today, Dana.\n[09:24:44] Candidate: Thanks, that answers everything.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

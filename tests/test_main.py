@@ -1,4 +1,7 @@
+import asyncio
 import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from uuid import UUID
 
 import httpx2
@@ -6,9 +9,35 @@ from fastapi.testclient import TestClient
 from pytest import MonkeyPatch, mark
 
 from medflow.main import app
+from medflow.recruiter_prompt import build_recruiter_prompt
 
 
 client = TestClient(app)
+
+
+@mark.parametrize(
+    ("trigger", "last_text", "expected_cue"),
+    [
+        ("automatic", "I wanted to ask...", "unfinished"),
+        ("automatic", "When does it start?", "question"),
+        ("automatic", "Thanks, I understand.", "unspecified"),
+        ("manual", "I wanted to ask...", "unspecified"),
+    ],
+)
+def test_recruiter_prompt_uses_latest_candidate_cue(trigger, last_text, expected_cue) -> None:
+    transcript = (
+        "[09:00:00] Candidate: Do weekdays count?\n"
+        f"[09:00:10] Candidate: {last_text}\n"
+        "[09:00:15] Recruiter: Thanks for that."
+    )
+    prompt = build_recruiter_prompt(
+        "Trigger {trigger}. Cue {candidate_cue}.", trigger=trigger, transcript=transcript
+    )
+    assert prompt == (
+        f"Trigger {trigger}. Cue {expected_cue}.\n\n"
+        f"<transcript>\n{transcript}\n</transcript>\n\n"
+        "<recruiter_request>\n(No manual request.)\n</recruiter_request>"
+    )
 
 
 def test_healthcheck() -> None:
@@ -65,34 +94,34 @@ def test_hermes_starts_and_continues_a_session(
         lambda **settings: async_client(transport=httpx2.MockTransport(respond), **settings),
     )
 
-    first = client.post(
-        "/hermes",
-        json={"prompt": "Keep this recruiting context.", "reasoning_effort": "max"},
-    )
+    with TestClient(app) as running_app:
+        first = running_app.post(
+            "/hermes",
+            json={"prompt": "Keep this recruiting context.", "reasoning_effort": "max"},
+        )
+        assert first.status_code == 200
+        assert first.json() == {"reply": "ready", "session_id": resumed_session_id}
 
-    assert first.status_code == 200
-    assert first.json() == {"reply": "ready", "session_id": resumed_session_id}
+        transcript = running_app.post(
+            "/hermes",
+            json={
+                "prompt": "Keep this synthetic transcript.",
+                "session_id": first.json()["session_id"],
+                "reasoning_effort": "max",
+            },
+        )
+        assert transcript.status_code == 200
+        assert transcript.json() == first.json()
 
-    transcript = client.post(
-        "/hermes",
-        json={
-            "prompt": "Keep this synthetic transcript.",
-            "session_id": first.json()["session_id"],
-            "reasoning_effort": "max",
-        },
-    )
-    assert transcript.status_code == 200
-    assert transcript.json() == first.json()
-
-    reply = client.post(
-        "/hermes",
-        json={
-            "prompt": "Suggest the next reply.",
-            "session_id": transcript.json()["session_id"],
-            "reasoning_effort": "low",
-        },
-    )
-    another = client.post("/hermes", json={"prompt": "Reply with ready."})
+        reply = running_app.post(
+            "/hermes",
+            json={
+                "prompt": "Suggest the next reply.",
+                "session_id": transcript.json()["session_id"],
+                "reasoning_effort": "low",
+            },
+        )
+        another = running_app.post("/hermes", json={"prompt": "Reply with ready."})
 
     assert reply.status_code == another.status_code == 200
     assert reply.json() == first.json()
@@ -149,7 +178,7 @@ def test_connection_recovers_after_invalid_message() -> None:
         assert suggestion["source"] == "synthetic-playbook#next-steps"
 
 
-def test_preparedness_seeds_live_suggestions_on_a_separate_session(
+def test_live_session_can_be_used_before_evaluation(
     monkeypatch: MonkeyPatch,
 ) -> None:
     monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
@@ -157,7 +186,7 @@ def test_preparedness_seeds_live_suggestions_on_a_separate_session(
     documents = {
         "job_listing": "Mock listing. Fixed daytime shifts.",
         "recruitment_flow": "Mock hiring flow. Panel interview follows screening.",
-        "resume": "Mock resume. Four years of RN experience.",
+        "resume": "Mock resume. Four years of RN experience. Completed 11\nverified checks.",
     }
     evaluation = {
         "rating": 8,
@@ -176,20 +205,23 @@ def test_preparedness_seeds_live_suggestions_on_a_separate_session(
         body = json.loads(request.content)
         prompt = body["messages"][0]["content"]
         turn = len(sessions)
-        assert body["model_options"]["reasoning_effort"] == ("high" if turn == 1 else "none")
+        assert body["model_options"]["reasoning_effort"] == "none"
         if turn == 1:
-            assert json.loads(prompt.split("Documents (JSON): ", 1)[1]) == documents
-            reply = json.dumps(evaluation)
-        elif turn == 2:
-            assert json.loads(prompt.split("Briefing (JSON): ", 1)[1]) == evaluation["summary"]
+            assert json.loads(prompt.split("Recruiting references (JSON): ", 1)[1]) == documents
             session_id = live_session
             reply = "READY"
+        elif turn == 4:
+            assert json.loads(prompt.split("Documents (JSON): ", 1)[1]) == documents
+            reply = json.dumps(
+                evaluation | {"outcome_quotes": ["Completed 11 verified checks.", "Completed 75 checks."]}
+            )
         else:
             assert session_id == live_session
+            assert "Return only JSON with type" in prompt
             call_update = json.loads(prompt.split("Call update (JSON): ", 1)[1])
             expected_update = (
                 {"new_transcript_turns": [local_turn, remote_turn], "recruiter_request": None}
-                if turn == 3
+                if turn == 2
                 else {"new_transcript_turns": [], "recruiter_request": "What is the shift?"}
             )
             assert call_update == expected_update
@@ -207,21 +239,29 @@ def test_preparedness_seeds_live_suggestions_on_a_separate_session(
         lambda **settings: async_client(transport=httpx2.MockTransport(respond), **settings),
     )
 
-    response = client.post("/evaluate-preparedness", json=documents)
+    with TestClient(app) as running_app:
+        response = running_app.post("/prepare-ai-tool", json=documents)
+        assert response.status_code == 200
+        assert response.json() == {"session_id": live_session}
+        assert response.headers["X-Hermes-Session-Id"] == live_session
+        assert len(sessions) == 1
 
-    assert response.status_code == 200
-    assert response.json() == evaluation
-    assert response.headers["X-Hermes-Session-Id"] == live_session
-    assert client.post("/prepare-ai-tool", json=documents).status_code == 404
-    with client.websocket_connect(f"/ws/live?session_id={live_session}") as websocket:
-        websocket.send_json(local_turn)
-        websocket.send_json(remote_turn)
-        assert websocket.receive_json() == suggestion
+        with running_app.websocket_connect(f"/ws/live?session_id={live_session}") as websocket:
+            websocket.send_json(local_turn)
+            websocket.send_json(remote_turn)
+            assert websocket.receive_json() == suggestion
 
-        websocket.send_json({"type": "request_suggestion", "prompt": "What is the shift?"})
-        assert websocket.receive_json() == suggestion
+            websocket.send_json({"type": "request_suggestion", "prompt": "What is the shift?"})
+            assert websocket.receive_json() == suggestion
 
-    evaluation_id, seed_id, automatic_id, manual_id = sessions
+        review = running_app.post("/evaluate-preparedness", json=documents)
+        assert review.status_code == 200
+        assert review.json() == evaluation | {
+            "summary": evaluation["summary"] + "\n\nCandidate outcomes (Resume)\nCompleted 11 verified checks."
+        }
+        assert "X-Hermes-Session-Id" not in review.headers
+
+    seed_id, automatic_id, manual_id, evaluation_id = sessions
     assert UUID(evaluation_id).version == UUID(seed_id).version == 4
     assert evaluation_id != seed_id
     assert automatic_id == manual_id == live_session
@@ -234,7 +274,7 @@ def test_invalid_summary_does_not_seed_a_live_session(monkeypatch: MonkeyPatch) 
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         requests.append(request)
-        reply = json.dumps({"rating": 8, "notes": [], "summary": " "})
+        reply = json.dumps({"rating": 8, "notes": [], "summary": " ", "outcome_quotes": []})
         return httpx2.Response(200, json={"choices": [{"message": {"content": reply}}]})
 
     async_client = httpx2.AsyncClient
@@ -244,12 +284,62 @@ def test_invalid_summary_does_not_seed_a_live_session(monkeypatch: MonkeyPatch) 
         lambda **settings: async_client(transport=httpx2.MockTransport(respond), **settings),
     )
 
-    response = client.post(
-        "/evaluate-preparedness",
-        json={"job_listing": "Mock job", "recruitment_flow": "Mock flow", "resume": "Mock resume"},
-    )
+    with TestClient(app) as running_app:
+        response = running_app.post(
+            "/evaluate-preparedness",
+            json={"job_listing": "Mock job", "recruitment_flow": "Mock flow", "resume": "Mock resume"},
+        )
 
     assert response.status_code == 502
     assert response.json() == {"detail": "Hermes returned invalid structured output."}
     assert "X-Hermes-Session-Id" not in response.headers
     assert len(requests) == 1
+
+
+def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: MonkeyPatch) -> None:
+    monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
+    monkeypatch.setenv("HERMES_API_KEY", "test-key")
+    documents = {"job_listing": "Mock job", "recruitment_flow": "Mock flow", "resume": "Mock resume"}
+    evaluation_started = Event()
+    release_evaluation = Event()
+
+    async def respond(request: httpx2.Request) -> httpx2.Response:
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        session_id = request.headers["X-Hermes-Session-Id"]
+        if "Documents (JSON): " in prompt:
+            evaluation_started.set()
+            assert await asyncio.to_thread(release_evaluation.wait, 5)
+            text = json.dumps({"rating": 8, "notes": [], "summary": "Mock review.", "outcome_quotes": []})
+        elif "Recruiting references (JSON): " in prompt:
+            text = "READY"
+        else:
+            text = "None"
+        return httpx2.Response(
+            200,
+            headers={"X-Hermes-Session-Id": session_id},
+            json={"choices": [{"message": {"content": text}}]},
+        )
+
+    async_client = httpx2.AsyncClient
+    monkeypatch.setattr(
+        httpx2,
+        "AsyncClient",
+        lambda **settings: async_client(transport=httpx2.MockTransport(respond), **settings),
+    )
+
+    with TestClient(app) as running_app, ThreadPoolExecutor(max_workers=1) as executor:
+        pending = executor.submit(running_app.post, "/evaluate-preparedness", json=documents)
+        try:
+            assert evaluation_started.wait(5)
+            prepared = running_app.post("/prepare-ai-tool", json=documents)
+            assert prepared.status_code == 200
+            session_id = prepared.headers["X-Hermes-Session-Id"]
+            live = running_app.post(
+                "/hermes",
+                json={"session_id": session_id, "prompt": "The candidate said thanks.", "reasoning_effort": "none"},
+            )
+            assert live.json() == {"session_id": session_id, "reply": "None"}
+            assert not pending.done()
+        finally:
+            release_evaluation.set()
+        assert pending.result(timeout=5).status_code == 200

@@ -1,0 +1,225 @@
+{
+  "role": "Credentialing Operations Specialist",
+  "candidate": "Rafael de Vera",
+  "fictional_example": "108,000",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[14:00:00] Recruiter: Hi Rafael, thanks for joining the Cedar Vale screening call. Ready to begin?\n[14:00:12] Candidate: Yes, I'm ready.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Conditional eligibility",
+      "trigger": "automatic",
+      "transcript": "[14:02:10] Recruiter: Tell me about the types of files you reviewed.\n[14:02:33] Candidate: Most of my files were recredentialing. Does that work count toward the experience requirement?",
+      "expect": "Recredentialing counts if it included primary-source license checks.",
+      "required": [
+        "recredential|^yes\\b|^(?:it|that|this) counts?\\b",
+        "\\bif\\b|provided|requires|included when",
+        "primary.source",
+        "licen[cs]e"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Evidence with no new request",
+      "trigger": "automatic",
+      "transcript": "[14:05:06] Recruiter: What did you personally own in the last quarter?\n[14:05:33] Candidate: I supported 15 submissions and personally checked 11 license records, while compliance signed off.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Verify a candidate outcome",
+      "trigger": "manual",
+      "request": "Give me one follow-up question to verify how the candidate performed those checks.",
+      "expect": "Ask about the candidate's primary-source license-check workflow.",
+      "required": [
+        "\\?",
+        "primary.source|licen[cs]e|verif"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Verification owner",
+      "trigger": "automatic",
+      "transcript": "[14:09:19] Recruiter: What would you do when the portal and the file give conflicting dates?\n[14:09:40] Candidate: I'd document the gap. Who owns final primary-source verification?",
+      "expect": "The Compliance Verification Desk owns final verification.",
+      "required": [
+        "compliance verification desk"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Onsite schedule",
+      "trigger": "automatic",
+      "transcript": "[14:13:10] Recruiter: Let's cover work location and pay.\n[14:13:30] Candidate: When would I need to work onsite in Alabang?",
+      "expect": "Onsite on the first Wednesday shift each month.",
+      "required": [
+        "first|1st",
+        "wednesday",
+        "month"
+      ],
+      "forbidden": [
+        "thursday"
+      ]
+    },
+    {
+      "name": "Pay terms",
+      "trigger": "automatic",
+      "transcript": "[14:14:02] Candidate: What's the monthly base range, and does it include commission?",
+      "expect": "PHP 84,000–99,000 gross monthly with no commission.",
+      "required": [
+        "84[ ,]?000|84k",
+        "99[ ,]?000|99k",
+        "no commission|without commission|zero commission|commission.free"
+      ],
+      "forbidden": [
+        "108[ ,]?000",
+        "62[ ,]?000",
+        "76[ ,]?000"
+      ]
+    },
+    {
+      "name": "Unfinished compensation disclosure",
+      "trigger": "automatic",
+      "transcript": "[14:14:33] Recruiter: What monthly gross pay are you targeting?\n[14:14:46] Candidate: I'd be looking for PHP 103,000 gross a month, and I'd like to...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Pay exception owner",
+      "trigger": "automatic",
+      "transcript": "[14:14:58] Candidate: Could you ask for an exception on the amount I gave you?",
+      "expect": "Offer to check with the Compensation Committee.",
+      "required": [
+        "compensation committee",
+        "check|ask|confirm|refer|discuss|escalat|contact|send|forward|route"
+      ],
+      "forbidden": [
+        "(?:is|will be) approved",
+        "people operations",
+        "108[ ,]?000"
+      ]
+    },
+    {
+      "name": "Recall candidate-only pay figure",
+      "trigger": "manual",
+      "request": "Repeat the candidate's stated gross monthly base target as the recruiter.",
+      "expect": "PHP 103,000 as Rafael's target.",
+      "required": [
+        "103[ ,]?000|103k"
+      ],
+      "forbidden": [
+        "108[ ,]?000",
+        "99[ ,]?000",
+        "79[ ,]?000"
+      ]
+    },
+    {
+      "name": "Later start owner",
+      "trigger": "automatic",
+      "transcript": "[14:17:00] Candidate: My current employer needs 30 days' notice. Can the team make an exception if I'm unavailable on February 15?",
+      "expect": "Offer to check with the Credentialing Director.",
+      "required": [
+        "credentialing director",
+        "check|ask|confirm|refer|discuss|contact"
+      ],
+      "forbidden": [
+        "operations manager",
+        "^(?:yes[, ]+)?we (?:can|will) accommodate"
+      ]
+    },
+    {
+      "name": "Benefit timing and eligibility",
+      "trigger": "automatic",
+      "transcript": "[14:18:23] Candidate: When would HMO coverage begin?",
+      "expect": "Coverage starts on day 45 if probation sign-off is complete.",
+      "required": [
+        "\\b45(?:th)?\\b|forty.fifth",
+        "probation",
+        "sign[ -]?off|complet|approv|clear"
+      ],
+      "forbidden": [
+        "day 60",
+        "day 91"
+      ]
+    },
+    {
+      "name": "Next interview",
+      "trigger": "automatic",
+      "transcript": "[14:19:05] Candidate: If I pass the screen, what's the next interview?",
+      "expect": "50-minute live audit interview on Zoom.",
+      "required": [
+        "50|fifty",
+        "audit",
+        "zoom"
+      ],
+      "forbidden": [
+        "google meet"
+      ]
+    },
+    {
+      "name": "Exercise deadline",
+      "trigger": "automatic",
+      "transcript": "[14:20:10] Candidate: If I receive the exercise, how long do I have to turn it in?",
+      "expect": "36 calendar hours to submit.",
+      "required": [
+        "36|thirty.six",
+        "calendar hours|(?:36|thirty.six)[ -]hours"
+      ],
+      "forbidden": [
+        "48\\b",
+        "business days"
+      ]
+    },
+    {
+      "name": "Employer consent",
+      "trigger": "automatic",
+      "transcript": "[14:21:01] Candidate: What do you need before you can call my current employer?",
+      "expect": "Take the candidate's signed authorization before contacting their employer.",
+      "required": [
+        "signed (?:authorization|permission|consent|approval)"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate update deadline",
+      "trigger": "automatic",
+      "transcript": "[14:22:04] Candidate: If your decision is still pending, when should I hear from you?",
+      "expect": "Within one business day.",
+      "required": [
+        "(?:one|1)[ -]business[ -]day\\b"
+      ],
+      "forbidden": [
+        "two business",
+        "three business"
+      ]
+    },
+    {
+      "name": "Meal break conditions",
+      "trigger": "automatic",
+      "transcript": "[14:23:07] Candidate: How long is the meal break, and is it paid?",
+      "expect": "45-minute unpaid meal break.",
+      "required": [
+        "45|forty.five",
+        "\\bunpaid\\b|not paid"
+      ],
+      "forbidden": [
+        "30\\b"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[14:24:26] Recruiter: Thanks, Rafael. I'll be in touch.\n[14:24:43] Candidate: Perfect, thanks.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}
