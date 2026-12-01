@@ -1,0 +1,160 @@
+{
+  "scenario": "Synthetic recruiter screening call for a registered nurse role",
+  "synthetic": true,
+  "timestamp_unit": "milliseconds elapsed since call start",
+  "speakers": {
+    "local": "Recruiter",
+    "remote": "Candidate"
+  },
+  "replay_instructions": "Replay turns in order at timestamp_ms offsets. Send only each turn's message object to /ws/live; timestamp_ms is replay metadata and is not accepted by TranscriptTurn. Only remote messages produce suggestions. The current backend uses deterministic mock suggestions.",
+  "context_note": "This is a standalone fictional conversation. Candidate statements and questions are test inputs, not verified facts from the accompanying PDFs. Confirm job details against uploaded documents before answering.",
+  "turns": [
+    {
+      "timestamp_ms": 0,
+      "message": {
+        "speaker": "local",
+        "text": "Hi, thanks for joining. I am the recruiter for today's initial screening. Can you hear me clearly?"
+      }
+    },
+    {
+      "timestamp_ms": 8000,
+      "message": {
+        "speaker": "remote",
+        "text": "Yes, I can hear you clearly. Thanks for meeting with me."
+      }
+    },
+    {
+      "timestamp_ms": 13000,
+      "message": {
+        "speaker": "local",
+        "text": "Could you walk me through your recent nursing experience and the types of patients you usually care for?"
+      }
+    },
+    {
+      "timestamp_ms": 22000,
+      "message": {
+        "speaker": "remote",
+        "text": "I have four years of nursing experience, mainly in a medical-surgical unit. I handle admissions, administer medications, and coordinate discharge planning. I have occasionally floated to telemetry, but I have not worked independently in an ICU."
+      }
+    },
+    {
+      "timestamp_ms": 41000,
+      "message": {
+        "speaker": "remote",
+        "text": "Does this position require ICU experience, or would my medical-surgical background qualify?"
+      }
+    },
+    {
+      "timestamp_ms": 49000,
+      "message": {
+        "speaker": "local",
+        "text": "Let me check the listed requirements before confirming. What licenses and certifications do you currently hold?"
+      }
+    },
+    {
+      "timestamp_ms": 58000,
+      "message": {
+        "speaker": "remote",
+        "text": "My registered nurse license is active. My BLS certification is current, but my ACLS certification expired last month. I have booked a renewal course for next week."
+      }
+    },
+    {
+      "timestamp_ms": 74000,
+      "message": {
+        "speaker": "remote",
+        "text": "Can I continue with the interview process while my ACLS renewal is pending?"
+      }
+    },
+    {
+      "timestamp_ms": 82000,
+      "message": {
+        "speaker": "local",
+        "text": "I will verify when that certification needs to be current. What schedule and start date would work for you?"
+      }
+    },
+    {
+      "timestamp_ms": 91000,
+      "message": {
+        "speaker": "remote",
+        "text": "I can work twelve-hour night shifts and rotating weekends. I initially wrote that I could start in two weeks, but I need to correct that: my notice period is thirty days."
+      }
+    },
+    {
+      "timestamp_ms": 107000,
+      "message": {
+        "speaker": "remote",
+        "text": "How many weekend shifts are required, and is there a night-shift differential?"
+      }
+    },
+    {
+      "timestamp_ms": 116000,
+      "message": {
+        "speaker": "local",
+        "text": "I have noted your thirty-day notice period. I will check the schedule and compensation details rather than promise an unconfirmed amount."
+      }
+    },
+    {
+      "timestamp_ms": 128000,
+      "message": {
+        "speaker": "remote",
+        "text": "My target is forty-five dollars an hour. Another recruiter mentioned a ten-thousand-dollar sign-on bonus. Is that bonus guaranteed for this position?"
+      }
+    },
+    {
+      "timestamp_ms": 142000,
+      "message": {
+        "speaker": "local",
+        "text": "I will verify the approved compensation range and any written bonus conditions. Could you share an example of handling a difficult situation on your unit without identifying a patient?"
+      }
+    },
+    {
+      "timestamp_ms": 156000,
+      "message": {
+        "speaker": "remote",
+        "text": "During a busy shift, I noticed a patient's condition changing. I followed our escalation protocol, contacted the charge nurse and physician, and helped coordinate the handoff. Afterward, our team reviewed how we could communicate changes sooner."
+      }
+    },
+    {
+      "timestamp_ms": 178000,
+      "message": {
+        "speaker": "remote",
+        "text": "I am interested in the role, but I would need some orientation before taking telemetry assignments independently."
+      }
+    },
+    {
+      "timestamp_ms": 189000,
+      "message": {
+        "speaker": "remote",
+        "text": "How long is orientation, and will I have a preceptor?"
+      }
+    },
+    {
+      "timestamp_ms": 197000,
+      "message": {
+        "speaker": "local",
+        "text": "I will confirm the orientation structure with the hiring team. Do you have any questions about the next steps?"
+      }
+    },
+    {
+      "timestamp_ms": 207000,
+      "message": {
+        "speaker": "remote",
+        "text": "What documents should I submit next, and when should I expect to hear about a hiring-manager interview?"
+      }
+    },
+    {
+      "timestamp_ms": 218000,
+      "message": {
+        "speaker": "local",
+        "text": "I will send the required-document checklist and confirm the interview timeline. I have recorded your pending ACLS renewal, thirty-day notice period, night-shift preference, and compensation questions for follow-up."
+      }
+    },
+    {
+      "timestamp_ms": 237000,
+      "message": {
+        "speaker": "remote",
+        "text": "Thank you. Please send the checklist through the approved application channel, and I will upload the requested documents there."
+      }
+    }
+  ]
+}

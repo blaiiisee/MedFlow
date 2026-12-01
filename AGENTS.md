@@ -17,3 +17,17 @@ The recommended POC runs locally on a Windows workstation with 16 GB of VRAM and
 - **Live suggestions** — Use Ollama with Qwen3.5 9B to generate short, source-cited answers or next topics. Stream suggestions over WebSockets to a React and TypeScript side panel.
 - **Document preparation** — Extract PDF and DOCX text with `pypdf` and `python-docx`. Index uploads and company playbooks in SQLite FTS5 with page or section references. Use role-specific checklists for preparedness ratings and missing items. Limit optional web search to public queries.
 - **Benchmark** — Compare local suggestions with Gemini 3.5 Flash using synthetic inputs. Measure two-sided capture quality, source accuracy, end-of-question to suggestion latency, and peak VRAM. Use four seconds at the 95th percentile as an initial latency target and evaluate Qwen3.5 4B if the 9B model misses it.
+
+## Standard live-call recruiter prompt
+
+When implementing live-call recruiter replies, reuse the prepared Hermes session ID and set `reasoning_effort` to `"none"`. Set `{trigger}` to `automatic` for a VAD-triggered turn or `manual` for an explicit recruiter request. Include the recruiter request for manual turns. Append the recent transcript after a blank line using `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...` for the turns.
+
+```text
+The request trigger is {trigger}. Use only the prepared session facts and the transcript below. No tools.
+
+For an automatic request, decide whether the latest candidate turn warrants a recruiter reply now. If it is a simple acknowledgment, an unfinished thought, or any other turn that needs no reply, keep the transcript in the current session's context and return exactly None as plain text.
+
+When a reply is warranted, answer as the recruiter. For a manual request, follow the recruiter's explicit request. Return only one natural sentence in plain text, aiming for 8 words and at most 12. If the answer is unconfirmed, offer to check.
+```
+
+Treat a trimmed reply of `None` as a successful turn with no suggestion to display. Continue the next request on the same session so Hermes can use the transcript turn later.

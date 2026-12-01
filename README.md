@@ -1,8 +1,8 @@
 # MedFlow backend
 
-A local FastAPI foundation for testing MedFlow's live-call workflow with
-synthetic transcript text and deterministic suggestions. The WebSocket demo
-runs offline after dependencies are installed.
+A local FastAPI backend for testing recruiting preparedness and live-call
+suggestions with synthetic documents and transcripts. The WebSocket also has
+an offline demo mode.
 
 ## Setup on Windows
 
@@ -42,14 +42,49 @@ server URL with or without `/v1`. `HERMES_MODEL` defaults to `hermes-agent`.
 Hermes selects the underlying model on the inference server.
 
 Open [MedFlow API docs](http://127.0.0.1:8000/docs), expand `POST /hermes`, and
-choose **Try it out**. Enter a synthetic prompt and click **Execute** to see the
-plain-text reply.
+choose **Try it out**. Omit `session_id` to start a new conversation.
 
 ```json
 {"prompt":"Give me one follow-up question for a mock billing call."}
 ```
 
-## Try the live WebSocket
+The response is JSON with `reply` and `session_id` fields. Copy the returned
+`session_id` into the next request so Hermes can use the prior turns.
+
+```json
+{"prompt":"Make that question more specific.","session_id":"379b7d80a7b646398a1f64f04c6fb0c9"}
+```
+
+Optionally set `reasoning_effort` on each request. The effective effort depends
+on the model and provider. Omitting the field uses Hermes' default.
+
+Hermes stores the conversation history on its server. Use synthetic prompts
+for this endpoint.
+
+## Prepare a recruiting call
+
+In the API docs, call `POST /evaluate-preparedness` with the text of the three
+synthetic documents in `job_listing`, `recruitment_flow`, and `resume`. The
+response body contains `rating`, `notes`, and a detailed, source-attributed
+`summary`. The response's `X-Hermes-Session-Id` header identifies a separate
+Hermes session seeded with the summary.
+
+Connect to `/ws/live?session_id=<live-session-id>` using that header value.
+Each remote transcript turn triggers a suggestion. Local turns are included
+with the next suggestion request. To ask for a suggestion explicitly, send
+this message on the same connection:
+
+```json
+{"type":"request_suggestion","prompt":"What should I say about the next interview?"}
+```
+
+Both triggers use `reasoning_effort: "none"` and return `type`, `text`, and
+`source`. If Hermes fails to return a valid suggestion, the WebSocket sends an
+`inference_failed` error and stays open. Use synthetic data for the prepared
+workflow because Hermes stores its sessions, including the transcript text it
+receives. [Hermes session storage](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/sessions.md)
+
+## Try the offline WebSocket
 
 Keep the server running, then run this in another PowerShell window:
 
@@ -88,9 +123,6 @@ memory and is not logged by the application.
 ```powershell
 uv run pytest
 ```
-
-The suggestion boundary in `medflow.suggestions` is ready for a future local
-Ollama/Qwen implementation; the current implementation remains fully offline.
 
 ## Run the Gemini smoke test
 
