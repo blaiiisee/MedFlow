@@ -1,0 +1,367 @@
+import json
+from collections.abc import Callable
+from uuid import UUID
+
+import httpx2
+from fastapi.testclient import TestClient
+from pytest import MonkeyPatch, mark
+
+from medflow.main import app
+
+
+SUMMARY_PATH = "/live-call/summary"
+TRANSCRIPT = (
+    "[10:14:06] Candidate: My target is PHP 71,000 gross per month.\r\n"
+    "[10:14:18] Candidate: Can the company make a pay exception?\r\n"
+    "[10:14:24] Recruiter: I'll check with HR and follow up on Friday."
+)
+EMPTY_DRAFT = {
+    "pay": [], "availability": [], "consent": [], "experience": [],
+    "pay_questions": [], "other_questions": [], "commitments": [],
+}
+DRAFT = EMPTY_DRAFT | {
+    "pay": [1], "pay_questions": [2],
+    "commitments": [{"excerpt": 3, "owner": "Recruiter", "due": "on Friday"}],
+}
+PAY_TARGET = 'Candidate: “My target is PHP 71,000 gross per month.”'
+PAY_QUESTION = 'Candidate: “Can the company make a pay exception?”'
+FOLLOW_UP = "Recruiter: “I'll check with HR and follow up on Friday.”"
+
+
+def mock_hermes(
+    monkeypatch: MonkeyPatch, respond: Callable[[httpx2.Request], httpx2.Response]
+) -> None:
+    monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
+    monkeypatch.setenv("HERMES_API_KEY", "test-key")
+    async_client = httpx2.AsyncClient
+    monkeypatch.setattr(
+        httpx2,
+        "AsyncClient",
+        lambda **settings: async_client(transport=httpx2.MockTransport(respond), **settings),
+    )
+
+
+def hermes_reply(text: str, *, finish_reason: str = "stop") -> httpx2.Response:
+    return httpx2.Response(
+        200,
+        json={"choices": [{"message": {"content": text}, "finish_reason": finish_reason}]},
+    )
+
+
+def evidence_reply(request: httpx2.Request, draft: dict) -> httpx2.Response:
+    prompt = json.loads(request.content)["messages"][0]["content"]
+    if prompt.startswith("Check priority requests"):
+        draft = {"answered": [], "commitments": draft["commitments"]}
+    return hermes_reply(json.dumps(draft))
+
+
+def test_summary_sends_the_entire_call_in_a_fresh_session(monkeypatch: MonkeyPatch) -> None:
+    session_ids: list[str] = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        session_ids.append(request.headers["X-Hermes-Session-Id"])
+        body = json.loads(request.content)
+        assert request.extensions["timeout"]["read"] == 29.0
+        assert len(body["messages"]) == 1
+        prompt = body["messages"][0]["content"]
+        assert json.loads(prompt.split("Dialogue (JSON): ", 1)[1]) == {
+            str(index): line[11:] for index, line in enumerate(TRANSCRIPT.splitlines(), 1)
+        }
+        if prompt.startswith("Check priority requests"):
+            return hermes_reply(json.dumps({
+                "answered": [],
+                "commitments": [{
+                    "excerpt": "Recruiter: I'll check with HR and follow up on Friday.",
+                    "owner": "Recruiter", "due": "on Friday",
+                }],
+            }))
+        if "Draft (JSON): " not in prompt:
+            assert body["model_options"] == {"reasoning_effort": "none"}
+            return hermes_reply(json.dumps(DRAFT | {"commitments": []}))
+        assert body["model_options"] == {"reasoning_effort": "none"}
+        assert "Draft (JSON): " in prompt
+        return hermes_reply(f"```json\n{json.dumps(DRAFT)}\n```\n\nChanges: added the closing follow-up.")
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        for _ in range(2):
+            response = client.post(SUMMARY_PATH, json={"transcript": TRANSCRIPT})
+            assert response.status_code == 200
+            assert response.json() == {
+                "summary": f"{PAY_TARGET} {FOLLOW_UP}",
+                "key_facts": [{"text": PAY_TARGET, "timestamps": ["10:14:06"]}],
+                "open_questions": [{"text": PAY_QUESTION, "timestamps": ["10:14:18"]}],
+                "action_items": [
+                    {"text": FOLLOW_UP, "owner": "Recruiter", "due": "on Friday", "timestamps": ["10:14:24"]}
+                ],
+            }
+
+    assert len(set(session_ids)) == 6
+    assert all(UUID(session_id).version == 4 for session_id in session_ids)
+
+
+def test_summary_keeps_corrections_questions_and_actions_distinct(monkeypatch: MonkeyPatch) -> None:
+    transcript = (
+        "[09:10:01] Candidate: I cut agency hours from 4,240 to 2,710. The baseline was Q1 2024.\n"
+        "[09:10:17] Candidate: Sorry, that was Q1 2025. I have no verified dollar savings.\n"
+        "[09:24:21] Candidate: The call rotation works for me. Could I start after June 8?\n"
+        "[09:29:42] Recruiter: I'll follow up through the scheduling email."
+    )
+    draft = EMPTY_DRAFT | {
+        "experience": [1, 3, 4, 6],
+        "availability": [6],
+        "other_questions": [6],
+        "commitments": [5],
+    }
+    mock_hermes(monkeypatch, lambda request: evidence_reply(request, draft))
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    body = response.json()
+    fact, = body["key_facts"]
+    assert "4,240 to 2,710" in fact["text"]
+    assert 'Correction — Candidate: “Sorry, that was Q1 2025.”' in fact["text"]
+    assert "I have no verified dollar savings." in fact["text"]
+    assert fact["timestamps"] == ["09:10:01", "09:10:17"]
+    assert [item["timestamps"] for item in body["open_questions"]] == [["09:24:21"]]
+    assert body["action_items"] == [{
+        "text": 'Recruiter: “I\'ll follow up through the scheduling email.”',
+        "timestamps": ["09:29:42"], "owner": "Recruiter", "due": None,
+    }]
+
+
+def test_summary_recovers_a_deadline_only_when_attached_to_a_commitment(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    transcript = (
+        "[09:00:00] Recruiter: I'll check whether a start on Monday is possible.\n"
+        "[09:00:10] Recruiter: I'll check with compensation and email you within two business days."
+    )
+    mock_hermes(
+        monkeypatch, lambda request: evidence_reply(request, EMPTY_DRAFT | {"commitments": [1, 2]})
+    )
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    actions = response.json()["action_items"]
+    assert [(action["owner"], action["due"]) for action in sorted(actions, key=lambda item: item["timestamps"])] == [
+        ("Recruiter", None), ("Recruiter", "within two business days")
+    ]
+
+
+def test_summary_retains_late_turns_when_transcript_needs_sections(monkeypatch: MonkeyPatch) -> None:
+    transcript = "\n".join([
+        "[09:00:00] Candidate: My early target is $95,000 annual base.",
+        *(
+            f"[09:01:00] Candidate: On item {number}, I documented the handoff "
+            "and coordinated with a colleague from another office. "
+            "The intent was to make sure their team received all of the material."
+            for number in range(160)
+        ),
+        "[09:15:00] Candidate: My revised target is $97,750 annual base.",
+        "[09:15:20] Recruiter: I'll follow up by Wednesday.",
+    ])
+    selection_calls: list[dict] = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        dialogue = json.loads(prompt.split("Dialogue (JSON): ", 1)[1])
+        pay = [int(index) for index, line in dialogue.items() if "target is $" in line]
+        promise = [int(index) for index, line in dialogue.items() if "follow up" in line]
+        if prompt.startswith("Check priority requests"):
+            return evidence_reply(request, EMPTY_DRAFT | {"commitments": promise})
+        if "Draft (JSON): " in prompt:
+            assert len(pay) == 2
+            assert len(promise) == 1
+            pay = pay[-1:]
+        else:
+            selection_calls.append(dialogue)
+        return hermes_reply(json.dumps(EMPTY_DRAFT | {"pay": pay, "commitments": promise}))
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert len(selection_calls) > 1
+    assert response.status_code == 200
+    body = response.json()
+    assert body["key_facts"][0]["timestamps"] == ["09:15:00"]
+    assert "$97,750" in body["key_facts"][0]["text"]
+    assert body["action_items"][0]["due"] == "by Wednesday"
+
+
+def test_priority_requests_need_a_direct_answer_to_close(monkeypatch: MonkeyPatch) -> None:
+    transcript = (
+        "[09:00:00] Candidate: Could I start after March 15?\n"
+        "[09:00:10] Recruiter: Yes, March 20 works for us.\n"
+        "[09:00:20] Candidate: Could you ask for a $1,500 sign-on bonus?\n"
+        "[09:00:30] Recruiter: I'll check with HR."
+    )
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Check priority requests"):
+            return hermes_reply(json.dumps({
+                "answered": [{"request": 1, "answer": 2}, {"request": 3, "answer": 4}],
+                "commitments": [4],
+            }))
+        return hermes_reply(json.dumps(EMPTY_DRAFT))
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    question, = response.json()["open_questions"]
+    assert "$1,500" in question["text"]
+    assert question["timestamps"] == ["09:00:20"]
+
+
+@mark.parametrize(
+    ("answer", "resolved"),
+    [("Monday and Tuesday are in office.", True), ("I think Monday might be in office.", False)],
+)
+def test_only_definite_office_days_close_a_schedule_question(
+    monkeypatch: MonkeyPatch, answer: str, resolved: bool
+) -> None:
+    transcript = f"[09:00:00] Candidate: Which days are in office?\n[09:00:05] Recruiter: {answer}"
+    draft = EMPTY_DRAFT | {"other_questions": [1]}
+    mock_hermes(monkeypatch, lambda request: evidence_reply(request, draft))
+
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    body = response.json()
+    if resolved:
+        assert body["key_facts"] == [{"text": f"Recruiter: “{answer}”", "timestamps": ["09:00:05"]}]
+        assert body["open_questions"] == []
+    else:
+        assert body["key_facts"] == []
+        assert body["open_questions"][0]["timestamps"] == ["09:00:00"]
+
+
+def test_summary_uses_latest_notice_and_closes_an_explicit_pay_rejection(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    transcript = (
+        "[09:00:00] Candidate: I need 30 days' notice.\n"
+        "[09:00:05] Candidate: Could you do EUR 105,000 annual base?\n"
+        "[09:00:10] Recruiter: No, we can offer EUR 101,500 gross annual base.\n"
+        "[09:00:20] Candidate: I only need two weeks after a signed written offer."
+    )
+    draft = EMPTY_DRAFT | {"availability": [1], "experience": [1], "pay_questions": [2]}
+    mock_hermes(monkeypatch, lambda request: evidence_reply(request, draft))
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["open_questions"] == []
+    assert {item["timestamps"][0] for item in body["key_facts"]} == {"09:00:10", "09:00:20"}
+
+
+@mark.parametrize(
+    "commitments",
+    [
+        [],
+        [{"excerpt": 1, "owner": None, "due": None}],
+    ],
+    ids=["all-empty", "unknown-owner-and-deadline"],
+)
+def test_summary_accepts_empty_categories_and_null_details(
+    monkeypatch: MonkeyPatch, commitments: list[dict]
+) -> None:
+    draft = EMPTY_DRAFT | {"commitments": commitments}
+    mock_hermes(monkeypatch, lambda request: evidence_reply(request, draft))
+    transcript = "[09:00:00] Recruiter: We agreed the forms need to be obtained."
+
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["key_facts"] == body["open_questions"] == []
+    assert body["action_items"] == ([{
+        "text": 'Recruiter: “We agreed the forms need to be obtained.”',
+        "owner": None, "due": None, "timestamps": ["09:00:00"],
+    }] if commitments else [])
+
+
+@mark.parametrize(
+    "body",
+    [
+        {},
+        {"transcript": " \n\t "},
+        {"transcript": TRANSCRIPT + "\nUntagged speech"},
+        {"transcript": "[10:14:24] Recruiter: "},
+        {"transcript": "[10:90:06] Candidate: Hello."},
+        {"transcript": "[10:14:06] Unknown: Hello."},
+        {"transcript": "[10:14:06] Candidate: " + "x" * 100_000},
+        {"transcript": TRANSCRIPT, "session_id": "live-session"},
+    ],
+    ids=["missing", "blank", "untagged", "no-speech", "bad-time", "bad-role", "oversize", "session-id"],
+)
+def test_summary_rejects_invalid_transcripts(monkeypatch: MonkeyPatch, body: dict) -> None:
+    def unexpected_request(_: httpx2.Request) -> httpx2.Response:
+        raise AssertionError("Invalid transcripts must be rejected before calling Hermes.")
+
+    mock_hermes(monkeypatch, unexpected_request)
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json=body)
+
+    assert response.status_code == 422
+
+
+@mark.parametrize(
+    ("reply", "finish_reason", "expected_detail"),
+    [
+        ("Not JSON.", "stop", "Hermes returned invalid structured output."),
+        (json.dumps(DRAFT), "length", "Hermes truncated the reply."),
+        (
+            json.dumps(DRAFT | {"pay": [0]}),
+            "stop",
+            "Hermes returned invalid structured output.",
+        ),
+        (
+            json.dumps(DRAFT | {"pay": [9]}),
+            "stop",
+            "Hermes cited an excerpt outside the transcript.",
+        ),
+        (
+            json.dumps(DRAFT | {"commitments": [{"excerpt": 3, "owner": "Recruiter", "due": "Monday"}]}),
+            "stop",
+            "Hermes returned a deadline outside the cited commitment.",
+        ),
+    ],
+    ids=["malformed-json", "truncated", "invalid-excerpt", "invented-excerpt", "invented-deadline"],
+)
+def test_summary_rejects_invalid_hermes_output(
+    monkeypatch: MonkeyPatch, reply: str, finish_reason: str, expected_detail: str
+) -> None:
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Check priority requests"):
+            return evidence_reply(request, json.loads(reply))
+        return hermes_reply(reply, finish_reason=finish_reason)
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": TRANSCRIPT})
+
+    assert response.status_code == 502
+    assert response.json() == {"detail": expected_detail}
+
+
+def test_summary_preserves_hermes_timeout_status(monkeypatch: MonkeyPatch) -> None:
+    def timed_out(request: httpx2.Request) -> httpx2.Response:
+        raise httpx2.ReadTimeout("Timed out", request=request)
+
+    mock_hermes(monkeypatch, timed_out)
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": TRANSCRIPT})
+
+    assert response.status_code == 504
+    assert response.json() == {"detail": "Hermes timed out."}

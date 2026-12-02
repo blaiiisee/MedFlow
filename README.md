@@ -101,6 +101,20 @@ return a valid suggestion, the WebSocket sends an
 workflow because Hermes stores its sessions, including the transcript text it
 receives. [Hermes session storage](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/sessions.md)
 
+## Summarize a completed call
+
+After hangup, send the complete finalized transcript, including closing remarks,
+to `POST /live-call/summary` in [Swagger UI](http://127.0.0.1:8000/docs).
+The request takes only `transcript`, using timestamped `Recruiter` and
+`Candidate` lines, up to 100,000 characters. Swagger includes a synthetic
+example under **Try it out**.
+
+The response contains `summary`, `key_facts`, `open_questions`, and
+`action_items`, with transcript timestamps for each item. The handoff keeps
+amounts, deadlines, and conditions in the speakers' own words. MedFlow uses
+fresh Hermes sessions to select and review evidence within a 29-second inference
+deadline. Use synthetic calls because Hermes persists session messages.
+
 ## Try the offline WebSocket
 
 Keep the server running, then run this in another PowerShell window:

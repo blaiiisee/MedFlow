@@ -66,6 +66,53 @@ class LiveCallInferenceRequest(BaseModel):
     )
 
 
+class LiveCallSummaryRequest(BaseModel):
+    """The complete finalized transcript of a synthetic recruiter call."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    transcript: str = Field(
+        min_length=1,
+        max_length=100_000,
+        description="Send the full call, including closing remarks, as timestamped Recruiter and Candidate lines.",
+        examples=[
+            "[10:00:00] Recruiter: Thanks for joining. Let's start with your availability.\n"
+            "[10:00:12] Candidate: I can start in 30 days.\n"
+            "[10:10:00] Recruiter: We have you down for a hiring manager interview on Tuesday.\n"
+            "[10:10:05] Candidate: Tuesday works for me.\n"
+            "[10:14:06] Candidate: My target is PHP 71,000 gross per month.\n"
+            "[10:14:18] Candidate: Can the company make a pay exception?\n"
+            "[10:14:24] Recruiter: I'll check with HR and follow up on Friday."
+        ],
+    )
+
+
+SummaryText = Annotated[str, Field(pattern=r"\S")]
+
+
+class SummaryItem(BaseModel):
+    """A statement supported by one or more transcript turns."""
+
+    text: SummaryText
+    timestamps: list[str] = Field(min_length=1)
+
+
+class SummaryActionItem(SummaryItem):
+    """A follow-up the speakers identified during the call."""
+
+    owner: SummaryText | None
+    due: SummaryText | None
+
+
+class LiveCallSummaryResponse(BaseModel):
+    """The recruiter handoff grounded in the submitted transcript."""
+
+    summary: SummaryText
+    key_facts: list[SummaryItem]
+    open_questions: list[SummaryItem]
+    action_items: list[SummaryActionItem]
+
+
 class HermesResponse(BaseModel):
     """A Hermes reply and the session ID to use for the next turn."""
 

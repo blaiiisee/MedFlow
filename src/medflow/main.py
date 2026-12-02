@@ -2,6 +2,7 @@
 
 import json
 import os
+from asyncio import gather, timeout as async_timeout
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, nullcontext
 from typing import Any, cast
@@ -17,12 +18,28 @@ from google.genai.errors import APIError
 from pydantic import BaseModel, ValidationError
 from starlette.websockets import WebSocketDisconnect
 
+from medflow.call_summary import (
+    CallExcerpt,
+    CallSummaryEvidence,
+    FollowUpEvidence,
+    build_call_summary_prompt,
+    build_follow_up_prompt,
+    build_handoff,
+    excerpt_lookup,
+    merge_summary_evidence,
+    read_call_excerpts,
+    review_excerpts,
+    summary_json_payload,
+    summary_sections,
+)
 from medflow.models import (
     CallContext,
     HermesRequest,
     HermesResponse,
     HermesSessionId,
     LiveCallInferenceRequest,
+    LiveCallSummaryRequest,
+    LiveCallSummaryResponse,
     PreparedCallResponse,
     PreparednessDraft,
     PreparednessResponse,
@@ -44,6 +61,11 @@ from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerato
 
 HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
 HERMES_TIMEOUT = 120.0
+CALL_SUMMARY_TIMEOUT = 29.0
+SUMMARY_FORMAT_ERRORS = {
+    "Hermes returned invalid structured output.",
+    "Hermes cited an excerpt outside the transcript.",
+}
 LIVE_SESSION_HEADERS = {
     HERMES_SESSION_HEADER: {
         "description": "Pass this session ID to /live-call/inference or /ws/live.",
@@ -139,6 +161,7 @@ async def _request_hermes(
     *,
     reasoning_effort: ReasoningEffort | None = None,
     timeout: float = HERMES_TIMEOUT,
+    reject_truncated: bool = False,
 ) -> tuple[str, str | None]:
     settings = {**dotenv_values(".env"), **os.environ}
     api_url = (settings.get("HERMES_API_URL") or "").strip().rstrip("/")
@@ -190,23 +213,116 @@ async def _request_hermes(
         raise HTTPException(
             status_code=502, detail="Hermes returned an invalid reply."
         ) from None
-    if choice.get("finish_reason") in ("cancelled", "error"):
+    finish_reason = choice.get("finish_reason")
+    if finish_reason in ("cancelled", "error"):
         raise HTTPException(status_code=502, detail="Hermes did not complete the turn.")
+    if reject_truncated and finish_reason == "length":
+        raise HTTPException(status_code=502, detail="Hermes truncated the reply.")
     if not isinstance(reply, str) or not reply.strip():
         raise HTTPException(status_code=502, detail="Hermes returned no text.")
     return reply, response.headers.get(HERMES_SESSION_HEADER)
 
 
-def _parse_hermes_json[Model: BaseModel](reply: str, schema: type[Model]) -> Model:
+def _parse_hermes_json[Model: BaseModel](
+    reply: str, schema: type[Model], *, context: dict[str, int] | None = None
+) -> Model:
     reply = reply.strip()
     if reply.startswith(("```json\n", "```\n")) and reply.endswith("\n```"):
         reply = reply.split("\n", 1)[1].removesuffix("\n```")
     try:
-        return schema.model_validate_json(reply)
+        return schema.model_validate_json(reply, context=context)
     except ValidationError:
         raise HTTPException(
             status_code=502, detail="Hermes returned invalid structured output."
         ) from None
+
+
+async def _select_summary_evidence[Evidence: CallSummaryEvidence | FollowUpEvidence](
+    client: httpx2.AsyncClient,
+    excerpts: dict[int, CallExcerpt],
+    prompt: str,
+    schema: type[Evidence],
+) -> Evidence:
+    lookup = excerpt_lookup(excerpts)
+    for attempt in range(2):
+        reply, _ = await _request_hermes(
+            client,
+            prompt,
+            uuid4().hex,
+            reasoning_effort="none",
+            timeout=CALL_SUMMARY_TIMEOUT,
+            reject_truncated=True,
+        )
+        try:
+            evidence = _parse_hermes_json(summary_json_payload(reply), schema, context=lookup)
+            if not evidence.cited_ids().issubset(excerpts):
+                raise HTTPException(status_code=502, detail="Hermes cited an excerpt outside the transcript.")
+        except HTTPException:
+            if attempt:
+                raise
+            prompt += "\n\nReturn only one JSON object. Copy each selected ID from the keys above."
+        else:
+            return evidence
+    raise AssertionError("Evidence selection must end with a result or error.")
+
+
+@app.post(
+    "/live-call/summary",
+    response_model=LiveCallSummaryResponse,
+    summary="Summarize a completed recruiting call",
+)
+async def summarize_live_call(
+    request: LiveCallSummaryRequest, http_request: Request
+) -> LiveCallSummaryResponse:
+    """Use a complete synthetic transcript to generate a recruiter handoff."""
+
+    try:
+        excerpts = read_call_excerpts(request.transcript)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+    client = http_request.state.hermes_client
+    sections = summary_sections(excerpts)
+    try:
+        async with async_timeout(CALL_SUMMARY_TIMEOUT):
+            results = await gather(
+                *(
+                    _select_summary_evidence(client, section, build_call_summary_prompt(section), CallSummaryEvidence)
+                    for section in sections
+                ),
+                return_exceptions=True,
+            )
+            drafts: list[CallSummaryEvidence] = []
+            for result in results:
+                if isinstance(result, BaseException):
+                    raise result
+                drafts.append(result)
+            draft = merge_summary_evidence(drafts)
+            sources = sections[0] if len(sections) == 1 else review_excerpts(draft, excerpts)
+            reviewed, follow_up = await gather(
+                _select_summary_evidence(client, sources, build_call_summary_prompt(sources, draft), CallSummaryEvidence),
+                _select_summary_evidence(client, sources, build_follow_up_prompt(sources), FollowUpEvidence),
+                return_exceptions=True,
+            )
+    except TimeoutError:
+        raise HTTPException(status_code=504, detail="Hermes timed out.") from None
+
+    if isinstance(reviewed, BaseException):
+        if (
+            not isinstance(reviewed, HTTPException) or reviewed.detail not in SUMMARY_FORMAT_ERRORS
+            or isinstance(follow_up, BaseException)
+        ):
+            raise reviewed
+        reviewed = draft
+    if isinstance(follow_up, BaseException):
+        if not isinstance(follow_up, HTTPException) or follow_up.detail not in SUMMARY_FORMAT_ERRORS:
+            raise follow_up
+        follow_up = None
+
+    try:
+        return build_handoff(reviewed, excerpts, follow_up)
+    except ValueError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from None
 
 
 @app.post("/evaluate-preparedness", response_model=PreparednessResponse)
