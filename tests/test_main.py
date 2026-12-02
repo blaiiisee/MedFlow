@@ -48,8 +48,9 @@ def test_healthcheck() -> None:
 
 
 @mark.parametrize("api_url", ["https://hermes.example", "https://hermes.example/v1/"])
+@mark.parametrize("path", ["/hermes", "/live-call/inference"])
 def test_hermes_starts_and_continues_a_session(
-    monkeypatch: MonkeyPatch, api_url: str
+    monkeypatch: MonkeyPatch, api_url: str, path: str
 ) -> None:
     monkeypatch.setenv("HERMES_API_URL", api_url)
     monkeypatch.setenv("HERMES_API_KEY", "test-key")
@@ -96,14 +97,14 @@ def test_hermes_starts_and_continues_a_session(
 
     with TestClient(app) as running_app:
         first = running_app.post(
-            "/hermes",
+            path,
             json={"prompt": "Keep this recruiting context.", "reasoning_effort": "max"},
         )
         assert first.status_code == 200
         assert first.json() == {"reply": "ready", "session_id": resumed_session_id}
 
         transcript = running_app.post(
-            "/hermes",
+            path,
             json={
                 "prompt": "Keep this synthetic transcript.",
                 "session_id": first.json()["session_id"],
@@ -114,14 +115,14 @@ def test_hermes_starts_and_continues_a_session(
         assert transcript.json() == first.json()
 
         reply = running_app.post(
-            "/hermes",
+            path,
             json={
                 "prompt": "Suggest the next reply.",
                 "session_id": transcript.json()["session_id"],
                 "reasoning_effort": "low",
             },
         )
-        another = running_app.post("/hermes", json={"prompt": "Reply with ready."})
+        another = running_app.post(path, json={"prompt": "Reply with ready."})
 
     assert reply.status_code == another.status_code == 200
     assert reply.json() == first.json()
@@ -335,7 +336,7 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
             assert prepared.status_code == 200
             session_id = prepared.headers["X-Hermes-Session-Id"]
             live = running_app.post(
-                "/hermes",
+                "/live-call/inference",
                 json={"session_id": session_id, "prompt": "The candidate said thanks.", "reasoning_effort": "none"},
             )
             assert live.json() == {"session_id": session_id, "reply": "None"}

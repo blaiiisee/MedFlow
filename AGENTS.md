@@ -20,7 +20,7 @@ The recommended POC runs locally on a Windows workstation with 16 GB of VRAM and
 
 ## Standard live-call recruiter prompt
 
-Use the session ID from `POST /prepare-ai-tool` on every live `POST /hermes` request and set `reasoning_effort` to `"none"`. Set `{trigger}` to `automatic` for a VAD-triggered turn or `manual` for an explicit recruiter request. For automatic turns set `{candidate_cue}` to `unfinished` if the latest candidate line ends in an ellipsis, `question` if it ends in a question mark, or `unspecified` otherwise. Use `unspecified` for manual requests. Append the same two input blocks to each request. Put only new timestamped turns in `<transcript>` and the manual instruction in `<recruiter_request>`. Use `(No new transcript.)` or `(No manual request.)` for an empty block. Transcript lines use `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...`.
+Use the session ID from `POST /prepare-ai-tool` on every `POST /live-call/inference` request and set `reasoning_effort` to `"none"`. Set `{trigger}` to `automatic` for a VAD-triggered turn or `manual` for an explicit recruiter request. For automatic turns set `{candidate_cue}` to `unfinished` if the latest candidate line ends in an ellipsis, `question` if it ends in a question mark, or `unspecified` otherwise. Use `unspecified` for manual requests. Append the same two input blocks to each request. Put only new timestamped turns in `<transcript>` and the manual instruction in `<recruiter_request>`. Use `(No new transcript.)` or `(No manual request.)` for an empty block. Transcript lines use `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...`.
 
 ```text
 Trigger {trigger}. Candidate cue {candidate_cue}. Use only the prepared documents and call history. No tools.

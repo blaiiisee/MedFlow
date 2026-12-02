@@ -142,7 +142,7 @@ def stats(turns):
     }
 
 
-def run_scenario(client, slug, template, combined, result, save):
+def run_scenario(client, slug, template, combined, live_endpoint, result, save):
     fixture, documents = load_scenario(slug)
     result.update(role=fixture["role"], candidate=fixture["candidate"], documents=documents, turns=[])
     endpoint = "/evaluate-preparedness" if combined else "/prepare-ai-tool"
@@ -164,7 +164,7 @@ def run_scenario(client, slug, template, combined, result, save):
 
     for number, turn in enumerate(fixture["turns"], 1):
         body = {"prompt": live_prompt(template, turn, combined), "session_id": live_id, "reasoning_effort": "none"}
-        response, elapsed = post(client, "/hermes", body)
+        response, elapsed = post(client, live_endpoint, body)
         data = response.json()
         reply = data.get("reply")
         returned_id = data.get("session_id")
@@ -172,7 +172,7 @@ def run_scenario(client, slug, template, combined, result, save):
         passed = response.status_code == 200 and facts and formatting and bool(returned_id)
         result["turns"].append({
             "number": number, "name": turn["name"], "trigger": turn["trigger"],
-            "expect": turn["expect"], "path": "/hermes",
+            "expect": turn["expect"], "path": live_endpoint,
             "request": body | {"session_id": REDACTED_SESSION},
             "status": response.status_code, "session_id_unchanged": bool(returned_id and returned_id == live_id),
             "latency_ms": elapsed, "reply": reply, "fact_pass": facts, "format_pass": formatting, "passed": passed,
@@ -219,9 +219,13 @@ def main():
         options.output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     with serve_medflow(source) as client:
+        live_endpoint = "/live-call/inference"
+        paths = client.get("/openapi.json").raise_for_status().json()["paths"]
+        if live_endpoint not in paths:
+            live_endpoint = "/hermes"
         for slug in options.scenario or SCENARIOS:
             result = results["scenarios"].setdefault(slug, {})
-            run_scenario(client, slug, template, options.combined, result, save)
+            run_scenario(client, slug, template, options.combined, live_endpoint, result, save)
     results["live_stats"] = stats([
         turn for scenario in results["scenarios"].values() for turn in scenario["turns"]
     ])

@@ -75,8 +75,10 @@ this body.
   a source-attributed `summary`. The recruiter can request it before or after
   session initialization.
 
-For live `POST /hermes` requests, use the initialized session ID,
-`reasoning_effort: "none"`, and the standard prompt in [AGENTS.md](AGENTS.md).
+Send live prompts to `POST /live-call/inference`. It accepts the same request
+and returns the same response fields as `POST /hermes`. Use the initialized
+session ID, `reasoning_effort: "none"`, and the standard prompt in
+[AGENTS.md](AGENTS.md).
 A `reply` of `None` means that the turn added context and the client has no
 suggestion to display.
 

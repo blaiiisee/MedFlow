@@ -37,7 +37,7 @@ HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
 HERMES_TIMEOUT = 120.0
 LIVE_SESSION_HEADERS = {
     HERMES_SESSION_HEADER: {
-        "description": "Pass this session ID to /hermes or /ws/live.",
+        "description": "Pass this session ID to /live-call/inference or /ws/live.",
         "schema": {"type": "string"},
     }
 }
@@ -60,52 +60,17 @@ async def healthcheck() -> dict[str, str]:
 
     return {"status": "ok"}
 
-'''
-@app.post("/gemini", response_class=PlainTextResponse)
-def ask_gemini(request: PromptRequest) -> str:
-    """Send a synthetic prompt to Gemini 3.6 Flash and return its reply as text."""
-
-    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
-    if not api_key:
-        api_key = (dotenv_values(".env").get("GEMINI_API_KEY") or "").strip()
-    if not api_key:
-        raise HTTPException(status_code=503, detail="GEMINI_API_KEY is not configured.")
-
-    try:
-        with genai.Client(
-            api_key=api_key,
-            http_options=genai.types.HttpOptions(
-                timeout=30_000,
-                retry_options=genai.types.HttpRetryOptions(attempts=1),
-            ),
-        ) as client:
-            interaction = client.interactions.create(
-                model="gemini-3.6-flash",
-                input=request.prompt,
-                store=False,
-            )
-    except httpx2.TimeoutException:
-        raise HTTPException(status_code=504, detail="Gemini timed out.") from None
-    except (InteractionsAPIError, APIError) as error:
-        upstream_status = (
-            error.status_code if isinstance(error, InteractionsAPIError) else error.code
-        )
-        detail = (
-            f"Gemini returned HTTP {upstream_status}."
-            if upstream_status is not None
-            else "Gemini could not complete the request."
-        )
-        raise HTTPException(status_code=502, detail=detail) from None
-    except httpx2.RequestError:
-        raise HTTPException(status_code=502, detail="Could not reach Gemini.") from None
-
-    if not interaction.output_text:
-        raise HTTPException(status_code=502, detail="Gemini returned no text.")
-    return interaction.output_text
-'''
-
 
 @app.post("/hermes", response_model=HermesResponse)
+@app.post(
+    "/live-call/inference",
+    response_model=HermesResponse,
+    summary="Request a live-call suggestion",
+    description=(
+        "Send a prompt to the prepared Hermes session. For live calls, pass the "
+        "session ID from POST /prepare-ai-tool and set reasoning_effort to none."
+    ),
+)
 async def ask_hermes(request: HermesRequest, http_request: Request) -> HermesResponse:
     """Start or continue a synthetic conversation with Hermes Agent."""
 
@@ -119,7 +84,6 @@ async def ask_hermes(request: HermesRequest, http_request: Request) -> HermesRes
     if not response_session_id:
         raise HTTPException(status_code=502, detail="Hermes returned no session ID.")
     return HermesResponse(reply=reply, session_id=response_session_id)
-
 
 async def _request_hermes(
     client: httpx2.AsyncClient,
