@@ -21,6 +21,9 @@ client = TestClient(app)
         ("I wanted to ask...", "unfinished"),
         ("I wanted to ask…", "unfinished"),
         ("When does it start?", "question"),
+        ("Yes, absolutely.", "acknowledgment"),
+        ("Thanks. After hearing the range, please use my revised figure.", "request"),
+        ("Please hold off until I confirm.", "request"),
         ("Thanks, I understand.", "unspecified"),
     ],
 )
@@ -35,6 +38,18 @@ def test_recruiter_prompt_uses_latest_candidate_cue(last_text, expected_cue) -> 
         f"Trigger automatic. Cue {expected_cue}.\n\n"
         f"<transcript>\n{transcript}\n</transcript>"
     )
+
+
+def test_recruiter_prompt_selects_guidance_from_current_candidate_question() -> None:
+    transcript = (
+        "[09:00:00] Recruiter: We can discuss remote work later.\n"
+        "[09:00:12] Candidate: Who reviews the pay request and who must approve it?"
+    )
+    prompt = build_recruiter_prompt("{policy_guidance}", transcript=transcript)
+
+    assert "Name the approver and repeat all decisions they approve." in prompt
+    assert "For remote schedules" not in prompt
+    assert prompt.endswith(f"<transcript>\n{transcript}\n</transcript>")
 
 
 def test_healthcheck() -> None:
@@ -236,7 +251,10 @@ def test_live_session_can_be_used_before_evaluation(
         turn = len(sessions)
         assert body["model_options"]["reasoning_effort"] == "none"
         if turn == 1:
-            assert json.loads(prompt.split("Recruiting references (JSON): ", 1)[1]) == documents
+            references = prompt.split("Recruiting references:\n", 1)[1]
+            assert references == "\n\n".join(
+                f"<{source}>\n{text}\n</{source}>" for source, text in documents.items()
+            )
             session_id = live_session
             reply = "READY"
         elif turn == 4:
@@ -334,11 +352,15 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
     evaluation_started = Event()
     release_evaluation = Event()
     acknowledgment = "[09:00:00] Candidate: Thanks."
+    unfinished = "[09:00:02] Candidate: I wanted to ask..."
     question = "[09:00:05] Candidate: When does the role start?"
+    unknown = "[09:00:09] Candidate: Is parking covered?"
     answer = "I'll check with the hiring manager."
     expected_live_turns = iter([
-        (acknowledgment, "unspecified", "none", "None"),
+        (acknowledgment, "acknowledgment", "none", "I can help."),
+        (unfinished, "unfinished", "none", "I can help."),
         (question, "question", "low", answer),
+        (unknown, "question", "none", "None"),
     ])
 
     async def respond(request: httpx2.Request) -> httpx2.Response:
@@ -349,7 +371,7 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
             evaluation_started.set()
             assert await asyncio.to_thread(release_evaluation.wait, 5)
             text = json.dumps({"rating": 8, "notes": [], "summary": "Mock review.", "outcome_quotes": []})
-        elif "Recruiting references (JSON): " in prompt:
+        elif "Recruiting references:\n" in prompt:
             text = "READY"
         else:
             transcript, cue, effort, text = next(expected_live_turns)
@@ -357,6 +379,8 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
             assert f"<transcript>\n{transcript}\n</transcript>" in prompt
             assert "<recruiter_request>" not in prompt
             assert body["model_options"]["reasoning_effort"] == effort
+            if cue in {"acknowledgment", "unfinished"}:
+                assert "Record this transcript in the call context." in prompt
         return httpx2.Response(
             200,
             headers={"X-Hermes-Session-Id": session_id},
@@ -383,16 +407,31 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
             )
             assert live.status_code == 200
             assert live.json() == {"session_id": session_id, "reply": "None"}
+            recorded = running_app.post(
+                "/live-call/inference",
+                json={"session_id": live.json()["session_id"], "transcript": unfinished},
+            )
+            assert recorded.status_code == 200
+            assert recorded.json() == {"session_id": session_id, "reply": "None"}
             followup = running_app.post(
                 "/live-call/inference",
                 json={
-                    "session_id": live.json()["session_id"],
+                    "session_id": recorded.json()["session_id"],
                     "transcript": question,
                     "reasoning_effort": "low",
                 },
             )
             assert followup.status_code == 200
             assert followup.json() == {"session_id": session_id, "reply": answer}
+            check = running_app.post(
+                "/live-call/inference",
+                json={"session_id": followup.json()["session_id"], "transcript": unknown},
+            )
+            assert check.status_code == 200
+            assert check.json() == {
+                "session_id": session_id,
+                "reply": "I'll check and get back to you.",
+            }
             assert not pending.done()
         finally:
             release_evaluation.set()

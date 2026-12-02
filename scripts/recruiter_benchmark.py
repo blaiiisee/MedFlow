@@ -150,13 +150,22 @@ def run_scenario(
         manual_turns_excluded=sum(turn["trigger"] == "manual" for turn in fixture["turns"]),
     )
     if not combined:
-        evaluation, elapsed = post(client, "/evaluate-preparedness", documents)
-        result["evaluation"] = {
-            "path": "/evaluate-preparedness", "status": evaluation.status_code, "latency_ms": elapsed,
-            "live_header_present": SESSION_HEADER in evaluation.headers, "response": evaluation.json(),
-        }
-        print(f"{slug}: independent evaluation in {elapsed:.1f} ms (HTTP {evaluation.status_code})", flush=True)
-        save()
+        result["evaluation_attempts"] = []
+        for attempt in range(1, 4):
+            evaluation, elapsed = post(client, "/evaluate-preparedness", documents)
+            result["evaluation"] = {
+                "path": "/evaluate-preparedness", "status": evaluation.status_code, "latency_ms": elapsed,
+                "live_header_present": SESSION_HEADER in evaluation.headers, "response": evaluation.json(),
+            }
+            result["evaluation_attempts"].append(result["evaluation"])
+            print(
+                f"{slug}: independent evaluation attempt {attempt} in {elapsed:.1f} ms "
+                f"(HTTP {evaluation.status_code})",
+                flush=True,
+            )
+            save()
+            if evaluation.status_code not in (502, 504):
+                break
         evaluation.raise_for_status()
         assert SESSION_HEADER not in evaluation.headers
 

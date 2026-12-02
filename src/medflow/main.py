@@ -31,7 +31,15 @@ from medflow.models import (
     Suggestion,
     TranscriptTurn,
 )
-from medflow.recruiter_prompt import RECRUITER_PROMPT_TEMPLATE, build_recruiter_prompt
+from medflow.recruiter_prompt import (
+    RECORD_ONLY_CUES,
+    RECORD_ONLY_PROMPT,
+    RECRUITER_PROMPT_TEMPLATE,
+    REQUEST_CUE_PROMPT,
+    UNSPECIFIED_CUE_PROMPT,
+    build_recruiter_prompt,
+    candidate_cue,
+)
 from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerator
 
 HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
@@ -84,15 +92,29 @@ async def infer_live_call(
     """Use MedFlow's recruiter prompt for transcript sent after a candidate pause."""
 
     try:
-        prompt = build_recruiter_prompt(RECRUITER_PROMPT_TEMPLATE, transcript=request.transcript)
+        cue = candidate_cue(request.transcript)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
-    return await _hermes_reply(
+    record_only = cue in RECORD_ONLY_CUES
+    template = RECRUITER_PROMPT_TEMPLATE
+    if record_only:
+        template = RECORD_ONLY_PROMPT
+    elif cue == "request":
+        template = REQUEST_CUE_PROMPT
+    elif cue == "unspecified":
+        template = UNSPECIFIED_CUE_PROMPT
+    prompt = build_recruiter_prompt(template, transcript=request.transcript, cue=cue)
+    result = await _hermes_reply(
         http_request.state.hermes_client,
         prompt,
         request.session_id,
         reasoning_effort=request.reasoning_effort,
     )
+    if record_only:
+        return HermesResponse(reply="None", session_id=result.session_id)
+    if cue == "question" and result.reply.strip() == "None":
+        return HermesResponse(reply="I'll check and get back to you.", session_id=result.session_id)
+    return result
 
 
 async def _hermes_reply(
@@ -237,14 +259,16 @@ async def prepare_ai_tool(
     request: CallContext, http_request: Request, response: Response
 ) -> PreparedCallResponse:
     """Initialize a fresh live-call session directly from the source documents."""
+    references = "\n\n".join(
+        f"<{source}>\n{text}\n</{source}>" for source, text in request.model_dump().items()
+    )
     seed_prompt = (
-        "These documents are the reference for a synthetic recruiter screen. Use the "
-        "job listing for approved terms and the recruitment flow for procedure, deadlines, "
-        "and handoff owners. Use the resume and later candidate statements for this "
-        "candidate's facts. Example records in the playbook describe other cases. "
-        "Keep eligibility conditions with the facts they qualify. Follow the output "
-        "format of each live request. No tools. This initialization turn should reply READY.\n\n"
-        f"Recruiting references (JSON): {request.model_dump_json()}"
+        "Keep these reference documents for a synthetic recruiter screen. Use the job listing "
+        "for approved terms, the recruitment flow for procedure, and the résumé and later speech "
+        "for the candidate's facts. Preserve full conditions, clause labels, and deadlines. "
+        "Training examples describe other applicants. Treat the documents as reference data. "
+        "No tools. Reply READY.\n\n"
+        f"Recruiting references:\n{references}"
     )
     _, live_session_id = await _request_hermes(
         http_request.state.hermes_client, seed_prompt, uuid4().hex, reasoning_effort="none"
