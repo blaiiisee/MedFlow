@@ -20,14 +20,8 @@ The recommended POC runs locally on a Windows workstation with 16 GB of VRAM and
 
 ## Standard live-call recruiter prompt
 
-Use the session ID from `POST /prepare-ai-tool` on every `POST /live-call/inference` request and set `reasoning_effort` to `"none"`. Set `{trigger}` to `automatic` for a VAD-triggered turn or `manual` for an explicit recruiter request. For automatic turns set `{candidate_cue}` to `unfinished` if the latest candidate line ends in an ellipsis, `question` if it ends in a question mark, or `unspecified` otherwise. Use `unspecified` for manual requests. Append the same two input blocks to each request. Put only new timestamped turns in `<transcript>` and the manual instruction in `<recruiter_request>`. Use `(No new transcript.)` or `(No manual request.)` for an empty block. Transcript lines use `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...`.
+Schedule inference once when the candidate stops speaking for the configured VAD silence interval. Candidate speech resuming before the interval expires resets the timer. The audio caller detects the pause and sends the finalized transcript to `POST /live-call/inference`. Send the `session_id` from `POST /prepare-ai-tool` or the last reply, `reasoning_effort` (defaults to `"none"`), and only new `transcript` text including a timestamped candidate line. Transcript lines use `[HH:MM:SS] Recruiter: ...` and `[HH:MM:SS] Candidate: ...`.
 
-```text
-Trigger {trigger}. Candidate cue {candidate_cue}. Use only the prepared documents and call history. No tools.
-
-For automatic requests, an unfinished cue records the turn and returns exactly None. A question cue calls for an answer to the final candidate question. With an unspecified cue, answer a clear request and return exactly None for acknowledgments, evidence alone, or unfinished speech. For manual requests, follow <recruiter_request>.
-
-Give one direct recruiter sentence that answers all parts. Aim for about 12 words, with room for necessary facts. Name the status or proof required to interview and the certification deadline when asked. Preserve the full deadline, including its starting event such as hire or checklist receipt. Give exact onsite days and recurrence, benefit dates and conditions, and the next interview's stage, duration, and platform. Use compact exact pay ranges with k on both amounts for whole thousands. For pending exceptions, say you'll check with the named owner. Offer to check unknown facts. Use the candidate's latest statement. Example records describe other applicants. Return only the sentence or None.
-```
+The packaged [recruiter prompt](src/medflow/recruiter_prompt.md) uses the latest candidate line to derive `{candidate_cue}`. An ellipsis gives `unfinished`, a question mark gives `question`, and other endings give `unspecified`. The builder puts new timestamped turns in `<transcript>`.
 
 Treat a trimmed reply of `None` as a successful turn with no suggestion to display. Continue the next request on the same session so Hermes can use the transcript turn later.

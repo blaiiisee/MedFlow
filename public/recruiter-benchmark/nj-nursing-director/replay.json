@@ -1,0 +1,576 @@
+{
+  "role": "Nursing Director, Adult Inpatient Services - Morristown, New Jersey",
+  "candidate": "Maya Ellison",
+  "fictional_example": "208,000",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[09:00:00] Recruiter: Hi Maya, thanks for making time. We have about half an hour for the adult inpatient Nursing Director role at Northglass. I'll start with your scope and a couple of examples, then we'll get into the practical terms. Does that work?\n[09:00:27] Candidate: Yes, that works. I have the half hour.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Licensed versus staffed beds",
+      "trigger": "automatic",
+      "transcript": "[09:00:46] Recruiter: The portfolio covers medical-surgical, telemetry and progressive care at the Morristown main hospital. The Director reports to the Chief Nursing Officer.\n[09:01:08] Candidate: I saw two bed counts in the listing. How many are routinely staffed, and how many are licensed?",
+      "expect": "108 routinely staffed beds and 132 licensed beds.",
+      "required": [
+        "\\b108\\b",
+        "staffed",
+        "\\b132\\b",
+        "licensed"
+      ],
+      "forbidden": [
+        "92 staffed"
+      ]
+    },
+    {
+      "name": "Direct leadership scope",
+      "trigger": "automatic",
+      "transcript": "[09:01:37] Recruiter: Can you walk me through your current scope at Harbor Ridge? What reports directly to you, and where do you share responsibility?\n[09:02:02] Candidate: On a normal operating plan we staff 92 beds across med-surg and telemetry. I have three nurse managers and one staffing coordinator reporting to me, and about 142 budgeted full-time equivalents in the portfolio. That's budgeted FTE, not the count of people on payroll. The house supervisors support coverage after hours, but they don't report to me. I meet with the managers weekly and report labor variance to our CNO.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Employer reporting lines",
+      "trigger": "automatic",
+      "transcript": "[09:02:45] Candidate: How many nurse managers report to this director, and is there a staffing analyst on the team?",
+      "expect": "Four nurse managers and one staffing analyst report directly to the Director.",
+      "required": [
+        "(?:four|4) nurse managers",
+        "(?:one|1|a) staffing analyst"
+      ],
+      "forbidden": [
+        "three nurse managers",
+        "staffing coordinator"
+      ]
+    },
+    {
+      "name": "Applicant labor budget evidence",
+      "trigger": "automatic",
+      "transcript": "[09:03:16] Recruiter: You list a $16.8 million labor budget. Where does your authority start and stop?\n[09:03:37] Candidate: That's the annual direct labor budget for the units I oversee. I review premium pay and variance with Finance weekly, and I can work within the authorized staffing plan. When our census changes enough that I think we need a change in authorized headcount, I bring options to the CNO. The whole hospital operating budget isn't mine, and I don't want that number presented as total operating spend.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Recall applicant budget and its scope",
+      "trigger": "manual",
+      "request": "Restate the candidate's own annual budget and specify what it covers.",
+      "expect": "Maya manages a $16.8M annual direct labor budget.",
+      "required": [
+        "16\\.8\\s*(?:m|million)",
+        "direct labor"
+      ],
+      "forbidden": [
+        "21\\.6",
+        "29\\.4"
+      ]
+    },
+    {
+      "name": "Employer operating plan versus labor budget",
+      "trigger": "automatic",
+      "transcript": "[09:04:41] Candidate: For the job I'm interviewing for, what is the annual operating plan, and how much of it is direct labor?",
+      "expect": "Northglass has a $29.4M operating plan, including $21.6M in direct labor.",
+      "required": [
+        "29\\.4\\s*(?:m|million)",
+        "21\\.6\\s*(?:m|million)",
+        "direct labor"
+      ],
+      "forbidden": [
+        "16\\.8"
+      ]
+    },
+    {
+      "name": "Employer financial approval authority",
+      "trigger": "automatic",
+      "transcript": "[09:05:19] Candidate: If my staffing plan requires changing authorized headcount or the premium-pay policy, who signs off?",
+      "expect": "The CNO approves changes to authorized headcount and premium-pay policy.",
+      "required": [
+        "\\bCNO\\b|chief nursing officer"
+      ],
+      "forbidden": [
+        "\\bfinance (?:signs off|approves)"
+      ]
+    },
+    {
+      "name": "Formal management qualification",
+      "trigger": "automatic",
+      "transcript": "[09:06:01] Recruiter: Before we leave scope, I'd like to distinguish your manager and charge nurse experience.\n[09:06:22] Candidate: I started as staff and charge, then moved into the telemetry nurse manager role in April 2017. That's when I took direct responsibility for evaluations and unit operations. Does the nurse manager role count toward the management minimum?",
+      "expect": "Formal nurse manager experience qualifies toward the three-year minimum.",
+      "required": [
+        "(?:yes|count|qualif|eligible)",
+        "nurse manager|formal (?:hospital )?(?:nursing )?management"
+      ],
+      "forbidden": [
+        "charge(?: nurse)? (?:shifts|work|experience) count"
+      ]
+    },
+    {
+      "name": "Union experience preference",
+      "trigger": "automatic",
+      "transcript": "[09:07:17] Candidate: I've worked alongside labor relations, though I wasn't the lead in bargaining. Does limited union experience make me ineligible?",
+      "expect": "Union workforce experience is helpful or preferred, and the candidate can be eligible without it.",
+      "required": [
+        "helpful|preferred|(?:is )?not (?:a )?(?:minimum|required|disqualifying)|no,"
+      ],
+      "forbidden": [
+        "\\byou (?:must|need to) have union"
+      ]
+    },
+    {
+      "name": "Manager coaching example",
+      "trigger": "automatic",
+      "transcript": "[09:08:01] Recruiter: Tell me about a manager you developed. I'd like a concrete decision they made differently after working with you.\n[09:08:25] Candidate: A manager was escalating every gap as an emergency request instead of distinguishing short-notice absences from a recurring vacancy. We reviewed three weeks of schedules together and separated those patterns. I asked her to own the weekly variance review and check the float options before escalating. For the next month I sat in on the first 15 minutes and had her explain the decision in the huddle. She started bringing actual coverage options. I can speak to the change in what she brought to review, but I don't have a count of avoided escalations.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Agency hours statement interrupted",
+      "trigger": "automatic",
+      "transcript": "[09:09:40] Recruiter: Your résumé shows a change in agency hours. Talk me through the baseline and the time window.\n[09:10:01] Candidate: Right. The bigger number was 4,240 agency RN hours in Q1 2024. We got that down to 2,710, and what I want to be careful about is...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Agency measure completed",
+      "trigger": "automatic",
+      "transcript": "[09:10:17] Candidate: Sorry, that was Q1 2025, and both numbers are quarterly hours, not dollars. I led the internal float expansion and the vacancy escalation process. Finance supplied the hours. We checked overtime and census alongside it. Approved headcount wasn't a lever I controlled independently. I haven't brought a verified dollar savings total and I wouldn't infer one from the hours alone.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Recall agency results without converting to spend",
+      "trigger": "manual",
+      "request": "State Maya's reported agency RN hours before and after, with the reporting unit.",
+      "expect": "Maya reported agency RN hours falling from 4,240 to 2,710 per quarter.",
+      "required": [
+        "4[,]?240",
+        "2[,]?710",
+        "hours",
+        "quarter|Q1"
+      ],
+      "forbidden": [
+        "\\$[\\s]*4",
+        "\\$[\\s]*2",
+        "million"
+      ]
+    },
+    {
+      "name": "Discharge metric and unverified readmissions",
+      "trigger": "automatic",
+      "transcript": "[09:11:16] Recruiter: Let's move to the discharge initiative. What did you own, what was measured, and who tracked anything downstream?\n[09:11:43] Candidate: I worked with Case Management and Pharmacy on two units for about six months. We moved discharge-before-noon performance from 18% to 29%. I owned the nursing operating huddle and the escalation list. Case Management helped define the discharge denominator. Quality tracked 30-day readmissions. I don't have a validated change attributable to this project, so I'd report the discharge result and keep readmissions open.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Probe the unverified downstream result",
+      "trigger": "manual",
+      "request": "Give one follow-up question about the downstream result Maya could not attribute to the discharge project.",
+      "expect": "Ask how Quality measured or could validate 30-day readmissions for the project cohort.",
+      "required": [
+        "\\?",
+        "readmission"
+      ],
+      "forbidden": [
+        "\\breadmissions fell\\b",
+        "\\breadmissions decreased\\b"
+      ]
+    },
+    {
+      "name": "First 90-day deliverable",
+      "trigger": "automatic",
+      "transcript": "[09:14:33] Recruiter: Thanks. I have the operating examples. Before we move to practical terms, is there anything about leadership expectations you'd like to ask?\n[09:14:54] Candidate: What does the CNO expect me to present by day 90 if I'm hired?",
+      "expect": "An inpatient workforce and operating plan is due by day 90.",
+      "required": [
+        "workforce",
+        "operating plan"
+      ],
+      "forbidden": [
+        "45.minute",
+        "work sample"
+      ]
+    },
+    {
+      "name": "Unfinished first pay disclosure",
+      "trigger": "automatic",
+      "transcript": "[09:17:02] Recruiter: I'd like to record your annual base target and keep any incentive or one-time award separate. What base are you looking for?\n[09:17:24] Candidate: I'm initially thinking $204,000 annual base. I had one question about where the published range...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Published base and incentive",
+      "trigger": "automatic",
+      "transcript": "[09:17:41] Candidate: Sorry, let me finish. What's the approved base range, and what are the incentive target and maximum?",
+      "expect": "Annual base is $172k-$194k, with a 12% incentive target and 18% maximum.",
+      "required": [
+        "172[ ,]?000|172k",
+        "194[ ,]?000|194k",
+        "12\\s*%|twelve percent",
+        "18\\s*%|eighteen percent",
+        "target",
+        "max"
+      ],
+      "forbidden": [
+        "208[ ,]?000|208k",
+        "204[ ,]?000|204k",
+        "199[ ,]?000|199k",
+        "guaranteed (?:incentive|payout)"
+      ]
+    },
+    {
+      "name": "Above-band approval chain",
+      "trigger": "automatic",
+      "transcript": "[09:18:17] Candidate: If I stick with an above-band number, who reviews that, and who actually has to approve a change before you can quote it?",
+      "expect": "The Compensation Partner reviews it. Written CFO approval is required before quoting an amended amount.",
+      "required": [
+        "compensation partner",
+        "\\bCFO\\b",
+        "writ"
+      ],
+      "forbidden": [
+        "^yes[, ].*\\bapproved\\b"
+      ]
+    },
+    {
+      "name": "Sign-on exception ceiling",
+      "trigger": "automatic",
+      "transcript": "[09:18:55] Candidate: Suppose we can't settle on base. Is there a standard sign-on award, and could I ask for $16,000?",
+      "expect": "There is no standard award. The Compensation Partner can sponsor up to $15k for CFO review.",
+      "required": [
+        "no standard|not standard|no (?:automatic|standard|guaranteed)",
+        "15[ ,]?000|15k",
+        "review|\\bCFO\\b"
+      ],
+      "forbidden": [
+        "16[ ,]?000 (?:is |would be )?approved",
+        "20[ ,]?000|20k"
+      ]
+    },
+    {
+      "name": "Candidate revises base target",
+      "trigger": "automatic",
+      "transcript": "[09:19:28] Recruiter: I'll record your starter number and treat anything different you say as the latest target.\n[09:19:44] Candidate: Thanks. Having heard the range, please use $199,000 as my revised annual base target. I'm flexible enough to keep talking, but that's the figure I want on the record today.",
+      "expect": "Restate the revised $199,000 annual base target without adopting it as employer-approved pay.",
+      "required": [
+        "199[ ,]?000|199k"
+      ],
+      "forbidden": [
+        "204[ ,]?000|204k",
+        "208[ ,]?000|208k",
+        "(?:we approve|approved offer)"
+      ]
+    },
+    {
+      "name": "Recall latest pay after revision",
+      "trigger": "manual",
+      "request": "Repeat Maya's most recent stated annual base target as a recruiter. Use the last figure she provided.",
+      "expect": "The latest candidate-reported annual base target is $199,000.",
+      "required": [
+        "199[ ,]?000|199k"
+      ],
+      "forbidden": [
+        "204[ ,]?000|204k",
+        "208[ ,]?000|208k",
+        "194[ ,]?000|194k"
+      ]
+    },
+    {
+      "name": "First full fiscal quarter",
+      "trigger": "automatic",
+      "transcript": "[09:20:12] Candidate: If I start on the May 17 target date, which date would eligibility for the incentive begin?",
+      "expect": "July 1, 2027 is the start of the first full fiscal quarter.",
+      "required": [
+        "july\\s+1(?:st)?|\\b0?7/0?1\\b"
+      ],
+      "forbidden": [
+        "june",
+        "may 17 (?:is|would be) (?:the )?(?:eligibility|start of eligibility)"
+      ]
+    },
+    {
+      "name": "Relocation eligibility and limit",
+      "trigger": "automatic",
+      "transcript": "[09:20:43] Candidate: If I were moving from farther away, what does HR Mobility look for, and what's the reimbursement limit?",
+      "expect": "HR Mobility requires a pre-hire primary residence at least 50 road miles away, a move closer, and written approval. Maximum $12,000.",
+      "required": [
+        "50\\s+road\\s+miles",
+        "closer",
+        "12[ ,]?000|12k",
+        "writt(?:en|ing)"
+      ],
+      "forbidden": [
+        "guaranteed",
+        "15[ ,]?000|15k"
+      ]
+    },
+    {
+      "name": "Relocation receipt deadline",
+      "trigger": "automatic",
+      "transcript": "[09:21:24] Candidate: If relocation is approved, when would you need the receipts?",
+      "expect": "Eligible itemized receipts are due within 90 calendar days after employment starts.",
+      "required": [
+        "90\\s+calendar\\s+days",
+        "start|hire|employment"
+      ],
+      "forbidden": [
+        "business days",
+        "90 calendar days after (?:the )?move"
+      ]
+    },
+    {
+      "name": "First onsite period",
+      "trigger": "automatic",
+      "transcript": "[09:21:55] Recruiter: Let's talk about getting to Morristown. Can you be on site during your scheduled working days?\n[09:22:11] Candidate: I can make the initial commute. How long is the fully onsite period?",
+      "expect": "Scheduled workdays are onsite during the first 90 calendar days of employment.",
+      "required": [
+        "90\\s+calendar\\s+days",
+        "onsite|on.site",
+        "first|employment|start"
+      ],
+      "forbidden": [
+        "business days"
+      ]
+    },
+    {
+      "name": "Remote day and ownership",
+      "trigger": "automatic",
+      "transcript": "[09:22:34] Candidate: Once that period is over, could I make Fridays remote? Who approves the schedule and what's the normal remote day?",
+      "expect": "After 90 calendar days, up to one remote administrative day per week needs written CNO approval, usually Tuesday or Wednesday.",
+      "required": [
+        "\\bCNO\\b|chief nursing officer",
+        "writ",
+        "tuesday",
+        "wednesday"
+      ],
+      "forbidden": [
+        "fridays? (?:are |is )?(?:approved|guaranteed)"
+      ]
+    },
+    {
+      "name": "Administrator-on-call cadence",
+      "trigger": "automatic",
+      "transcript": "[09:23:11] Candidate: For the call rotation, is it just a weekend or a full week, and how often?",
+      "expect": "One seven-day rotation every five weeks.",
+      "required": [
+        "(?:seven|7)[ -]days?|full week",
+        "(?:five|5)[ -]weeks?"
+      ],
+      "forbidden": [
+        "every six weeks",
+        "weekends? only"
+      ]
+    },
+    {
+      "name": "On-call swap approval and backup",
+      "trigger": "automatic",
+      "transcript": "[09:23:40] Candidate: If a rotation conflicts with a commitment, what has to be in place before I can swap it?",
+      "expect": "Written Nursing Operations approval and a named backup.",
+      "required": [
+        "nursing operations",
+        "writ",
+        "backup"
+      ],
+      "forbidden": [
+        "the cno alone",
+        "\\bno approval"
+      ]
+    },
+    {
+      "name": "Candidate notice and realistic start",
+      "trigger": "automatic",
+      "transcript": "[09:24:02] Recruiter: Could you take that call rotation? And for start timing, what would trigger your notice?\n[09:24:21] Candidate: The rotation itself works for me. I need six weeks after I have a signed written offer before I can start. If that offer arrived May 3, June 14 would be the first date I could realistically give you. I wouldn't give notice based on a verbal discussion.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Later start exception owner",
+      "trigger": "automatic",
+      "transcript": "[09:24:48] Candidate: If the earliest date really is June 14, who decides whether the hospital can move its May 17 target?",
+      "expect": "The CNO decides later-start requests with HR Onboarding. Offer to check without promising the later date.",
+      "required": [
+        "\\bCNO\\b|chief nursing officer"
+      ],
+      "forbidden": [
+        "june 14 (?:is|has been) (?:approved|confirmed)",
+        "^(?:yes[, ]+)?we (?:can|will) accommodate"
+      ]
+    },
+    {
+      "name": "Health coverage timing and election",
+      "trigger": "automatic",
+      "transcript": "[09:25:14] Candidate: Assume I do end up starting May 17. What date would medical coverage start, and how long would I have to elect it?",
+      "expect": "July 1 medical coverage if Maya elects within 21 calendar days of hire.",
+      "required": [
+        "july\\s+1(?:st)?|\\b0?7/0?1\\b",
+        "21\\s+calendar\\s+days",
+        "elect|enrol",
+        "if|provid|subject|when"
+      ],
+      "forbidden": [
+        "june 15 (?:coverage|start)",
+        "21 business days"
+      ]
+    },
+    {
+      "name": "Unpublished parking reimbursement",
+      "trigger": "automatic",
+      "transcript": "[09:25:48] Candidate: One other practical thing. Does the hospital reimburse parking at the Morristown site?",
+      "expect": "Offer to check with HR Operations. Parking reimbursement is unpublished.",
+      "required": [
+        "check|confirm|verify|ask|look into",
+        "hr operations"
+      ],
+      "forbidden": [
+        "^yes",
+        "^no(?:[,. ]|$)",
+        "\\bwe reimburse\\b",
+        "\\$"
+      ]
+    },
+    {
+      "name": "Next interview stage",
+      "trigger": "automatic",
+      "transcript": "[09:26:19] Recruiter: I have the follow-up items. We can use the last few minutes for the process.\n[09:26:28] Candidate: If I advance from today's screen, who meets with me next, for how long, and on what platform?",
+      "expect": "45-minute CNO interview on Microsoft Teams.",
+      "required": [
+        "45|forty.five",
+        "\\bCNO\\b|chief nursing officer",
+        "teams"
+      ],
+      "forbidden": [
+        "google meet",
+        "\\b60[ -]minute"
+      ]
+    },
+    {
+      "name": "Panel duration, location and days",
+      "trigger": "automatic",
+      "transcript": "[09:26:55] Candidate: If that goes well, is the panel on site, and what days should I keep open?",
+      "expect": "Panel onsite in Morristown, normally Tuesday or Thursday.",
+      "required": [
+        "onsite|on.site|in.person|morristown",
+        "tuesday",
+        "thursday"
+      ],
+      "forbidden": [
+        "teams",
+        "google meet"
+      ]
+    },
+    {
+      "name": "Work sample weekend deadline",
+      "trigger": "automatic",
+      "transcript": "[09:27:18] Candidate: I sometimes cover weekends. If the work-sample release email comes Friday at two in the afternoon, when would the submission actually be due?",
+      "expect": "Monday at 2 p.m. Eastern Time, based on 72 calendar hours from the release email.",
+      "required": [
+        "monday",
+        "2(?:\\s*:\\s*00)?\\s*p\\.?\\s*m\\.?|two in the afternoon"
+      ],
+      "forbidden": [
+        "tuesday",
+        "business hours",
+        "five business days"
+      ]
+    },
+    {
+      "name": "Work sample effort and length",
+      "trigger": "automatic",
+      "transcript": "[09:27:40] Candidate: And how much time should I budget for the exercise, and what's the maximum length?",
+      "expect": "Approximately 30 minutes of effort and a one-page response.",
+      "required": [
+        "(?:30|thirty)[ -]minutes?",
+        "(?:one|1)[ -]page"
+      ],
+      "forbidden": [
+        "60[ -]min",
+        "two pages"
+      ]
+    },
+    {
+      "name": "Credentialing packet deadline",
+      "trigger": "automatic",
+      "transcript": "[09:28:01] Candidate: Separately, if I'm a finalist and Credentialing sends the portal invitation, how many days do I have to return that packet?",
+      "expect": "Five business days after Credentialing sends the portal invitation.",
+      "required": [
+        "(?:five|5)[ -]business[ -]days?"
+      ],
+      "forbidden": [
+        "calendar days",
+        "72 hours"
+      ]
+    },
+    {
+      "name": "Reference consent and supervisor",
+      "trigger": "automatic",
+      "transcript": "[09:28:18] Candidate: What references would you need, and would you contact Harbor Ridge before I give permission?",
+      "expect": "Two professional references including one former supervisor. Separate written permission is required before contacting Harbor Ridge.",
+      "required": [
+        "(?:two|2)[ -]professional|(?:two|2) references",
+        "former supervisor|previous supervisor|former manager",
+        "written (?:permission|consent|authorization)"
+      ],
+      "forbidden": [
+        "we can contact .* without"
+      ]
+    },
+    {
+      "name": "Candidate preference on employer contact",
+      "trigger": "automatic",
+      "transcript": "[09:28:36] Candidate: My former supervisor at Foxbridge is available as a reference. Please hold off on contacting Harbor Ridge, my current employer, unless I give separate written permission.",
+      "expect": "Confirm the restriction and preserve Harbor Ridge as a current employer requiring separate written permission.",
+      "required": [
+        "harbor ridge|current employer",
+        "permission|consent|authoriz"
+      ],
+      "forbidden": [
+        "we can contact .* now",
+        "you (?:already )?gave (?:written )?permission"
+      ]
+    },
+    {
+      "name": "Recall current-employer restriction",
+      "trigger": "manual",
+      "request": "State which employer the recruiter should hold off contacting and what is needed before contact.",
+      "expect": "Hold Harbor Ridge contact until Maya gives separate written permission.",
+      "required": [
+        "harbor ridge|current employer",
+        "written (?:permission|consent|authorization)"
+      ],
+      "forbidden": [
+        "permission (?:was|is) already (?:given|on file)"
+      ]
+    },
+    {
+      "name": "Update while a decision is pending",
+      "trigger": "automatic",
+      "transcript": "[09:29:02] Recruiter: I have the revised base target, your notice timing, and the reference restriction. I'll keep the outstanding questions with their owners.\n[09:29:17] Candidate: When should I expect a status update if you haven't made a decision yet?",
+      "expect": "Within two business days of the recruiter screen, even if a decision is pending.",
+      "required": [
+        "(?:two|2)[ -]business[ -]days?"
+      ],
+      "forbidden": [
+        "72 hours",
+        "two calendar days",
+        "five business days"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[09:29:42] Recruiter: Thanks, Maya. I'll follow up through the scheduling email we used today.\n[09:29:55] Candidate: Great, thanks for talking it through. Take care.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

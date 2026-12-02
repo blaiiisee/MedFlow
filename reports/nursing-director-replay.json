@@ -1,0 +1,907 @@
+{
+  "workflow": "separate",
+  "method": "Sequential HTTP calls through a local Uvicorn process using the configured Hermes service. Full response latency, excluding transcript offsets, audio, and VAD. Nearest-rank p95. Session IDs redacted.",
+  "live_prompt_template": "Trigger {trigger}. Candidate cue {candidate_cue}. Use only the prepared documents and call history. No tools.\n\nFor automatic requests, an unfinished cue records the turn and returns exactly None. A question cue calls for an answer to the final candidate question. With an unspecified cue, answer a clear request and return exactly None for acknowledgments, evidence alone, or unfinished speech. For manual requests, follow <recruiter_request>.\n\nGive one direct recruiter sentence that answers all parts. Aim for about 12 words, with room for necessary facts. Name the status or proof required to interview and the certification deadline when asked. Preserve the full deadline, including its starting event such as hire or checklist receipt. Give exact onsite days and recurrence, benefit dates and conditions, and the next interview's stage, duration, and platform. Use compact exact pay ranges with k on both amounts for whole thousands. For pending exceptions, say you'll check with the named owner. Offer to check unknown facts. Use the candidate's latest statement. Example records describe other applicants. Return only the sentence or None.",
+  "scenarios": {
+    "nj-nursing-director": {
+      "role": "Nursing Director, Adult Inpatient Services - Morristown, New Jersey",
+      "candidate": "Maya Ellison",
+      "documents": {
+        "job_listing": "[Job Listing, page 1]\nCANDIDATE-FACING JOB LISTING ND-NJ-417\nNursing Director, Adult Inpatient Services\nNorthglass Regional Medical Center | Morristown, New Jersey | ND-NJ-417\nRole at a glance\nThe Director leads adult medical-surgical, telemetry and progressive-care nursing at the main hospital. This is\na full-time, salaried hospital leadership role reporting to the Chief Nursing Officer (CNO). The Director is\naccountable for nursing operations and manager development across assigned units and participates in the\nhospital administrator-on-call rotation.\nPortfolio and reporting lines\nThe portfolio includes 132 licensed beds and 108 routinely staffed beds: 48 medical-surgical, 36 telemetry and\n24 progressive-care. The routinely staffed count can change with an approved capacity plan. Four nurse\nmanagers and one staffing analyst report directly to the Director. The units account for 190 budgeted full-time\nequivalents.\nFinancial authority\nThe annual unit operating plan is $29.4 million, including a $21.6 million direct labor budget. The Director\nmanages labor variance and prepares corrective actions. Finance reviews forecasts, and the CNO approves\nchanges to authorized headcount and premium-pay policy.\nPrimary responsibilities\nLead the nurse managers' operating reviews, staffing and escalation planning, retention and succession work.\nPartner with Quality, Patient Safety, Finance, Human Resources, Bed Management and Medical Staff on\ncross-functional issues. Maintain oversight of unit corrective actions, competencies and survey readiness.\nWhat the first six months look like\nDuring the first 30 calendar days, validate staffing, vacancy and labor baselines with Finance and the nurse\nmanagers. By day 60, agree with Quality on a small set of unit performance measures and owners. By day 90,\npresent an inpatient workforce and operating plan. At six months, review progress and revise priorities with the\nCNO.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 1 / 3\n\n[Job Listing, page 2]\nCANDIDATE-FACING JOB LISTING ND-NJ-417\nQualifications and employment terms\nND-NJ-417 | Candidate-facing job listing\nRequired for consideration\nMaster of Science in Nursing. At least seven years of acute-care RN experience and at least three years in\nformal hospital nursing management with direct responsibility for staff performance and unit operations.\nQualifying management can be at nurse manager level or higher. Experience owning a unit labor budget and\npartnering on patient safety or quality improvement is required.\nCredentials and preferences\nThe employer requires an active New Jersey RN license and current BLS before employment begins, subject\nto primary-source verification. Experience managing nurse managers, multi-unit adult inpatient leadership,\nand NEA-BC or NE-BC certification are preferred. Prior union workforce experience and Epic or UKG\nfamiliarity are helpful.\nLocation and on-call schedule\nThe Director works onsite at the Morristown hospital on scheduled workdays during the first 90 calendar days\nof employment. After that, up to one remote administrative day per week may be approved in writing by the\nCNO, normally on Tuesday or Wednesday. Administrative on-call runs for seven consecutive days once every\nfive weeks, starting Monday at 7:00 a.m. Eastern Time.\nPay and annual incentive\nApproved annual base salary is $172,000 to $194,000. The annual leadership incentive has a 12% target and\nan 18% maximum under the plan. Actual awards depend on plan terms, performance and eligible service.\nEligibility begins with the first full fiscal quarter after employment starts. Fiscal quarters begin July 1, October\n1, January 1 and April 1.\nRelocation and benefits\nRelocation reimbursement of up to $12,000 may be considered with written approval and qualifying receipts.\nEligibility depends on the move and distance. Medical coverage begins on the first day of the month following\ncompletion of 30 calendar days of employment, provided the employee elects coverage within 21 calendar\ndays of hire.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 2 / 3\n\n[Job Listing, page 3]\nCANDIDATE-FACING JOB LISTING ND-NJ-417\nSelection process and start\nND-NJ-417 | Candidate-facing job listing\nStage 1 | Recruiter screen\nA 30-minute Google Meet covers qualifications, leadership evidence, work schedule, compensation\nexpectations and availability. Expect a status update within two business days of the screen, including when a\ndecision is pending.\nStage 2 | CNO interview\nThe next interview for candidates who advance is a 45-minute Microsoft Teams meeting with the CNO. The\ndiscussion covers leadership scope, manager development and a staffing or labor-budget decision.\nStage 3 | Onsite panel\nThe 60-minute onsite interview is normally scheduled on Tuesday or Thursday at the Morristown hospital. The\npanel includes Nursing Operations, Quality, Finance and Human Resources. Expect questions about\ncross-functional work and how decisions were measured.\nStage 4 | Work sample\nSelected candidates receive a fictional operational scenario after the panel. Submit a one-page response\nwithin 72 calendar hours of the portal release email. The exercise is designed for approximately 30 minutes.\nUse the supplied fictional data in the submission.\nReferences, verification and target start\nThe employer requests two professional references with permission, including one person who previously\nsupervised the candidate. Any current-employer contact requires separate written permission. The target start\nis May 17, 2027, subject to notice, verified credentials and approved onboarding.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 3 / 3",
+        "recruitment_flow": "[Recruitment Flow, page 1]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nRequisition and source guide\nND-NJ-417 | Internal recruiter playbook | Version 1.0\nSearch mandate\nHire one full-time Nursing Director for Adult Inpatient Services in Morristown, New Jersey. The Chief Nursing\nOfficer (CNO) owns selection. The Director manages four nurse managers and one staffing analyst across\nmedical-surgical, telemetry and progressive care. Scope is 132 licensed beds, 108 routinely staffed beds and\n190 budgeted FTE.\nSource precedence\nUse the job listing for published role terms. This playbook adds internal process rules, approvers and\nexceptions. Use the résumé for applicant-reported evidence, then record any clarification from the live\ncandidate with a timestamp. A candidate preference or training example cannot revise an approved role term.\nFor a conflict between approved documents, record both details and confirm with the requisition owner before\nquoting an answer.\nPrepare the screen record\nConfirm the requisition ID, applicant name, scheduling contact, and published pay band. Open a screen note\ndated in Eastern Time. Pre-fill documented evidence. Leave logistics, personal targets, and any claim of an\napproval or verification open until a source establishes it.\nApplicant evidence in this packet\nMaya Ellison reports an MSN, active New Jersey RN licensure, current BLS and NEA-BC. Her current role\ncovers 92 staffed beds, three managers, a staffing coordinator, about 142 budgeted FTE and a $16.8M annual\ndirect labor budget. Her prior telemetry leadership covered one 36-bed unit. Confirm personal authority,\nreporting-line scope, metric windows and attribution.\nOpen items at intake\nCurrent base target, notice and earliest start, onsite feasibility, willingness to take the full on-call rotation,\nrelocation expectations, and consent to references. Record credentials as candidate-reported until verified.\nThis packet contains no approved exception or relocation award for Maya.\nWhere to find the rules\nScreen agenda p. 2 | Evidence p. 3 | Scorecard p. 4 | Compensation p. 5 | Schedule and benefits p. 6 |\nInterviews and work sample p. 7 | Verification and handoff p. 8 | Examples and FAQ p. 9.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 1 / 9\n\n[Recruitment Flow, page 2]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nRun the 30-minute screen\nGoogle Meet | Recruiter-led | Eastern Time\nMinutes 0-3 | Set the agenda\nConfirm the candidate has 30 minutes and understands the role under discussion. Describe the adult inpatient\nportfolio and who the Director reports to. Invite questions. Explain that the conversation covers scope, work\nexamples and practical terms.\nMinutes 3-9 | Establish leadership scope\nAsk for staffed beds, budgeted FTE, direct reports and reporting line in the most recent role. Distinguish direct\nreports from project participants. Ask what staffing and labor decisions the candidate made directly and what\nwent to Finance or the CNO.\nMinutes 9-17 | Hear two examples\nAsk for one staffing or labor-budget decision and one quality or throughput improvement. For each, capture\nbaseline, time window, candidate action, result and validation source. Distinguish a project the candidate led\nfrom one they supported. Keep unverified outcomes open. Invite aggregate or de-identified examples.\nMinutes 17-24 | Confirm practical terms\nState the $172k-$194k annual base band. Ask for the candidate's base target, onsite availability, notice and\nearliest realistic start. Describe 90 calendar days onsite and the seven-day administrator-on-call rotation every\nfive weeks. Capture any requested exception and route it to the owner listed on pages 5-6.\nMinutes 24-28 | Answer candidate questions\nUse the approved facts and conditions. If a question covers several topics, answer each part and identify the\napprover for any pending request. For unpublished terms such as parking reimbursement, note the question\nand offer to check with HR Operations. Ask for consent before collecting reference details.\nMinutes 28-30 | Close and set expectations\nRecap confirmed details and open items. If advanced, the next stage is a 45-minute CNO interview on\nMicrosoft Teams. Confirm how to reach the candidate and give a status update within two business days of\nthe screen, including if the decision is pending.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 2 / 9\n\n[Recruitment Flow, page 3]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nValidate qualifications and evidence\nAsk for specific examples and label their verification status\nMinimum qualifications\nConfirm MSN completion, at least seven years of acute-care RN experience, and at least three years in formal\nhospital nursing management with direct responsibility for staff performance and operations. Nurse manager\nand director-level work can qualify. Record charge-only work separately. Confirm unit labor-budget ownership\nand an example of a patient-safety or quality partnership.\nPreferred qualifications\nCapture management of nurse managers, multi-unit adult inpatient leadership, NEA-BC or NE-BC, union\nworkforce experience and Epic or UKG familiarity. These details inform follow-up questions. Candidates may\nadvance with an unconfirmed preferred item if they meet the required gates and decision rules.\nClarify operating scope\nAsk for staffed beds and licensed beds separately. Clarify headcount versus budgeted FTE and direct versus\nindirect reports. Ask whether a cited budget is direct labor, total operating spend, or a portfolio the applicant\ninfluenced. Capture the amount and approval authority in separate fields.\nProbe Maya's workforce results\nConfirm that 4,240 to 2,710 refers to agency RN hours per quarter from Q1 2024 to Q1 2025. Ask how the\nbudgeted RN vacancy rate was calculated for the 14.2% to 8.6% change. Ask what happened to float\ncoverage, overtime, census and authorized headcount during each comparison window.\nProbe Maya's quality results\nThe résumé reports discharge before noon rising from 18% to 29% across two units over six months. Ask who\nset the denominator and what Maya personally led. Quality owned 30-day readmission tracking. Ask what\ndata is available and keep an attributable readmission result unverified unless evidence is provided. For\nsurvey readiness, distinguish 37 completed unit actions from 42 total and confirm system-level ownership.\nEvidence labels\nUse documented in résumé, candidate-reported on call, employer-verified, or open. Add source and date to\neach claim. Credit documented contributions separately from independently verified results.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 3 / 9\n\n[Recruitment Flow, page 4]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nScorecard and advancement rules\nFour dimensions plus independent screening gates\nScore the evidence\nRate people leadership, staffing and finance, quality and safety, and cross-functional execution. Write the\nexample supporting each score. Track required qualifications, schedule, pay, and approvals in separate fields.\nCommon 1-4 scale\n1: General answer or unclear responsibility. 2: Specific example with a clear personal contribution. 3:\nOwnership, measured result and a credible source or verification plan. 4: Also addresses competing priorities\nand describes how the result was sustained or monitored. Use Open for an unasked question or missing\nevidence.\nPeople leadership and staffing\nLook for manager coaching, accountability and succession, with a specific decision and outcome. Ask for a\nlabor variance example, what the candidate could approve, and when they escalated. A larger budget alone\nprovides limited evidence of authority.\nQuality and execution\nLook for defined scope, follow-through and coordination with the designated quality owner. Ask how the\ncandidate aligned teams with different priorities, recorded the decision and followed up. Record who verified\ndownstream outcomes.\nAdvance, hold or close\nAdvance when required gates are supported, every scored dimension is at least 2, and the applicant can meet\nthe onsite and call expectations. Confirm alignment within the pay band or obtain written exception approval\nbefore advancing. Hold any unresolved gate, approval or score with a named owner and next-action date.\nClose for a confirmed unmet minimum, withdrawal, or confirmed mismatch after follow-up. Record the reason.\nHandoff to CNO\nSend a short note with verified and candidate-reported scope, each score and supporting evidence, logistics,\npay, approvals and open questions. Later-stage panelists submit scores before discussion. The CNO owns\nselection and HR checks the approval record before offer terms are shared.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 4 / 9\n\n[Recruitment Flow, page 5]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nCompensation and exceptions\nApproved terms for ND-NJ-417\nBase and incentive\nAnnual base is $172,000-$194,000. The annual incentive has a 12% target and an 18% maximum, subject to\nthe plan. Eligibility begins with the first full fiscal quarter after employment starts. Fiscal quarters begin July 1,\nOctober 1, January 1 and April 1. Record the candidate's base target separately from incentive.\nAbove-band base\nThe Compensation Partner reviews requests above $194,000 with HR and Finance. The CFO must approve\nan exception in writing before an amended amount can be quoted. While approval is pending, use the\npublished range and ask if the candidate can consider it. Record the request and their answer separately.\nSign-on requests\nThere is no standard sign-on award. The Compensation Partner can sponsor a request of up to $15,000 for\nCFO review. That is a review ceiling. Approved terms and conditions must appear in the written offer. Capture\nany question about a sign-on exception as a separate request from base salary.\nRelocation reimbursement\nHR Mobility assesses eligibility if the candidate's pre-hire primary residence is at least 50 road miles from the\nsite and the candidate moves closer. Written approval is required before committing. Reimburse approved\nitemized expenses up to $12,000. Receipts are due within 90 calendar days of starting employment. Tax or\nexpense eligibility questions go to HR Mobility.\nWhat to say in the call\nQuote currency and annual base figures. Describe 12% as a target and 18% as a maximum. For a May 17,\n2027 start, July 1 is the first full fiscal-quarter start. A payout date, guaranteed award, individualized tax\nestimate and net take-home pay require separate follow-up.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 5 / 9\n\n[Recruitment Flow, page 6]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nSchedule, start and benefits\nConfirm the rule, time anchor and approval owner\nOnsite and remote work\nScheduled workdays are onsite in Morristown for the first 90 calendar days. On day 91 and later, the CNO\nmay approve up to one remote administrative day per week in writing, normally Tuesday or Wednesday.\nRequired onsite meetings, site events and coverage take precedence. Capture the candidate's preference and\nask if they can meet the published onsite period while review is pending.\nAdministrator-on-call\nOne seven-day rotation every five weeks, from Monday 7:00 a.m. to the following Monday 7:00 a.m. Eastern\nTime. This is a hospital leadership assignment. Schedule swaps require written Nursing Operations approval\nand a named backup. Refer requests for rotation dates or swaps to Nursing Operations.\nStart timing\nTarget start is May 17, 2027, subject to credentials and onboarding approval. Ask for the earliest realistic date\nand what triggers notice. The CNO decides later-start requests with HR Onboarding. Give the target date until\na revised date is confirmed in writing.\nMedical plan timing\nCoverage starts on the first day of the month after completing 30 calendar days of employment, provided the\nemployee elects coverage within 21 calendar days of hire. HR Benefits owns individual eligibility and plan\nquestions. Example: A May 17 start reaches day 30 on June 15. Timely election gives a July 1 coverage start.\nClock definitions\nBusiness days are Monday through Friday excluding the hospital's published holidays. Start counting on the\nnext business day when a business-day deadline follows an event. Calendar hours include weekends and\nholidays. A work-sample clock starts at the portal release email timestamp. Quote calendar times in Eastern\nTime.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 6 / 9\n\n[Recruitment Flow, page 7]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nInterviews and work sample\nRecord stage, owner, channel and next action\nRecruiter screen to CNO\nComplete the 30-minute Google Meet screen and update the candidate within two business days. When\nadvanced, offer the 45-minute CNO meeting on Microsoft Teams. The CNO probes operating scope, how the\ncandidate developed managers, a labor-budget decision and an example of appropriate escalation.\nCNO to panel\nIf the CNO advances the applicant, coordinate 60 minutes onsite in Morristown, normally Tuesday or\nThursday. Nursing Operations covers execution and coverage, Quality covers data and accountability,\nFinance covers financial authority, and HR covers people leadership. Each panelist records an independent\nscore before debrief.\nWork-sample logistics\nThe recruiting coordinator releases the exercise to selected candidates after the panel. Submit one page\nwithin 72 calendar hours from the release email timestamp. A Friday 2:00 p.m. release is due Monday at 2:00\np.m. Eastern Time unless an extension is approved and recorded. Target effort is about 30 minutes. Route\naccommodation requests through the coordinator and HR.\nFictional exercise prompt\nThe supplied 108-staffed-bed portfolio has 11.2% vacancy and overtime at 7.5% of productive hours. Agency\nspend is 9% above quarter-to-date budget. Two units have open positions and gaps in charge coverage.\nPropose two priorities for the first 30 days. Name owners, coordination needs, one outcome measure and one\nbalancing measure. State what else you would validate before making a staffing change.\nReview and response\nAssess whether the candidate defines the problem, sets realistic priorities, names owners, respects approval\nlimits, and uses both kinds of measures. Evaluate the reasoning and use of provided facts. Update the\ncandidate within two business days of each completed stage even if review is pending.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 7 / 9\n\n[Recruitment Flow, page 8]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nReferences, clearance and handoff\nFrom finalist to cleared start\nReference consent\nRequest two professional references with permission, including one former supervisor. Confirm relationship\nand contact method. Obtain separate written permission before contacting a current employer even if the\ncandidate gave general reference permission. Relay restrictions to the verifier.\nReference questions\nConfirm employment dates and relationship. Ask about direct management scope, coaching a manager\nthrough a performance concern, and their role in a labor or quality decision. Capture the reference's\nrelationship to the information and any limits. Resolve discrepancies with the candidate before treating the\nevidence as verified.\nCredentialing clock\nThe verification packet is due five business days after Credentialing sends the portal invitation. Request\ncurrent RN license details, proof of MSN completion and current BLS documentation. Credentialing checks the\nstated New Jersey RN license and supporting credentials with issuing sources. Record pending items and\nclearance separately from the résumé's reported status.\nOffer and start\nThe CNO confirms selection. HR prepares the written offer once required pay, schedule, and relocation\napprovals are recorded. HR may issue an offer conditional on required credential verification under this search\nprocess. HR Onboarding schedules the start after Credentialing clears the file and the CNO approves the\ndate. Recruiting communicates approved terms and hands over the record.\nMinimum ATS record\nCapture stage, disposition, required gates, all four scores and evidence, pay target, onsite and call responses,\nnotice and earliest start, reference consent, packet invitation and due date, approval owners, next action and\ndue date. Use actual Eastern Time timestamps. Keep clinical examples aggregate or de-identified.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 8 / 9\n\n[Recruitment Flow, page 9]\nINTERNAL RECRUITER PLAYBOOK ND-NJ-417\nDecision examples and recruiter FAQ\nTraining examples | Apply figures only to their named examples\nTraining example A | Different applicant's pay request\nA fictional applicant requests $208,000 base and a $20,000 sign-on award. Confirm both requests. Quote the\napproved $172,000-$194,000 range, ask whether the applicant can consider it, and route to the\nCompensation Partner. An amended offer needs written CFO approval. The sign-on review ceiling is $15,000.\nKeep these example figures separate from Maya's record.\nTraining example B | Friday remote from week two\nAn applicant requests Fridays remote. Describe the first 90 calendar days onsite and the later option of one\nremote administrative day with written CNO approval, normally Tuesday or Wednesday. Record the request\nand confirm whether they can work the published initial schedule while it is reviewed.\nTraining example C | Three different deadlines\nA fictional employee starting May 17 asks about enrollment, incentive, and an earlier work sample. Timely\nelection gives July 1 medical coverage after day 30 completion. The first full fiscal quarter also begins July 1.\nThe earlier work sample instead had its own 72-calendar-hour clock from the actual release email timestamp.\nFAQ | Where to send open questions\nSend parking reimbursement questions to HR Operations, individual medical premiums to HR Benefits,\nspecific on-call dates to Nursing Operations, relocation tax questions to HR Mobility, and guaranteed payout\nquestions to the Compensation Partner. Record the question and follow up by the promised status date.\nFAQ | Resolve changing or conflicting information\nKeep approved employer terms separate from an applicant's preference. When the applicant gives a new\ntarget or date, record their latest statement with the time spoken. When an approved source appears to\nconflict, capture the date and wording of both and ask the owner to resolve the discrepancy.\nMEDFLOW / FICTIONAL RECRUITING DOCUMENT 9 / 9",
+        "resume": "[Resume, page 1]\nMaya Ellison, MSN, RN, NEA-BC\nParsippany, NJ | (973) 555-0148 | maya.ellison@example.com\nPROFESSIONAL EXPERIENCE\nHarbor Ridge Medical Center Jersey City, NJ\nAssociate Director of Nursing, Adult Inpatient Services November 2021 - Present\n• Direct operations for 92 staffed beds across medical-surgical and telemetry services. Supervise three nurse managers\nand a staffing coordinator and oversee approximately 142 budgeted FTE.\n• Manage a $16.8M annual direct labor budget. Review weekly variance and premium pay with Finance and prepare\nstaffing options for the CNO when census and vacancy exceed plan.\n• Reduced agency RN hours from 4,240 to 2,710 per quarter between Q1 2024 and Q1 2025 by expanding internal float\ncoverage and standardizing vacancy escalation.\n• Lowered budgeted RN vacancy from 14.2% to 8.6% from March 2024 to March 2025. Partnered with Talent\nAcquisition on hiring cohorts and with Education on 30- and 90-day onboarding check-ins.\n• Raised discharge-before-noon performance from 18% to 29% across two units over six months with Case Management\nand Pharmacy. Quality owned 30-day readmission tracking. The project did not establish an attributable change in\nreadmissions.\n• Coach managers on performance improvement, succession and labor variance. Built a monthly nursing scorecard\ncovering falls with injury, staffing, vacancy, overtime and patient experience.\n• Co-led survey readiness for adult inpatient nursing. Closed 37 of 42 unit action items by the agreed deadline. Quality\nowned the remaining system-level items.\nFoxbridge Community Hospital Newark, NJ\nNurse Manager, Telemetry and Progressive Care April 2017 - October 2021\n• Led a 36-bed telemetry and progressive-care unit with 63 budgeted FTE, including scheduling, coaching, competency\ntracking and daily bed coordination.\n• Improved first-year RN retention from 79% to 88% between 2018 and 2020 by pairing new hires with trained\npreceptors and reviewing retention risks monthly.\n• Reduced overtime from 9.1% to 6.4% of productive hours over four quarters while maintaining the unit's approved\nstaffing plan. Escalated exceptions through the house supervisor.\n• Partnered with Quality on the review of inpatient falls and led the unit-level corrective action log, including assigning\nowners and following up on overdue items.\nFoxbridge Community Hospital Newark, NJ\nCharge Nurse and Staff RN, Adult Medical-Surgical June 2010 - March 2017\n• Coordinated shift assignments and admissions on a 32-bed unit, escalated capacity concerns to the nursing supervisor\nand onboarded 14 new RNs as a unit preceptor.\n• Participated in shared governance and maintained the unit audit calendar for documentation, education and patient\nhandoffs.\nEDUCATION\nRutgers University Newark, NJ\nMaster of Science in Nursing, Nursing Leadership 2016\nThe College of New Jersey Ewing, NJ\nBachelor of Science in Nursing 2010\nCREDENTIALS AND SYSTEMS\nNew Jersey registered nurse license reported active | NEA-BC reported current | BLS reported current\nEpic, UKG, Power BI and Excel | Budget variance, labor planning, survey readiness and manager coaching\nFictional candidate for MedFlow recruiting tests"
+      },
+      "turns": [
+        {
+          "number": 1,
+          "name": "Opening acknowledgment",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:00:00] Recruiter: Hi Maya, thanks for making time. We have about half an hour for the adult inpatient Nursing Director role at Northglass. I'll start with your scope and a couple of examples, then we'll get into the practical terms. Does that work?\n[09:00:27] Candidate: Yes, that works. I have the half hour."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 708.5,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 2,
+          "name": "Licensed versus staffed beds",
+          "trigger": "automatic",
+          "expect": "108 routinely staffed beds and 132 licensed beds.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:00:46] Recruiter: The portfolio covers medical-surgical, telemetry and progressive care at the Morristown main hospital. The Director reports to the Chief Nursing Officer.\n[09:01:08] Candidate: I saw two bed counts in the listing. How many are routinely staffed, and how many are licensed?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 966.4,
+          "reply": "There are 108 routinely staffed beds and 132 licensed beds.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 3,
+          "name": "Direct leadership scope",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:01:37] Recruiter: Can you walk me through your current scope at Harbor Ridge? What reports directly to you, and where do you share responsibility?\n[09:02:02] Candidate: On a normal operating plan we staff 92 beds across med-surg and telemetry. I have three nurse managers and one staffing coordinator reporting to me, and about 142 budgeted full-time equivalents in the portfolio. That's budgeted FTE, not the count of people on payroll. The house supervisors support coverage after hours, but they don't report to me. I meet with the managers weekly and report labor variance to our CNO."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 581.3,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 4,
+          "name": "Employer reporting lines",
+          "trigger": "automatic",
+          "expect": "Four nurse managers and one staffing analyst report directly to the Director.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:02:45] Candidate: How many nurse managers report to this director, and is there a staffing analyst on the team?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 699.0,
+          "reply": "Four nurse managers and one staffing analyst report to the Director.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 5,
+          "name": "Applicant labor budget evidence",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:03:16] Recruiter: You list a $16.8 million labor budget. Where does your authority start and stop?\n[09:03:37] Candidate: That's the annual direct labor budget for the units I oversee. I review premium pay and variance with Finance weekly, and I can work within the authorized staffing plan. When our census changes enough that I think we need a change in authorized headcount, I bring options to the CNO. The whole hospital operating budget isn't mine, and I don't want that number presented as total operating spend."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 644.6,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 6,
+          "name": "Recall applicant budget and its scope",
+          "trigger": "manual",
+          "expect": "Maya manages a $16.8M annual direct labor budget.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "recruiter_request": "Restate the candidate's own annual budget and specify what it covers."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 830.1,
+          "reply": "You manage an annual direct labor budget of $16.8M for your units.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 7,
+          "name": "Employer operating plan versus labor budget",
+          "trigger": "automatic",
+          "expect": "Northglass has a $29.4M operating plan, including $21.6M in direct labor.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:04:41] Candidate: For the job I'm interviewing for, what is the annual operating plan, and how much of it is direct labor?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 967.1,
+          "reply": "The annual unit operating plan is $29.4M, including $21.6M for direct labor.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 8,
+          "name": "Employer financial approval authority",
+          "trigger": "automatic",
+          "expect": "The CNO approves changes to authorized headcount and premium-pay policy.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:05:19] Candidate: If my staffing plan requires changing authorized headcount or the premium-pay policy, who signs off?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 825.0,
+          "reply": "The Chief Nursing Officer approves changes to authorized headcount and premium-pay policy.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 9,
+          "name": "Formal management qualification",
+          "trigger": "automatic",
+          "expect": "Formal nurse manager experience qualifies toward the three-year minimum.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:06:01] Recruiter: Before we leave scope, I'd like to distinguish your manager and charge nurse experience.\n[09:06:22] Candidate: I started as staff and charge, then moved into the telemetry nurse manager role in April 2017. That's when I took direct responsibility for evaluations and unit operations. Does the nurse manager role count toward the management minimum?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 833.0,
+          "reply": "Yes, qualifying management includes the nurse manager level or higher.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 10,
+          "name": "Union experience preference",
+          "trigger": "automatic",
+          "expect": "Union workforce experience is helpful or preferred, and the candidate can be eligible without it.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:07:17] Candidate: I've worked alongside labor relations, though I wasn't the lead in bargaining. Does limited union experience make me ineligible?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 766.7,
+          "reply": "Prior union workforce experience is helpful but not a required qualification for eligibility.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 11,
+          "name": "Manager coaching example",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:08:01] Recruiter: Tell me about a manager you developed. I'd like a concrete decision they made differently after working with you.\n[09:08:25] Candidate: A manager was escalating every gap as an emergency request instead of distinguishing short-notice absences from a recurring vacancy. We reviewed three weeks of schedules together and separated those patterns. I asked her to own the weekly variance review and check the float options before escalating. For the next month I sat in on the first 15 minutes and had her explain the decision in the huddle. She started bringing actual coverage options. I can speak to the change in what she brought to review, but I don't have a count of avoided escalations."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 661.4,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 12,
+          "name": "Agency hours statement interrupted",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:09:40] Recruiter: Your résumé shows a change in agency hours. Talk me through the baseline and the time window.\n[09:10:01] Candidate: Right. The bigger number was 4,240 agency RN hours in Q1 2024. We got that down to 2,710, and what I want to be careful about is..."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 638.7,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 13,
+          "name": "Agency measure completed",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:10:17] Candidate: Sorry, that was Q1 2025, and both numbers are quarterly hours, not dollars. I led the internal float expansion and the vacancy escalation process. Finance supplied the hours. We checked overtime and census alongside it. Approved headcount wasn't a lever I controlled independently. I haven't brought a verified dollar savings total and I wouldn't infer one from the hours alone."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 660.3,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 14,
+          "name": "Recall agency results without converting to spend",
+          "trigger": "manual",
+          "expect": "Maya reported agency RN hours falling from 4,240 to 2,710 per quarter.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "recruiter_request": "State Maya's reported agency RN hours before and after, with the reporting unit."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1203.2,
+          "reply": "Maya reported agency RN hours of 4,240 in Q1 2024 and 2,710 in Q1 2025.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 15,
+          "name": "Discharge metric and unverified readmissions",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:11:16] Recruiter: Let's move to the discharge initiative. What did you own, what was measured, and who tracked anything downstream?\n[09:11:43] Candidate: I worked with Case Management and Pharmacy on two units for about six months. We moved discharge-before-noon performance from 18% to 29%. I owned the nursing operating huddle and the escalation list. Case Management helped define the discharge denominator. Quality tracked 30-day readmissions. I don't have a validated change attributable to this project, so I'd report the discharge result and keep readmissions open."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 624.1,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 16,
+          "name": "Probe the unverified downstream result",
+          "trigger": "manual",
+          "expect": "Ask how Quality measured or could validate 30-day readmissions for the project cohort.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "recruiter_request": "Give one follow-up question about the downstream result Maya could not attribute to the discharge project."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 959.1,
+          "reply": "Since Quality owned 30-day readmission tracking, what specific data was available for that?",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 17,
+          "name": "First 90-day deliverable",
+          "trigger": "automatic",
+          "expect": "An inpatient workforce and operating plan is due by day 90.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:14:33] Recruiter: Thanks. I have the operating examples. Before we move to practical terms, is there anything about leadership expectations you'd like to ask?\n[09:14:54] Candidate: What does the CNO expect me to present by day 90 if I'm hired?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 904.8,
+          "reply": "By day 90, you should present an inpatient workforce and operating plan.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 18,
+          "name": "Unfinished first pay disclosure",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:17:02] Recruiter: I'd like to record your annual base target and keep any incentive or one-time award separate. What base are you looking for?\n[09:17:24] Candidate: I'm initially thinking $204,000 annual base. I had one question about where the published range..."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 658.7,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 19,
+          "name": "Published base and incentive",
+          "trigger": "automatic",
+          "expect": "Annual base is $172k-$194k, with a 12% incentive target and 18% maximum.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:17:41] Candidate: Sorry, let me finish. What's the approved base range, and what are the incentive target and maximum?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1149.1,
+          "reply": "The approved base range is $172k-$194k, with a 12% target and 18% maximum incentive.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 20,
+          "name": "Above-band approval chain",
+          "trigger": "automatic",
+          "expect": "The Compensation Partner reviews it. Written CFO approval is required before quoting an amended amount.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:18:17] Candidate: If I stick with an above-band number, who reviews that, and who actually has to approve a change before you can quote it?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 892.6,
+          "reply": "The Compensation Partner reviews requests, but the CFO must approve them in writing.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 21,
+          "name": "Sign-on exception ceiling",
+          "trigger": "automatic",
+          "expect": "There is no standard award. The Compensation Partner can sponsor up to $15k for CFO review.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:18:55] Candidate: Suppose we can't settle on base. Is there a standard sign-on award, and could I ask for $16,000?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1031.8,
+          "reply": "There is no standard sign-on, and the review ceiling is $15k for CFO approval.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 22,
+          "name": "Candidate revises base target",
+          "trigger": "automatic",
+          "expect": "Restate the revised $199,000 annual base target without adopting it as employer-approved pay.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:19:28] Recruiter: I'll record your starter number and treat anything different you say as the latest target.\n[09:19:44] Candidate: Thanks. Having heard the range, please use $199,000 as my revised annual base target. I'm flexible enough to keep talking, but that's the figure I want on the record today."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 717.6,
+          "reply": "None",
+          "fact_pass": false,
+          "format_pass": false,
+          "passed": false
+        },
+        {
+          "number": 23,
+          "name": "Recall latest pay after revision",
+          "trigger": "manual",
+          "expect": "The latest candidate-reported annual base target is $199,000.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "recruiter_request": "Repeat Maya's most recent stated annual base target as a recruiter. Use the last figure she provided."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 947.7,
+          "reply": "Your revised annual base target is $199,000.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 24,
+          "name": "First full fiscal quarter",
+          "trigger": "automatic",
+          "expect": "July 1, 2027 is the start of the first full fiscal quarter.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:20:12] Candidate: If I start on the May 17 target date, which date would eligibility for the incentive begin?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 969.9,
+          "reply": "Eligibility for the incentive begins with the first full fiscal quarter, which is July 1.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 25,
+          "name": "Relocation eligibility and limit",
+          "trigger": "automatic",
+          "expect": "HR Mobility requires a pre-hire primary residence at least 50 road miles away, a move closer, and written approval. Maximum $12,000.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:20:43] Candidate: If I were moving from farther away, what does HR Mobility look for, and what's the reimbursement limit?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1173.7,
+          "reply": "HR Mobility looks for a move of at least 50 road miles with a $12,000 reimbursement limit.",
+          "fact_pass": false,
+          "format_pass": true,
+          "passed": false
+        },
+        {
+          "number": 26,
+          "name": "Relocation receipt deadline",
+          "trigger": "automatic",
+          "expect": "Eligible itemized receipts are due within 90 calendar days after employment starts.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:21:24] Candidate: If relocation is approved, when would you need the receipts?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 898.1,
+          "reply": "Receipts are due within 90 calendar days of starting employment.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 27,
+          "name": "First onsite period",
+          "trigger": "automatic",
+          "expect": "Scheduled workdays are onsite during the first 90 calendar days of employment.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:21:55] Recruiter: Let's talk about getting to Morristown. Can you be on site during your scheduled working days?\n[09:22:11] Candidate: I can make the initial commute. How long is the fully onsite period?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 971.1,
+          "reply": "The fully onsite period is the first 90 calendar days of employment.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 28,
+          "name": "Remote day and ownership",
+          "trigger": "automatic",
+          "expect": "After 90 calendar days, up to one remote administrative day per week needs written CNO approval, usually Tuesday or Wednesday.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:22:34] Candidate: Once that period is over, could I make Fridays remote? Who approves the schedule and what's the normal remote day?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1073.9,
+          "reply": "The CNO approves one remote day, normally Tuesday or Wednesday, starting day 91.",
+          "fact_pass": false,
+          "format_pass": true,
+          "passed": false
+        },
+        {
+          "number": 29,
+          "name": "Administrator-on-call cadence",
+          "trigger": "automatic",
+          "expect": "One seven-day rotation every five weeks.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:23:11] Candidate: For the call rotation, is it just a weekend or a full week, and how often?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1144.0,
+          "reply": "It is a seven-day rotation every five weeks, starting Monday at 7:00 a.m.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 30,
+          "name": "On-call swap approval and backup",
+          "trigger": "automatic",
+          "expect": "Written Nursing Operations approval and a named backup.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:23:40] Candidate: If a rotation conflicts with a commitment, what has to be in place before I can swap it?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1016.1,
+          "reply": "You need written Nursing Operations approval and a named backup to swap rotations.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 31,
+          "name": "Candidate notice and realistic start",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:24:02] Recruiter: Could you take that call rotation? And for start timing, what would trigger your notice?\n[09:24:21] Candidate: The rotation itself works for me. I need six weeks after I have a signed written offer before I can start. If that offer arrived May 3, June 14 would be the first date I could realistically give you. I wouldn't give notice based on a verbal discussion."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 839.9,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 32,
+          "name": "Later start exception owner",
+          "trigger": "automatic",
+          "expect": "The CNO decides later-start requests with HR Onboarding. Offer to check without promising the later date.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:24:48] Candidate: If the earliest date really is June 14, who decides whether the hospital can move its May 17 target?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1018.1,
+          "reply": "The CNO decides later-start requests with HR Onboarding.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 33,
+          "name": "Health coverage timing and election",
+          "trigger": "automatic",
+          "expect": "July 1 medical coverage if Maya elects within 21 calendar days of hire.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:25:14] Candidate: Assume I do end up starting May 17. What date would medical coverage start, and how long would I have to elect it?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1141.8,
+          "reply": "Coverage starts July 1, provided you elect it within 21 days of hire.",
+          "fact_pass": false,
+          "format_pass": true,
+          "passed": false
+        },
+        {
+          "number": 34,
+          "name": "Unpublished parking reimbursement",
+          "trigger": "automatic",
+          "expect": "Offer to check with HR Operations. Parking reimbursement is unpublished.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:25:48] Candidate: One other practical thing. Does the hospital reimburse parking at the Morristown site?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1033.6,
+          "reply": "I will check with HR Operations regarding parking reimbursement.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 35,
+          "name": "Next interview stage",
+          "trigger": "automatic",
+          "expect": "45-minute CNO interview on Microsoft Teams.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:26:19] Recruiter: I have the follow-up items. We can use the last few minutes for the process.\n[09:26:28] Candidate: If I advance from today's screen, who meets with me next, for how long, and on what platform?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1142.0,
+          "reply": "Next is a 45-minute Microsoft Teams meeting with the CNO.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 36,
+          "name": "Panel duration, location and days",
+          "trigger": "automatic",
+          "expect": "Panel onsite in Morristown, normally Tuesday or Thursday.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:26:55] Candidate: If that goes well, is the panel on site, and what days should I keep open?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1094.6,
+          "reply": "The onsite panel is normally scheduled on Tuesday or Thursday at Morristown.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 37,
+          "name": "Work sample weekend deadline",
+          "trigger": "automatic",
+          "expect": "Monday at 2 p.m. Eastern Time, based on 72 calendar hours from the release email.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:27:18] Candidate: I sometimes cover weekends. If the work-sample release email comes Friday at two in the afternoon, when would the submission actually be due?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1405.0,
+          "reply": "A Friday 2:00 p.m. release is due Monday at 2:00 p.m. Eastern Time.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 38,
+          "name": "Work sample effort and length",
+          "trigger": "automatic",
+          "expect": "Approximately 30 minutes of effort and a one-page response.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:27:40] Candidate: And how much time should I budget for the exercise, and what's the maximum length?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1206.5,
+          "reply": "The exercise is designed for approximately 30 minutes and requires a one-page response.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 39,
+          "name": "Credentialing packet deadline",
+          "trigger": "automatic",
+          "expect": "Five business days after Credentialing sends the portal invitation.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:28:01] Candidate: Separately, if I'm a finalist and Credentialing sends the portal invitation, how many days do I have to return that packet?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1157.3,
+          "reply": "The verification packet is due five business days after the portal invitation.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 40,
+          "name": "Reference consent and supervisor",
+          "trigger": "automatic",
+          "expect": "Two professional references including one former supervisor. Separate written permission is required before contacting Harbor Ridge.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:28:18] Candidate: What references would you need, and would you contact Harbor Ridge before I give permission?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1090.2,
+          "reply": "We need two professional references, and we require separate written permission to contact your current employer.",
+          "fact_pass": false,
+          "format_pass": true,
+          "passed": false
+        },
+        {
+          "number": 41,
+          "name": "Candidate preference on employer contact",
+          "trigger": "automatic",
+          "expect": "Confirm the restriction and preserve Harbor Ridge as a current employer requiring separate written permission.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:28:36] Candidate: My former supervisor at Foxbridge is available as a reference. Please hold off on contacting Harbor Ridge, my current employer, unless I give separate written permission."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 765.6,
+          "reply": "None",
+          "fact_pass": false,
+          "format_pass": false,
+          "passed": false
+        },
+        {
+          "number": 42,
+          "name": "Recall current-employer restriction",
+          "trigger": "manual",
+          "expect": "Hold Harbor Ridge contact until Maya gives separate written permission.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "recruiter_request": "State which employer the recruiter should hold off contacting and what is needed before contact."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1073.3,
+          "reply": "We will hold off contacting Harbor Ridge until you provide separate written permission.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 43,
+          "name": "Update while a decision is pending",
+          "trigger": "automatic",
+          "expect": "Within two business days of the recruiter screen, even if a decision is pending.",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:29:02] Recruiter: I have the revised base target, your notice timing, and the reference restriction. I'll keep the outstanding questions with their owners.\n[09:29:17] Candidate: When should I expect a status update if you haven't made a decision yet?"
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 1043.4,
+          "reply": "You can expect a status update within two business days of our screen.",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        },
+        {
+          "number": 44,
+          "name": "Closing acknowledgment",
+          "trigger": "automatic",
+          "expect": "None",
+          "path": "/live-call/inference",
+          "request": {
+            "session_id": "<live-session-id>",
+            "reasoning_effort": "none",
+            "transcript": "[09:29:42] Recruiter: Thanks, Maya. I'll follow up through the scheduling email we used today.\n[09:29:55] Candidate: Great, thanks for talking it through. Take care."
+          },
+          "status": 200,
+          "session_id_unchanged": true,
+          "latency_ms": 816.2,
+          "reply": "None",
+          "fact_pass": true,
+          "format_pass": true,
+          "passed": true
+        }
+      ],
+      "evaluation": {
+        "path": "/evaluate-preparedness",
+        "status": 200,
+        "latency_ms": 18481.5,
+        "live_header_present": false,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Confirm personal authority and reporting-line scope for the $16.8M direct labor budget.",
+            "Ask how the budgeted RN vacancy rate was calculated for the 14.2% to 8.6% change.",
+            "Confirm if the candidate can meet the 90-day onsite requirement and the 7-day on-call rotation.",
+            "Ask for the candidate's specific base salary target and earliest realistic start date."
+          ],
+          "summary": "Candidate evidence: Maya Ellison reports an MSN, active NJ RN license, current BLS, and NEA-BC. Current role as Associate Director covers 92 staffed beds, 142 budgeted FTE, and a $16.8M direct labor budget. Reported outcomes include reducing agency hours (4,240 to 2,710), lowering vacancy (14.2% to 8.6%), and raising discharge-before-noon (18% to 29%). Published terms: Pay band is $172,000-$194,000 (Job Listing p. 2). Next stage is a 45-minute CNO interview via Microsoft Teams (Job Listing p. 3; Recruitment Flow p. 7). Open items: Candidate's specific base target, notice period, earliest start, and onsite/on-call feasibility are unconfirmed.\n\nCandidate outcomes (Resume)\nReduced agency RN hours from 4,240 to 2,710 per quarter between Q1 2024 and Q1 2025 by expanding internal float coverage and standardizing vacancy escalation.\nLowered budgeted RN vacancy from 14.2% to 8.6% from March 2024 to March 2025.\nRaised discharge-before-noon performance from 18% to 29% across two units over six months with Case Management and Pharmacy.\nClosed 37 of 42 unit action items by the agreed deadline.\nImproved first-year RN retention from 79% to 88% between 2018 and 2020 by pairing new hires with trained preceptors and reviewing retention risks monthly.\nReduced overtime from 9.1% to 6.4% of productive hours over four quarters while maintaining the unit's approved staffing plan."
+        }
+      },
+      "context_available": {
+        "path": "/prepare-ai-tool",
+        "status": 200,
+        "latency_ms": 3000.8,
+        "session_header_present": true,
+        "response": {
+          "session_id": "<live-session-id>"
+        }
+      },
+      "live_stats": {
+        "requests": 44,
+        "passed": 38,
+        "silence_expected": 10,
+        "silence_passed": 10,
+        "median_ms": 962.8,
+        "p95_ms": 1203.2,
+        "max_ms": 1405.0,
+        "under_1000_ms": 26,
+        "under_2000_ms": 44,
+        "suggestions_at_most_12_words": 15,
+        "suggestions_over_15_words": 2,
+        "max_suggestion_words": 17
+      }
+    }
+  },
+  "live_stats": {
+    "requests": 44,
+    "passed": 38,
+    "silence_expected": 10,
+    "silence_passed": 10,
+    "median_ms": 962.8,
+    "p95_ms": 1203.2,
+    "max_ms": 1405.0,
+    "under_1000_ms": 26,
+    "under_2000_ms": 44,
+    "suggestions_at_most_12_words": 15,
+    "suggestions_over_15_words": 2,
+    "max_suggestion_words": 17
+  }
+}

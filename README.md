@@ -75,24 +75,28 @@ this body.
   a source-attributed `summary`. The recruiter can request it before or after
   session initialization.
 
-Send live prompts to `POST /live-call/inference`. It accepts the same request
-and returns the same response fields as `POST /hermes`. Use the initialized
-session ID, `reasoning_effort: "none"`, and the standard prompt in
-[AGENTS.md](AGENTS.md).
-A `reply` of `None` means that the turn added context and the client has no
-suggestion to display.
-
-Connect to `/ws/live?session_id=<live-session-id>` using that header value.
-Each remote transcript turn triggers a suggestion. Local turns are included
-with the next suggestion request. To ask for a suggestion explicitly, send
-this message on the same connection:
+After the caller's VAD detects a candidate pause, send the new timestamped
+transcript to `POST /live-call/inference` once using the prepared session ID.
+Include at least one candidate line. The backend accepts finalized text and
+builds the prompt from the [standard recruiter template](src/medflow/recruiter_prompt.md).
 
 ```json
-{"type":"request_suggestion","prompt":"What should I say about the next interview?"}
+{
+  "transcript": "[10:14:12] Recruiter: I have your target noted.\n[10:14:18] Candidate: Can the company make a pay exception?",
+  "session_id": "PASTE_LIVE_SESSION_ID",
+  "reasoning_effort": "none"
+}
 ```
 
-Both triggers use `reasoning_effort: "none"` and return `type`, `text`, and
-`source`. If Hermes fails to return a valid suggestion, the WebSocket sends an
+`reasoning_effort` defaults to `"none"`. The response contains `reply` and
+`session_id`. Use the returned session ID for the next turn. A `reply` of
+`"None"` means the turn added context and there is no suggestion to display.
+Connect to `/ws/live?session_id=<live-session-id>` using that header value.
+Send a `remote` turn after the caller's VAD detects a candidate pause. Local
+turns are buffered and included with the next remote turn. The WebSocket uses
+`reasoning_effort: "none"` and emits `type`, `text`, and `source` when Hermes
+returns a suggestion. A `None` reply produces no event. If Hermes fails to
+return a valid suggestion, the WebSocket sends an
 `inference_failed` error and stays open. Use synthetic data for the prepared
 workflow because Hermes stores its sessions, including the transcript text it
 receives. [Hermes session storage](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/sessions.md)

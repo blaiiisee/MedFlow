@@ -26,15 +26,6 @@ class Suggestion(BaseModel):
     source: str = Field(pattern=r"\S")
 
 
-class SuggestionRequest(BaseModel):
-    """Explicitly ask for a suggestion during a prepared call."""
-
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-
-    type: Literal["request_suggestion"]
-    prompt: str = Field(min_length=1, max_length=10_000)
-
-
 class PromptRequest(BaseModel):
     """Text to send for a synthetic MedFlow inference test."""
 
@@ -54,6 +45,24 @@ class HermesRequest(PromptRequest):
     reasoning_effort: ReasoningEffort | None = Field(
         default=None,
         description="Set the reasoning effort for this turn. Omit to use Hermes' default.",
+    )
+
+
+class LiveCallInferenceRequest(BaseModel):
+    """New transcript from a candidate pause in a prepared call."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    transcript: str = Field(
+        pattern=r"\S",
+        description="Send new timestamped lines after a candidate pause, including candidate speech.",
+        examples=["[10:14:18] Candidate: Can the company make a pay exception?"],
+    )
+    session_id: HermesSessionId = Field(
+        description="Use the prepared call's session ID or the ID from its last reply.",
+    )
+    reasoning_effort: ReasoningEffort = Field(
+        default="none", description="Reasoning effort for this live turn."
     )
 
 

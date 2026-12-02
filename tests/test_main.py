@@ -16,27 +16,24 @@ client = TestClient(app)
 
 
 @mark.parametrize(
-    ("trigger", "last_text", "expected_cue"),
+    ("last_text", "expected_cue"),
     [
-        ("automatic", "I wanted to ask...", "unfinished"),
-        ("automatic", "When does it start?", "question"),
-        ("automatic", "Thanks, I understand.", "unspecified"),
-        ("manual", "I wanted to ask...", "unspecified"),
+        ("I wanted to ask...", "unfinished"),
+        ("I wanted to ask…", "unfinished"),
+        ("When does it start?", "question"),
+        ("Thanks, I understand.", "unspecified"),
     ],
 )
-def test_recruiter_prompt_uses_latest_candidate_cue(trigger, last_text, expected_cue) -> None:
+def test_recruiter_prompt_uses_latest_candidate_cue(last_text, expected_cue) -> None:
     transcript = (
         "[09:00:00] Candidate: Do weekdays count?\n"
         f"[09:00:10] Candidate: {last_text}\n"
         "[09:00:15] Recruiter: Thanks for that."
     )
-    prompt = build_recruiter_prompt(
-        "Trigger {trigger}. Cue {candidate_cue}.", trigger=trigger, transcript=transcript
-    )
+    prompt = build_recruiter_prompt("Trigger automatic. Cue {candidate_cue}.", transcript=transcript)
     assert prompt == (
-        f"Trigger {trigger}. Cue {expected_cue}.\n\n"
-        f"<transcript>\n{transcript}\n</transcript>\n\n"
-        "<recruiter_request>\n(No manual request.)\n</recruiter_request>"
+        f"Trigger automatic. Cue {expected_cue}.\n\n"
+        f"<transcript>\n{transcript}\n</transcript>"
     )
 
 
@@ -48,9 +45,8 @@ def test_healthcheck() -> None:
 
 
 @mark.parametrize("api_url", ["https://hermes.example", "https://hermes.example/v1/"])
-@mark.parametrize("path", ["/hermes", "/live-call/inference"])
 def test_hermes_starts_and_continues_a_session(
-    monkeypatch: MonkeyPatch, api_url: str, path: str
+    monkeypatch: MonkeyPatch, api_url: str
 ) -> None:
     monkeypatch.setenv("HERMES_API_URL", api_url)
     monkeypatch.setenv("HERMES_API_KEY", "test-key")
@@ -97,14 +93,14 @@ def test_hermes_starts_and_continues_a_session(
 
     with TestClient(app) as running_app:
         first = running_app.post(
-            path,
+            "/hermes",
             json={"prompt": "Keep this recruiting context.", "reasoning_effort": "max"},
         )
         assert first.status_code == 200
         assert first.json() == {"reply": "ready", "session_id": resumed_session_id}
 
         transcript = running_app.post(
-            path,
+            "/hermes",
             json={
                 "prompt": "Keep this synthetic transcript.",
                 "session_id": first.json()["session_id"],
@@ -115,14 +111,14 @@ def test_hermes_starts_and_continues_a_session(
         assert transcript.json() == first.json()
 
         reply = running_app.post(
-            path,
+            "/hermes",
             json={
                 "prompt": "Suggest the next reply.",
                 "session_id": transcript.json()["session_id"],
                 "reasoning_effort": "low",
             },
         )
-        another = running_app.post(path, json={"prompt": "Reply with ready."})
+        another = running_app.post("/hermes", json={"prompt": "Reply with ready."})
 
     assert reply.status_code == another.status_code == 200
     assert reply.json() == first.json()
@@ -140,6 +136,37 @@ def test_hermes_rejects_invalid_session_id() -> None:
 
     assert response.status_code == 422
     assert response.json()["detail"][0]["loc"] == ["body", "session_id"]
+
+
+@mark.parametrize("field", ["prompt", "recruiter_request"])
+def test_live_inference_rejects_manual_request_fields(field: str) -> None:
+    response = client.post(
+        "/live-call/inference",
+        json={
+            "transcript": "[09:00:00] Candidate: When does the role start?",
+            "session_id": "prepared-session",
+            "reasoning_effort": "none",
+            field: "Use a different response format.",
+        },
+    )
+
+    assert response.status_code == 422
+    issue = response.json()["detail"][0]
+    assert issue["type"] == "extra_forbidden"
+    assert issue["loc"] == ["body", field]
+
+
+@mark.parametrize(
+    "body",
+    [
+        {},
+        {"transcript": "[09:00:00] Recruiter: What should I ask?"},
+        {"transcript": "[09:00:00] Candidate: "},
+    ],
+)
+def test_live_inference_requires_candidate_speech(body: dict[str, str]) -> None:
+    response = client.post("/live-call/inference", json={"session_id": "prepared-session", **body})
+    assert response.status_code == 422
 
 
 def test_remote_turn_returns_synthetic_answer_and_local_turn_is_silent() -> None:
@@ -198,6 +225,7 @@ def test_live_session_can_be_used_before_evaluation(
     sessions: list[str] = []
     live_session = "prepared-hermes-session"
     local_turn = {"speaker": "local", "text": "Let's discuss the role."}
+    remote_acknowledgment = {"speaker": "remote", "text": "Okay, thanks."}
     remote_turn = {"speaker": "remote", "text": "What shift is it?"}
 
     def respond(request: httpx2.Request) -> httpx2.Response:
@@ -218,15 +246,16 @@ def test_live_session_can_be_used_before_evaluation(
             )
         else:
             assert session_id == live_session
-            assert "Return only JSON with type" in prompt
+            assert "return exactly None" in prompt
+            assert "return only JSON with type" in prompt
             call_update = json.loads(prompt.split("Call update (JSON): ", 1)[1])
-            expected_update = (
-                {"new_transcript_turns": [local_turn, remote_turn], "recruiter_request": None}
+            expected_turns = [local_turn, remote_acknowledgment] if turn == 2 else [remote_turn]
+            assert call_update == {"new_transcript_turns": expected_turns}
+            reply = (
+                " None "
                 if turn == 2
-                else {"new_transcript_turns": [], "recruiter_request": "What is the shift?"}
+                else f"```json\n{json.dumps(suggestion)}\n```"
             )
-            assert call_update == expected_update
-            reply = f"```json\n{json.dumps(suggestion)}\n```"
         return httpx2.Response(
             200,
             headers={"X-Hermes-Session-Id": session_id},
@@ -249,10 +278,11 @@ def test_live_session_can_be_used_before_evaluation(
 
         with running_app.websocket_connect(f"/ws/live?session_id={live_session}") as websocket:
             websocket.send_json(local_turn)
-            websocket.send_json(remote_turn)
-            assert websocket.receive_json() == suggestion
-
+            websocket.send_json(remote_acknowledgment)
             websocket.send_json({"type": "request_suggestion", "prompt": "What is the shift?"})
+            assert websocket.receive_json()["error"]["code"] == "invalid_message"
+            assert len(sessions) == 2
+            websocket.send_json(remote_turn)
             assert websocket.receive_json() == suggestion
 
         review = running_app.post("/evaluate-preparedness", json=documents)
@@ -262,10 +292,10 @@ def test_live_session_can_be_used_before_evaluation(
         }
         assert "X-Hermes-Session-Id" not in review.headers
 
-    seed_id, automatic_id, manual_id, evaluation_id = sessions
+    seed_id, acknowledgment_id, question_id, evaluation_id = sessions
     assert UUID(evaluation_id).version == UUID(seed_id).version == 4
     assert evaluation_id != seed_id
-    assert automatic_id == manual_id == live_session
+    assert acknowledgment_id == question_id == live_session
 
 
 def test_invalid_summary_does_not_seed_a_live_session(monkeypatch: MonkeyPatch) -> None:
@@ -303,9 +333,17 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
     documents = {"job_listing": "Mock job", "recruitment_flow": "Mock flow", "resume": "Mock resume"}
     evaluation_started = Event()
     release_evaluation = Event()
+    acknowledgment = "[09:00:00] Candidate: Thanks."
+    question = "[09:00:05] Candidate: When does the role start?"
+    answer = "I'll check with the hiring manager."
+    expected_live_turns = iter([
+        (acknowledgment, "unspecified", "none", "None"),
+        (question, "question", "low", answer),
+    ])
 
     async def respond(request: httpx2.Request) -> httpx2.Response:
-        prompt = json.loads(request.content)["messages"][0]["content"]
+        body = json.loads(request.content)
+        prompt = body["messages"][0]["content"]
         session_id = request.headers["X-Hermes-Session-Id"]
         if "Documents (JSON): " in prompt:
             evaluation_started.set()
@@ -314,7 +352,11 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
         elif "Recruiting references (JSON): " in prompt:
             text = "READY"
         else:
-            text = "None"
+            transcript, cue, effort, text = next(expected_live_turns)
+            assert prompt.startswith(f"Trigger automatic. Candidate cue {cue}.")
+            assert f"<transcript>\n{transcript}\n</transcript>" in prompt
+            assert "<recruiter_request>" not in prompt
+            assert body["model_options"]["reasoning_effort"] == effort
         return httpx2.Response(
             200,
             headers={"X-Hermes-Session-Id": session_id},
@@ -337,9 +379,20 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
             session_id = prepared.headers["X-Hermes-Session-Id"]
             live = running_app.post(
                 "/live-call/inference",
-                json={"session_id": session_id, "prompt": "The candidate said thanks.", "reasoning_effort": "none"},
+                json={"session_id": session_id, "transcript": acknowledgment},
             )
+            assert live.status_code == 200
             assert live.json() == {"session_id": session_id, "reply": "None"}
+            followup = running_app.post(
+                "/live-call/inference",
+                json={
+                    "session_id": live.json()["session_id"],
+                    "transcript": question,
+                    "reasoning_effort": "low",
+                },
+            )
+            assert followup.status_code == 200
+            assert followup.json() == {"session_id": session_id, "reply": answer}
             assert not pending.done()
         finally:
             release_evaluation.set()

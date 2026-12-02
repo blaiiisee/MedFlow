@@ -26,6 +26,7 @@ SCENARIOS = (
     "nj-crna",
     "nj-anesthesiologist",
 )
+ADDITIONAL_SCENARIOS = ("nj-nursing-director",)
 SESSION_HEADER = "X-Hermes-Session-Id"
 REDACTED_SESSION = "<live-session-id>"
 
@@ -73,9 +74,14 @@ def extract_pdf(path, label):
 def load_scenario(slug):
     folder = FIXTURES / slug
     fixture = json.loads((folder / "replay.json").read_text(encoding="utf-8"))
+    playbook_pdf = folder / "recruitment-flow.pdf"
     documents = {
         "job_listing": extract_pdf(folder / "job-listing.pdf", "Job Listing"),
-        "recruitment_flow": (folder / "recruitment-flow.txt").read_text(encoding="utf-8"),
+        "recruitment_flow": (
+            extract_pdf(playbook_pdf, "Recruitment Flow")
+            if playbook_pdf.is_file()
+            else (folder / "recruitment-flow.txt").read_text(encoding="utf-8")
+        ),
         "resume": extract_pdf(folder / "resume.pdf", "Resume"),
     }
     assert all(documents.values()), slug
@@ -84,17 +90,10 @@ def load_scenario(slug):
 
 def live_prompt(template, turn, combined):
     if combined:
-        prompt = template.replace("{trigger}", turn["trigger"])
-        return f"{prompt}\n\n" + (
-            f"Recruiter's explicit request: {turn['request']}"
-            if turn["trigger"] == "manual" else turn["transcript"]
-        )
-    return build_recruiter_prompt(
-        template,
-        trigger=turn["trigger"],
-        transcript=turn.get("transcript", ""),
-        recruiter_request=turn.get("request", ""),
-    )
+        prompt = template.replace("{trigger}", "automatic")
+        return f"{prompt}\n\n{turn['transcript']}"
+    prompt = build_recruiter_prompt(template, transcript=turn["transcript"])
+    return f"{prompt}\n\n<recruiter_request>\n(No manual request.)\n</recruiter_request>"
 
 
 def post(client, path, body):
@@ -142,9 +141,25 @@ def stats(turns):
     }
 
 
-def run_scenario(client, slug, template, combined, live_endpoint, result, save):
+def run_scenario(
+    client, slug, template, combined, result, save, *, live_endpoint, server_prompt
+):
     fixture, documents = load_scenario(slug)
-    result.update(role=fixture["role"], candidate=fixture["candidate"], documents=documents, turns=[])
+    result.update(
+        role=fixture["role"], candidate=fixture["candidate"], documents=documents, turns=[],
+        manual_turns_excluded=sum(turn["trigger"] == "manual" for turn in fixture["turns"]),
+    )
+    if not combined:
+        evaluation, elapsed = post(client, "/evaluate-preparedness", documents)
+        result["evaluation"] = {
+            "path": "/evaluate-preparedness", "status": evaluation.status_code, "latency_ms": elapsed,
+            "live_header_present": SESSION_HEADER in evaluation.headers, "response": evaluation.json(),
+        }
+        print(f"{slug}: independent evaluation in {elapsed:.1f} ms (HTTP {evaluation.status_code})", flush=True)
+        save()
+        evaluation.raise_for_status()
+        assert SESSION_HEADER not in evaluation.headers
+
     endpoint = "/evaluate-preparedness" if combined else "/prepare-ai-tool"
     print(f"{slug}: {endpoint}", flush=True)
     prepared, elapsed = post(client, endpoint, documents)
@@ -163,8 +178,15 @@ def run_scenario(client, slug, template, combined, live_endpoint, result, save):
     assert live_id, "Missing prepared session ID"
 
     for number, turn in enumerate(fixture["turns"], 1):
-        body = {"prompt": live_prompt(template, turn, combined), "session_id": live_id, "reasoning_effort": "none"}
-        response, elapsed = post(client, live_endpoint, body)
+        if turn["trigger"] != "automatic":
+            continue
+        body = {"session_id": live_id, "reasoning_effort": "none"}
+        path = live_endpoint
+        if server_prompt:
+            body["transcript"] = turn["transcript"]
+        else:
+            body["prompt"] = live_prompt(template, turn, combined)
+        response, elapsed = post(client, path, body)
         data = response.json()
         reply = data.get("reply")
         returned_id = data.get("session_id")
@@ -172,7 +194,7 @@ def run_scenario(client, slug, template, combined, live_endpoint, result, save):
         passed = response.status_code == 200 and facts and formatting and bool(returned_id)
         result["turns"].append({
             "number": number, "name": turn["name"], "trigger": turn["trigger"],
-            "expect": turn["expect"], "path": live_endpoint,
+            "expect": turn["expect"], "path": path,
             "request": body | {"session_id": REDACTED_SESSION},
             "status": response.status_code, "session_id_unchanged": bool(returned_id and returned_id == live_id),
             "latency_ms": elapsed, "reply": reply, "fact_pass": facts, "format_pass": formatting, "passed": passed,
@@ -185,16 +207,6 @@ def run_scenario(client, slug, template, combined, live_endpoint, result, save):
 
     result["live_stats"] = stats(result["turns"])
     save()
-    if not combined:
-        evaluation, elapsed = post(client, "/evaluate-preparedness", documents)
-        result["evaluation"] = {
-            "path": "/evaluate-preparedness", "status": evaluation.status_code, "latency_ms": elapsed,
-            "live_header_present": SESSION_HEADER in evaluation.headers, "response": evaluation.json(),
-        }
-        print(f"{slug}: independent evaluation in {elapsed:.1f} ms (HTTP {evaluation.status_code})", flush=True)
-        save()
-        evaluation.raise_for_status()
-        assert SESSION_HEADER not in evaluation.headers
 
 
 def main():
@@ -202,11 +214,17 @@ def main():
     parser.add_argument("--output", required=True, type=Path, help="Path for request, reply, and timing evidence")
     parser.add_argument("--source", type=Path, default=ROOT, help="App tree to start (defaults to this repository)")
     parser.add_argument("--combined", action="store_true", help="Compare with the old combined endpoint")
-    parser.add_argument("--scenario", choices=SCENARIOS, action="append", help="Replay just the selected pair(s)")
+    parser.add_argument("--scenario", choices=SCENARIOS + ADDITIONAL_SCENARIOS, action="append",
+                        help="Replay just the selected pair(s)")
     options = parser.parse_args()
     source = options.source.resolve()
-    agents = (source / "AGENTS.md").read_text(encoding="utf-8")
-    template = agents.split("## Standard live-call recruiter prompt", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
+    prompt_file = source / "src" / "medflow" / "recruiter_prompt.md"
+    server_prompt = prompt_file.is_file()
+    if server_prompt:
+        template = prompt_file.read_text(encoding="utf-8").strip()
+    else:
+        agents = (source / "AGENTS.md").read_text(encoding="utf-8")
+        template = agents.split("## Standard live-call recruiter prompt", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
     results = {
         "workflow": "combined" if options.combined else "separate",
         "method": "Sequential HTTP calls through a local Uvicorn process using the configured Hermes service. Full response latency, excluding transcript offsets, audio, and VAD. Nearest-rank p95. Session IDs redacted.",
@@ -222,10 +240,15 @@ def main():
         live_endpoint = "/live-call/inference"
         paths = client.get("/openapi.json").raise_for_status().json()["paths"]
         if live_endpoint not in paths:
+            if server_prompt:
+                raise RuntimeError("This app does not expose POST /live-call/inference.")
             live_endpoint = "/hermes"
         for slug in options.scenario or SCENARIOS:
             result = results["scenarios"].setdefault(slug, {})
-            run_scenario(client, slug, template, options.combined, live_endpoint, result, save)
+            run_scenario(
+                client, slug, template, options.combined, result, save,
+                live_endpoint=live_endpoint, server_prompt=server_prompt,
+            )
     results["live_stats"] = stats([
         turn for scenario in results["scenarios"].values() for turn in scenario["turns"]
     ])

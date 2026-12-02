@@ -14,7 +14,7 @@ from fastapi.responses import PlainTextResponse
 from google import genai
 from google.genai._interactions import APIError as InteractionsAPIError
 from google.genai.errors import APIError
-from pydantic import BaseModel, TypeAdapter, ValidationError
+from pydantic import BaseModel, ValidationError
 from starlette.websockets import WebSocketDisconnect
 
 from medflow.models import (
@@ -22,15 +22,16 @@ from medflow.models import (
     HermesRequest,
     HermesResponse,
     HermesSessionId,
+    LiveCallInferenceRequest,
     PreparedCallResponse,
     PreparednessDraft,
     PreparednessResponse,
     PromptRequest,
     ReasoningEffort,
     Suggestion,
-    SuggestionRequest,
     TranscriptTurn,
 )
+from medflow.recruiter_prompt import RECRUITER_PROMPT_TEMPLATE, build_recruiter_prompt
 from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerator
 
 HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
@@ -41,7 +42,6 @@ LIVE_SESSION_HEADERS = {
         "schema": {"type": "string"},
     }
 }
-LIVE_MESSAGE = TypeAdapter(TranscriptTurn | SuggestionRequest)
 
 
 @asynccontextmanager
@@ -62,28 +62,53 @@ async def healthcheck() -> dict[str, str]:
 
 
 @app.post("/hermes", response_model=HermesResponse)
+async def ask_hermes(request: HermesRequest, http_request: Request) -> HermesResponse:
+    """Start or continue a synthetic conversation with Hermes Agent."""
+
+    return await _hermes_reply(
+        http_request.state.hermes_client,
+        request.prompt,
+        request.session_id or uuid4().hex,
+        reasoning_effort=request.reasoning_effort,
+    )
+
+
 @app.post(
     "/live-call/inference",
     response_model=HermesResponse,
     summary="Request a live-call suggestion",
-    description=(
-        "Send a prompt to the prepared Hermes session. For live calls, pass the "
-        "session ID from POST /prepare-ai-tool and set reasoning_effort to none."
-    ),
 )
-async def ask_hermes(request: HermesRequest, http_request: Request) -> HermesResponse:
-    """Start or continue a synthetic conversation with Hermes Agent."""
+async def infer_live_call(
+    request: LiveCallInferenceRequest, http_request: Request
+) -> HermesResponse:
+    """Use MedFlow's recruiter prompt for transcript sent after a candidate pause."""
 
-    session_id = request.session_id or uuid4().hex
-    reply, response_session_id = await _request_hermes(
+    try:
+        prompt = build_recruiter_prompt(RECRUITER_PROMPT_TEMPLATE, transcript=request.transcript)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    return await _hermes_reply(
         http_request.state.hermes_client,
-        request.prompt,
-        session_id,
+        prompt,
+        request.session_id,
         reasoning_effort=request.reasoning_effort,
+    )
+
+
+async def _hermes_reply(
+    client: httpx2.AsyncClient,
+    prompt: str,
+    session_id: str,
+    *,
+    reasoning_effort: ReasoningEffort | None,
+) -> HermesResponse:
+    reply, response_session_id = await _request_hermes(
+        client, prompt, session_id, reasoning_effort=reasoning_effort
     )
     if not response_session_id:
         raise HTTPException(status_code=502, detail="Hermes returned no session ID.")
     return HermesResponse(reply=reply, session_id=response_session_id)
+
 
 async def _request_hermes(
     client: httpx2.AsyncClient,
@@ -230,14 +255,12 @@ async def prepare_ai_tool(
     return PreparedCallResponse(session_id=live_session_id)
 
 
-def _live_prompt(turns: list[TranscriptTurn], request: SuggestionRequest | None) -> str:
-    payload = {
-        "new_transcript_turns": [turn.model_dump() for turn in turns],
-        "recruiter_request": request.prompt if request else None,
-    }
+def _live_prompt(turns: list[TranscriptTurn]) -> str:
+    payload = {"new_transcript_turns": [turn.model_dump() for turn in turns]}
     return (
-        "Follow the recruiter's request when present. Otherwise answer the latest remote "
-        "question or suggest the next topic. Return only JSON with type (answer or next_topic), "
+        "Answer the latest remote question or suggest the next topic when needed. "
+        "For acknowledgments, evidence alone, or unfinished speech, retain the transcript "
+        "and return exactly None. Otherwise, return only JSON with type (answer or next_topic), "
         "text (one short, speakable suggestion), and source (Job Listing, Recruitment Flow, "
         "Resume, or Call Transcript, with the original page or section if available). "
         "Use only the supplied evidence. Include relevant names and numbers when known. "
@@ -281,7 +304,7 @@ async def _send_live_error(
 async def live_assistance(
     websocket: WebSocket, session_id: HermesSessionId | None = None
 ) -> None:
-    """Suggest responses on remote turns or explicit requests during a call."""
+    """Suggest responses when the caller sends a finalized remote turn."""
 
     await websocket.accept()
     transcript: list[TranscriptTurn] = []
@@ -308,43 +331,36 @@ async def live_assistance(
                     continue
 
                 try:
-                    update = LIVE_MESSAGE.validate_json(raw_text)
+                    update = TranscriptTurn.model_validate_json(raw_text)
                 except ValidationError as error:
                     await _send_live_error(
                         websocket,
                         "invalid_message",
-                        "Expected a transcript turn or a request_suggestion prompt.",
+                        "Expected a transcript turn.",
                         _validation_issues(error),
                     )
                     continue
 
-                if isinstance(update, TranscriptTurn):
-                    transcript.append(update)
-                    if update.speaker == "local":
-                        continue
+                transcript.append(update)
+                if update.speaker == "local":
+                    continue
 
                 if client is not None and session_id is not None:
-                    request = update if isinstance(update, SuggestionRequest) else None
                     try:
                         reply, returned_session_id = await _request_hermes(
                             client,
-                            _live_prompt(transcript, request),
+                            _live_prompt(transcript),
                             session_id,
                             reasoning_effort="none",
                         )
                         session_id = returned_session_id or session_id
                         transcript.clear()
+                        if reply.strip() == "None":
+                            continue
                         suggestion = _parse_hermes_json(reply, Suggestion)
                     except HTTPException as error:
                         await _send_live_error(websocket, "inference_failed", error.detail)
                         continue
-                elif isinstance(update, SuggestionRequest):
-                    await _send_live_error(
-                        websocket,
-                        "session_required",
-                        "Connect with a prepared session to request a suggestion.",
-                    )
-                    continue
                 else:
                     suggestion = await generator.generate(update, tuple(transcript))
 

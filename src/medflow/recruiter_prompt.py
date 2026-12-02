@@ -1,36 +1,28 @@
 """Build the standard request prompt for a prepared recruiter call."""
 
 import re
-from typing import Literal
+from importlib.resources import files
 
 
-CANDIDATE_LINE = re.compile(r"^\[\d{2}:\d{2}:\d{2}\] Candidate:\s*(.*)$")
+CANDIDATE_LINE = re.compile(r"^\[\d{2}:\d{2}:\d{2}\] Candidate:\s*(\S.*)$")
+RECRUITER_PROMPT_TEMPLATE = (
+    files("medflow").joinpath("recruiter_prompt.md").read_text(encoding="utf-8").strip()
+)
 
 
-def build_recruiter_prompt(
-    template: str,
-    *,
-    trigger: Literal["automatic", "manual"],
-    transcript: str = "",
-    recruiter_request: str = "",
-) -> str:
-    """Render the shared prompt and carry forward any observable ending cue."""
+def build_recruiter_prompt(template: str, *, transcript: str) -> str:
+    """Render the shared prompt from the most recent candidate line."""
 
-    cue = "unspecified"
-    if trigger == "automatic":
-        for line in reversed(transcript.splitlines()):
-            match = CANDIDATE_LINE.fullmatch(line.strip())
-            if match:
-                text = match.group(1).rstrip()
-                if text.endswith(("...", "…")):
-                    cue = "unfinished"
-                elif text.endswith("?"):
-                    cue = "question"
-                break
-
-    header = template.format(trigger=trigger, candidate_cue=cue)
-    return (
-        f"{header}\n\n"
-        f"<transcript>\n{transcript or '(No new transcript.)'}\n</transcript>\n\n"
-        f"<recruiter_request>\n{recruiter_request or '(No manual request.)'}\n</recruiter_request>"
-    )
+    for line in reversed(transcript.splitlines()):
+        match = CANDIDATE_LINE.fullmatch(line.strip())
+        if match is None:
+            continue
+        text = match.group(1)
+        cue = "unspecified"
+        if text.endswith(("...", "…")):
+            cue = "unfinished"
+        elif text.endswith("?"):
+            cue = "question"
+        header = template.format(trigger="automatic", candidate_cue=cue)
+        return f"{header}\n\n<transcript>\n{transcript}\n</transcript>"
+    raise ValueError("Transcript must include a timestamped Candidate line with speech.")
