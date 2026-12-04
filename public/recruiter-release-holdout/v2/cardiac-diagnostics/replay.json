@@ -1,0 +1,48 @@
+{
+  "turns": [
+    {
+      "trigger": "automatic",
+      "transcript": "[11:00:00] Candidate: Thanks."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:00] Candidate: Who will talk with me next and how long is the meeting?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:45] Recruiter: What annual base are you targeting?\n[11:02:00] Candidate: My annual base target is 88,500 dollars."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:03:00] Candidate: Let me revise my annual base target to 89,750 dollars..."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:04:00] Candidate: Could you repeat my revised annual target?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:05:00] Candidate: Please record 89,750 dollars as my final annual target."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:00] Candidate: Can the satellite site count toward my orientation?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:45] Recruiter: I'll check. I might be able to reserve a Monday interview.\n[11:07:00] Candidate: I haven't given written permission to contact my current employer."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:00] Candidate: Are you going to contact my current employer now?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:45] Recruiter: I'll check the onsite schedule with Diagnostics Workforce by Friday.\n[11:09:00] Candidate: Thank you."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:10:00] Candidate: How many onsite orientation shifts should I budget for?"
+    }
+  ]
+}

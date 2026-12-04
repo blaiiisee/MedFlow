@@ -1,0 +1,568 @@
+{
+  "captures": [
+    "reports\\recruiter-release-short-capacity-probe.json",
+    "reports\\recruiter-release-short-equipment-probe.json",
+    "reports\\recruiter-release-short-referral-probe.json"
+  ],
+  "metrics": {
+    "live_call": {
+      "timing": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 1047.68295,
+        "p95_ms": 1164.9048,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1164.9048,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1047.68295,
+        "successful_only_p95_ms": 1164.9048
+      },
+      "api_timing": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 756.5509999999999,
+        "p95_ms": 863.919,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 863.919,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 756.5509999999999,
+        "successful_only_p95_ms": 863.919
+      },
+      "accuracy_primary": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "accuracy_all_runs": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "accuracy_pass": true,
+      "latency_pass": true,
+      "latency_scope": "reference audio caller",
+      "gate": "pass",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 7,
+          "timed": 7,
+          "usable": 7,
+          "p50_ms": 1010.7136,
+          "p95_ms": 1142.234,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1142.234,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1010.7136,
+          "successful_only_p95_ms": 1142.234
+        },
+        "warm": {
+          "scheduled": 7,
+          "timed": 7,
+          "usable": 7,
+          "p50_ms": 1085.2328,
+          "p95_ms": 1164.9048,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1164.9048,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1085.2328,
+          "successful_only_p95_ms": 1164.9048
+        }
+      },
+      "scheduled_segments": 20,
+      "api_segment_attempts": 20,
+      "candidate_turns_with_multiple_segments": 6,
+      "candidate_turns_with_premature_suggestion": 0,
+      "speech_end_to_trigger": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 294.61125,
+        "p95_ms": 300.5264,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 300.5264,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 294.61125,
+        "successful_only_p95_ms": 300.5264
+      },
+      "transcription_finalization": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 0.0,
+        "p95_ms": 63.9358,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 63.9358,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.0,
+        "successful_only_p95_ms": 63.9358
+      },
+      "vad_trigger_to_display_ready": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 766.89255,
+        "p95_ms": 881.5656,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 881.5656,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 766.89255,
+        "successful_only_p95_ms": 881.5656
+      },
+      "dispatch_parse_delivery": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 0.3704999999999927,
+        "p95_ms": 5.351200000000063,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 5.351200000000063,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.3704999999999927,
+        "successful_only_p95_ms": 5.351200000000063
+      },
+      "asr_started_before_trigger": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 199.74194999999997,
+        "p95_ms": 200.3551,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 200.3551,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 199.74194999999997,
+        "successful_only_p95_ms": 200.3551
+      },
+      "reference_no_asr_lower_bound": {
+        "scheduled": 14,
+        "timed": 14,
+        "usable": 14,
+        "p50_ms": 1037.3414,
+        "p95_ms": 1141.8038999999999,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1141.8038999999999,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1037.3414,
+        "successful_only_p95_ms": 1141.8038999999999
+      }
+    }
+  },
+  "rows": {
+    "live_call": [
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 569.775,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 872.597,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 297.4708,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 575.1262,
+        "speech_end_to_display_ready_ms": 872.597,
+        "dispatch_parse_delivery_ms": 5.351200000000063,
+        "asr_started_before_trigger_ms": 197.7459
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 552.36,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 913.7332,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 297.3282,
+        "transcription_finalization_ms": 63.9358,
+        "vad_trigger_to_display_ready_ms": 616.405,
+        "speech_end_to_display_ready_ms": 913.7332,
+        "dispatch_parse_delivery_ms": 0.10919999999998709,
+        "asr_started_before_trigger_ms": 199.5445
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 853.836,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1136.2421,
+        "turn": 5,
+        "words": 9,
+        "reply": "You stated a revised annual base target of $90,750.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 270.1283,
+        "transcription_finalization_ms": 12.155,
+        "vad_trigger_to_display_ready_ms": 866.1138,
+        "speech_end_to_display_ready_ms": 1136.2421,
+        "dispatch_parse_delivery_ms": 0.12279999999998381,
+        "asr_started_before_trigger_ms": 199.7822
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 863.919,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1142.234,
+        "turn": 11,
+        "words": 9,
+        "reply": "I’ll confirm the onsite onboarding duration with Workforce Logistics.",
+        "expected": "Verify the count with Workforce Logistics",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.8849,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 864.3491,
+        "speech_end_to_display_ready_ms": 1142.234,
+        "dispatch_parse_delivery_ms": 0.43010000000003856,
+        "asr_started_before_trigger_ms": 200.2232
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 595.76,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 893.6512,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 297.6205,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 596.0307,
+        "speech_end_to_display_ready_ms": 893.6512,
+        "dispatch_parse_delivery_ms": 0.27070000000003347,
+        "asr_started_before_trigger_ms": 200.0051
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 678.644,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 983.2711,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 297.2956,
+        "transcription_finalization_ms": 7.2202,
+        "vad_trigger_to_display_ready_ms": 685.9755,
+        "speech_end_to_display_ready_ms": 983.2711,
+        "dispatch_parse_delivery_ms": 0.11130000000002838,
+        "asr_started_before_trigger_ms": 199.6523
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 839.477,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1109.9328,
+        "turn": 5,
+        "words": 9,
+        "reply": "You stated a revised annual base target of $90,750.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 270.0609,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 839.8719,
+        "speech_end_to_display_ready_ms": 1109.9328,
+        "dispatch_parse_delivery_ms": 0.3949000000000069,
+        "asr_started_before_trigger_ms": 199.9287
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 780.84,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1059.4579,
+        "turn": 11,
+        "words": 8,
+        "reply": "I'll confirm the onboarding duration with Workforce Logistics.",
+        "expected": "Verify the count with Workforce Logistics",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.8766,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 781.5813,
+        "speech_end_to_display_ready_ms": 1059.4579,
+        "dispatch_parse_delivery_ms": 0.7413000000000238,
+        "asr_started_before_trigger_ms": 199.8909
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 715.471,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1010.7136,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 294.4851,
+        "transcription_finalization_ms": 0.6609,
+        "vad_trigger_to_display_ready_ms": 716.2285,
+        "speech_end_to_display_ready_ms": 1010.7136,
+        "dispatch_parse_delivery_ms": 0.09659999999996671,
+        "asr_started_before_trigger_ms": 199.1269
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 732.262,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1035.908,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 283.7042,
+        "transcription_finalization_ms": 19.5674,
+        "vad_trigger_to_display_ready_ms": 752.2038,
+        "speech_end_to_display_ready_ms": 1035.908,
+        "dispatch_parse_delivery_ms": 0.3744000000000369,
+        "asr_started_before_trigger_ms": 200.3551
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 803.766,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1098.9781,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 294.7374,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 804.2407,
+        "speech_end_to_display_ready_ms": 1098.9781,
+        "dispatch_parse_delivery_ms": 0.47469999999998436,
+        "asr_started_before_trigger_ms": 199.3916
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 851.94,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1164.9048,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 283.3392,
+        "transcription_finalization_ms": 29.259,
+        "vad_trigger_to_display_ready_ms": 881.5656,
+        "speech_end_to_display_ready_ms": 1164.9048,
+        "dispatch_parse_delivery_ms": 0.3665999999999485,
+        "asr_started_before_trigger_ms": 199.8918
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 702.468,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1003.3107,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 300.5264,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 702.7843,
+        "speech_end_to_display_ready_ms": 1003.3107,
+        "dispatch_parse_delivery_ms": 0.3163000000000693,
+        "asr_started_before_trigger_ms": 199.7017
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 784.275,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1085.2328,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 300.4715,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 784.7613,
+        "speech_end_to_display_ready_ms": 1085.2328,
+        "dispatch_parse_delivery_ms": 0.4863000000000284,
+        "asr_started_before_trigger_ms": 199.4537
+      }
+    ]
+  }
+}

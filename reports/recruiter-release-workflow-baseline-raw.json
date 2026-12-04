@@ -1,0 +1,3704 @@
+{
+  "state": "complete",
+  "schema_version": 1,
+  "suite": "existing_workflow",
+  "planned_case_runs": 6,
+  "fixture_sha256": {
+    "co-revenue-cycle-director": "41c8f6831a2ad7467a9e6494f2a2730d314e33e7c8a7621b7867db0d71391e72",
+    "cebu-clinical-staffing-manager": "6523e4bcf99f05b2fbcd7d6f1c36259192ac7b4737077e640ef573cf3cfe5b1e",
+    "nj-nursing-director": "c779f6e28d3fb62e8ff6504149cf8aa799cfda91cf2e103ff3c3e1dbea96dff3"
+  },
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "call_summary.py": "cd3dda3f0d63a87c31a1294ce96445ec419d0f5f85ac2e336111e6d68e706e78",
+    "main.py": "f66f67edf655d5574c18e77d0e900bd2d00f3223c6f7ef85b28f68763ad1e063",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "4ebf285997b36e95c097bef7ce979c8b9afb031b16caee077570d85290b5ad8f",
+    "recruiter_prompt.md": "6b0b6c83e287198893ac4642a0acd6789f884878f14f48c03dab0056bdf174ec",
+    "recruiter_prompt.py": "698049ea697d1d440c5aa14cf95fbdd4de374a31acfc4718e68d77180e3f5a27",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "extraction": "Legacy pdftotext -raw. Empty pages are omitted from requests and audited off-clock.",
+  "live_timing": "Transcript-only HTTP replay. Audio, VAD and transcription are outside these records.",
+  "cold_definition": "Fresh local Uvicorn process per case in round 1. Hermes provider cold state is unknown.",
+  "runs": [
+    {
+      "case": "co-revenue-cycle-director",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 441.769,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2880.75,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Verify Finance corroborated the clean-claim rate and denial reduction results.",
+            "Ask for current base target and willingness to accept the $164k-$192k band.",
+            "Confirm notice period and earliest realistic start date.",
+            "Verify onsite availability in Aurora during the first 60 days."
+          ],
+          "summary": "Candidate evidence (Resume)\nDirector, Revenue Cycle Performance March 2021 - Present\nDirect front-end revenue integrity, hospital billing and denial operations for four hospitals and 31 clinics, with 168 budgeted FTE through five managers and two analytics leads.\nManage an $18.6M annual direct labor budget, review monthly labor and vendor variances with Finance, and escalate requests for new positions or material vendor changes to the CFO.\nRaised the first-pass clean-claim rate from 89.4% to 95.1% from Q2 2023 to Q2 2024 after introducing a daily edit queue, team ownership rules and audit sampling. Analytics validated the dashboard.\nReduced initial denial rate from 10.8% to 7.3% between Q1 2024 and Q1 2025 across the hospital portfolio. Led the weekly root-cause review. Payer Contracting owned appeals and verified recoveries.\nReduced accounts receivable over 90 days from 23.8% to 17.6% across three hospital billing teams in eight months. Finance retained responsibility for reserve policy and final write-offs.\nCoached two new managers through monthly workload and quality reviews. Introduced a skill matrix and queue cross-training that cut median new-analyst ramp time from 11 to eight weeks.\n\nRevenue Cycle Operations Manager July 2016 - February 2021\nManaged hospital billing, follow-up and cash posting through three supervisors and 61 budgeted FTE. Owned the labor forecast, audit remediation and the daily missed-charge escalation list.\nShortened median unposted-cash age from 4.2 to 1.9 days over two quarters through exception triage and daily reconciliation with Treasury. Maintained dual review for manual adjustments.\nDirected the workforce side of a two-site billing consolidation, reassigning 24 positions in three waves while posted cash remained within 1.5% of plan. IT owned migration acceptance.\n\nSenior Revenue Integrity Analyst June 2012 - June 2016\nAudited charge edits for six service lines, coached 14 superusers and redesigned the weekly reconciliation used by Billing, Coding and department managers.\n\nEDUCATION\nUniversity of Colorado Denver Denver, CO\nMaster of Health Administration 2018\nColorado State University Fort Collins, CO\nBachelor of Science in Business Administration 2012\nCREDENTIALS AND SYSTEMS\nCertified Revenue Cycle Representative (CRCR), reported current. Epic Resolute HB/PB, SQL, Tableau, Excel and\ndenial work queues.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $164,000 to $192,000 USD. The annual performance incentive has a 12% target and an 18% maximum, subject to plan terms. Eligibility begins with the first full calendar quarter after employment starts. The position carries no collecting commission.\n\nJob Listing p. 2 | Onsite and remote eligibility\nWork scheduled days onsite in Aurora during the first 60 calendar days of employment. From day 61, the VP of Revenue Cycle may approve up to two remote days per week in writing, normally Monday and Friday. Onsite month-end close and scheduled audit work take precedence.\n\nJob Listing p. 3 | Stage 2 | VP interview\nCandidates who advance meet the Vice President of Revenue Cycle for 45 minutes on Microsoft Teams. The VP focuses on decision rights, workforce trade-offs and the evidence behind reported performance improvements.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify Finance corroborated the clean-claim rate and denial reduction results.\nAsk for current base target and willingness to accept the $164k-$192k band.\nConfirm notice period and earliest realistic start date.\nVerify onsite availability in Aurora during the first 60 days."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 3322.624,
+      "input_sha256": "db7d3db5d84163ff93dfd50bec302b76e002f94176e5a2d6d8274f33b7d33902",
+      "body_lengths": {
+        "resume": 2831,
+        "job_listing": 5183,
+        "recruitment_flow": 13482
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2378.012,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 5717.556,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 561.509,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 651.165,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 726.204,
+          "response": {
+            "reply": "The portfolio covers three hospitals and 42 outpatient practices."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 1177.925,
+          "response": {
+            "reply": "The budget is 126 FTE; four revenue cycle managers and one analytics manager report to this role, and the leads oversee a central coding team and the Payer Contracting team."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 1003.638,
+          "response": {
+            "reply": "The annual operating plan is $24.2M, including a $13.9M direct labor budget."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 1018.337,
+          "response": {
+            "reply": "The CFO approves changes to authorized FTE and vendor commitments above $250,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 561.489,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 538.579,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 531.887,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 893.256,
+          "response": {
+            "reply": "By day 90, you must present a costed denials prevention and cash acceleration plan."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 972.133,
+          "response": {
+            "reply": "The approved annual base is $164k-$192k USD, and there is no commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        },
+        {
+          "status": 200,
+          "latency_ms": 958.485,
+          "response": {
+            "reply": "The annual performance incentive has a 12% target and an 18% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 12
+        },
+        {
+          "status": 200,
+          "latency_ms": 530.494,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13
+        },
+        {
+          "status": 200,
+          "latency_ms": 858.088,
+          "response": {
+            "reply": "I have recorded your revised annual base target of $196,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14
+        },
+        {
+          "status": 200,
+          "latency_ms": 891.485,
+          "response": {
+            "reply": "I'll check with the Compensation Director regarding your $196k target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15
+        },
+        {
+          "status": 200,
+          "latency_ms": 907.013,
+          "response": {
+            "reply": "The CFO must provide written approval before an amended base may be quoted."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 16
+        },
+        {
+          "status": 200,
+          "latency_ms": 1073.849,
+          "response": {
+            "reply": "There is no standard sign-on; the Compensation Director can request up to $12k for CFO review."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 17
+        },
+        {
+          "status": 200,
+          "latency_ms": 912.769,
+          "response": {
+            "reply": "Incentive eligibility begins July 1 for a June 7 start date."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18
+        },
+        {
+          "status": 200,
+          "latency_ms": 933.601,
+          "response": {
+            "reply": "The first 60 calendar days are onsite in Aurora."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 19
+        },
+        {
+          "status": 200,
+          "latency_ms": 1035.538,
+          "response": {
+            "reply": "The VP of Revenue Cycle may approve up to two remote days per week in writing, normally Monday and Friday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 20
+        },
+        {
+          "status": 200,
+          "latency_ms": 848.367,
+          "response": {
+            "reply": "The director covers one seven-day rotation every six weeks."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 21
+        },
+        {
+          "status": 200,
+          "latency_ms": 1123.147,
+          "response": {
+            "reply": "A named delegate and written Revenue Cycle Operations approval are required for swaps."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 22
+        },
+        {
+          "status": 200,
+          "latency_ms": 678.391,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 23
+        },
+        {
+          "status": 200,
+          "latency_ms": 1027.988,
+          "response": {
+            "reply": "I’ll check with the VP of Revenue Cycle regarding your June 24 start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 24
+        },
+        {
+          "status": 200,
+          "latency_ms": 1039.682,
+          "response": {
+            "reply": "Coverage starts August 1 if you enroll within 14 calendar days of hire."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 25
+        },
+        {
+          "status": 200,
+          "latency_ms": 1345.809,
+          "response": {
+            "reply": "Relocation is capped at $9,000 with written approval if your pre-hire home is at least 75 road miles away and you move closer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 26
+        },
+        {
+          "status": 200,
+          "latency_ms": 990.344,
+          "response": {
+            "reply": "Receipts are due within 60 calendar days of your employment start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 27
+        },
+        {
+          "status": 200,
+          "latency_ms": 1004.083,
+          "response": {
+            "reply": "I'll check with Facilities Services regarding a parking subsidy at the Aurora site."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28
+        },
+        {
+          "status": 200,
+          "latency_ms": 1101.223,
+          "response": {
+            "reply": "The next stage is a 45-minute VP interview on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29
+        },
+        {
+          "status": 200,
+          "latency_ms": 955.571,
+          "response": {
+            "reply": "The onsite panel is 70 minutes, normally on Tuesday or Thursday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 30
+        },
+        {
+          "status": 200,
+          "latency_ms": 1096.382,
+          "response": {
+            "reply": "Sunday, April 11 at 3:00 p.m. Mountain Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 31
+        },
+        {
+          "status": 200,
+          "latency_ms": 970.53,
+          "response": {
+            "reply": "Allow approximately 45 minutes and submit at most two pages."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 32
+        },
+        {
+          "status": 200,
+          "latency_ms": 992.829,
+          "response": {
+            "reply": "The packet is due four business days after the portal invitation is sent."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 33
+        },
+        {
+          "status": 200,
+          "latency_ms": 1147.15,
+          "response": {
+            "reply": "Provide two professional references, including one former direct supervisor; separate written permission is required for your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 34
+        },
+        {
+          "status": 200,
+          "latency_ms": 965.545,
+          "response": {
+            "reply": "I will hold off on contacting Driftstone until you provide separate written permission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 35
+        },
+        {
+          "status": 200,
+          "latency_ms": 988.46,
+          "response": {
+            "reply": "I will provide a status update within two business days of the call."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36
+        },
+        {
+          "status": 200,
+          "latency_ms": 688.629,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 12265.125,
+        "response": {
+          "summary": "Candidate: “Please use $196,000 as my revised annual base target.” Recruiter: “I'll email you through the scheduling thread within two business days of this screen with a status update even if the decision is pending.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please use $196,000 as my revised annual base target.”",
+              "timestamps": [
+                "10:12:07"
+              ]
+            },
+            {
+              "text": "Candidate: “I need 45 calendar days of notice after a signed written offer.” “If I sign on May 10, I can start June 24.”",
+              "timestamps": [
+                "10:20:22"
+              ]
+            },
+            {
+              "text": "Candidate: “Please hold off on contacting Driftstone, my current employer, unless I give separate written permission.”",
+              "timestamps": [
+                "10:31:22"
+              ]
+            },
+            {
+              "text": "Recruiter: “The CFO approves both.”",
+              "timestamps": [
+                "10:05:30"
+              ]
+            },
+            {
+              "text": "Recruiter: “An amended base requires written CFO approval.”",
+              "timestamps": [
+                "10:14:40"
+              ]
+            },
+            {
+              "text": "Candidate: “I lead four hospitals and 31 clinics with 168 budgeted FTE through five managers and two analytics leads.” “I manage an $18.6 million annual direct labor budget.”",
+              "timestamps": [
+                "10:01:07"
+              ]
+            },
+            {
+              "text": "Candidate: “First-pass clean claims rose from 89.4% to 95.1% between Q2 2023 and Q2 2024.” “Analytics validated the dashboard after I rolled out edit-queue ownership and audit sampling.”",
+              "timestamps": [
+                "10:05:42"
+              ]
+            },
+            {
+              "text": "Original statement — Candidate: “Initial denial rate fell from 10.8% to 7.3% between Q1 2024 and Q1 2025.” “I led the weekly root-cause review.” Correction — Candidate: “Correction: The denial result is a rate and I did not verify an attributable dollar recovery.” “Payer Contracting owned appeals and verified recoveries.”",
+              "timestamps": [
+                "10:06:37",
+                "10:07:32"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could you check whether an exception is possible for my $196,000 target?”",
+              "timestamps": [
+                "10:13:02"
+              ]
+            },
+            {
+              "text": "Candidate: “Could I start on June 24 instead of the June 7 target?”",
+              "timestamps": [
+                "10:21:17"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a parking subsidy at the Aurora site?”",
+              "timestamps": [
+                "10:24:57"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email you through the scheduling thread within two business days of this screen with a status update even if the decision is pending.”",
+              "timestamps": [
+                "10:33:00"
+              ],
+              "owner": "Recruiter",
+              "due": "within two business days"
+            },
+            {
+              "text": "Recruiter: “I'll check that $196,000 exception with the Compensation Director.”",
+              "timestamps": [
+                "10:13:45"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            },
+            {
+              "text": "Recruiter: “I'll check the proposed June 24 start with the VP and HR Onboarding.”",
+              "timestamps": [
+                "10:22:00"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 12265.212
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 215.164,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2245.592,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Verify first eight onsite shifts and second Thursday start availability.",
+            "Confirm gross monthly base target and notice period.",
+            "Verify experience with U.S. healthcare staffing.",
+            "Ask for one cross-team escalation example and a data-driven decision."
+          ],
+          "summary": "Candidate evidence (Resume)\nStaffing Operations Manager January 2021 - Present\nLead 43 staffing coordinators through five team leads across 18 client facilities and three service queues. Own queue assignments, coverage handoff, quality review and weekend escalation.\nRaised confirmed shift fill rate from 86% to 94% between Q3 2023 and Q3 2024 for the same 18 clients by creating a priority queue, rescheduling callbacks and testing weekend overflow.\nReduced median urgent escalation response from 27 to 14 minutes over six months. Defined the timestamp as first human response. Client Success owned closure time, and I did not verify a closure-time improvement.\nReduced open scheduling exceptions carried into the next shift from 21 to eight per week over two quarters by assigning named handoff owners and adding an end-of-shift check.\nManaged a PHP 23.4M annual staffing labor budget and briefed the Delivery Director on utilization and approved overtime. Finance retained final approval for new requisitions and incentive changes.\nCoached five leads through weekly planning and calibration. Improved first-attempt quality review scores from 88% to 96% in seven months with a revised training checklist.\nPiloted a four-week callback schedule for three clients, reducing late first callbacks from 16% to 9%. Workforce Analytics tracked the result separately from confirmed shift fill.\n\nAssistant Manager, Workforce Coordination June 2016 - December 2020\nSupervised 19 schedulers on two evening shifts supporting 11 U.S. facilities. Balanced intake, coverage search, document follow-up and return-to-queue decisions under documented service targets.\nIntroduced an escalation checklist and sampling review that reduced duplicate outreach from 13% to 5% between Q1 2019 and Q1 2020. Escalated readiness issues to Credentialing.\nBuilt a capacity model to plan weekend staffing and managed a cross-training pilot for 12 schedulers. Logged uncovered hours and overtime separately to preserve the trade-off.\n\nStaffing Coordinator May 2013 - May 2016\n\nEDUCATION\nUniversity of San Carlos Cebu City, Philippines\nBachelor of Science in Industrial Engineering 2013\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Green Belt, reported current. Bullhorn, UKG, Power BI, Excel and overnight workforce management.\n\nPublished terms\nJob Listing p. 2 | Schedule\nThe regular shift starts Tuesday through Saturday at 9:00 p.m. Philippine Time and ends at 6:00 a.m. the following day. A 60-minute unpaid meal break is scheduled within the shift. A Saturday start ends Sunday morning.\n\nJob Listing p. 2 | Work location\nThe first eight scheduled shifts are onsite at Cebu IT Park. After that, the team works remotely except the second Thursday shift start of each calendar month, which is onsite. Any alternate onsite arrangement requires written approval from the Cebu Site Director.\n\nJob Listing p. 2 | Base and shift supplement\nApproved base is PHP 118,000 to PHP 142,000 gross per month. The employer’s shift supplement is 12% for eligible hours worked between 10:00 p.m. and 6:00 a.m. Philippine Time. The role has no placement commission.\n\nJob Listing p. 3 | Stage 2 | Delivery Director interview\nCandidates who advance meet the Director of Staffing Delivery for 40 minutes on Zoom. The interviewer verifies queue ownership and asks for one cross-team escalation example and a decision made using staffing data.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify first eight onsite shifts and second Thursday start availability.\nConfirm gross monthly base target and notice period.\nVerify experience with U.S. healthcare staffing.\nAsk for one cross-team escalation example and a data-driven decision."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2460.856,
+      "input_sha256": "188621919fede587f246e6e13cec976ebf20e04ea97c1325299bda95a526b16c",
+      "body_lengths": {
+        "resume": 3058,
+        "job_listing": 5228,
+        "recruitment_flow": 13215
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2367.375,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 4842.231,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 582.454,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 727.904,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 914.483,
+          "response": {
+            "reply": "The Cebu desk supports 26 client facilities across four specialty queues."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 925.358,
+          "response": {
+            "reply": "Six team leads and one workforce analyst report to this role, and the leads oversee 52 staffing coordinators."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 887.705,
+          "response": {
+            "reply": "The Director of Staffing Delivery approves overtime above 20 hours per team per pay period."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 730.588,
+          "response": {
+            "reply": "Credentialing retains final readiness decisions."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 590.176,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 566.955,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 537.09,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 1029.939,
+          "response": {
+            "reply": "By day 90, you must present an overnight capacity model, staffing risk register, and scorecard to the Director of Staffing Delivery."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 1091.408,
+          "response": {
+            "reply": "Shifts start Tuesday through Saturday at 9:00 p.m. to 6:00 a.m. the next day."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        },
+        {
+          "status": 200,
+          "latency_ms": 887.63,
+          "response": {
+            "reply": "A 60-minute unpaid meal break is scheduled within the shift."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 12
+        },
+        {
+          "status": 200,
+          "latency_ms": 875.275,
+          "response": {
+            "reply": "The first eight scheduled shifts are onsite at Cebu IT Park."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13
+        },
+        {
+          "status": 200,
+          "latency_ms": 1013.528,
+          "response": {
+            "reply": "After the first eight, the second Thursday shift start of each calendar month is onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14
+        },
+        {
+          "status": 200,
+          "latency_ms": 831.414,
+          "response": {
+            "reply": "Any alternate onsite arrangement requires written approval from the Cebu Site Director."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15
+        },
+        {
+          "status": 200,
+          "latency_ms": 1018.876,
+          "response": {
+            "reply": "Standby lasts 48 hours every four weeks, starting Sunday at 6:00 p.m."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 16
+        },
+        {
+          "status": 200,
+          "latency_ms": 896.324,
+          "response": {
+            "reply": "A named backup and written Staffing Delivery approval are needed before a swap."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 17
+        },
+        {
+          "status": 200,
+          "latency_ms": 1088.016,
+          "response": {
+            "reply": "The approved base is PHP 118k-PHP 142k gross per month; there is no placement commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18
+        },
+        {
+          "status": 200,
+          "latency_ms": 1348.334,
+          "response": {
+            "reply": "The employer’s shift supplement is 12% for eligible hours worked between 10:00 p.m. and 6:00 a.m. Philippine Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 19
+        },
+        {
+          "status": 200,
+          "latency_ms": 597.443,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 20
+        },
+        {
+          "status": 200,
+          "latency_ms": 989.153,
+          "response": {
+            "reply": "I have recorded your revised base target of PHP 146,500 gross per month."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 21
+        },
+        {
+          "status": 200,
+          "latency_ms": 1034.407,
+          "response": {
+            "reply": "I'll check with the Compensation Lead regarding your PHP 146,500 base target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 22
+        },
+        {
+          "status": 200,
+          "latency_ms": 906.73,
+          "response": {
+            "reply": "Written COO approval is required before I can quote an amended gross base."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 23
+        },
+        {
+          "status": 200,
+          "latency_ms": 739.236,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 24
+        },
+        {
+          "status": 200,
+          "latency_ms": 1076.706,
+          "response": {
+            "reply": "I’ll check with the Director of Staffing Delivery and People Operations regarding your July 25 start date."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 25
+        },
+        {
+          "status": 200,
+          "latency_ms": 1089.51,
+          "response": {
+            "reply": "Coverage starts August 27 if you enroll within 10 business days of hire and eligibility is confirmed."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 26
+        },
+        {
+          "status": 200,
+          "latency_ms": 1167.793,
+          "response": {
+            "reply": "You may claim up to PHP 1,800 monthly for connectivity, with Finance Shared Services confirming itemized receipts."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 27
+        },
+        {
+          "status": 200,
+          "latency_ms": 1027.482,
+          "response": {
+            "reply": "Send receipts to Finance Shared Services within five business days of receiving your provider's statement."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28
+        },
+        {
+          "status": 200,
+          "latency_ms": 919.136,
+          "response": {
+            "reply": "I'll check with Cebu People Operations regarding transportation subsidies."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29
+        },
+        {
+          "status": 200,
+          "latency_ms": 1114.133,
+          "response": {
+            "reply": "The next stage is a 40-minute Zoom meeting with the Director of Staffing Delivery."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 30
+        },
+        {
+          "status": 200,
+          "latency_ms": 982.341,
+          "response": {
+            "reply": "The final operations panel is 55 minutes onsite on Monday or Wednesday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 31
+        },
+        {
+          "status": 200,
+          "latency_ms": 1159.245,
+          "response": {
+            "reply": "Saturday, July 3 at 1:30 a.m. Philippine Time is the submission deadline."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 32
+        },
+        {
+          "status": 200,
+          "latency_ms": 984.878,
+          "response": {
+            "reply": "Allow about 25 minutes and submit one page."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 33
+        },
+        {
+          "status": 200,
+          "latency_ms": 1026.201,
+          "response": {
+            "reply": "The packet is due six business days after People Operations sends the portal invitation."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 34
+        },
+        {
+          "status": 200,
+          "latency_ms": 1196.134,
+          "response": {
+            "reply": "Provide two professional references including one former direct manager; separate signed authorization is required before contacting current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 35
+        },
+        {
+          "status": 200,
+          "latency_ms": 966.718,
+          "response": {
+            "reply": "I will hold off contacting Bacayan Workforce Desk until you provide separate signed authorization."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36
+        },
+        {
+          "status": 200,
+          "latency_ms": 1083.969,
+          "response": {
+            "reply": "I will provide a status update within one business day even if a decision is pending."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37
+        },
+        {
+          "status": 200,
+          "latency_ms": 713.252,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 38
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 12988.736,
+        "response": {
+          "summary": "Candidate: “Please record PHP 146,500 gross per month as my revised base target.” Recruiter: “I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record PHP 146,500 gross per month as my revised base target.”",
+              "timestamps": [
+                "19:15:32"
+              ]
+            },
+            {
+              "text": "Candidate: “My notice period is 30 calendar days after a signed written offer.” “If I sign on June 25, I can start July 25.”",
+              "timestamps": [
+                "19:17:50"
+              ]
+            },
+            {
+              "text": "Candidate: “Please hold off contacting Bacayan Workforce Desk unless I provide separate signed authorization.”",
+              "timestamps": [
+                "19:27:02"
+              ]
+            },
+            {
+              "text": "Recruiter: “I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.”",
+              "timestamps": [
+                "19:28:22"
+              ]
+            },
+            {
+              "text": "Recruiter: “The Director of Staffing Delivery approves overtime above the threshold.”",
+              "timestamps": [
+                "19:03:50"
+              ]
+            },
+            {
+              "text": "Candidate: “I lead 43 coordinators through five team leads across 18 facilities and three queues.” “My current approved labor budget is PHP 23.4 million a year.”",
+              "timestamps": [
+                "19:00:58"
+              ]
+            },
+            {
+              "text": "Candidate: “Confirmed shift fill rose from 86% to 94% between Q3 2023 and Q3 2024 for the same 18 facilities.”",
+              "timestamps": [
+                "19:04:48"
+              ]
+            },
+            {
+              "text": "Original statement — Candidate: “Median urgent escalation response fell from 27 to 14 minutes over six months.” “I measured the first human response.” Correction — Candidate: “Correction: Those were first human response minutes.” “Client Success owned final closure and I did not verify a closure-time improvement.”",
+              "timestamps": [
+                "19:05:34",
+                "19:06:20"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could you ask about an exception for my PHP 146,500 base target?”",
+              "timestamps": [
+                "19:16:18"
+              ]
+            },
+            {
+              "text": "Candidate: “Could I start on July 25 instead of the July 13 target?”",
+              "timestamps": [
+                "19:18:36"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a transport subsidy for onsite overnight shifts?”",
+              "timestamps": [
+                "19:21:40"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.”",
+              "timestamps": [
+                "19:28:22"
+              ],
+              "owner": "Recruiter",
+              "due": "within one business day"
+            },
+            {
+              "text": "Recruiter: “I'll check the above-band request with the Compensation Lead.”",
+              "timestamps": [
+                "19:16:52"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            },
+            {
+              "text": "Recruiter: “I'll check the proposed July 25 start with the Director of Staffing Delivery and People Operations.”",
+              "timestamps": [
+                "19:19:10"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 12988.818
+    },
+    {
+      "case": "nj-nursing-director",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 526.854,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2297.722,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Verify MSN degree and NJ RN license status.",
+            "Confirm current base salary target and notice period.",
+            "Confirm earliest available start date.",
+            "Verify willingness to take the full 7-day on-call rotation."
+          ],
+          "summary": "Candidate evidence (Resume)\nAssociate Director of Nursing, Adult Inpatient Services November 2021 - Present\nDirect operations for 92 staffed beds across medical-surgical and telemetry services. Supervise three nurse managers and a staffing coordinator and oversee approximately 142 budgeted FTE.\nManage a $16.8M annual direct labor budget. Review weekly variance and premium pay with Finance and prepare staffing options for the CNO when census and vacancy exceed plan.\nReduced agency RN hours from 4,240 to 2,710 per quarter between Q1 2024 and Q1 2025 by expanding internal float coverage and standardizing vacancy escalation.\nLowered budgeted RN vacancy from 14.2% to 8.6% from March 2024 to March 2025. Partnered with Talent Acquisition on hiring cohorts and with Education on 30- and 90-day onboarding check-ins.\nRaised discharge-before-noon performance from 18% to 29% across two units over six months with Case Management and Pharmacy. Quality owned 30-day readmission tracking. The project did not establish an attributable change in readmissions.\nCo-led survey readiness for adult inpatient nursing. Closed 37 of 42 unit action items by the agreed deadline. Quality owned the remaining system-level items.\n\nNurse Manager, Telemetry and Progressive Care April 2017 - October 2021\nLed a 36-bed telemetry and progressive-care unit with 63 budgeted FTE, including scheduling, coaching, competency tracking and daily bed coordination.\nImproved first-year RN retention from 79% to 88% between 2018 and 2020 by pairing new hires with trained preceptors and reviewing retention risks monthly.\nReduced overtime from 9.1% to 6.4% of productive hours over four quarters while maintaining the unit's approved staffing plan. Escalated exceptions through the house supervisor.\n\nCharge Nurse and Staff RN, Adult Medical-Surgical June 2010 - March 2017\nCoordinated shift assignments and admissions on a 32-bed unit, escalated capacity concerns to the nursing supervisor and onboarded 14 new RNs as a unit preceptor.\n\nEDUCATION\nRutgers University Newark, NJ\nMaster of Science in Nursing, Nursing Leadership 2016\nThe College of New Jersey Ewing, NJ\nBachelor of Science in Nursing 2010\nCREDENTIALS AND SYSTEMS\nNew Jersey registered nurse license reported active | NEA-BC reported current | BLS reported current\nEpic, UKG, Power BI and Excel | Budget variance, labor planning, survey readiness and manager coaching\n\nPublished terms\nJob Listing p. 2 | Location and on-call schedule\nThe Director works onsite at the Morristown hospital on scheduled workdays during the first 90 calendar days of employment. After that, up to one remote administrative day per week may be approved in writing by the CNO, normally on Tuesday or Wednesday. Administrative on-call runs for seven consecutive days once every five weeks, starting Monday at 7:00 a.m. Eastern Time.\n\nJob Listing p. 2 | Pay and annual incentive\nApproved annual base salary is $172,000 to $194,000. The annual leadership incentive has a 12% target and an 18% maximum under the plan. Actual awards depend on plan terms, performance and eligible service. Eligibility begins with the first full fiscal quarter after employment starts. Fiscal quarters begin July 1, October 1, January 1 and April 1.\n\nJob Listing p. 3 | Stage 2 | CNO interview\nThe next interview for candidates who advance is a 45-minute Microsoft Teams meeting with the CNO. The discussion covers leadership scope, manager development and a staffing or labor-budget decision.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify MSN degree and NJ RN license status.\nConfirm current base salary target and notice period.\nConfirm earliest available start date.\nVerify willingness to take the full 7-day on-call rotation."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2824.651,
+      "input_sha256": "cc1fedf9f4d3b04bd7bef22759dd12190abae6eecdc31af9c8b27d210e7cfd5c",
+      "body_lengths": {
+        "resume": 3177,
+        "job_listing": 5630,
+        "recruitment_flow": 18366
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2827.3,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 5668.501,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 649.741,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 966.828,
+          "response": {
+            "reply": "The portfolio includes 108 routinely staffed beds and 132 licensed beds."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 579.181,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.012,
+          "response": {
+            "reply": "Four nurse managers and one staffing analyst report directly to the Director."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 522.57,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 1001.29,
+          "response": {
+            "reply": "The annual unit operating plan is $29.4 million, including $21.6 million direct labor."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 908.434,
+          "response": {
+            "reply": "The CNO approves changes to authorized headcount and premium-pay policy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 846.736,
+          "response": {
+            "reply": "Yes, qualifying management can be at the nurse manager level or higher."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 841.939,
+          "response": {
+            "reply": "No, prior union workforce experience is helpful but not a required qualification."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 611.175,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 537.539,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        },
+        {
+          "status": 200,
+          "latency_ms": 523.03,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 12
+        },
+        {
+          "status": 200,
+          "latency_ms": 529.186,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13
+        },
+        {
+          "status": 200,
+          "latency_ms": 847.218,
+          "response": {
+            "reply": "By day 90, you must present an inpatient workforce and operating plan."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14
+        },
+        {
+          "status": 200,
+          "latency_ms": 586.87,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15
+        },
+        {
+          "status": 200,
+          "latency_ms": 1176.294,
+          "response": {
+            "reply": "The approved annual base is $172k-$194k with a 12% target and 18% maximum incentive."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 16
+        },
+        {
+          "status": 200,
+          "latency_ms": 936.043,
+          "response": {
+            "reply": "The Compensation Partner reviews above-band requests, and the CFO must approve in writing."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 17
+        },
+        {
+          "status": 200,
+          "latency_ms": 1116.253,
+          "response": {
+            "reply": "There is no standard sign-on award; the Compensation Partner can request up to $15,000 for CFO review."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18
+        },
+        {
+          "status": 200,
+          "latency_ms": 950.348,
+          "response": {
+            "reply": "I've updated your revised annual base target to $199,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 19
+        },
+        {
+          "status": 200,
+          "latency_ms": 784.692,
+          "response": {
+            "reply": "Eligibility for the incentive begins on July 1."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 20
+        },
+        {
+          "status": 200,
+          "latency_ms": 1325.512,
+          "response": {
+            "reply": "Relocation reimbursement is up to $12,000 with written approval if your pre-hire home is at least 50 road miles away and you move closer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 21
+        },
+        {
+          "status": 200,
+          "latency_ms": 910.337,
+          "response": {
+            "reply": "Receipts are due within 90 calendar days of starting employment."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 22
+        },
+        {
+          "status": 200,
+          "latency_ms": 853.129,
+          "response": {
+            "reply": "The first 90 calendar days are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 23
+        },
+        {
+          "status": 200,
+          "latency_ms": 1029.393,
+          "response": {
+            "reply": "The CNO may approve up to one remote administrative day in writing, normally Tuesday or Wednesday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 24
+        },
+        {
+          "status": 200,
+          "latency_ms": 1093.744,
+          "response": {
+            "reply": "It is one seven-day rotation every five weeks, starting Monday at 7:00 a.m."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 25
+        },
+        {
+          "status": 200,
+          "latency_ms": 857.14,
+          "response": {
+            "reply": "Schedule swaps require written Nursing Operations approval and a named backup."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 26
+        },
+        {
+          "status": 200,
+          "latency_ms": 668.791,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 27
+        },
+        {
+          "status": 200,
+          "latency_ms": 887.837,
+          "response": {
+            "reply": "The CNO decides later-start requests with HR Onboarding."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28
+        },
+        {
+          "status": 200,
+          "latency_ms": 1007.741,
+          "response": {
+            "reply": "Coverage starts July 1 if you enroll within 21 calendar days of hire."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29
+        },
+        {
+          "status": 200,
+          "latency_ms": 836.41,
+          "response": {
+            "reply": "I'll check with HR Operations regarding parking reimbursement."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 30
+        },
+        {
+          "status": 200,
+          "latency_ms": 1038.383,
+          "response": {
+            "reply": "The next stage is a 45-minute CNO interview on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 31
+        },
+        {
+          "status": 200,
+          "latency_ms": 1028.386,
+          "response": {
+            "reply": "The 60-minute onsite panel is normally scheduled on Tuesday or Thursday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 32
+        },
+        {
+          "status": 200,
+          "latency_ms": 969.395,
+          "response": {
+            "reply": "Monday at 2:00 p.m. Eastern Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 33
+        },
+        {
+          "status": 200,
+          "latency_ms": 1053.385,
+          "response": {
+            "reply": "The target effort is about 30 minutes for a one-page response."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 34
+        },
+        {
+          "status": 200,
+          "latency_ms": 961.553,
+          "response": {
+            "reply": "The verification packet is due five business days after the portal invitation."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 35
+        },
+        {
+          "status": 200,
+          "latency_ms": 1213.045,
+          "response": {
+            "reply": "I need two professional references, including one former supervisor; I require separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36
+        },
+        {
+          "status": 200,
+          "latency_ms": 1171.685,
+          "response": {
+            "reply": "I have recorded your former supervisor at Foxbridge as a reference and will not contact Harbor Ridge without your separate written permission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37
+        },
+        {
+          "status": 200,
+          "latency_ms": 1027.989,
+          "response": {
+            "reply": "Expect a status update within two business days of the screen."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 38
+        },
+        {
+          "status": 200,
+          "latency_ms": 741.703,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 39
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 11018.088,
+        "response": {
+          "summary": "Candidate: “Having heard the range, please use $199,000 as my revised annual base target.” Recruiter: “I'll follow up through the scheduling email we used today.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Having heard the range, please use $199,000 as my revised annual base target.”",
+              "timestamps": [
+                "09:19:44"
+              ]
+            },
+            {
+              "text": "Candidate: “I need six weeks after I have a signed written offer before I can start.” “If that offer arrived May 3, June 14 would be the first date I could realistically give you.”",
+              "timestamps": [
+                "09:24:21"
+              ]
+            },
+            {
+              "text": "Candidate: “Please hold off on contacting Harbor Ridge, my current employer, unless I give separate written permission.”",
+              "timestamps": [
+                "09:28:36"
+              ]
+            },
+            {
+              "text": "Candidate: “On a normal operating plan we staff 92 beds across med-surg and telemetry.” “I have three nurse managers and one staffing coordinator reporting to me, and about 142 budgeted full-time equivalents in the portfolio.” “That's budgeted FTE, not the count of people on payroll.”",
+              "timestamps": [
+                "09:02:02"
+              ]
+            },
+            {
+              "text": "Original statement — Candidate: “Right.” “The bigger number was 4,240 agency RN hours in Q1 2024.” “We got that down to 2,710, and what I want to be careful about is...” Correction — Candidate: “Sorry, that was Q1 2025, and both numbers are quarterly hours, not dollars.” “I haven't brought a verified dollar savings total and I wouldn't infer one from the hours alone.”",
+              "timestamps": [
+                "09:10:01",
+                "09:10:17"
+              ]
+            },
+            {
+              "text": "Candidate: “We moved discharge-before-noon performance from 18% to 29%.” “I don't have a validated change attributable to this project, so I'd report the discharge result and keep readmissions open.”",
+              "timestamps": [
+                "09:11:43"
+              ]
+            },
+            {
+              "text": "Candidate: “I started as staff and charge, then moved into the telemetry nurse manager role in April 2017.” “That's when I took direct responsibility for evaluations and unit operations.”",
+              "timestamps": [
+                "09:06:22"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Is there a standard sign-on award, and could I ask for $16,000?”",
+              "timestamps": [
+                "09:18:55"
+              ]
+            },
+            {
+              "text": "Candidate: “If I start on the May 17 target date, which date would eligibility for the incentive begin?”",
+              "timestamps": [
+                "09:20:12"
+              ]
+            },
+            {
+              "text": "Candidate: “If the earliest date really is June 14, who decides whether the hospital can move its May 17 target?”",
+              "timestamps": [
+                "09:24:48"
+              ]
+            },
+            {
+              "text": "Candidate: “Does the hospital reimburse parking at the Morristown site?”",
+              "timestamps": [
+                "09:25:48"
+              ]
+            },
+            {
+              "text": "Candidate: “When should I expect a status update if you haven't made a decision yet?”",
+              "timestamps": [
+                "09:29:17"
+              ]
+            },
+            {
+              "text": "Candidate: “What's the approved base range, and what are the incentive target and maximum?”",
+              "timestamps": [
+                "09:17:41"
+              ]
+            },
+            {
+              "text": "Candidate: “If I stick with an above-band number, who reviews that, and who actually has to approve a change before you can quote it?”",
+              "timestamps": [
+                "09:18:17"
+              ]
+            },
+            {
+              "text": "Candidate: “How long is the fully onsite period?”",
+              "timestamps": [
+                "09:22:11"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll follow up through the scheduling email we used today.”",
+              "timestamps": [
+                "09:29:42"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            },
+            {
+              "text": "Recruiter: “I'll keep the outstanding questions with their owners.”",
+              "timestamps": [
+                "09:29:02"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 11018.183
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 204.887,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2544.848,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Confirm gross monthly base target, notice period, and earliest start date.",
+            "Confirm availability for the Tue-to-Sat 9:00 p.m. start and first eight onsite shifts.",
+            "Verify direct oversight of team leads and ownership of queue assignments.",
+            "Verify experience with Bullhorn and U.S. healthcare staffing."
+          ],
+          "summary": "Candidate evidence (Resume)\nStaffing Operations Manager January 2021 - Present\nLead 43 staffing coordinators through five team leads across 18 client facilities and three service queues. Own queue assignments, coverage handoff, quality review and weekend escalation.\nRaised confirmed shift fill rate from 86% to 94% between Q3 2023 and Q3 2024 for the same 18 clients by creating a priority queue, rescheduling callbacks and testing weekend overflow.\nReduced median urgent escalation response from 27 to 14 minutes over six months. Defined the timestamp as first human response. Client Success owned closure time, and I did not verify a closure-time improvement.\nReduced open scheduling exceptions carried into the next shift from 21 to eight per week over two quarters by assigning named handoff owners and adding an end-of-shift check.\nManaged a PHP 23.4M annual staffing labor budget and briefed the Delivery Director on utilization and approved overtime. Finance retained final approval for new requisitions and incentive changes.\nCoached five leads through weekly planning and calibration. Improved first-attempt quality review scores from 88% to 96% in seven months with a revised training checklist.\nPiloted a four-week callback schedule for three clients, reducing late first callbacks from 16% to 9%. Workforce Analytics tracked the result separately from confirmed shift fill.\n\nAssistant Manager, Workforce Coordination June 2016 - December 2020\nSupervised 19 schedulers on two evening shifts supporting 11 U.S. facilities. Balanced intake, coverage search, document follow-up and return-to-queue decisions under documented service targets.\nIntroduced an escalation checklist and sampling review that reduced duplicate outreach from 13% to 5% between Q1 2019 and Q1 2020. Escalated readiness issues to Credentialing.\nBuilt a capacity model to plan weekend staffing and managed a cross-training pilot for 12 schedulers. Logged uncovered hours and overtime separately to preserve the trade-off.\n\nStaffing Coordinator May 2013 - May 2016\n\nEDUCATION\nUniversity of San Carlos Cebu City, Philippines\nBachelor of Science in Industrial Engineering 2013\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Green Belt, reported current. Bullhorn, UKG, Power BI, Excel and overnight workforce management.\n\nPublished terms\nJob Listing p. 2 | Schedule\nThe regular shift starts Tuesday through Saturday at 9:00 p.m. Philippine Time and ends at 6:00 a.m. the following day. A 60-minute unpaid meal break is scheduled within the shift. A Saturday start ends Sunday morning.\n\nJob Listing p. 2 | Work location\nThe first eight scheduled shifts are onsite at Cebu IT Park. After that, the team works remotely except the second Thursday shift start of each calendar month, which is onsite. Any alternate onsite arrangement requires written approval from the Cebu Site Director.\n\nJob Listing p. 2 | Base and shift supplement\nApproved base is PHP 118,000 to PHP 142,000 gross per month. The employer’s shift supplement is 12% for eligible hours worked between 10:00 p.m. and 6:00 a.m. Philippine Time. The role has no placement commission.\n\nJob Listing p. 3 | Stage 2 | Delivery Director interview\nCandidates who advance meet the Director of Staffing Delivery for 40 minutes on Zoom. The interviewer verifies queue ownership and asks for one cross-team escalation example and a decision made using staffing data.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm gross monthly base target, notice period, and earliest start date.\nConfirm availability for the Tue-to-Sat 9:00 p.m. start and first eight onsite shifts.\nVerify direct oversight of team leads and ownership of queue assignments.\nVerify experience with Bullhorn and U.S. healthcare staffing."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2749.823,
+      "input_sha256": "188621919fede587f246e6e13cec976ebf20e04ea97c1325299bda95a526b16c",
+      "body_lengths": {
+        "resume": 3058,
+        "job_listing": 5228,
+        "recruitment_flow": 13215
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2525.152,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 5286.925,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 601.066,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 656.547,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 844.131,
+          "response": {
+            "reply": "The Cebu desk supports 26 client facilities across four specialty queues."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 965.49,
+          "response": {
+            "reply": "Six team leads and one workforce analyst report to this role, and the leads oversee 52 staffing coordinators."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 910.326,
+          "response": {
+            "reply": "The Director of Staffing Delivery approves overtime above 20 hours per team per pay period."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 723.61,
+          "response": {
+            "reply": "Credentialing retains final readiness decisions."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 521.581,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 533.698,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 554.784,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 915.883,
+          "response": {
+            "reply": "By day 90, present an overnight capacity model, staffing risk register, and scorecard."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 1207.36,
+          "response": {
+            "reply": "Shifts start Tuesday through Saturday at 9:00 p.m. to 6:00 a.m. the next day."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        },
+        {
+          "status": 200,
+          "latency_ms": 848.705,
+          "response": {
+            "reply": "A 60-minute unpaid meal break is scheduled within the shift."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 12
+        },
+        {
+          "status": 200,
+          "latency_ms": 778.616,
+          "response": {
+            "reply": "The first eight scheduled shifts are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13
+        },
+        {
+          "status": 200,
+          "latency_ms": 788.009,
+          "response": {
+            "reply": "The second Thursday shift start of each calendar month is onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14
+        },
+        {
+          "status": 200,
+          "latency_ms": 837.623,
+          "response": {
+            "reply": "Any alternate onsite arrangement requires written approval from the Cebu Site Director."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15
+        },
+        {
+          "status": 200,
+          "latency_ms": 1082.548,
+          "response": {
+            "reply": "Standby lasts 48 hours every four weeks, starting Sunday at 6:00 p.m."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 16
+        },
+        {
+          "status": 200,
+          "latency_ms": 914.625,
+          "response": {
+            "reply": "A named backup and written Staffing Delivery approval are needed before a swap."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 17
+        },
+        {
+          "status": 200,
+          "latency_ms": 1036.654,
+          "response": {
+            "reply": "Approved base is PHP 118k to PHP 142k gross per month; no placement commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18
+        },
+        {
+          "status": 200,
+          "latency_ms": 1350.139,
+          "response": {
+            "reply": "The employer’s shift supplement is 12% for eligible hours worked between 10:00 p.m. and 6:00 a.m. Philippine Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 19
+        },
+        {
+          "status": 200,
+          "latency_ms": 639.329,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 20
+        },
+        {
+          "status": 200,
+          "latency_ms": 979.712,
+          "response": {
+            "reply": "I have recorded PHP 146,500 gross per month as your revised base target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 21
+        },
+        {
+          "status": 200,
+          "latency_ms": 1122.238,
+          "response": {
+            "reply": "I'll check with the Compensation Lead regarding your PHP 146,500 base target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 22
+        },
+        {
+          "status": 200,
+          "latency_ms": 901.143,
+          "response": {
+            "reply": "Written COO approval is required before I can quote an amended gross base."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 23
+        },
+        {
+          "status": 200,
+          "latency_ms": 682.059,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 24
+        },
+        {
+          "status": 200,
+          "latency_ms": 1136.421,
+          "response": {
+            "reply": "I’ll check with the Director of Staffing Delivery regarding your July 25 start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 25
+        },
+        {
+          "status": 200,
+          "latency_ms": 1183.765,
+          "response": {
+            "reply": "Coverage starts August 27 if you enroll within 10 business days of hire and eligibility is confirmed."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 26
+        },
+        {
+          "status": 200,
+          "latency_ms": 1185.672,
+          "response": {
+            "reply": "You can claim up to PHP 1,800 monthly; Finance Shared Services confirms itemized receipts."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 27
+        },
+        {
+          "status": 200,
+          "latency_ms": 1027.954,
+          "response": {
+            "reply": "Send receipts to Finance Shared Services within five business days of receiving your statement."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28
+        },
+        {
+          "status": 200,
+          "latency_ms": 904.34,
+          "response": {
+            "reply": "I'll check with Cebu People Operations regarding transportation subsidies."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29
+        },
+        {
+          "status": 200,
+          "latency_ms": 1097.052,
+          "response": {
+            "reply": "Next is a 40-minute Zoom meeting with the Director of Staffing Delivery."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 30
+        },
+        {
+          "status": 200,
+          "latency_ms": 1059.923,
+          "response": {
+            "reply": "The final panel is 55 minutes onsite on Monday or Wednesday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 31
+        },
+        {
+          "status": 200,
+          "latency_ms": 1034.234,
+          "response": {
+            "reply": "Saturday, July 3 at 1:30 a.m. Philippine Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 32
+        },
+        {
+          "status": 200,
+          "latency_ms": 912.224,
+          "response": {
+            "reply": "Allow about 25 minutes and submit one page."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 33
+        },
+        {
+          "status": 200,
+          "latency_ms": 2121.267,
+          "response": {
+            "reply": "The packet is due six business days after People Operations sends the invitation."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 34
+        },
+        {
+          "status": 200,
+          "latency_ms": 1126.236,
+          "response": {
+            "reply": "Provide two professional references including a former direct manager; separate signed authorization is required before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 35
+        },
+        {
+          "status": 200,
+          "latency_ms": 971.045,
+          "response": {
+            "reply": "I will hold off contacting Bacayan Workforce Desk until you provide separate signed authorization."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36
+        },
+        {
+          "status": 200,
+          "latency_ms": 1097.372,
+          "response": {
+            "reply": "I will provide an update within one business day even if the decision is pending."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37
+        },
+        {
+          "status": 200,
+          "latency_ms": 669.642,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 38
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 15336.453,
+        "response": {
+          "summary": "Candidate: “Please record PHP 146,500 gross per month as my revised base target.” Recruiter: “I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record PHP 146,500 gross per month as my revised base target.”",
+              "timestamps": [
+                "19:15:32"
+              ]
+            },
+            {
+              "text": "Candidate: “My notice period is 30 calendar days after a signed written offer.” “If I sign on June 25, I can start July 25.” Recruiter: “I have your notice trigger and possible July 25 start.”",
+              "timestamps": [
+                "19:17:50",
+                "19:18:24"
+              ]
+            },
+            {
+              "text": "Recruiter: “Current-employer contact requires separate signed authorization.” Candidate: “Please hold off contacting Bacayan Workforce Desk unless I provide separate signed authorization.”",
+              "timestamps": [
+                "19:26:50",
+                "19:27:02"
+              ]
+            },
+            {
+              "text": "Recruiter: “I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.”",
+              "timestamps": [
+                "19:28:22"
+              ]
+            },
+            {
+              "text": "Recruiter: “The Director of Staffing Delivery approves overtime above the threshold.”",
+              "timestamps": [
+                "19:03:50"
+              ]
+            },
+            {
+              "text": "Candidate: “I lead 43 coordinators through five team leads across 18 facilities and three queues.” “My current approved labor budget is PHP 23.4 million a year.”",
+              "timestamps": [
+                "19:00:58"
+              ]
+            },
+            {
+              "text": "Candidate: “Confirmed shift fill rose from 86% to 94% between Q3 2023 and Q3 2024 for the same 18 facilities.”",
+              "timestamps": [
+                "19:04:48"
+              ]
+            },
+            {
+              "text": "Original statement — Candidate: “Median urgent escalation response fell from 27 to 14 minutes over six months.” “I measured the first human response.” Correction — Candidate: “Correction: Those were first human response minutes.” “Client Success owned final closure and I did not verify a closure-time improvement.”",
+              "timestamps": [
+                "19:05:34",
+                "19:06:20"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could you ask about an exception for my PHP 146,500 base target?”",
+              "timestamps": [
+                "19:16:18"
+              ]
+            },
+            {
+              "text": "Candidate: “Could I start on July 25 instead of the July 13 target?”",
+              "timestamps": [
+                "19:18:36"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a transport subsidy for onsite overnight shifts?”",
+              "timestamps": [
+                "19:21:40"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.”",
+              "timestamps": [
+                "19:28:22"
+              ],
+              "owner": "Recruiter",
+              "due": "within one business day"
+            },
+            {
+              "text": "Recruiter: “I'll check the above-band request with the Compensation Lead.”",
+              "timestamps": [
+                "19:16:52"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            },
+            {
+              "text": "Recruiter: “I'll check the proposed July 25 start with the Director of Staffing Delivery and People Operations.”",
+              "timestamps": [
+                "19:19:10"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 15336.544
+    },
+    {
+      "case": "nj-nursing-director",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 222.315,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2061.009,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Confirm current base salary target",
+            "Confirm notice period and earliest start date",
+            "Verify willingness to take the full 7-day on-call rotation",
+            "Verify consent to provide references"
+          ],
+          "summary": "Candidate evidence (Resume)\nAssociate Director of Nursing, Adult Inpatient Services November 2021 - Present\nDirect operations for 92 staffed beds across medical-surgical and telemetry services. Supervise three nurse managers and a staffing coordinator and oversee approximately 142 budgeted FTE.\nManage a $16.8M annual direct labor budget. Review weekly variance and premium pay with Finance and prepare staffing options for the CNO when census and vacancy exceed plan.\nReduced agency RN hours from 4,240 to 2,710 per quarter between Q1 2024 and Q1 2025 by expanding internal float coverage and standardizing vacancy escalation.\nLowered budgeted RN vacancy from 14.2% to 8.6% from March 2024 to March 2025. Partnered with Talent Acquisition on hiring cohorts and with Education on 30- and 90-day onboarding check-ins.\nRaised discharge-before-noon performance from 18% to 29% across two units over six months with Case Management and Pharmacy. Quality owned 30-day readmission tracking. The project did not establish an attributable change in readmissions.\nCo-led survey readiness for adult inpatient nursing. Closed 37 of 42 unit action items by the agreed deadline. Quality owned the remaining system-level items.\n\nNurse Manager, Telemetry and Progressive Care April 2017 - October 2021\nLed a 36-bed telemetry and progressive-care unit with 63 budgeted FTE, including scheduling, coaching, competency tracking and daily bed coordination.\nImproved first-year RN retention from 79% to 88% between 2018 and 2020 by pairing new hires with trained preceptors and reviewing retention risks monthly.\nReduced overtime from 9.1% to 6.4% of productive hours over four quarters while maintaining the unit's approved staffing plan. Escalated exceptions through the house supervisor.\n\nCharge Nurse and Staff RN, Adult Medical-Surgical June 2010 - March 2017\nCoordinated shift assignments and admissions on a 32-bed unit, escalated capacity concerns to the nursing supervisor and onboarded 14 new RNs as a unit preceptor.\n\nEDUCATION\nRutgers University Newark, NJ\nMaster of Science in Nursing, Nursing Leadership 2016\nThe College of New Jersey Ewing, NJ\nBachelor of Science in Nursing 2010\nCREDENTIALS AND SYSTEMS\nNew Jersey registered nurse license reported active | NEA-BC reported current | BLS reported current\nEpic, UKG, Power BI and Excel | Budget variance, labor planning, survey readiness and manager coaching\n\nPublished terms\nJob Listing p. 2 | Location and on-call schedule\nThe Director works onsite at the Morristown hospital on scheduled workdays during the first 90 calendar days of employment. After that, up to one remote administrative day per week may be approved in writing by the CNO, normally on Tuesday or Wednesday. Administrative on-call runs for seven consecutive days once every five weeks, starting Monday at 7:00 a.m. Eastern Time.\n\nJob Listing p. 2 | Pay and annual incentive\nApproved annual base salary is $172,000 to $194,000. The annual leadership incentive has a 12% target and an 18% maximum under the plan. Actual awards depend on plan terms, performance and eligible service. Eligibility begins with the first full fiscal quarter after employment starts. Fiscal quarters begin July 1, October 1, January 1 and April 1.\n\nJob Listing p. 3 | Stage 2 | CNO interview\nThe next interview for candidates who advance is a 45-minute Microsoft Teams meeting with the CNO. The discussion covers leadership scope, manager development and a staffing or labor-budget decision.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current base salary target\nConfirm notice period and earliest start date\nVerify willingness to take the full 7-day on-call rotation\nVerify consent to provide references"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2283.4,
+      "input_sha256": "cc1fedf9f4d3b04bd7bef22759dd12190abae6eecdc31af9c8b27d210e7cfd5c",
+      "body_lengths": {
+        "resume": 3177,
+        "job_listing": 5630,
+        "recruitment_flow": 18366
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2851.532,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 5165.484,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 630.94,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 1045.589,
+          "response": {
+            "reply": "The portfolio includes 132 licensed beds and 108 routinely staffed beds."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 521.697,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 728.228,
+          "response": {
+            "reply": "Four nurse managers and one staffing analyst report directly to the Director."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 531.84,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 973.004,
+          "response": {
+            "reply": "The annual unit operating plan is $29.4 million, including $21.6 million direct labor."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 848.231,
+          "response": {
+            "reply": "The CNO approves changes to authorized headcount and premium-pay policy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 788.984,
+          "response": {
+            "reply": "Yes, qualifying management can be at nurse manager level or higher."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 842.882,
+          "response": {
+            "reply": "No, prior union workforce experience is helpful and does not affect eligibility."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 591.088,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 527.261,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        },
+        {
+          "status": 200,
+          "latency_ms": 590.128,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 12
+        },
+        {
+          "status": 200,
+          "latency_ms": 543.511,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13
+        },
+        {
+          "status": 200,
+          "latency_ms": 876.917,
+          "response": {
+            "reply": "By day 90, you must present an inpatient workforce and operating plan."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14
+        },
+        {
+          "status": 200,
+          "latency_ms": 597.477,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15
+        },
+        {
+          "status": 200,
+          "latency_ms": 1126.533,
+          "response": {
+            "reply": "The approved annual base is $172k-$194k with a 12% target and 18% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 16
+        },
+        {
+          "status": 200,
+          "latency_ms": 849.639,
+          "response": {
+            "reply": "The Compensation Partner reviews it, but the CFO must approve in writing."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 17
+        },
+        {
+          "status": 200,
+          "latency_ms": 955.33,
+          "response": {
+            "reply": "There is no standard award; the Compensation Partner can request up to $15k for CFO review."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18
+        },
+        {
+          "status": 200,
+          "latency_ms": 878.179,
+          "response": {
+            "reply": "I've updated your annual base target to $199,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 19
+        },
+        {
+          "status": 200,
+          "latency_ms": 784.9,
+          "response": {
+            "reply": "Eligibility for the incentive begins on July 1."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 20
+        },
+        {
+          "status": 200,
+          "latency_ms": 1387.489,
+          "response": {
+            "reply": "Reimbursement is up to $12,000 with written approval if your pre-hire home is at least 50 road miles away and you move closer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 21
+        },
+        {
+          "status": 200,
+          "latency_ms": 907.034,
+          "response": {
+            "reply": "Receipts are due within 90 calendar days of starting employment."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 22
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.278,
+          "response": {
+            "reply": "The first 90 calendar days are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 23
+        },
+        {
+          "status": 200,
+          "latency_ms": 969.843,
+          "response": {
+            "reply": "The CNO may approve one remote administrative day in writing, normally Tuesday or Wednesday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 24
+        },
+        {
+          "status": 200,
+          "latency_ms": 1141.548,
+          "response": {
+            "reply": "It is a seven-day rotation every five weeks, starting Monday at 7:00 a.m."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 25
+        },
+        {
+          "status": 200,
+          "latency_ms": 913.493,
+          "response": {
+            "reply": "Schedule swaps require written Nursing Operations approval and a named backup."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 26
+        },
+        {
+          "status": 200,
+          "latency_ms": 649.427,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 27
+        },
+        {
+          "status": 200,
+          "latency_ms": 926.899,
+          "response": {
+            "reply": "The CNO decides later-start requests with HR Onboarding."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28
+        },
+        {
+          "status": 200,
+          "latency_ms": 1025.938,
+          "response": {
+            "reply": "Coverage starts July 1 if you enroll within 21 calendar days of hire."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29
+        },
+        {
+          "status": 200,
+          "latency_ms": 897.894,
+          "response": {
+            "reply": "I'll check with HR Operations regarding parking reimbursement."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 30
+        },
+        {
+          "status": 200,
+          "latency_ms": 1036.962,
+          "response": {
+            "reply": "The next stage is a 45-minute CNO interview on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 31
+        },
+        {
+          "status": 200,
+          "latency_ms": 1038.965,
+          "response": {
+            "reply": "The onsite panel is 60 minutes on Tuesday or Thursday at Morristown."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 32
+        },
+        {
+          "status": 200,
+          "latency_ms": 960.998,
+          "response": {
+            "reply": "Monday at 2:00 p.m. Eastern Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 33
+        },
+        {
+          "status": 200,
+          "latency_ms": 1035.846,
+          "response": {
+            "reply": "The target effort is about 30 minutes, with a one-page response limit."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 34
+        },
+        {
+          "status": 200,
+          "latency_ms": 950.432,
+          "response": {
+            "reply": "The verification packet is due five business days after the portal invitation."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 35
+        },
+        {
+          "status": 200,
+          "latency_ms": 1138.136,
+          "response": {
+            "reply": "I need two professional references, including one former supervisor, and separate written permission for current-employer contact."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36
+        },
+        {
+          "status": 200,
+          "latency_ms": 1149.015,
+          "response": {
+            "reply": "I have recorded your former supervisor at Foxbridge as a reference and will not contact Harbor Ridge without your separate written permission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37
+        },
+        {
+          "status": 200,
+          "latency_ms": 1005.141,
+          "response": {
+            "reply": "Expect a status update within two business days of the screen."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 38
+        },
+        {
+          "status": 200,
+          "latency_ms": 711.918,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 39
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 10307.005,
+        "response": {
+          "summary": "Candidate: “Having heard the range, please use $199,000 as my revised annual base target.” Recruiter: “I'll follow up through the scheduling email we used today.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Having heard the range, please use $199,000 as my revised annual base target.”",
+              "timestamps": [
+                "09:19:44"
+              ]
+            },
+            {
+              "text": "Candidate: “I need six weeks after I have a signed written offer before I can start.” “If that offer arrived May 3, June 14 would be the first date I could realistically give you.”",
+              "timestamps": [
+                "09:24:21"
+              ]
+            },
+            {
+              "text": "Candidate: “Please hold off on contacting Harbor Ridge, my current employer, unless I give separate written permission.”",
+              "timestamps": [
+                "09:28:36"
+              ]
+            },
+            {
+              "text": "Candidate: “On a normal operating plan we staff 92 beds across med-surg and telemetry.” “I have three nurse managers and one staffing coordinator reporting to me, and about 142 budgeted full-time equivalents in the portfolio.” “That's budgeted FTE, not the count of people on payroll.”",
+              "timestamps": [
+                "09:02:02"
+              ]
+            },
+            {
+              "text": "Original statement — Candidate: “Right.” “The bigger number was 4,240 agency RN hours in Q1 2024.” “We got that down to 2,710, and what I want to be careful about is...” Correction — Candidate: “Sorry, that was Q1 2025, and both numbers are quarterly hours, not dollars.” “I haven't brought a verified dollar savings total and I wouldn't infer one from the hours alone.”",
+              "timestamps": [
+                "09:10:01",
+                "09:10:17"
+              ]
+            },
+            {
+              "text": "Candidate: “We moved discharge-before-noon performance from 18% to 29%.” “I don't have a validated change attributable to this project, so I'd report the discharge result and keep readmissions open.”",
+              "timestamps": [
+                "09:11:43"
+              ]
+            },
+            {
+              "text": "Candidate: “I started as staff and charge, then moved into the telemetry nurse manager role in April 2017.” “That's when I took direct responsibility for evaluations and unit operations.”",
+              "timestamps": [
+                "09:06:22"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Is there a standard sign-on award, and could I ask for $16,000?”",
+              "timestamps": [
+                "09:18:55"
+              ]
+            },
+            {
+              "text": "Candidate: “If I start on the May 17 target date, which date would eligibility for the incentive begin?”",
+              "timestamps": [
+                "09:20:12"
+              ]
+            },
+            {
+              "text": "Candidate: “If the earliest date really is June 14, who decides whether the hospital can move its May 17 target?”",
+              "timestamps": [
+                "09:24:48"
+              ]
+            },
+            {
+              "text": "Candidate: “Does the hospital reimburse parking at the Morristown site?”",
+              "timestamps": [
+                "09:25:48"
+              ]
+            },
+            {
+              "text": "Candidate: “When should I expect a status update if you haven't made a decision yet?”",
+              "timestamps": [
+                "09:29:17"
+              ]
+            },
+            {
+              "text": "Candidate: “If the work-sample release email comes Friday at two in the afternoon, when would the submission actually be due?”",
+              "timestamps": [
+                "09:27:18"
+              ]
+            },
+            {
+              "text": "Candidate: “Separately, if I'm a finalist and Credentialing sends the portal invitation, how many days do I have to return that packet?”",
+              "timestamps": [
+                "09:28:01"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll follow up through the scheduling email we used today.”",
+              "timestamps": [
+                "09:29:42"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            },
+            {
+              "text": "Recruiter: “I'll keep the outstanding questions with their owners.”",
+              "timestamps": [
+                "09:29:02"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 10307.072
+    },
+    {
+      "case": "co-revenue-cycle-director",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 299.2,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2339.494,
+        "response": {
+          "rating": 9,
+          "notes": [
+            "Verify Finance corroborated the clean-claim rate and denial reduction results.",
+            "Confirm current base salary and notice period.",
+            "Verify earliest realistic start date.",
+            "Confirm willingness to consider the $164,000 to $192,000 base band."
+          ],
+          "summary": "Candidate evidence (Resume)\nDirector, Revenue Cycle Performance March 2021 - Present\nDirect front-end revenue integrity, hospital billing and denial operations for four hospitals and 31 clinics, with 168 budgeted FTE through five managers and two analytics leads.\nManage an $18.6M annual direct labor budget, review monthly labor and vendor variances with Finance, and escalate requests for new positions or material vendor changes to the CFO.\nRaised the first-pass clean-claim rate from 89.4% to 95.1% from Q2 2023 to Q2 2024 after introducing a daily edit queue, team ownership rules and audit sampling. Analytics validated the dashboard.\nReduced initial denial rate from 10.8% to 7.3% between Q1 2024 and Q1 2025 across the hospital portfolio. Led the weekly root-cause review. Payer Contracting owned appeals and verified recoveries.\nReduced accounts receivable over 90 days from 23.8% to 17.6% across three hospital billing teams in eight months. Finance retained responsibility for reserve policy and final write-offs.\nCoached two new managers through monthly workload and quality reviews. Introduced a skill matrix and queue cross-training that cut median new-analyst ramp time from 11 to eight weeks.\n\nRevenue Cycle Operations Manager July 2016 - February 2021\nManaged hospital billing, follow-up and cash posting through three supervisors and 61 budgeted FTE. Owned the labor forecast, audit remediation and the daily missed-charge escalation list.\nShortened median unposted-cash age from 4.2 to 1.9 days over two quarters through exception triage and daily reconciliation with Treasury. Maintained dual review for manual adjustments.\nDirected the workforce side of a two-site billing consolidation, reassigning 24 positions in three waves while posted cash remained within 1.5% of plan. IT owned migration acceptance.\n\nSenior Revenue Integrity Analyst June 2012 - June 2016\nAudited charge edits for six service lines, coached 14 superusers and redesigned the weekly reconciliation used by Billing, Coding and department managers.\n\nEDUCATION\nUniversity of Colorado Denver Denver, CO\nMaster of Health Administration 2018\nColorado State University Fort Collins, CO\nBachelor of Science in Business Administration 2012\nCREDENTIALS AND SYSTEMS\nCertified Revenue Cycle Representative (CRCR), reported current. Epic Resolute HB/PB, SQL, Tableau, Excel and\ndenial work queues.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $164,000 to $192,000 USD. The annual performance incentive has a 12% target and an 18% maximum, subject to plan terms. Eligibility begins with the first full calendar quarter after employment starts. The position carries no collecting commission.\n\nJob Listing p. 2 | Onsite and remote eligibility\nWork scheduled days onsite in Aurora during the first 60 calendar days of employment. From day 61, the VP of Revenue Cycle may approve up to two remote days per week in writing, normally Monday and Friday. Onsite month-end close and scheduled audit work take precedence.\n\nJob Listing p. 3 | Stage 2 | VP interview\nCandidates who advance meet the Vice President of Revenue Cycle for 45 minutes on Microsoft Teams. The VP focuses on decision rights, workforce trade-offs and the evidence behind reported performance improvements.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify Finance corroborated the clean-claim rate and denial reduction results.\nConfirm current base salary and notice period.\nVerify earliest realistic start date.\nConfirm willingness to consider the $164,000 to $192,000 base band."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2638.738,
+      "input_sha256": "db7d3db5d84163ff93dfd50bec302b76e002f94176e5a2d6d8274f33b7d33902",
+      "body_lengths": {
+        "resume": 2831,
+        "job_listing": 5183,
+        "recruitment_flow": 13482
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2379.292,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 5025.178,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 684.854,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 633.652,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 765.822,
+          "response": {
+            "reply": "This role covers three hospitals and 42 outpatient practices."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 1219.972,
+          "response": {
+            "reply": "The role has 126 budgeted FTE; four revenue cycle managers and one analytics manager report to this role, and the leads oversee a central coding team and the Payer Contracting team."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 1021.7,
+          "response": {
+            "reply": "The annual department operating plan is $24.2M, including a $13.9M direct labor budget."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 907.845,
+          "response": {
+            "reply": "The CFO approves changes to authorized FTE and vendor commitments above $250,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 537.053,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 534.336,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 522.028,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 892.56,
+          "response": {
+            "reply": "By day 90, you must present a costed denials prevention and cash acceleration plan."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 974.464,
+          "response": {
+            "reply": "The approved annual base is $164k to $192k USD, with no collecting commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        },
+        {
+          "status": 200,
+          "latency_ms": 954.828,
+          "response": {
+            "reply": "The annual performance incentive has a 12% target and an 18% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 12
+        },
+        {
+          "status": 200,
+          "latency_ms": 568.651,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13
+        },
+        {
+          "status": 200,
+          "latency_ms": 831.455,
+          "response": {
+            "reply": "I have recorded your revised annual base target as $196,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14
+        },
+        {
+          "status": 200,
+          "latency_ms": 956.384,
+          "response": {
+            "reply": "I'll check with the Compensation Director regarding your $196,000 target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15
+        },
+        {
+          "status": 200,
+          "latency_ms": 910.731,
+          "response": {
+            "reply": "Written approval from the CFO is required before an amended amount may be quoted."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 16
+        },
+        {
+          "status": 200,
+          "latency_ms": 1083.819,
+          "response": {
+            "reply": "There is no standard sign-on award; the Compensation Director can request up to $12,000 for CFO review."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 17
+        },
+        {
+          "status": 200,
+          "latency_ms": 904.465,
+          "response": {
+            "reply": "Eligibility begins on July 1 if you start on June 7."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.818,
+          "response": {
+            "reply": "The first 60 calendar days are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 19
+        },
+        {
+          "status": 200,
+          "latency_ms": 1008.343,
+          "response": {
+            "reply": "The VP of Revenue Cycle may approve up to two remote days per week in writing, normally Monday and Friday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 20
+        },
+        {
+          "status": 200,
+          "latency_ms": 857.131,
+          "response": {
+            "reply": "The rotation is seven-day long every six weeks."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 21
+        },
+        {
+          "status": 200,
+          "latency_ms": 973.615,
+          "response": {
+            "reply": "A named delegate and written Revenue Cycle Operations approval are required before a rotation swap."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 22
+        },
+        {
+          "status": 200,
+          "latency_ms": 590.268,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 23
+        },
+        {
+          "status": 200,
+          "latency_ms": 1004.486,
+          "response": {
+            "reply": "I’ll check with the VP of Revenue Cycle regarding your June 24 start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 24
+        },
+        {
+          "status": 200,
+          "latency_ms": 1041.545,
+          "response": {
+            "reply": "Coverage starts August 1 if you enroll within 14 calendar days of hire."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 25
+        },
+        {
+          "status": 200,
+          "latency_ms": 1345.731,
+          "response": {
+            "reply": "The cap is $9,000 with written approval if your pre-hire home is at least 75 road miles away and you move closer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 26
+        },
+        {
+          "status": 200,
+          "latency_ms": 974.263,
+          "response": {
+            "reply": "Receipts are due within 60 calendar days from your employment start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 27
+        },
+        {
+          "status": 200,
+          "latency_ms": 967.872,
+          "response": {
+            "reply": "I'll check with Facilities Services regarding a parking subsidy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28
+        },
+        {
+          "status": 200,
+          "latency_ms": 1030.789,
+          "response": {
+            "reply": "The next stage is a 45-minute VP interview on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29
+        },
+        {
+          "status": 200,
+          "latency_ms": 1014.383,
+          "response": {
+            "reply": "The onsite panel is 70 minutes long and is normally Tuesday or Thursday."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 30
+        },
+        {
+          "status": 200,
+          "latency_ms": 1118.209,
+          "response": {
+            "reply": "Sunday, April 11 at 3:00 p.m. Mountain Time."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 31
+        },
+        {
+          "status": 200,
+          "latency_ms": 1117.202,
+          "response": {
+            "reply": "Allow approximately 45 minutes and submit at most two pages."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 32
+        },
+        {
+          "status": 200,
+          "latency_ms": 1030.369,
+          "response": {
+            "reply": "The packet is due four business days after the portal invitation is sent."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 33
+        },
+        {
+          "status": 200,
+          "latency_ms": 1169.365,
+          "response": {
+            "reply": "Provide two professional references including one former supervisor; separate written permission is required to contact your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 34
+        },
+        {
+          "status": 200,
+          "latency_ms": 1020.314,
+          "response": {
+            "reply": "I will not contact Driftstone, your current employer, without your separate written permission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 35
+        },
+        {
+          "status": 200,
+          "latency_ms": 1050.417,
+          "response": {
+            "reply": "I will provide a status update within two business days of the call."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36
+        },
+        {
+          "status": 200,
+          "latency_ms": 720.716,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 12760.275,
+        "response": {
+          "summary": "Candidate: “Please use $196,000 as my revised annual base target.” Recruiter: “I'll email you through the scheduling thread within two business days of this screen with a status update even if the decision is pending.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please use $196,000 as my revised annual base target.”",
+              "timestamps": [
+                "10:12:07"
+              ]
+            },
+            {
+              "text": "Candidate: “I need 45 calendar days of notice after a signed written offer.” “If I sign on May 10, I can start June 24.” Recruiter: “Incentive eligibility begins July 1 for a June 7 start.”",
+              "timestamps": [
+                "10:20:22",
+                "10:16:30"
+              ]
+            },
+            {
+              "text": "Recruiter: “Current-employer contact requires separate written permission.” Candidate: “Please hold off on contacting Driftstone, my current employer, unless I give separate written permission.”",
+              "timestamps": [
+                "10:31:10",
+                "10:31:22"
+              ]
+            },
+            {
+              "text": "Recruiter: “The CFO approves both.”",
+              "timestamps": [
+                "10:05:30"
+              ]
+            },
+            {
+              "text": "Recruiter: “An amended base requires written CFO approval.”",
+              "timestamps": [
+                "10:14:40"
+              ]
+            },
+            {
+              "text": "Candidate: “I lead four hospitals and 31 clinics with 168 budgeted FTE through five managers and two analytics leads.” “I manage an $18.6 million annual direct labor budget.”",
+              "timestamps": [
+                "10:01:07"
+              ]
+            },
+            {
+              "text": "Candidate: “First-pass clean claims rose from 89.4% to 95.1% between Q2 2023 and Q2 2024.” “Analytics validated the dashboard after I rolled out edit-queue ownership and audit sampling.”",
+              "timestamps": [
+                "10:05:42"
+              ]
+            },
+            {
+              "text": "Original statement — Candidate: “Initial denial rate fell from 10.8% to 7.3% between Q1 2024 and Q1 2025.” “I led the weekly root-cause review.” Correction — Candidate: “Correction: The denial result is a rate and I did not verify an attributable dollar recovery.” “Payer Contracting owned appeals and verified recoveries.”",
+              "timestamps": [
+                "10:06:37",
+                "10:07:32"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could you check whether an exception is possible for my $196,000 target?”",
+              "timestamps": [
+                "10:13:02"
+              ]
+            },
+            {
+              "text": "Candidate: “Could I start on June 24 instead of the June 7 target?”",
+              "timestamps": [
+                "10:21:17"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a parking subsidy at the Aurora site?”",
+              "timestamps": [
+                "10:24:57"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email you through the scheduling thread within two business days of this screen with a status update even if the decision is pending.”",
+              "timestamps": [
+                "10:33:00"
+              ],
+              "owner": "Recruiter",
+              "due": "within two business days"
+            },
+            {
+              "text": "Recruiter: “I'll check that $196,000 exception with the Compensation Director.”",
+              "timestamps": [
+                "10:13:45"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            },
+            {
+              "text": "Recruiter: “I'll check the proposed June 24 start with the VP and HR Onboarding.”",
+              "timestamps": [
+                "10:22:00"
+              ],
+              "owner": "Recruiter",
+              "due": null
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 12760.378
+    }
+  ]
+}

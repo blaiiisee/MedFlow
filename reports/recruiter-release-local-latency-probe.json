@@ -1,0 +1,1117 @@
+{
+  "scope": "Immediate local stub. Includes the local HTTP round trip, prompt construction and parsing. No model inference.",
+  "timing": {
+    "scheduled": 100,
+    "timed": 100,
+    "usable": 100,
+    "p50_ms": 2.078,
+    "p95_ms": 2.389,
+    "p95_no_finite_completion": false,
+    "observed_p95_lower_bound_ms": 2.389,
+    "observed_failed_ms": [],
+    "successful_only_p50_ms": 2.078,
+    "successful_only_p95_ms": 2.389
+  },
+  "records": [
+    {
+      "status": 200,
+      "latency_ms": 2.985,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.23,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.151,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.123,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.144,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.097,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.196,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.188,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.129,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.094,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.1,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.1,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.097,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.105,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.237,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.317,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.305,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.205,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.229,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.068,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.11,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.461,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.309,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.344,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.454,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.374,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.411,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.287,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.185,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.389,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.245,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.165,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.035,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.022,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.032,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.138,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.143,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.056,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.999,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.994,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.026,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.975,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.095,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.124,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.281,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.303,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.104,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.981,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.998,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.954,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.013,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.941,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.138,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.908,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.897,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.857,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.83,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.848,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.93,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.965,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.082,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.355,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.156,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.979,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.893,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.882,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.884,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.89,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.914,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.198,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.122,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.019,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.994,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.964,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.923,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.921,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.927,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.074,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.178,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.952,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.894,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.886,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.883,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.869,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.853,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.955,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.031,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.911,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.886,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.861,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.865,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.863,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.847,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 1.814,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.007,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.249,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.262,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.16,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.474,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    },
+    {
+      "status": 200,
+      "latency_ms": 2.266,
+      "response": {
+        "reply": "I'll check and get back to you."
+      },
+      "session_returned": true,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": true
+    }
+  ]
+}

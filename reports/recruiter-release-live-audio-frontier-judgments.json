@@ -1,0 +1,12 @@
+{
+  "capture_sha256": {
+    "cardiac-diagnostics": "2ec6b20136b7707da17ff1098467165cd3364e942039b17babbf65ebfd66b853",
+    "pharmacy-revenue-integrity": "d5e6cfb1da3a8c61a4739ea91c27587fd38bc32154fc6b28356e6cf37940788d",
+    "rehabilitation-intake": "721b115c23bf114cd35b5941afd1e84b3f355d22e09410179bceec8a20da4a9b"
+  },
+  "cases": {
+    "rehabilitation-intake": {
+      "2": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$83.6k is exactly $83,600 and the question establishes annual cadence."}}}}
+    }
+  }
+}

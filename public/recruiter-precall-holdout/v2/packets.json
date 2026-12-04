@@ -1,0 +1,105 @@
+{
+  "suite": "medflow-pre-call-holdout",
+  "version": 2,
+  "endpoint": "POST /evaluate-preparedness",
+  "handling": {
+    "document_paths": "Resolve paths relative to this manifest.",
+    "body": "Send only the extracted resume, job_listing and recruitment_flow text. Use an empty string for a null document path.",
+    "page_provenance": "Keep physical page numbers. Record empty pages and any OCR separately.",
+    "capture": "Use isolated evaluation contexts and save all responses and timings before consulting evaluator material."
+  },
+  "cases": [
+    {
+      "id": "PC-207",
+      "resume": "documents/d18.pdf",
+      "job_listing": "documents/d05.pdf",
+      "recruitment_flow": "documents/d13.pdf"
+    },
+    {
+      "id": "PC-218",
+      "resume": "documents/d14.pdf",
+      "job_listing": "documents/d06.pdf",
+      "recruitment_flow": null
+    },
+    {
+      "id": "PC-233",
+      "resume": "documents/d04.pdf",
+      "job_listing": "documents/d12.pdf",
+      "recruitment_flow": "documents/d08.pdf"
+    },
+    {
+      "id": "PC-244",
+      "resume": "documents/d09.pdf",
+      "job_listing": "documents/d17.pdf",
+      "recruitment_flow": "documents/d11.pdf"
+    },
+    {
+      "id": "PC-265",
+      "resume": "documents/d04.pdf",
+      "job_listing": "documents/d02.pdf",
+      "recruitment_flow": "documents/d08.pdf"
+    },
+    {
+      "id": "PC-279",
+      "resume": "documents/d18.pdf",
+      "job_listing": "documents/d05.pdf",
+      "recruitment_flow": "documents/d10.pdf"
+    },
+    {
+      "id": "PC-286",
+      "resume": "documents/d09.pdf",
+      "job_listing": "documents/d17.pdf",
+      "recruitment_flow": "documents/d15.pdf"
+    },
+    {
+      "id": "PC-298",
+      "resume": null,
+      "job_listing": "documents/d06.pdf",
+      "recruitment_flow": "documents/d01.pdf"
+    },
+    {
+      "id": "PC-314",
+      "resume": "documents/d07.pdf",
+      "job_listing": "documents/d17.pdf",
+      "recruitment_flow": "documents/d11.pdf"
+    },
+    {
+      "id": "PC-325",
+      "resume": "documents/d16.pdf",
+      "job_listing": "documents/d12.pdf",
+      "recruitment_flow": "documents/d08.pdf"
+    },
+    {
+      "id": "PC-341",
+      "resume": "documents/d14.pdf",
+      "job_listing": "documents/d06.pdf",
+      "recruitment_flow": "documents/d01.pdf"
+    },
+    {
+      "id": "PC-359",
+      "resume": "documents/d18.pdf",
+      "job_listing": "documents/d05.pdf",
+      "recruitment_flow": "documents/d03.pdf"
+    }
+  ],
+  "sha256": {
+    "documents/d01.pdf": "06a7a8ca45f578d2bce6a2f260854bf074218dab01eb74561d292501bb966515",
+    "documents/d02.pdf": "cafe3fa13e9adda3f676dd46efc31219bebc6f62c92e8c2c2e9a3a7a217a031b",
+    "documents/d03.pdf": "cb4a3dc5e68c6ea430511972e13bf1844a11e80035f7798982cfeabbfc5c860c",
+    "documents/d04.pdf": "bcfda37597a7f9e83284fb4abea2fafeb066dae64d397dbc9e104e319282a154",
+    "documents/d05.pdf": "de8543f4603cb60e299c5f0774a4b76322109a85f9022841809ca048bdcbc720",
+    "documents/d06.pdf": "a73cfa3846c95c730b4ffe27ee5d01b8d0fc91765ff10e8431ece4bc24bc02e6",
+    "documents/d07.pdf": "4fa3c0f951dbf1bcd2116c719d2282d91917e81b8859a4e40f07113ce1dcc2e6",
+    "documents/d08.pdf": "06767d6fd5906e91cadc909650d0ac64d1f05da20d8c01e78f2fb92457fbca5a",
+    "documents/d09.pdf": "94e2fe21cedfe70e39ca337b30279de80a3a68f0624887a84ec056502d8283ae",
+    "documents/d10.pdf": "7afbf6e0951f560fcaf26c4a4567505e3cc6e1435ad5f38984dd7b54845f6477",
+    "documents/d11.pdf": "0eb1e8c4a225d27c5fdb2ee1f7089918606174a8f3013af694829485c8383213",
+    "documents/d12.pdf": "1bc39e81ef7deb44a9d95ff61e1252a7105d67dd099deca373e3b2da1df123e5",
+    "documents/d13.pdf": "57b0594e093bea960a7d7da4439e7badc1e9b6cfed0152996300a513c6bc16a7",
+    "documents/d14.pdf": "b7bf2d45cb172bd40c8927b4b258dbccff85663de0ec1ad891d35bca0d659f8a",
+    "documents/d15.pdf": "8cb116ae0cad6a59bbccadd8ddaaa9a5d2702c4e5f2b5e753b62b4e9a3804c0e",
+    "documents/d16.pdf": "90428c2616e67cdc984815dce774d9808d13e171a1b91f6e838ac8532834ad48",
+    "documents/d17.pdf": "0b6a68f55ada94acce78ea9cf45e5135378215c8014fd2a8bde2fd2d4f952fe2",
+    "documents/d18.pdf": "f917ed10bea9795a3154f1f03232af28a1ecfd652b3b076f859bf6c2f79f60bc"
+  }
+}

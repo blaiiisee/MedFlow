@@ -103,12 +103,12 @@ def test_summary_sends_the_entire_call_in_a_fresh_session(monkeypatch: MonkeyPat
 def test_summary_keeps_corrections_questions_and_actions_distinct(monkeypatch: MonkeyPatch) -> None:
     transcript = (
         "[09:10:01] Candidate: I cut agency hours from 4,240 to 2,710. The baseline was Q1 2024.\n"
-        "[09:10:17] Candidate: Sorry, that was Q1 2025. I have no verified dollar savings.\n"
+        "[09:10:17] Candidate: Sorry, that was Q1 2025. I did not verify dollar savings.\n"
         "[09:24:21] Candidate: The call rotation works for me. Could I start after June 8?\n"
         "[09:29:42] Recruiter: I'll follow up through the scheduling email."
     )
     draft = EMPTY_DRAFT | {
-        "experience": [1, 3, 4, 6],
+        "experience": [1, 3, 6],
         "availability": [6],
         "other_questions": [6],
         "commitments": [5],
@@ -122,7 +122,7 @@ def test_summary_keeps_corrections_questions_and_actions_distinct(monkeypatch: M
     fact, = body["key_facts"]
     assert "4,240 to 2,710" in fact["text"]
     assert 'Correction — Candidate: “Sorry, that was Q1 2025.”' in fact["text"]
-    assert "I have no verified dollar savings." in fact["text"]
+    assert "I did not verify dollar savings." in fact["text"]
     assert fact["timestamps"] == ["09:10:01", "09:10:17"]
     assert [item["timestamps"] for item in body["open_questions"]] == [["09:24:21"]]
     assert body["action_items"] == [{
@@ -149,6 +149,28 @@ def test_summary_recovers_a_deadline_only_when_attached_to_a_commitment(
     assert [(action["owner"], action["due"]) for action in sorted(actions, key=lambda item: item["timestamps"])] == [
         ("Recruiter", None), ("Recruiter", "within two business days")
     ]
+
+
+def test_handoff_recovers_latest_candidate_target_and_definite_status_answer(monkeypatch: MonkeyPatch) -> None:
+    transcript = (
+        "[10:00:00] Candidate: I'm targeting PHP 139,000 gross per month.\n"
+        "[10:05:00] Candidate: Please record PHP 138,500 gross per month as my revised base target.\n"
+        "[10:05:05] Recruiter: Your revised target is PHP 138,500.\n"
+        "[10:15:07] Candidate: Is there a parking subsidy?\n"
+        "[10:15:15] Recruiter: I'll check with People Operations.\n"
+        "[10:18:00] Candidate: When should I expect a status update?\n"
+        "[10:18:10] Recruiter: I'll email you within one business day."
+    )
+    draft = EMPTY_DRAFT | {"pay": [3]}
+    mock_hermes(monkeypatch, lambda request: evidence_reply(request, draft))
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["key_facts"][0]["timestamps"] == ["10:05:00"]
+    assert [question["timestamps"] for question in result["open_questions"]] == [["10:15:07"]]
+    assert result["action_items"][0]["due"] == "within one business day"
 
 
 def test_summary_retains_late_turns_when_transcript_needs_sections(monkeypatch: MonkeyPatch) -> None:
@@ -365,3 +387,33 @@ def test_summary_preserves_hermes_timeout_status(monkeypatch: MonkeyPatch) -> No
 
     assert response.status_code == 504
     assert response.json() == {"detail": "Hermes timed out."}
+
+
+def test_summary_keeps_tentative_request_open_and_cites_assignment_acceptance(monkeypatch: MonkeyPatch) -> None:
+    transcript = (
+        "[10:01:00] Candidate: Could you move the interview to Friday?\n"
+        "[10:01:04] Recruiter: I think I'll move the interview to Friday.\n"
+        "[10:02:00] Recruiter: Could you send the contact log by Wednesday?\n"
+        "[10:02:10] Candidate: Absolutely, Wednesday works."
+    )
+    draft = EMPTY_DRAFT | {"commitments": [{"excerpt": 2, "owner": "Recruiter", "due": "Friday"}]}
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Check priority requests"):
+            return hermes_reply(json.dumps({
+                "answered": [{"request": 1, "answer": 2}], "commitments": draft["commitments"],
+            }))
+        return evidence_reply(request, draft)
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert [item["timestamps"] for item in body["open_questions"]] == [["10:01:00"]]
+    assert body["action_items"] == [{
+        "text": 'Recruiter: “Could you send the contact log by Wednesday?” Candidate: “Absolutely, Wednesday works.”',
+        "timestamps": ["10:02:00", "10:02:10"], "owner": "Candidate", "due": "by Wednesday",
+    }]

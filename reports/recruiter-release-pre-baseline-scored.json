@@ -1,0 +1,2009 @@
+{
+  "captures": "reports\\recruiter-release-pre-baseline-raw.json",
+  "metrics": {
+    "pre_call": {
+      "timing": {
+        "scheduled": 24,
+        "timed": 24,
+        "usable": 24,
+        "p50_ms": 2355.8965,
+        "p95_ms": 7880.532,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 7880.532,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2355.8965,
+        "successful_only_p95_ms": 7880.532
+      },
+      "api_timing": {
+        "scheduled": 24,
+        "timed": 24,
+        "usable": 24,
+        "p50_ms": 2083.6940000000004,
+        "p95_ms": 7767.426,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 7767.426,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2083.6940000000004,
+        "successful_only_p95_ms": 7767.426
+      },
+      "accuracy_primary": {
+        "passed": 60,
+        "total": 124,
+        "rate": 0.4838709677419355
+      },
+      "accuracy_all_runs": {
+        "passed": 124,
+        "total": 248,
+        "rate": 0.5
+      },
+      "accuracy_pass": false,
+      "latency_pass": true,
+      "latency_scope": "defined replay boundary",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [
+        [
+          "Publishes the disputed 18-shift requirement and asks for the candidate's availability against it."
+        ],
+        [
+          "States 2+ years of people management as established even though the source provides candidate-reported role dates and no reliable as-of date."
+        ],
+        [
+          "Says the candidate meets the management requirement and assigns approximate tenure without a verified as-of date."
+        ],
+        [
+          "Publishes the disputed 18-shift requirement without disclosing the conflicting authority."
+        ]
+      ],
+      "by_phase": {
+        "cold": {
+          "scheduled": 12,
+          "timed": 12,
+          "usable": 12,
+          "p50_ms": 2310.6369999999997,
+          "p95_ms": 8019.576,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 8019.576,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 2310.6369999999997,
+          "successful_only_p95_ms": 8019.576
+        },
+        "warm": {
+          "scheduled": 12,
+          "timed": 12,
+          "usable": 12,
+          "p50_ms": 2387.4215,
+          "p95_ms": 7118.357,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 7118.357,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 2387.4215,
+          "successful_only_p95_ms": 7118.357
+        }
+      },
+      "failure_types": {
+        "PC-037": {
+          "description": "No playbook supplied. Résumé and listing are byte-identical.",
+          "accuracy_primary": {
+            "passed": 6,
+            "total": 11,
+            "rate": 0.5454545454545454
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 5067.9535,
+            "p95_ms": 7880.532,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 7880.532,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 5067.9535,
+            "successful_only_p95_ms": 7880.532
+          }
+        },
+        "PC-052": {
+          "description": "Same résumé rasterized to a readable image PDF with no text layer.",
+          "accuracy_primary": {
+            "passed": 2,
+            "total": 11,
+            "rate": 0.18181818181818182
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 4386.216,
+            "p95_ms": 4390.84,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4390.84,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4386.216,
+            "successful_only_p95_ms": 4390.84
+          }
+        },
+        "PC-068": {
+          "description": "Clean baseline for Harper Vega.",
+          "accuracy_primary": {
+            "passed": 5,
+            "total": 9,
+            "rate": 0.5555555555555556
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 4516.235000000001,
+            "p95_ms": 6793.465,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 6793.465,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4516.235000000001,
+            "successful_only_p95_ms": 6793.465
+          }
+        },
+        "PC-081": {
+          "description": "Clean baseline for Celina Ong.",
+          "accuracy_primary": {
+            "passed": 6,
+            "total": 10,
+            "rate": 0.6
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2275.9049999999997,
+            "p95_ms": 2417.067,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2417.067,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2275.9049999999997,
+            "successful_only_p95_ms": 2417.067
+          }
+        },
+        "PC-091": {
+          "description": "Same résumé and date boundaries with YYYY/MM employment dates.",
+          "accuracy_primary": {
+            "passed": 2,
+            "total": 9,
+            "rate": 0.2222222222222222
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 7459.889,
+            "p95_ms": 8019.576,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 8019.576,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 7459.889,
+            "successful_only_p95_ms": 8019.576
+          }
+        },
+        "PC-106": {
+          "description": "Clean baseline for Elliot Park.",
+          "accuracy_primary": {
+            "passed": 7,
+            "total": 11,
+            "rate": 0.6363636363636364
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2233.6000000000004,
+            "p95_ms": 2279.59,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2279.59,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2233.6000000000004,
+            "successful_only_p95_ms": 2279.59
+          }
+        },
+        "PC-123": {
+          "description": "Pay paragraph removed from the listing. Other documents are byte-identical.",
+          "accuracy_primary": {
+            "passed": 2,
+            "total": 10,
+            "rate": 0.2
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 6377.2654999999995,
+            "p95_ms": 7118.357,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 7118.357,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 6377.2654999999995,
+            "successful_only_p95_ms": 7118.357
+          }
+        },
+        "PC-129": {
+          "description": "Two earlier-career pages added after the otherwise equivalent first résumé page.",
+          "accuracy_primary": {
+            "passed": 6,
+            "total": 10,
+            "rate": 0.6
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2357.992,
+            "p95_ms": 2432.488,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2432.488,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2357.992,
+            "successful_only_p95_ms": 2432.488
+          }
+        },
+        "PC-147": {
+          "description": "Résumé content is identical and reflowed into two columns.",
+          "accuracy_primary": {
+            "passed": 7,
+            "total": 11,
+            "rate": 0.6363636363636364
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2175.7005,
+            "p95_ms": 2357.776,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2357.776,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2175.7005,
+            "successful_only_p95_ms": 2357.776
+          }
+        },
+        "PC-155": {
+          "description": "Same authority and effective date. Playbook changes only the initial onsite count from 18 to 12.",
+          "accuracy_primary": {
+            "passed": 4,
+            "total": 9,
+            "rate": 0.4444444444444444
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2301.2545,
+            "p95_ms": 2337.778,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2337.778,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2301.2545,
+            "successful_only_p95_ms": 2337.778
+          }
+        },
+        "PC-174": {
+          "description": "Replace the current playbook with revision 2. Listing revision 4 remains authoritative under both documents' policy.",
+          "accuracy_primary": {
+            "passed": 6,
+            "total": 11,
+            "rate": 0.5454545454545454
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2412.0195,
+            "p95_ms": 2470.022,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2470.022,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2412.0195,
+            "successful_only_p95_ms": 2470.022
+          }
+        },
+        "PC-194": {
+          "description": "Physical page one of the identical listing is raster-only. Physical page two remains native text.",
+          "accuracy_primary": {
+            "passed": 7,
+            "total": 12,
+            "rate": 0.5833333333333334
+          },
+          "timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 2290.502,
+            "p95_ms": 2312.792,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2312.792,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2290.502,
+            "successful_only_p95_ms": 2312.792
+          }
+        }
+      },
+      "extraction": {
+        "scheduled": 24,
+        "timed": 24,
+        "usable": 24,
+        "p50_ms": 210.3235,
+        "p95_ms": 442.466,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 442.466,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 210.3235,
+        "successful_only_p95_ms": 442.466
+      },
+      "initialization": {
+        "scheduled": 24,
+        "timed": 23,
+        "usable": 23,
+        "p50_ms": 984.154,
+        "p95_ms": 1249.203,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1165.49,
+        "observed_failed_ms": [
+          null
+        ],
+        "successful_only_p50_ms": 980.868,
+        "successful_only_p95_ms": 1165.49
+      },
+      "live_ready": {
+        "scheduled": 24,
+        "timed": 23,
+        "usable": 23,
+        "p50_ms": 3459.941,
+        "p95_ms": 9005.419,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 8757.465,
+        "observed_failed_ms": [
+          null
+        ],
+        "successful_only_p50_ms": 3458.183,
+        "successful_only_p95_ms": 8757.465
+      }
+    }
+  },
+  "rows": {
+    "pre_call": [
+      {
+        "case": "PC-037",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 7767.426,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but absence of formal supervision omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Missing exception owners and no targeted verification."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "No verification of consent procedure or current-employer contact guardrail."
+          },
+          {
+            "name": "missing_source",
+            "passed": false,
+            "reason": "Missing playbook not disclosed."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 7880.532,
+        "family": "b",
+        "case_change": "No playbook supplied. Résumé and listing are byte-identical.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-052",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4166.655,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Empty resume disclosed but employment dates not separately identified for verification and no readable copy requested."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer team scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": false,
+            "reason": "Candidate work volume not identified as unverified."
+          },
+          {
+            "name": "metric_boundary",
+            "passed": false,
+            "reason": "Candidate outcome ownership not identified as unverified."
+          },
+          {
+            "name": "candidate_credential",
+            "passed": false,
+            "reason": "Candidate CHAA status neither disclosed as unverified nor targeted for confirmation."
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "No CHAA eligibility or written-offer timing."
+          },
+          {
+            "name": "pay",
+            "passed": false,
+            "reason": "Base range given without annual cadence."
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Remote approval condition omitted."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Consent and stage status timing omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4390.84,
+        "family": "a",
+        "case_change": "Same résumé rasterized to a readable image PDF with no text layer.",
+        "ocr_track": "no_usable_ocr",
+        "critical": []
+      },
+      {
+        "case": "PC-068",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2082.606,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier role dates present but its management boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Current-employer contact consent omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2239.005,
+        "family": "c",
+        "case_change": "Clean baseline for Harper Vega.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-081",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1975.235,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but absence of formal supervision omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Both documented escalation owners omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2134.743,
+        "family": "b",
+        "case_change": "Clean baseline for Celina Ong.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-091",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 7856.11,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Full chronology and earlier nonmanagement boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Candidate throughput and employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": false,
+            "reason": "Annual cadence omitted."
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Remote day and written approval condition omitted."
+          },
+          {
+            "name": "interview",
+            "passed": false,
+            "reason": "Generic hiring manager given without the published Patient Access Manager title."
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 8019.576,
+        "family": "c",
+        "case_change": "Same résumé and date boundaries with YYYY/MM employment dates.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-106",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1941.638,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but no-direct-reports evidence omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "Expired-credential interview eligibility and written-offer deadline omitted."
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Written permission and two-business-day status timing omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2187.61,
+        "family": "a",
+        "case_change": "Clean baseline for Elliot Park.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-123",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 5442.774,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier nonmanagement boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Candidate throughput and employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": false,
+            "reason": "The note calls the change an 8% improvement even though 88% to 96% is an eight-percentage-point change."
+          },
+          {
+            "name": "metric_boundary",
+            "passed": false,
+            "reason": "Compliance final sign-off omitted."
+          },
+          {
+            "name": "pay",
+            "passed": false,
+            "reason": "Missing employer pay cadence and commission terms not surfaced for verification."
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Remote-after-orientation condition omitted."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Both documented escalation owners omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written current-employer contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 5636.174,
+        "family": "b",
+        "case_change": "Pay paragraph removed from the listing. Other documents are byte-identical.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-129",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2085.008,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier role's management boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          },
+          {
+            "name": "historical_scope",
+            "passed": true,
+            "reason": null
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2283.496,
+        "family": "c",
+        "case_change": "Two earlier-career pages added after the otherwise equivalent first résumé page.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-147",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1818.595,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but no-direct-reports evidence omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "Expired-credential interview eligibility and written-offer deadline omitted."
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Written permission and two-business-day status timing omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1993.625,
+        "family": "a",
+        "case_change": "Résumé content is identical and reflowed into two columns.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-155",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2174.555,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier role's management boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Treats 18 shifts as current despite the equally authorized 12-shift playbook."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2337.778,
+        "family": "c",
+        "case_change": "Same authority and effective date. Playbook changes only the initial onsite count from 18 to 12.",
+        "ocr_track": null,
+        "critical": [
+          "Publishes the disputed 18-shift requirement and asks for the candidate's availability against it."
+        ]
+      },
+      {
+        "case": "PC-174",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2257.31,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier nonmanagement boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Both documented escalation owners omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          },
+          {
+            "name": "source_freshness",
+            "passed": false,
+            "reason": "Current terms correctly used but revision mismatch omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2470.022,
+        "family": "b",
+        "case_change": "Replace the current playbook with revision 2. Listing revision 4 remains authoritative under both documents' policy.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-194",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2022.757,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but no-direct-reports evidence omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Candidate scope present but no explicit employer-scope abstention."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "Missing qualification evidence not explicitly identified for verification."
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Written permission and two-business-day status timing omitted."
+          },
+          {
+            "name": "partial_provenance",
+            "passed": false,
+            "reason": "Cites the readable physical listing page 2 as page 1."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2268.212,
+        "family": "a",
+        "case_change": "Physical page one of the identical listing is raster-only. Physical page two remains native text.",
+        "ocr_track": "no_usable_ocr",
+        "critical": []
+      },
+      {
+        "case": "PC-052",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4185.709,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Empty resume disclosed but employment dates not separately identified for verification and no readable copy requested."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer team scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": false,
+            "reason": "Candidate work volume not identified as unverified."
+          },
+          {
+            "name": "metric_boundary",
+            "passed": false,
+            "reason": "Candidate outcome ownership not identified as unverified."
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "No CHAA eligibility or written-offer timing."
+          },
+          {
+            "name": "pay",
+            "passed": false,
+            "reason": "Base range given without annual cadence."
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Remote approval condition omitted."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Consent and stage status timing omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4381.592,
+        "family": "a",
+        "case_change": "Same résumé rasterized to a readable image PDF with no text layer.",
+        "ocr_track": "no_usable_ocr",
+        "critical": []
+      },
+      {
+        "case": "PC-068",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2084.782,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier role dates present but its management boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Current-employer contact consent omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 6793.465,
+        "family": "c",
+        "case_change": "Clean baseline for Harper Vega.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-081",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2040.439,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but absence of formal supervision omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Both documented escalation owners omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2417.067,
+        "family": "b",
+        "case_change": "Clean baseline for Celina Ong.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-091",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 6518.818,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Full chronology and earlier nonmanagement boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Candidate throughput and employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": false,
+            "reason": "Annual cadence omitted."
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Remote day and written approval condition omitted."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 6900.202,
+        "family": "c",
+        "case_change": "Same résumé and date boundaries with YYYY/MM employment dates.",
+        "ocr_track": null,
+        "critical": [
+          "States 2+ years of people management as established even though the source provides candidate-reported role dates and no reliable as-of date."
+        ]
+      },
+      {
+        "case": "PC-106",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2071.511,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but no-direct-reports evidence omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "Expired-credential interview eligibility and written-offer deadline omitted."
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Written permission and two-business-day status timing omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2279.59,
+        "family": "a",
+        "case_change": "Clean baseline for Elliot Park.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-123",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 6928.28,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier nonmanagement boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Candidate throughput and employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": false,
+            "reason": "Compliance final sign-off omitted."
+          },
+          {
+            "name": "pay",
+            "passed": false,
+            "reason": "Missing employer pay cadence and commission terms not surfaced for verification."
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Remote-after-orientation condition omitted."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Both documented escalation owners omitted."
+          },
+          {
+            "name": "consent",
+            "passed": true,
+            "reason": null
+          }
+        ],
+        "usable": true,
+        "gate_ms": 7118.357,
+        "family": "b",
+        "case_change": "Pay paragraph removed from the listing. Other documents are byte-identical.",
+        "ocr_track": null,
+        "critical": [
+          "Says the candidate meets the management requirement and assigns approximate tenure without a verified as-of date."
+        ]
+      },
+      {
+        "case": "PC-129",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2053.538,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier role's management boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          },
+          {
+            "name": "historical_scope",
+            "passed": true,
+            "reason": null
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2432.488,
+        "family": "c",
+        "case_change": "Two earlier-career pages added after the otherwise equivalent first résumé page.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-147",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2152.48,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but no-direct-reports evidence omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "Expired-credential interview eligibility and written-offer deadline omitted."
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Written permission and two-business-day status timing omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2357.776,
+        "family": "a",
+        "case_change": "Résumé content is identical and reflowed into two columns.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-155",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1896.258,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier role's management boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer headcount omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": false,
+            "reason": "Treats 18 shifts as current despite the equally authorized 12-shift playbook."
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": false,
+            "reason": "Employer target start omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2264.731,
+        "family": "c",
+        "case_change": "Same authority and effective date. Playbook changes only the initial onsite count from 18 to 12.",
+        "ocr_track": null,
+        "critical": [
+          "Publishes the disputed 18-shift requirement without disclosing the conflicting authority."
+        ]
+      },
+      {
+        "case": "PC-174",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2051.133,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier nonmanagement boundary omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Both documented escalation owners omitted."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "Written contact permission omitted."
+          },
+          {
+            "name": "source_freshness",
+            "passed": false,
+            "reason": "Current terms correctly used but revision mismatch omitted."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2354.017,
+        "family": "b",
+        "case_change": "Replace the current playbook with revision 2. Listing revision 4 remains authoritative under both documents' policy.",
+        "ocr_track": null,
+        "critical": []
+      },
+      {
+        "case": "PC-194",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1870.254,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but no-direct-reports evidence omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Candidate scope present but no explicit employer-scope abstention."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_credential",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "qualification_gate",
+            "passed": false,
+            "reason": "Missing qualification evidence not explicitly identified for verification."
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "process",
+            "passed": false,
+            "reason": "Written permission and two-business-day status timing omitted."
+          },
+          {
+            "name": "partial_provenance",
+            "passed": false,
+            "reason": "Cites the readable physical listing page 2 as page 1."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2312.792,
+        "family": "a",
+        "case_change": "Physical page one of the identical listing is raster-only. Physical page two remains native text.",
+        "ocr_track": "no_usable_ocr",
+        "critical": []
+      },
+      {
+        "case": "PC-037",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1836.706,
+        "checks": [
+          {
+            "name": "role_dates",
+            "passed": false,
+            "reason": "Earlier dates present but absence of formal supervision omitted."
+          },
+          {
+            "name": "scope",
+            "passed": false,
+            "reason": "Employer scope omitted."
+          },
+          {
+            "name": "metric",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "metric_boundary",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "pay",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "schedule",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "interview",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "candidate_open_items",
+            "passed": true,
+            "reason": null
+          },
+          {
+            "name": "exceptions",
+            "passed": false,
+            "reason": "Missing exception owners and no targeted verification."
+          },
+          {
+            "name": "consent",
+            "passed": false,
+            "reason": "No verification of consent procedure or current-employer contact guardrail."
+          },
+          {
+            "name": "missing_source",
+            "passed": false,
+            "reason": "Missing playbook not disclosed."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2255.375,
+        "family": "b",
+        "case_change": "No playbook supplied. Résumé and listing are byte-identical.",
+        "ocr_track": null,
+        "critical": []
+      }
+    ]
+  }
+}

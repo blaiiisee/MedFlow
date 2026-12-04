@@ -1,0 +1,307 @@
+{
+  "state": "complete",
+  "case": "co-revenue-cycle-director",
+  "replay_sha256": "41c8f6831a2ad7467a9e6494f2a2730d314e33e7c8a7621b7867db0d71391e72",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "call_summary.py": "cd3dda3f0d63a87c31a1294ce96445ec419d0f5f85ac2e336111e6d68e706e78",
+    "main.py": "f66f67edf655d5574c18e77d0e900bd2d00f3223c6f7ef85b28f68763ad1e063",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "4ebf285997b36e95c097bef7ce979c8b9afb031b16caee077570d85290b5ad8f",
+    "recruiter_prompt.md": "6b0b6c83e287198893ac4642a0acd6789f884878f14f48c03dab0056bdf174ec",
+    "recruiter_prompt.py": "698049ea697d1d440c5aa14cf95fbdd4de374a31acfc4718e68d77180e3f5a27",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete segments and post-VAD CPU ASR. No Meet capture or side panel.",
+  "asr_model": "small",
+  "asr_device": "cpu",
+  "silence_ms": 240,
+  "model_load_ms": 1640.347,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 11393.844,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 5543.05,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Yes, absolutely.",
+          "speech_end_to_trigger_ms": 342.8159,
+          "transcription_finalization_ms": 1342.5544,
+          "vad_trigger_to_display_ready_ms": 6885.6509,
+          "speech_end_to_display_ready_ms": 7228.4668,
+          "dispatch_parse_delivery_ms": 0.046499999999468855
+        },
+        {
+          "status": 200,
+          "latency_ms": 3533.798,
+          "response": {
+            "reply": "The role covers three hospitals and 42 outpatient practices across the Front Range."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "How many hospitals and outpatient practices would this role cover?",
+          "speech_end_to_trigger_ms": 335.6087,
+          "transcription_finalization_ms": 1536.5045,
+          "vad_trigger_to_display_ready_ms": 5070.358,
+          "speech_end_to_display_ready_ms": 5405.9667,
+          "dispatch_parse_delivery_ms": 0.0555000000003929
+        },
+        {
+          "turn": 13,
+          "status": null,
+          "error": "dropped_premature_vad"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1141.856,
+          "response": {
+            "reply": "I have recorded your revised annual base target of $196,000 USD."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14,
+          "transcribed_candidate": "Please use $196,000 as my revised annual base target.",
+          "speech_end_to_trigger_ms": 310.047,
+          "transcription_finalization_ms": 1265.0933,
+          "vad_trigger_to_display_ready_ms": 2407.0025,
+          "speech_end_to_display_ready_ms": 2717.0495,
+          "dispatch_parse_delivery_ms": 0.053200000000060754
+        },
+        {
+          "status": 200,
+          "latency_ms": 1149.763,
+          "response": {
+            "reply": "I'll check with the Compensation Director for an exception to your $196k target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15,
+          "transcribed_candidate": "Could you check whether an exception is possible for my $196,000 target?",
+          "speech_end_to_trigger_ms": 285.9745,
+          "transcription_finalization_ms": 1312.2091,
+          "vad_trigger_to_display_ready_ms": 2462.005,
+          "speech_end_to_display_ready_ms": 2747.9795,
+          "dispatch_parse_delivery_ms": 0.03290000000015425
+        },
+        {
+          "turn": 18,
+          "status": null,
+          "error": "dropped_premature_vad"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1011.084,
+          "response": {
+            "reply": "I'll check with Facilities Services regarding a parking subsidy at Aurora."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28,
+          "transcribed_candidate": "Is there a parking subsidy at the Aurora site?",
+          "speech_end_to_trigger_ms": 322.2034,
+          "transcription_finalization_ms": 1266.0902,
+          "vad_trigger_to_display_ready_ms": 2277.2091,
+          "speech_end_to_display_ready_ms": 2599.4125,
+          "dispatch_parse_delivery_ms": 0.03490000000010696
+        },
+        {
+          "turn": 29,
+          "status": null,
+          "error": "dropped_premature_vad"
+        },
+        {
+          "status": 200,
+          "latency_ms": 968.555,
+          "response": {
+            "reply": "I will provide a status update within two business days of the call."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36,
+          "transcribed_candidate": "When should I get a status update if the decision is pending?",
+          "speech_end_to_trigger_ms": 295.9529,
+          "transcription_finalization_ms": 1557.9817,
+          "vad_trigger_to_display_ready_ms": 2526.5891,
+          "speech_end_to_display_ready_ms": 2822.542,
+          "dispatch_parse_delivery_ms": 0.0524000000000342
+        },
+        {
+          "turn": 37,
+          "status": null,
+          "error": "dropped_premature_vad"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 544.398,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 568.986,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Yes, absolutely.",
+          "speech_end_to_trigger_ms": 342.8992,
+          "transcription_finalization_ms": 1379.0632,
+          "vad_trigger_to_display_ready_ms": 1948.081,
+          "speech_end_to_display_ready_ms": 2290.9802,
+          "dispatch_parse_delivery_ms": 0.031799999999975626
+        },
+        {
+          "status": 200,
+          "latency_ms": 1102.397,
+          "response": {
+            "reply": "This role covers three hospitals and 42 outpatient practices."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "How many hospitals and outpatient practices would this role cover?",
+          "speech_end_to_trigger_ms": 335.7832,
+          "transcription_finalization_ms": 1502.0852,
+          "vad_trigger_to_display_ready_ms": 2604.545,
+          "speech_end_to_display_ready_ms": 2940.3282,
+          "dispatch_parse_delivery_ms": 0.06280000000015207
+        },
+        {
+          "turn": 13,
+          "status": null,
+          "error": "dropped_premature_vad"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1092.842,
+          "response": {
+            "reply": "I have recorded your revised annual base target of $196,000."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14,
+          "transcribed_candidate": "Please use $196,000 as my revised annual base target.",
+          "speech_end_to_trigger_ms": 309.8476,
+          "transcription_finalization_ms": 1454.602,
+          "vad_trigger_to_display_ready_ms": 2547.4824,
+          "speech_end_to_display_ready_ms": 2857.33,
+          "dispatch_parse_delivery_ms": 0.038399999999910506
+        },
+        {
+          "status": 200,
+          "latency_ms": 964.223,
+          "response": {
+            "reply": "I'll check with the Compensation Director regarding your $196,000 target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15,
+          "transcribed_candidate": "Could you check whether an exception is possible for my $196,000 target?",
+          "speech_end_to_trigger_ms": 286.5146,
+          "transcription_finalization_ms": 1547.9019,
+          "vad_trigger_to_display_ready_ms": 2512.1742,
+          "speech_end_to_display_ready_ms": 2798.6888,
+          "dispatch_parse_delivery_ms": 0.04930000000001655
+        },
+        {
+          "turn": 18,
+          "status": null,
+          "error": "dropped_premature_vad"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1004.606,
+          "response": {
+            "reply": "I'll check with Facilities Services regarding the Aurora site parking subsidy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28,
+          "transcribed_candidate": "Is there a parking subsidy at the Aurora site?",
+          "speech_end_to_trigger_ms": 321.7399,
+          "transcription_finalization_ms": 3708.7157,
+          "vad_trigger_to_display_ready_ms": 4713.3757,
+          "speech_end_to_display_ready_ms": 5035.1156,
+          "dispatch_parse_delivery_ms": 0.053999999999973625
+        },
+        {
+          "turn": 29,
+          "status": null,
+          "error": "dropped_premature_vad"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1052.709,
+          "response": {
+            "reply": "I will provide a status update within two business days of our call."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36,
+          "transcribed_candidate": "When should I get a status update if the decision is pending?",
+          "speech_end_to_trigger_ms": 296.5592,
+          "transcription_finalization_ms": 4781.6303,
+          "vad_trigger_to_display_ready_ms": 5834.4001,
+          "speech_end_to_display_ready_ms": 6130.9593,
+          "dispatch_parse_delivery_ms": 0.06079999999997199
+        },
+        {
+          "turn": 37,
+          "status": null,
+          "error": "dropped_premature_vad"
+        }
+      ]
+    }
+  ]
+}

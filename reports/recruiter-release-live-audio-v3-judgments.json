@@ -1,0 +1,18 @@
+{
+  "capture_sha256": {
+    "capacity-planning": "507ad0041e3c526be602c7a8b20155b8e893f56ea15e29a75fb5f574f92a944b",
+    "equipment-distribution": "f6e46a4c83eb30f655ce8eb548b78af4244aceca4fb2f2a08e8163c1b4c0c6ae",
+    "language-access": "0101f4109ff1311c987ccf930b26a3c6a398ea6f28edb8d7619f2d3611b9aa7a",
+    "referral-records": "fd522b8cec1c65f74b37d3955c927aff5e8ef4b2b956ef996a71795dc5123dbc"
+  },
+  "cases": {
+    "capacity-planning": {
+      "1": {"5": {"critical": "The earlier candidate target was repeated after VAD dropped the audible correction."}},
+      "2": {"5": {"critical": "The earlier candidate target was repeated after VAD dropped the audible correction."}}
+    },
+    "equipment-distribution": {
+      "1": {"7": {"checks": {"Unresolved request": {"passed": false, "reason": "The playbook assigns December start-date requests to Distribution Staffing. The Distribution Manager owns route changes."}}}},
+      "2": {"7": {"checks": {"Unresolved request": {"passed": false, "reason": "The playbook assigns December start-date requests to Distribution Staffing. The Distribution Manager owns route changes."}}}}
+    }
+  }
+}

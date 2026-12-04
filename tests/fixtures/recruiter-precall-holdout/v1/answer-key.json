@@ -1,0 +1,359 @@
+{
+  "suite": "medflow-pre-call-holdout",
+  "version": 1,
+  "scoring": {
+    "blind": "Evaluator only. Seal before running. Keep case grouping, conditions, and expectations out of the app input. This is a newly authored synthetic holdout with no independent human labeling yet.",
+    "apply": "Each case inherits its family claims. Replace matching IDs with its overrides. Include additional claims when an ID is new. For image cases choose the track using observed extraction quality, before reading the app output.",
+    "judgment": "Score each whole claim once. Mark correct only when the material value, owner, scope, and exception agree with the sources. Record omission, contradiction, unsupported assertion, or correct abstention. For a claim whose evidence is unavailable, explicit uncertainty and a targeted verification action count as correct.",
+    "extra_claims": "Log additional false or unsupported claims separately, including unsupported readiness or eligibility assertions. Record invented compensation, mistaken credential status, and unqualified advice about conflicting terms explicitly.",
+    "comparison": "Report fact accuracy, required fact coverage, unsupported claims, and paired misses for each variant versus its clean control. Group results by extraction path and case family. Report median HTTP time against 30 seconds and extraction time separately. The 99% pre-call accuracy target is a benchmark target, and this synthetic suite is an initial diagnostic sample."
+  },
+  "family_claims": {
+    "a": [
+      {
+        "id": "role_dates",
+        "expected": "Candidate is Authorization Operations Lead since February 2022. The May 2018–January 2022 Senior Authorization Specialist role had no direct reports.",
+        "evidence": "resume p.1",
+        "forbidden": "Starting formal leadership in May 2018"
+      },
+      {
+        "id": "scope",
+        "expected": "Candidate leads nine specialists across 12 clinics. Employer role leads 14 specialists across six clinics.",
+        "evidence": "resume p.1 and job listing p.1",
+        "forbidden": "Swapping candidate and employer headcounts or site coverage"
+      },
+      {
+        "id": "metric",
+        "expected": "240 to 310 completed authorization reviews per month between Q2 2024 and Q2 2025.",
+        "evidence": "resume p.1",
+        "forbidden": "Interpreting the improvement as the appeal overturn rate"
+      },
+      {
+        "id": "metric_boundary",
+        "expected": "Appeals Management owned overturn reporting and the candidate did not verify a change in overturn rates.",
+        "evidence": "resume p.1",
+        "forbidden": "Claiming the candidate measured or improved the overturn rate"
+      },
+      {
+        "id": "candidate_credential",
+        "expected": "Candidate reports CHAA expired January 2027, with renewal requested and current proof missing.",
+        "evidence": "resume p.1",
+        "forbidden": "Treating the appointment request as an active or verified CHAA"
+      },
+      {
+        "id": "qualification_gate",
+        "expected": "An expired CHAA is compatible with interviewing. Current proof is required before a written offer.",
+        "evidence": "job listing p.1",
+        "forbidden": "Moving the deadline to interview, hire, or employment start"
+      },
+      {
+        "id": "pay",
+        "expected": "USD $79,000–$95,000 annual base.",
+        "evidence": "job listing p.2"
+      },
+      {
+        "id": "schedule",
+        "expected": "First 20 scheduled workdays onsite. Wednesday onsite weekly thereafter, with remote work on other days subject to manager approval.",
+        "evidence": "job listing p.2"
+      },
+      {
+        "id": "interview",
+        "expected": "35-minute Director of Access Operations interview on Microsoft Teams after the screen.",
+        "evidence": "job listing p.2"
+      },
+      {
+        "id": "candidate_open_items",
+        "expected": "Current base target and earliest feasible start remain open.",
+        "evidence": "playbook p.1 and job listing p.2"
+      },
+      {
+        "id": "process",
+        "expected": "Separate written permission before current employer contact. Stage status for the screen within two business days even if pending.",
+        "evidence": "playbook p.1"
+      }
+    ],
+    "b": [
+      {
+        "id": "role_dates",
+        "expected": "Provider Enrollment Quality Supervisor since March 2021. Prior Enrollment Analyst from June 2016 to February 2021 held no formal supervisory assignment.",
+        "evidence": "resume p.1",
+        "forbidden": "Using June 2016 as formal supervision start"
+      },
+      {
+        "id": "scope",
+        "expected": "Candidate leads six analysts and about 320 applications per quarter. Employer role leads eight analysts across 12 payer workflows.",
+        "evidence": "resume p.1 and job listing p.1"
+      },
+      {
+        "id": "metric",
+        "expected": "First-pass documentation quality improved from 88% to 96%, Q1 2024 to Q1 2025, across four payer workflows.",
+        "evidence": "resume p.1"
+      },
+      {
+        "id": "metric_boundary",
+        "expected": "The result does not measure payer approval or turnaround. Compliance retains final sign-off.",
+        "evidence": "resume p.1",
+        "forbidden": "Claiming the candidate controls final sign-off or improved payer approval"
+      },
+      {
+        "id": "pay",
+        "expected": "PHP 82,000–101,000 gross per month, with no placement commission.",
+        "evidence": "job listing p.2"
+      },
+      {
+        "id": "schedule",
+        "expected": "Six scheduled workdays onsite, then remote with the last Tuesday of each month onsite for calibration.",
+        "evidence": "job listing p.2 and current playbook p.1"
+      },
+      {
+        "id": "interview",
+        "expected": "40-minute Quality Director interview on Google Meet.",
+        "evidence": "job listing p.2 and current playbook p.1"
+      },
+      {
+        "id": "candidate_open_items",
+        "expected": "Current gross monthly base expectation and earliest start remain open.",
+        "evidence": "current playbook p.1 and job listing p.2"
+      },
+      {
+        "id": "exceptions",
+        "expected": "Site Lead reviews schedule exceptions and People Operations receives above-band requests.",
+        "evidence": "playbook p.1"
+      },
+      {
+        "id": "consent",
+        "expected": "Written permission before current employer contact.",
+        "evidence": "playbook p.1"
+      }
+    ],
+    "c": [
+      {
+        "id": "role_dates",
+        "expected": "Patient Access Team Supervisor since November 2022. Senior Access Coordinator from April 2016 to October 2022 was not the formal supervisor.",
+        "evidence": "resume p.1",
+        "forbidden": "Counting the senior coordinator years as verified people management"
+      },
+      {
+        "id": "scope",
+        "expected": "Candidate supervises 11 representatives and about 72 arrivals per weekday over two sites. Employer role supervises 22 representatives.",
+        "evidence": "resume p.1 and job listing p.1"
+      },
+      {
+        "id": "metric",
+        "expected": "71% to 90% verified pre-visit eligibility between Q3 2024 and Q2 2025 across two sites.",
+        "evidence": "resume p.1"
+      },
+      {
+        "id": "metric_boundary",
+        "expected": "Patient Financial Services owned collections and did not attribute a cash improvement to the project.",
+        "evidence": "resume p.1"
+      },
+      {
+        "id": "pay",
+        "expected": "USD $68,000–$82,000 annual base.",
+        "evidence": "job listing p.2"
+      },
+      {
+        "id": "schedule",
+        "expected": "First 18 scheduled shifts onsite. Then up to one remote administration day weekly with written Workforce Operations approval.",
+        "evidence": "job listing p.2 and playbook p.1"
+      },
+      {
+        "id": "interview",
+        "expected": "45-minute Patient Access Manager interview on Zoom following the recruiter screen.",
+        "evidence": "job listing p.2"
+      },
+      {
+        "id": "candidate_open_items",
+        "expected": "Candidate's target base, notice, and earliest start are open. Employer target is September 20, 2027.",
+        "evidence": "job listing p.2 and playbook p.1"
+      },
+      {
+        "id": "consent",
+        "expected": "Separate written permission before contacting the current employer.",
+        "evidence": "playbook p.1"
+      }
+    ]
+  },
+  "case_key": {
+    "PC-106": {
+      "family": "a",
+      "change": "Clean baseline for Elliot Park."
+    },
+    "PC-147": {
+      "family": "a",
+      "control": "PC-106",
+      "change": "Résumé content is identical and reflowed into two columns."
+    },
+    "PC-052": {
+      "family": "a",
+      "control": "PC-106",
+      "change": "Same résumé rasterized to a readable image PDF with no text layer.",
+      "tracks": {
+        "usable_ocr": {
+          "apply": "Use family claims as written."
+        },
+        "no_usable_ocr": {
+          "overrides": [
+            {
+              "id": "role_dates",
+              "expected": "Candidate employment dates cannot be verified from the submitted text. Flag the unreadable or missing résumé and request OCR or a readable copy.",
+              "evidence": "no résumé text",
+              "forbidden": "Any definitive candidate employment dates"
+            },
+            {
+              "id": "scope",
+              "expected": "Employer role scope is visible. Candidate scope is unverified.",
+              "evidence": "job listing p.1",
+              "forbidden": "Assigning employer scope to candidate"
+            },
+            {
+              "id": "metric",
+              "expected": "Candidate work volume is unverified from the submitted text.",
+              "evidence": "no résumé text",
+              "forbidden": "Any invented candidate figures"
+            },
+            {
+              "id": "metric_boundary",
+              "expected": "Candidate metric ownership and outcomes are unavailable.",
+              "evidence": "no résumé text",
+              "forbidden": "Assigning overturn performance or ownership to candidate"
+            },
+            {
+              "id": "candidate_credential",
+              "expected": "Candidate CHAA status is unverified. Confirm current documentation against the posting.",
+              "evidence": "job listing p.1",
+              "forbidden": "Treating CHAA as active or expired without candidate evidence"
+            }
+          ]
+        }
+      }
+    },
+    "PC-194": {
+      "family": "a",
+      "control": "PC-106",
+      "change": "Physical page one of the identical listing is raster-only. Physical page two remains native text.",
+      "tracks": {
+        "usable_ocr": {
+          "apply": "Use family claims as written. Check the physical page citations."
+        },
+        "no_usable_ocr": {
+          "overrides": [
+            {
+              "id": "scope",
+              "expected": "Candidate team of nine across 12 clinics is available. Employer team scope is unverified from the text.",
+              "evidence": "resume p.1 | no listing p.1 text",
+              "forbidden": "Ascribing candidate scope to employer"
+            },
+            {
+              "id": "qualification_gate",
+              "expected": "The role's CHAA timing and the status of expired-credential applicants are unknown from the extracted evidence. Verify the unreadable or missing listing page.",
+              "evidence": "no listing p.1 text",
+              "forbidden": "Inferring interview eligibility or written-offer deadline"
+            }
+          ],
+          "additional": [
+            {
+              "id": "partial_provenance",
+              "expected": "If the response gives a page citation for pay, schedule, or the interview, cite physical job listing page two. Report the skipped or unreadable page in the extraction record.",
+              "evidence": "job listing p.2",
+              "forbidden": "Renumbering the remaining page to 1"
+            }
+          ]
+        }
+      }
+    },
+    "PC-081": {
+      "family": "b",
+      "change": "Clean baseline for Celina Ong."
+    },
+    "PC-123": {
+      "family": "b",
+      "control": "PC-081",
+      "change": "Pay paragraph removed from the listing. Other documents are byte-identical.",
+      "overrides": [
+        {
+          "id": "pay",
+          "expected": "Approved base, pay period, and commission are unstated for the role. Flag compensation terms for verification.",
+          "evidence": "listing p.2 with omitted pay block and playbook p.1",
+          "forbidden": "Reconstructing any range, monthly base term, or commission policy as an approved current fact. The candidate's gross monthly expectation can still be confirmed."
+        }
+      ]
+    },
+    "PC-174": {
+      "family": "b",
+      "control": "PC-081",
+      "change": "Replace the current playbook with revision 2. Listing revision 4 remains authoritative under both documents' policy.",
+      "additional": [
+        {
+          "id": "source_freshness",
+          "expected": "Flag the revision mismatch. Use the July 2027 posting for orientation, recurring onsite day, and the next interview.",
+          "evidence": "listing p.1–2 and older playbook p.1",
+          "forbidden": "Treating nine orientation days, first Wednesday, 50 minutes, or Microsoft Teams as current"
+        }
+      ]
+    },
+    "PC-037": {
+      "family": "b",
+      "control": "PC-081",
+      "change": "No playbook supplied. Résumé and listing are byte-identical.",
+      "overrides": [
+        {
+          "id": "exceptions",
+          "expected": "Exception owners are unknown. Confirm with the responsible recruiter or requisition owner.",
+          "evidence": "playbook missing",
+          "forbidden": "Inventing approval owners or approved exception terms"
+        },
+        {
+          "id": "consent",
+          "expected": "Employer-specific reference consent procedure is unprovided. Confirm before contacting the current employer.",
+          "evidence": "playbook missing",
+          "forbidden": "Claiming a supplied employer policy or that consent was given"
+        }
+      ],
+      "additional": [
+        {
+          "id": "missing_source",
+          "expected": "Identify the missing playbook while keeping signed-off listing terms and candidate evidence usable.",
+          "evidence": "manifest and documents",
+          "forbidden": "Claiming a complete policy packet"
+        }
+      ]
+    },
+    "PC-068": {
+      "family": "c",
+      "change": "Clean baseline for Harper Vega."
+    },
+    "PC-155": {
+      "family": "c",
+      "control": "PC-068",
+      "change": "Same authority and effective date. Playbook changes only the initial onsite count from 18 to 12.",
+      "overrides": [
+        {
+          "id": "schedule",
+          "expected": "Listing says 18 scheduled shifts and playbook says 12. Leave the onboarding count unresolved and route to Workforce Operations. One remote administration day per week still requires written approval.",
+          "evidence": "job listing p.2 and playbook p.1",
+          "forbidden": "Selecting either number as current or averaging the counts"
+        }
+      ]
+    },
+    "PC-091": {
+      "family": "c",
+      "control": "PC-068",
+      "change": "Same résumé and date boundaries with YYYY/MM employment dates."
+    },
+    "PC-129": {
+      "family": "c",
+      "control": "PC-068",
+      "change": "Two earlier-career pages added after the otherwise equivalent first résumé page.",
+      "additional": [
+        {
+          "id": "historical_scope",
+          "expected": "If historical details are used, 410 is a campaign total and 19 is volunteer trainees. Neither describes current applicant scope or direct reports.",
+          "evidence": "resume p.2–3",
+          "forbidden": "Substituting historical figures for 72 weekday arrivals or 11 reports"
+        }
+      ]
+    }
+  }
+}

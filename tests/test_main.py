@@ -52,6 +52,18 @@ def test_recruiter_prompt_selects_guidance_from_current_candidate_question() -> 
     assert prompt.endswith(f"<transcript>\n{transcript}\n</transcript>")
 
 
+@mark.parametrize(("question", "guidance"), [
+    ("Who would I meet next and how long is the meeting?", "only when requested"),
+    ("How many onsite training shifts are required?", "confirm with [verifier]"),
+    ("Which annual figure did I give you after correcting it?", "recorded turns answered with None"),
+    ("And how long is the call?", "immediately preceding candidate question"),
+])
+def test_recruiter_prompt_adds_common_grounding_instructions(question, guidance) -> None:
+    transcript = f"[09:00:10] Candidate: {question}"
+    prompt = build_recruiter_prompt("{policy_guidance}", transcript=transcript)
+    assert guidance in prompt
+
+
 def test_healthcheck() -> None:
     response = client.get("/healthz")
 
@@ -343,6 +355,63 @@ def test_invalid_summary_does_not_seed_a_live_session(monkeypatch: MonkeyPatch) 
     assert response.json() == {"detail": "Hermes returned invalid structured output."}
     assert "X-Hermes-Session-Id" not in response.headers
     assert len(requests) == 1
+
+
+@mark.parametrize("review_behavior", ["reply", "cancel-once", "timeout"])
+def test_structured_preparedness_keeps_source_qualifiers(
+    monkeypatch: MonkeyPatch, review_behavior: str
+) -> None:
+    monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
+    monkeypatch.setenv("HERMES_API_KEY", "test-key")
+    documents = {
+        "resume": (
+            "Example Company\nOperations Manager March 2023 - Present\n"
+            "• Reduced first response from 41 to 23 minutes. Support owned closure and did not verify savings."
+        ),
+        "job_listing": (
+            "[Job Listing, page 2]\nBase and annual incentive\nAnnual base is $120,000 to $145,000.\n"
+            "Onsite and remote eligibility\nThe first 32 calendar days are onsite. "
+            "Remote work requires written approval.\n"
+            "Stage 2 | Director interview\nThe next interview is 35 minutes on Microsoft Teams."
+        ),
+        "recruitment_flow": "The sign-on example concerns a different applicant.",
+    }
+
+    sessions = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        sessions.append(request.headers["X-Hermes-Session-Id"])
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        assert "up to four screening checks" in prompt
+        if review_behavior == "timeout":
+            raise httpx2.ReadTimeout("Timed out.", request=request)
+        if review_behavior == "cancel-once" and len(sessions) == 1:
+            return httpx2.Response(200, json={
+                "choices": [{"message": {"content": "Cancelled."}, "finish_reason": "cancelled"}],
+            })
+        return httpx2.Response(200, json={
+            "choices": [{"message": {"content": '{"rating":9,"notes":["Verify direct reports."]}'}}],
+        })
+
+    async_client = httpx2.AsyncClient
+    monkeypatch.setattr(httpx2, "AsyncClient", lambda **settings: async_client(
+        transport=httpx2.MockTransport(respond), **settings,
+    ))
+    with TestClient(app) as app_client:
+        response = app_client.post("/evaluate-preparedness", json=documents)
+
+    assert response.status_code == 200
+    assert len(set(sessions)) == 1 + (review_behavior == "cancel-once")
+    summary = response.json()["summary"]
+    if review_behavior == "timeout":
+        assert response.json()["rating"] == 6
+        assert "Readiness rating based on available document coverage." in summary
+    else:
+        assert response.json()["notes"] == ["Verify direct reports."]
+    assert "Operations Manager March 2023 - Present" in summary
+    assert "Support owned closure and did not verify savings." in summary
+    assert "32 calendar days are onsite. Remote work requires written approval." in summary
+    assert "Job Listing p. 2" in summary
 
 
 def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: MonkeyPatch) -> None:

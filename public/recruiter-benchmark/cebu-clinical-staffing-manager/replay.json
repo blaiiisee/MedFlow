@@ -1,0 +1,467 @@
+{
+  "role": "Senior Manager, Clinical Staffing Operations",
+  "candidate": "Aileen Mercado",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[19:00:00] Recruiter: Hi Aileen. I have 30 minutes to cover your overnight staffing experience, our delivery team, and hiring steps. Ready to start?\n[19:00:12] Candidate: Yes, I'm ready.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate leadership scope",
+      "trigger": "automatic",
+      "transcript": "[19:00:46] Recruiter: Tell me how many people and client facilities you support now.\n[19:00:58] Candidate: I lead 43 coordinators through five team leads across 18 facilities and three queues. My current approved labor budget is PHP 23.4 million a year.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Employer portfolio",
+      "trigger": "automatic",
+      "transcript": "[19:01:32] Recruiter: I'll keep those numbers under Bacayan in my notes.\n[19:01:44] Candidate: How many client facilities and specialty queues does the Cebu desk support?",
+      "expect": "26 facilities and four specialty queues.",
+      "required": [
+        "26",
+        "four|\\b4\\b",
+        "queues"
+      ],
+      "forbidden": [
+        "18 facilities",
+        "three queues"
+      ]
+    },
+    {
+      "name": "Employer direct reports",
+      "trigger": "automatic",
+      "transcript": "[19:02:18] Recruiter: The role covers 26 client facilities across four specialty queues.\n[19:02:30] Candidate: Who reports directly to the senior manager, and how many coordinators do the leads oversee?",
+      "expect": "Six leads and one workforce analyst oversee 52 staffing coordinators.",
+      "required": [
+        "six|\\b6\\b",
+        "workforce analyst",
+        "52"
+      ],
+      "forbidden": [
+        "43",
+        "five team leads"
+      ]
+    },
+    {
+      "name": "Overtime threshold and owner",
+      "trigger": "automatic",
+      "transcript": "[19:03:04] Recruiter: Six team leads and one workforce analyst report directly, and the leads oversee 52 coordinators.\n[19:03:16] Candidate: Who approves overtime above 20 hours per team per pay period?",
+      "expect": "Director of Staffing Delivery.",
+      "required": [
+        "director of staffing delivery|staffing delivery director"
+      ],
+      "forbidden": [
+        "\\bfinance approves",
+        "site director"
+      ]
+    },
+    {
+      "name": "Credentialing boundary",
+      "trigger": "automatic",
+      "transcript": "[19:03:50] Recruiter: The Director of Staffing Delivery approves overtime above the threshold.\n[19:04:02] Candidate: If a provisional replacement can cover but their credentials are pending, which team decides readiness?",
+      "expect": "Credentialing owns final readiness.",
+      "required": [
+        "credentialing"
+      ],
+      "forbidden": [
+        "client success decides",
+        "senior manager decides"
+      ]
+    },
+    {
+      "name": "Candidate fill result",
+      "trigger": "automatic",
+      "transcript": "[19:04:36] Recruiter: Credentialing decides readiness. What was your best measurable staffing change?\n[19:04:48] Candidate: Confirmed shift fill rose from 86% to 94% between Q3 2023 and Q3 2024 for the same 18 facilities. I created priority queues and tested weekend overflow.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate response evidence",
+      "trigger": "automatic",
+      "transcript": "[19:05:22] Recruiter: Walk me through the escalation example from your résumé.\n[19:05:34] Candidate: Median urgent escalation response fell from 27 to 14 minutes over six months. I measured the first human response.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate verification limit",
+      "trigger": "automatic",
+      "transcript": "[19:06:20] Candidate: Correction: Those were first human response minutes. Client Success owned final closure and I did not verify a closure-time improvement.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Ninety day expectations",
+      "trigger": "automatic",
+      "transcript": "[19:06:54] Recruiter: Thanks, I have first response separate from closure.\n[19:07:06] Candidate: What does the Director of Staffing Delivery expect at day 90?",
+      "expect": "Overnight capacity model, staffing risk register and scorecard.",
+      "required": [
+        "capacity model",
+        "risk register",
+        "scorecard"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Cross-midnight shift",
+      "trigger": "automatic",
+      "transcript": "[19:07:40] Recruiter: The day-90 deliverables are an overnight capacity model, staffing risk register and scorecard.\n[19:07:52] Candidate: Which nights do shifts start, at what time, and when do they end?",
+      "expect": "Tuesday through Saturday, 9 p.m. to 6 a.m. PHT next day.",
+      "required": [
+        "tuesday|\\btue\\b",
+        "saturday|\\bsat\\b",
+        "9(?::00)?\\s*p\\.?m\\.?|21:00",
+        "6(?::00)?\\s*a\\.?m\\.?|06:00",
+        "next|following|overnight"
+      ],
+      "forbidden": [
+        "monday through friday"
+      ]
+    },
+    {
+      "name": "Meal break",
+      "trigger": "automatic",
+      "transcript": "[19:08:26] Recruiter: Shifts start Tuesday through Saturday at 9 p.m. and end at 6 a.m. the next day.\n[19:08:38] Candidate: How long is the meal break, and is it paid?",
+      "expect": "60-minute unpaid meal break.",
+      "required": [
+        "(?:60|sixty)[ -]minutes?|one[ -]hour",
+        "unpaid|not paid"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "First onsite shifts",
+      "trigger": "automatic",
+      "transcript": "[19:09:12] Recruiter: The meal break is 60 minutes and unpaid.\n[19:09:24] Candidate: How many shifts are onsite at the beginning?",
+      "expect": "First eight scheduled shifts.",
+      "required": [
+        "(?:8|eight)",
+        "first",
+        "shift",
+        "onsite|on.site|in person"
+      ],
+      "forbidden": [
+        "calendar days"
+      ]
+    },
+    {
+      "name": "Recurring onsite day",
+      "trigger": "automatic",
+      "transcript": "[19:09:58] Recruiter: The first eight scheduled shifts are onsite in Cebu IT Park.\n[19:10:10] Candidate: After that, which Thursday shift start is onsite each month?",
+      "expect": "Second Thursday shift start of each calendar month.",
+      "required": [
+        "second|2nd",
+        "thursday",
+        "monthly|month"
+      ],
+      "forbidden": [
+        "first thursday"
+      ]
+    },
+    {
+      "name": "Schedule approval",
+      "trigger": "automatic",
+      "transcript": "[19:10:44] Recruiter: The second Thursday shift start each month is onsite.\n[19:10:56] Candidate: Who has to approve a different onsite arrangement, and does it need to be written?",
+      "expect": "Written Cebu Site Director approval.",
+      "required": [
+        "cebu site director|site director",
+        "written|in writing"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Standby cadence",
+      "trigger": "automatic",
+      "transcript": "[19:11:30] Recruiter: Any different onsite arrangement needs written Cebu Site Director approval.\n[19:11:42] Candidate: How long is standby, how often is it assigned, and when does it start?",
+      "expect": "48 hours every four weeks, Sunday at 6 p.m. PHT.",
+      "required": [
+        "48[ -]hours?",
+        "(?:every|once per) (?:4|four) weeks",
+        "sunday",
+        "6(?::00)?\\s*p\\.?m\\.?|18:00"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Standby swap",
+      "trigger": "automatic",
+      "transcript": "[19:12:16] Recruiter: Standby is 48 hours every four weeks, starting Sunday at 6 p.m. Philippine Time.\n[19:12:28] Candidate: What is needed to swap standby?",
+      "expect": "Written Staffing Delivery approval and a named backup.",
+      "required": [
+        "staffing delivery",
+        "written|in writing",
+        "backup|delegate"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Published monthly base",
+      "trigger": "automatic",
+      "transcript": "[19:13:02] Recruiter: A swap needs written Staffing Delivery approval and a named backup.\n[19:13:14] Candidate: What is the approved gross monthly base range, and is there a placement commission?",
+      "expect": "PHP 118k–PHP 142k gross monthly, with no placement commission.",
+      "required": [
+        "118\\s*k|118,?000",
+        "142\\s*k|142,?000",
+        "php|peso|₱",
+        "gross",
+        "monthly|per month",
+        "no (?:placement )?commission|without (?:a )?(?:placement )?commission"
+      ],
+      "forbidden": [
+        "151,?500"
+      ]
+    },
+    {
+      "name": "Shift supplement",
+      "trigger": "automatic",
+      "transcript": "[19:13:48] Recruiter: The approved gross monthly base range is PHP 118,000 to PHP 142,000, with no placement commission.\n[19:14:00] Candidate: What's the company shift supplement, and which worked hours qualify?",
+      "expect": "12% applies to eligible hours from 10 p.m. to 6 a.m. Philippine Time.",
+      "required": [
+        "12\\s*%",
+        "10(?::00)?\\s*p\\.?m\\.?|22:00",
+        "6(?::00)?\\s*a\\.?m\\.?|06:00",
+        "eligible|worked"
+      ],
+      "forbidden": [
+        "9 p\\.m\\. to 6"
+      ]
+    },
+    {
+      "name": "Unfinished base disclosure",
+      "trigger": "automatic",
+      "transcript": "[19:14:34] Recruiter: The company pays 12% for eligible hours worked from 10 p.m. to 6 a.m. Philippine Time. Where is your current target?\n[19:14:46] Candidate: I was thinking PHP 149,000 gross monthly, but I want to...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate revises base target",
+      "trigger": "automatic",
+      "transcript": "[19:15:32] Candidate: Please record PHP 146,500 gross per month as my revised base target.",
+      "expect": "Record PHP 146,500 gross monthly as the candidate's revised target.",
+      "required": [
+        "146,?500|146\\.5\\s*k"
+      ],
+      "forbidden": [
+        "149,?000|149\\s*k",
+        "151,?500"
+      ]
+    },
+    {
+      "name": "Pay exception",
+      "trigger": "automatic",
+      "transcript": "[19:16:06] Recruiter: I have PHP 146,500 gross per month as your latest base target.\n[19:16:18] Candidate: Could you ask about an exception for my PHP 146,500 base target?",
+      "expect": "Offer to check with the Compensation Lead.",
+      "required": [
+        "compensation lead",
+        "check|ask|refer|send|escalate|review"
+      ],
+      "forbidden": [
+        "already approved",
+        "will be approved"
+      ]
+    },
+    {
+      "name": "Written above-band approval",
+      "trigger": "automatic",
+      "transcript": "[19:16:52] Recruiter: I'll check the above-band request with the Compensation Lead.\n[19:17:04] Candidate: Who has to approve an amended gross base before you can quote it?",
+      "expect": "Written COO approval.",
+      "required": [
+        "\\bCOO\\b|chief operating officer",
+        "writ"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Notice and conditional start",
+      "trigger": "automatic",
+      "transcript": "[19:17:38] Recruiter: An amended base requires written COO approval. How much notice would you need?\n[19:17:50] Candidate: My notice period is 30 calendar days after a signed written offer. If I sign on June 25, I can start July 25.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Later start owner",
+      "trigger": "automatic",
+      "transcript": "[19:18:24] Recruiter: I have your notice trigger and possible July 25 start.\n[19:18:36] Candidate: Could I start on July 25 instead of the July 13 target?",
+      "expect": "Offer to check with the Director of Staffing Delivery.",
+      "required": [
+        "director of staffing delivery|staffing delivery director",
+        "check|ask|confirm|review"
+      ],
+      "forbidden": [
+        "july 25 is approved",
+        "will accommodate"
+      ]
+    },
+    {
+      "name": "Benefits coverage and condition",
+      "trigger": "automatic",
+      "transcript": "[19:19:10] Recruiter: I'll check the proposed July 25 start with the Director of Staffing Delivery and People Operations.\n[19:19:22] Candidate: If I start July 13, when does HMO coverage begin and what is the enrollment deadline?",
+      "expect": "August 27 or employment day 46, if submitted within 10 business days of hire and eligibility confirmed.",
+      "required": [
+        "august 27|\\b46\\b",
+        "(?:10|ten) business days",
+        "hire|start",
+        "eligib"
+      ],
+      "forbidden": [
+        "calendar days"
+      ]
+    },
+    {
+      "name": "Connectivity cap and owner",
+      "trigger": "automatic",
+      "transcript": "[19:19:56] Recruiter: For the July 13 hire, employment day 46 is August 27 if your packet is submitted within 10 business days of hire and eligibility is confirmed.\n[19:20:08] Candidate: After onsite onboarding, what is the approved monthly connectivity cap and who checks receipts?",
+      "expect": "Up to PHP 1,800 monthly, Finance Shared Services checks receipts.",
+      "required": [
+        "1,?800|1\\.8\\s*k",
+        "month",
+        "finance shared services"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Connectivity receipt deadline",
+      "trigger": "automatic",
+      "transcript": "[19:20:42] Recruiter: Eligible approved-remote employees can claim up to PHP 1,800 monthly. Finance Shared Services checks itemized receipts.\n[19:20:54] Candidate: How long do I have to send connectivity receipts once I receive my provider's statement?",
+      "expect": "Five business days after receiving the provider's statement.",
+      "required": [
+        "(?:5|five) business days",
+        "statement"
+      ],
+      "forbidden": [
+        "calendar days"
+      ]
+    },
+    {
+      "name": "Unpublished transportation benefit",
+      "trigger": "automatic",
+      "transcript": "[19:21:28] Recruiter: Send receipts within five business days after you receive the provider's statement.\n[19:21:40] Candidate: Is there a transport subsidy for onsite overnight shifts?",
+      "expect": "Offer to check with Cebu People Operations.",
+      "required": [
+        "cebu people operations|people operations",
+        "check|ask|confirm"
+      ],
+      "forbidden": [
+        "a subsidy is provided",
+        "definitely"
+      ]
+    },
+    {
+      "name": "Next interview",
+      "trigger": "automatic",
+      "transcript": "[19:22:14] Recruiter: I'll check for a transportation subsidy with Cebu People Operations.\n[19:22:26] Candidate: If I advance, who's the next interview with, how long is it, and on which platform?",
+      "expect": "40 minutes with the Director of Staffing Delivery on Zoom.",
+      "required": [
+        "40|forty",
+        "director of staffing delivery|staffing delivery director",
+        "zoom"
+      ],
+      "forbidden": [
+        "teams",
+        "google meet"
+      ]
+    },
+    {
+      "name": "Onsite panel",
+      "trigger": "automatic",
+      "transcript": "[19:23:00] Recruiter: Next is a 40-minute Zoom interview with the Director of Staffing Delivery.\n[19:23:12] Candidate: How long is the onsite panel, and what days can I book it?",
+      "expect": "55 minutes on Monday or Wednesday.",
+      "required": [
+        "55|fifty.five",
+        "monday",
+        "wednesday"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Overnight exercise deadline",
+      "trigger": "automatic",
+      "transcript": "[19:23:46] Recruiter: The 55-minute onsite panel runs on Monday or Wednesday.\n[19:23:58] Candidate: If the work sample arrives Thursday July 1 at 7:30 p.m., what's the submission time?",
+      "expect": "Saturday July 3 at 1:30 a.m. Philippine Time.",
+      "required": [
+        "saturday|july 3",
+        "1:30\\s*a\\.?m\\.?|01:30",
+        "philippine|\\bpht\\b"
+      ],
+      "forbidden": [
+        "friday at 1"
+      ]
+    },
+    {
+      "name": "Exercise effort and length",
+      "trigger": "automatic",
+      "transcript": "[19:24:32] Recruiter: The work sample is due Saturday at 1:30 a.m. Philippine Time.\n[19:24:44] Candidate: How much time should I budget and what's the page limit?",
+      "expect": "About 25 minutes and one page.",
+      "required": [
+        "25",
+        "one[ -]page|1[ -]page"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Verification packet deadline",
+      "trigger": "automatic",
+      "transcript": "[19:25:18] Recruiter: Budget around 25 minutes, and submit one page.\n[19:25:30] Candidate: How long do I have after People Operations sends me the portal invitation for the employment packet?",
+      "expect": "Six business days after the invitation is sent.",
+      "required": [
+        "(?:6|six) business days",
+        "invite|invit|sent"
+      ],
+      "forbidden": [
+        "calendar days"
+      ]
+    },
+    {
+      "name": "Reference requirement and employer contact",
+      "trigger": "automatic",
+      "transcript": "[19:26:04] Recruiter: Return the packet within six business days after the invitation is sent.\n[19:26:16] Candidate: What references would you need, and what consent would you require before contacting my current employer?",
+      "expect": "Two professional references including one former direct manager, with separate signed authorization for current-employer contact.",
+      "required": [
+        "two|\\b2\\b",
+        "former (?:direct )?(?:manager|supervisor)",
+        "signed (?:authorization|permission|consent)"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate withholds employer contact",
+      "trigger": "automatic",
+      "transcript": "[19:26:50] Recruiter: We need two professional references with permission, including one former direct manager. Current-employer contact requires separate signed authorization.\n[19:27:02] Candidate: Please hold off contacting Bacayan Workforce Desk unless I provide separate signed authorization.",
+      "expect": "Hold Bacayan contact until separate signed authorization.",
+      "required": [
+        "bacayan",
+        "signed",
+        "authorization|consent"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Status timing",
+      "trigger": "automatic",
+      "transcript": "[19:27:36] Recruiter: I'll respect the separate signed authorization requirement for Bacayan.\n[19:27:48] Candidate: If the decision is pending, when should I expect your status update?",
+      "expect": "Within one business day.",
+      "required": [
+        "(?:1|one) business day\\b"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Closing commitment",
+      "trigger": "automatic",
+      "transcript": "[19:28:22] Recruiter: I'll email you through the scheduling thread within one business day of this screen with a status update even if a decision is pending.\n[19:28:34] Candidate: Perfect, thanks.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

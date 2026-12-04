@@ -1,0 +1,284 @@
+{
+  "state": "complete",
+  "case": "equipment-distribution",
+  "replay_sha256": "6fd771867ebbd0fdc7805c3887153a12f2b0f737111731e8978fee6773cad51d",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "main.py": "e30e177734b1211244482f32a1c2686d59f9e1875311a3d7dbd7ed30586a64c7",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "0aa552980b24962ea365b2320d15f469d8d7b642bdc0c0921a7c1a32fb2f0504",
+    "recruiter_prompt.md": "6103613c6d46f2a81aa74dd323c71668043441c3b57ec350bb6bdc5fdea5e737",
+    "recruiter_prompt.py": "94dae3b836cec54ff51b57a808410d6f247b34ad3eb4820682d1e03d616e3716",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "asr_cpu_threads": 8,
+  "silence_ms": 220,
+  "vad_mode": 2,
+  "frame_ms": 10,
+  "asr_speculation_ms": 20,
+  "asr_beam_size": 3,
+  "asr_short_window_seconds": 12,
+  "continue_after_pause": true,
+  "model_load_ms": 898.124,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 909.942,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 715.471,
+          "response": {
+            "reply": "You’ll meet the Distribution Manager for 34 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "And how long is the call?",
+          "trigger_ns": 1317809878300,
+          "finalized_ns": 1317810539200,
+          "ready_ns": 1318526106800,
+          "asr_started_ns": 1317610751400,
+          "suggestion_visible": true,
+          "candidate_resumed_before_ready": false,
+          "turn": 2,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 835.319,
+              "response": {
+                "reply": "You’ll meet the Distribution Manager for 34 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Who's the next person on the interview schedule?",
+              "trigger_ns": 1316130068500,
+              "finalized_ns": 1316145199200,
+              "ready_ns": 1316980711900,
+              "asr_started_ns": 1315932794900,
+              "suggestion_visible": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 715.471,
+              "response": {
+                "reply": "You’ll meet the Distribution Manager for 34 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "And how long is the call?",
+              "trigger_ns": 1317809878300,
+              "finalized_ns": 1317810539200,
+              "ready_ns": 1318526106800,
+              "asr_started_ns": 1317610751400,
+              "suggestion_visible": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 294.4851,
+          "transcription_finalization_ms": 0.6609,
+          "vad_trigger_to_display_ready_ms": 716.2285,
+          "speech_end_to_display_ready_ms": 1010.7136,
+          "dispatch_parse_delivery_ms": 0.09659999999996671,
+          "asr_started_before_trigger_ms": 199.1269
+        },
+        {
+          "status": 200,
+          "latency_ms": 732.262,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Could I start in December instead?",
+          "trigger_ns": 1320782806600,
+          "finalized_ns": 1320802374000,
+          "ready_ns": 1321535010400,
+          "asr_started_ns": 1320582451500,
+          "suggestion_visible": true,
+          "candidate_resumed_before_ready": false,
+          "turn": 7,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 732.262,
+              "response": {
+                "reply": "I'll check and get back to you."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Could I start in December instead?",
+              "trigger_ns": 1320782806600,
+              "finalized_ns": 1320802374000,
+              "ready_ns": 1321535010400,
+              "asr_started_ns": 1320582451500,
+              "suggestion_visible": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 283.7042,
+          "transcription_finalization_ms": 19.5674,
+          "vad_trigger_to_display_ready_ms": 752.2038,
+          "speech_end_to_display_ready_ms": 1035.908,
+          "dispatch_parse_delivery_ms": 0.3744000000000369,
+          "asr_started_before_trigger_ms": 200.3551
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 403.943,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 803.766,
+          "response": {
+            "reply": "You’ll meet the Distribution Manager for 34 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "And how long is the call?",
+          "trigger_ns": 1326420152900,
+          "finalized_ns": 1326420152900,
+          "ready_ns": 1327224393600,
+          "asr_started_ns": 1326220761300,
+          "suggestion_visible": true,
+          "candidate_resumed_before_ready": false,
+          "turn": 2,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 840.921,
+              "response": {
+                "reply": "You’ll meet the Distribution Manager for 34 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Who's the next person on the interview schedule?",
+              "trigger_ns": 1324742953200,
+              "finalized_ns": 1324833849200,
+              "ready_ns": 1325674900100,
+              "asr_started_ns": 1324540320500,
+              "suggestion_visible": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 803.766,
+              "response": {
+                "reply": "You’ll meet the Distribution Manager for 34 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "And how long is the call?",
+              "trigger_ns": 1326420152900,
+              "finalized_ns": 1326420152900,
+              "ready_ns": 1327224393600,
+              "asr_started_ns": 1326220761300,
+              "suggestion_visible": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 294.7374,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 804.2407,
+          "speech_end_to_display_ready_ms": 1098.9781,
+          "dispatch_parse_delivery_ms": 0.47469999999998436,
+          "asr_started_before_trigger_ms": 199.3916
+        },
+        {
+          "status": 200,
+          "latency_ms": 851.94,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Could I start in December instead?",
+          "trigger_ns": 1329489805800,
+          "finalized_ns": 1329519064800,
+          "ready_ns": 1330371371400,
+          "asr_started_ns": 1329289914000,
+          "suggestion_visible": true,
+          "candidate_resumed_before_ready": false,
+          "turn": 7,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 851.94,
+              "response": {
+                "reply": "I'll check and get back to you."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Could I start in December instead?",
+              "trigger_ns": 1329489805800,
+              "finalized_ns": 1329519064800,
+              "ready_ns": 1330371371400,
+              "asr_started_ns": 1329289914000,
+              "suggestion_visible": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 283.3392,
+          "transcription_finalization_ms": 29.259,
+          "vad_trigger_to_display_ready_ms": 881.5656,
+          "speech_end_to_display_ready_ms": 1164.9048,
+          "dispatch_parse_delivery_ms": 0.3665999999999485,
+          "asr_started_before_trigger_ms": 199.8918
+        }
+      ]
+    }
+  ]
+}

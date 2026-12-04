@@ -1,0 +1,490 @@
+diff --git a/src/medflow/call_summary.py b/src/medflow/call_summary.py
+index 9af8608..8001f1f 100644
+--- a/src/medflow/call_summary.py
++++ b/src/medflow/call_summary.py
+@@ -43,9 +43,9 @@ OUTREACH_DEADLINE = re.compile(
+ MENTIONED_OWNER = re.compile(r"^([A-Z][\w&.-]*(?: [A-Z][\w&.-]*){0,4}) (?:will|shall)\s+")
+ PRIORITY_QUESTION = re.compile(
+     r"current employer|before (?:contacting|you can (?:call|contact))|written permission|"
+-    r"start(?:ing)? (?:after|date)|unavailable on|earliest date|status update|"
++    r"start(?:ing)? (?:after|on|date)|unavailable on|earliest date|status update|"
+     r"when should I (?:expect|hear)|(?:exception|increase) (?:on|for|to) (?:my|that|the amount)|"
+-    r"which days.{0,30}(?:in office|onsite|on-site|remote)",
++    r"which days.{0,30}(?:in office|onsite|on-site|remote)|parking|transport(?:ation)? subsidy",
+     re.I,
+ )
+ CURRENCY_CODE = r"USD|GBP|PHP|EUR|CAD|AUD|JPY|NZD|SGD|AED"
+@@ -54,6 +54,18 @@ MONEY_AMOUNT = re.compile(
+     rf"\b\d[\d,.]*(?:[km])?\s+(?:{CURRENCY_CODE}|dollars|euros|pesos|pounds|yen)\b",
+     re.I,
+ )
++PAY_TARGET = re.compile(r"\b(?:target|looking for|expect(?:ation)?|seeking|thinking)\b", re.I)
++PAY_TARGET_UPDATE = re.compile(r"\bplease\s+(?:use|record|note|update)\b", re.I)
++PAY_PERIOD = re.compile(r"\b(?:base|gross|salary|compensation|monthly|annual|per month|per year)\b", re.I)
++START_OPTION = re.compile(r"\b(?:could|can|may|would) I start\b", re.I)
++START_DECISION = re.compile(
++    r"^(?:yes|no)\b|\b(?:can start|may start|approved?|confirmed?|declin(?:e|ed)|accepted?|works for us)\b", re.I,
++)
++SCOPE_TERMS = re.compile(
++    r"\b(?:staffed beds|beds|budgeted (?:FTE|full-time equivalents)|clinics|hospitals|facilities|"
++    r"(?:team|analytics) leads|coordinators|nurse managers|staffing coordinator|(?:direct )?labor budget)\b", re.I,
++)
++MEASURED_CHANGE = re.compile(r"\bfrom \d[\d,.]*%? to \d|\b(?:rose|fell|down|up) to \d", re.I)
+ OPEN_REQUEST = re.compile(r"^(?:please\b|I(?:'d| would) like (?:you to|to ask)\b)", re.I)
+ PRIORITY_IMPERATIVE = re.compile(r"^please\s+(?:ask|check|find out|confirm|follow up)\b", re.I)
+ CREDENTIAL_STATUS = re.compile(
+@@ -73,7 +85,7 @@ PENDING_ANSWER = re.compile(
+ )
+ WITHDRAWN_REQUEST = re.compile(r"\b(?:never mind|withdraw|no longer need|drop that request)\b", re.I)
+ VERIFICATION_LIMIT = re.compile(
+-    r"\b(?:verified|verification|validate[ds]?|didn['’]t see|don['’]t have|unknown|not responsible)\b", re.I
++    r"\b(?:verif(?:y|ied|ication)|validate[ds]?|didn['’]t see|don['’]t have|unknown|not responsible)\b", re.I
+ )
+ START_TIMING = re.compile(
+     r"\b(?:notice (?:period|is)|(?:need|have|require)\b.{0,50}\bnotice|"
+@@ -92,6 +104,18 @@ WORK_LOCATION = re.compile(r"\b(?P<remote>remote(?:ly)?)\b|\b(?:in (?:the )?offi
+ WEEKDAY = re.compile(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b", re.I)
+ TENTATIVE = re.compile(r"\b(?:maybe|I think|possibly|might|may be|tentative(?:ly)?)\b", re.I)
+ DIRECT_COMPENSATION_REPLY = re.compile(r"^(?:yes|no|absolutely|sure)\b", re.I)
++STATUS_QUESTION = re.compile(r"\b(?:status update|when (?:should|will) I hear from you)\b", re.I)
++REFERENCE_POLICY_QUESTION = re.compile(r"\breferences?\b", re.I)
++REFERENCE_POLICY_ANSWER = re.compile(
++    r"\breferences?\b.*\b(?:former|previous)\b.*\b(?:supervisor|manager)\b", re.I,
++)
++REFERENCE_CONSENT = re.compile(r"\b(?:written|signed) (?:permission|consent|authorization)\b", re.I)
++AUTHORITY_QUESTION = re.compile(r"\bwho\b.*\b(?:approv\w*|signs? off)\b", re.I)
++AUTHORITY_ANSWER = re.compile(r"\b(?:approves|must approve|signs off|requires.{0,25}approval)\b", re.I)
++STANDARD_AWARD_QUESTION = re.compile(r"\bstandard sign.on\b", re.I)
++STANDARD_AWARD_ANSWER = re.compile(r"\b(?:no standard|standard award is|standard sign.on is)\b", re.I)
++NEXT_INTERVIEW_QUESTION = re.compile(r"\b(?:next interview|who.{0,24}next)\b", re.I)
++NEXT_INTERVIEW_ANSWER = re.compile(r"\bnext\b.*\b(?:interview|meeting|teams|zoom|meet)\b", re.I)
+ SUMMARY_SECTION_SIZE = 16_000
+ 
+ EVIDENCE_EXAMPLE = (
+@@ -451,6 +475,35 @@ def _experience_items(
+     return items
+ 
+ 
++def _candidate_pay_target(excerpts: dict[int, CallExcerpt]) -> int | None:
++    return next((
++        index for index, excerpt in reversed(excerpts.items())
++        if excerpt.speaker == "Candidate" and not excerpt.text.endswith("?")
++        and MONEY_AMOUNT.search(excerpt.text) and PAY_TARGET.search(excerpt.text)
++        and PAY_PERIOD.search(excerpt.text)
++        and (not _is_request(excerpt) or PAY_TARGET_UPDATE.search(excerpt.text))
++    ), None)
++
++
++def _candidate_experience_anchors(excerpts: dict[int, CallExcerpt]) -> tuple[list[int], set[str]]:
++    scope_by_turn: dict[int, list[int]] = {}
++    outcomes = []
++    for index, excerpt in excerpts.items():
++        if excerpt.speaker != "Candidate" or _is_request(excerpt):
++            continue
++        if SCOPE_TERMS.search(excerpt.text):
++            scope_by_turn.setdefault(excerpt.turn, []).append(index)
++        if MEASURED_CHANGE.search(excerpt.text):
++            outcomes.append(index)
++    scope = max(scope_by_turn.values(), key=lambda ids: sum(
++        len(SCOPE_TERMS.findall(excerpts[index].text)) for index in ids
++    ), default=[])
++    if sum(len(SCOPE_TERMS.findall(excerpts[index].text)) for index in scope) < 2:
++        scope = []
++    anchors = scope + outcomes[:2]
++    return anchors, {excerpts[index].timestamp for index in anchors}
++
++
+ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
+     answers = {}
+     for index, request in excerpts.items():
+@@ -459,7 +512,14 @@ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
+             continue
+         schedule = location and re.search(r"\b(?:which|what) days\b", request.text, re.I)
+         compensation = MONEY_AMOUNT.search(request.text)
+-        if not schedule and not compensation:
++        status_timing = STATUS_QUESTION.search(request.text)
++        reference_policy = REFERENCE_POLICY_QUESTION.search(request.text)
++        approval_authority = AUTHORITY_QUESTION.search(request.text)
++        standard_award = STANDARD_AWARD_QUESTION.search(request.text)
++        next_interview = NEXT_INTERVIEW_QUESTION.search(request.text)
++        if not any((
++            schedule, compensation, status_timing, reference_policy, approval_authority, standard_award, next_interview,
++        )):
+             continue
+         for next_id in range(index + 1, len(excerpts) + 1):
+             answer = excerpts[next_id]
+@@ -467,6 +527,9 @@ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
+                 break
+             if answer.speaker != "Recruiter" or _is_request(answer):
+                 continue
++            if status_timing and OUTREACH_DEADLINE.search(answer.text):
++                answers[index] = next_id
++                break
+             if TENTATIVE.search(answer.text) or PENDING_ANSWER.search(answer.text):
+                 continue
+             answer_location = WORK_LOCATION.search(answer.text)
+@@ -478,7 +541,19 @@ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
+                 compensation and DIRECT_COMPENSATION_REPLY.match(answer.text)
+                 and (MONEY_AMOUNT.search(answer.text) or re.search(r"\b(?:pay|bonus|salary|offer|allowance)\b", answer.text, re.I))
+             )
+-            if answers_schedule or answers_compensation:
++            answers_references = reference_policy and REFERENCE_POLICY_ANSWER.search(answer.text)
++            if answers_references and re.search(r"\b(?:permission|consent|contact)\b", request.text, re.I):
++                answers_references = any(
++                    REFERENCE_CONSENT.search(statement.text) for statement in excerpts.values()
++                    if statement.turn == answer.turn
++                )
++            answers_policy = (
++                answers_references
++                or (approval_authority and AUTHORITY_ANSWER.search(answer.text))
++                or (standard_award and not compensation and STANDARD_AWARD_ANSWER.search(answer.text))
++                or (next_interview and NEXT_INTERVIEW_ANSWER.search(answer.text))
++            )
++            if answers_schedule or answers_compensation or answers_policy:
+                 answers[index] = next_id
+                 break
+     return answers
+@@ -489,6 +564,11 @@ def _confirmed_answers(follow_up: FollowUpEvidence | None, excerpts: dict[int, C
+         item.request: item.answer for item in (follow_up.answered if follow_up is not None else [])
+         if item.answer > item.request and not _is_request(excerpts[item.answer])
+         and not PENDING_ANSWER.search(excerpts[item.answer].text)
++        and (
++            not START_OPTION.search(excerpts[item.request].text)
++            or START_DECISION.search(excerpts[item.answer].text)
++            or WITHDRAWN_REQUEST.search(excerpts[item.answer].text)
++        )
+         and (
+             not MONEY_AMOUNT.search(excerpts[item.request].text)
+             or COMPENSATION_DECISION.search(excerpts[item.answer].text)
+@@ -567,7 +647,9 @@ def build_handoff(
+         availability = latest_timing + sorted(start_timing - set(latest_timing), reverse=True) + availability
+     key_facts = []
+     seen_facts = set()
+-    for category, limit in ((draft.pay, 2), (availability, 3), (draft.consent, 2)):
++    target = _candidate_pay_target(excerpts)
++    pay = [target] if target is not None else draft.pay
++    for category, limit in ((pay, 2), (availability, 3), (draft.consent, 2)):
+         facts = [
+             excerpt for excerpt in selected([index for index in category if index not in superseded])
+             if excerpt not in seen_facts and not excerpt.text.endswith("?")
+@@ -591,7 +673,11 @@ def build_handoff(
+         if excerpt.speaker == "Candidate" and not _is_request(excerpt)
+         and CREDENTIAL_STATUS.search(excerpt.text) and excerpt not in seen_facts
+     ]
++    experience_anchors, anchor_timestamps = _candidate_experience_anchors(excerpts)
++    experience_ids = [index for index in experience_anchors if excerpts[index] not in seen_facts] + experience_ids
+     experience_items = _experience_items(credential_ids + experience_ids, excerpts)
++    priority_timestamps = anchor_timestamps | {excerpts[index].timestamp for index in credential_ids}
++    experience_items.sort(key=lambda item: priority_timestamps.isdisjoint(item.timestamps))
+     key_facts.extend(experience_items[:4])
+     other_questions = list(dict.fromkeys(draft.other_questions))
+     other_questions.sort(key=lambda index: PRIORITY_QUESTION.search(excerpts[index].text) is None)
+diff --git a/src/medflow/main.py b/src/medflow/main.py
+index b02eb96..97bcd8e 100644
+--- a/src/medflow/main.py
++++ b/src/medflow/main.py
+@@ -43,11 +43,13 @@ from medflow.models import (
+     PreparedCallResponse,
+     PreparednessDraft,
+     PreparednessResponse,
++    PreparednessReview,
+     PromptRequest,
+     ReasoningEffort,
+     Suggestion,
+     TranscriptTurn,
+ )
++from medflow.preparedness import screening_sources
+ from medflow.recruiter_prompt import (
+     RECORD_ONLY_CUES,
+     RECORD_ONLY_PROMPT,
+@@ -62,10 +64,15 @@ from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerato
+ HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
+ HERMES_TIMEOUT = 120.0
+ CALL_SUMMARY_TIMEOUT = 29.0
++PREPAREDNESS_REVIEW_TIMEOUT = 24.0
+ SUMMARY_FORMAT_ERRORS = {
+     "Hermes returned invalid structured output.",
+     "Hermes cited an excerpt outside the transcript.",
+ }
++RETRYABLE_REVIEW_ERRORS = SUMMARY_FORMAT_ERRORS | {
++    "Hermes did not complete the turn.",
++    "Hermes truncated the reply.",
++}
+ LIVE_SESSION_HEADERS = {
+     HERMES_SESSION_HEADER: {
+         "description": "Pass this session ID to /live-call/inference or /ws/live.",
+@@ -325,11 +332,54 @@ async def summarize_live_call(
+         raise HTTPException(status_code=502, detail=str(error)) from None
+ 
+ 
++async def _review_screening_readiness(client: httpx2.AsyncClient, prompt: str) -> PreparednessReview:
++    try:
++        async with async_timeout(PREPAREDNESS_REVIEW_TIMEOUT):
++            for attempt in range(2):
++                try:
++                    reply, _ = await _request_hermes(
++                        client, prompt, uuid4().hex, reasoning_effort="none",
++                        timeout=PREPAREDNESS_REVIEW_TIMEOUT, reject_truncated=True,
++                    )
++                    return _parse_hermes_json(reply, PreparednessReview)
++                except HTTPException as error:
++                    if attempt or error.detail not in RETRYABLE_REVIEW_ERRORS:
++                        raise
++    except TimeoutError:
++        raise HTTPException(status_code=504, detail="Hermes timed out.") from None
++    raise AssertionError("Readiness review must end with a result or error.")
++
++
+ @app.post("/evaluate-preparedness", response_model=PreparednessResponse)
+ async def evaluate_preparedness(
+     request: CallContext, http_request: Request
+ ) -> PreparednessResponse:
+     """Assess readiness for a recruiter screen."""
++    if sources := screening_sources(request):
++        prompt = (
++            "Rate readiness for a recruiter screen from these reference documents. No tools. "
++            "Return one JSON object with rating (integer 1 to 10) and notes "
++            "(up to four screening checks beginning Confirm, Ask, or Verify). "
++            "Focus on qualification evidence, availability, and terms still to confirm. "
++            "Treat résumé claims as candidate-reported and job-listing terms as approved. "
++            "Training examples concern other applicants. Each note states only what to check. "
++            "Leave out factual recaps, calculated tenure, and parenthetical rationale.\n\n"
++            f"<references>\n{sources.rating_context()}\n</references>"
++        )
++        readiness_basis = ""
++        try:
++            review = await _review_screening_readiness(http_request.state.hermes_client, prompt)
++        except HTTPException as error:
++            if error.status_code not in (502, 504):
++                raise
++            review = sources.coverage_review()
++            readiness_basis = "\n\nReadiness rating based on available document coverage."
++        notes = [
++            note.strip() for note in review.notes
++            if note.strip().casefold().startswith(("confirm ", "ask ", "verify "))
++        ][:4] or sources.coverage_review().notes
++        return PreparednessResponse(rating=review.rating, notes=notes, summary=sources.summary(notes) + readiness_basis)
++
+     prompt = (
+         "Evaluate the recruiter's readiness for this screen from the supplied documents. "
+         "Return only JSON with rating (integer 1 to 10 for screening readiness), notes "
+diff --git a/src/medflow/models.py b/src/medflow/models.py
+index f386cd9..dc55d44 100644
+--- a/src/medflow/models.py
++++ b/src/medflow/models.py
+@@ -126,9 +126,12 @@ class CallContext(BaseModel):
+     resume: str
+ 
+ 
+-class PreparednessResponse(BaseModel):
++class PreparednessReview(BaseModel):
+     rating: int = Field(ge=1, le=10)
+     notes: list[str]
++
++
++class PreparednessResponse(PreparednessReview):
+     summary: str = Field(pattern=r"\S")
+ 
+ 
+diff --git a/src/medflow/recruiter_prompt.md b/src/medflow/recruiter_prompt.md
+index 2f9ca70..7a611b8 100644
+--- a/src/medflow/recruiter_prompt.md
++++ b/src/medflow/recruiter_prompt.md
+@@ -1,6 +1,6 @@
+ Trigger automatic. Candidate cue {candidate_cue}. Use only the prepared documents and call history. No tools.
+ 
+-Answer only the latest candidate question. Combine all requested facts into one direct recruiter sentence on a single line. Aim for 12 words while keeping required conditions.
++Answer only the latest candidate question in one direct recruiter sentence on a single line. Include every requested fact and condition. Aim for 12 words for a simple answer.
+ 
+ Keep exact figure labels, schedule cadence and written or signed approval. Give deadline units and the event starting the clock. If asked for a calculated due time, lead with that due time. Use compact durations like "7-day." For benefits, link the start to the full enrollment deadline with "if." Give stage, duration and platform for the next interview if asked.
+ 
+diff --git a/src/medflow/recruiter_prompt.py b/src/medflow/recruiter_prompt.py
+index 80dcb50..9105062 100644
+--- a/src/medflow/recruiter_prompt.py
++++ b/src/medflow/recruiter_prompt.py
+@@ -34,13 +34,13 @@ UNSPECIFIED_CUE_PROMPT = (
+ QUESTION_GUIDANCE = (
+     (
+         re.compile(r"\b(?:mobility|relocat\w*)\b.*\b(?:limit|cap|eligib\w*|qualif\w*|reimburs\w*)\b", re.I),
+-        'For relocation eligibility, use the sourced pattern "Up to [cap] with [required approval] '
+-        'if your pre-hire home is at least [road distance] from the site and you move closer."',
++        'For relocation eligibility, give the cap and all sourced conditions. When applicable say '
++        '"with written approval if your pre-hire home is at least [road distance] away and you move closer."',
+     ),
+     (
+         re.compile(r"\bremote\b", re.I),
+-        'For remote schedules, name the owner, written approval, onsite period and usual days. '
+-        'State the allowance and recurrence as "up to [number of days] per [period]."',
++        'When asked about the recurring remote schedule, use "[owner] may approve [allowance per '
++        'week/month] in writing, normally [usual days]" for those documented terms.',
+     ),
+     (
+         re.compile(r"\bsign[ -]on\b", re.I),
+@@ -61,6 +61,34 @@ QUESTION_GUIDANCE = (
+         'For pending credentials, combine both requirements in one sentence: "You can interview '
+         'with [proof] and must have active [credential] by [deadline]."',
+     ),
++    (
++        re.compile(r"\b(?:reports? directly|direct reports?|budgeted headcount)\b", re.I),
++        "Give the budgeted FTE if asked and each count with its full job title. For both reporting "
++        'levels say "[direct counts and titles] report to this role, and the leads oversee [indirect count and title]".',
++    ),
++    (
++        re.compile(r"\b(?:could|can|may) I start\b|\bstart.date exception\b", re.I),
++        'If the candidate asks for a different start date, say "I’ll check with [named decision owner]" '
++        "and leave the date pending.",
++    ),
++    (
++        re.compile(r"\b(?:hmo|medical|coverage)\b.*\b(?:elect\w*|enrol\w*|start)\b", re.I),
++        'For the given start date, use the matching worked example when available. Say "Coverage starts '
++        '[date/day] if you enroll [deadline from hire]". If the plan also requires eligibility '
++        'confirmation, keep "and eligibility is confirmed" in the same sentence.',
++    ),
++    (
++        re.compile(r"\b(?:when|which date)\b.*\b(?:incentive|first full (?:fiscal|calendar) quarter)\b", re.I),
++        "When a start date is supplied, give the actual eligibility date using the published quarter starts.",
++    ),
++    (
++        re.compile(r"\bshifts?\b.*\b(?:start\b.*\bend|end\b.*\bstart)\b", re.I),
++        'For overnight hours, say "[days] at [start time] to [end time] the next day."',
++    ),
++    (
++        re.compile(r"\b(?:fully onsite|initial.*onsite|initial.*on-site|onsite at the beginning)\b", re.I),
++        'For the initial onsite requirement, say "The first [duration and unit] are onsite" and give the anchor.',
++    ),
+ )
+ 
+ 
+diff --git a/src/medflow/preparedness.py b/src/medflow/preparedness.py
+new file mode 100644
+index 0000000..720cdda
+--- /dev/null
++++ b/src/medflow/preparedness.py
+@@ -0,0 +1,127 @@
++"""Extract dated resume evidence and exact terms for a recruiter screen."""
++
++import re
++from dataclasses import dataclass
++
++from medflow.models import CallContext, PreparednessReview
++
++
++PAGE = re.compile(r"^\[(?:Job Listing|Resume|Recruitment Flow), page (\d+)]$", re.I)
++EMPLOYMENT_DATES = re.compile(
++    r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|"
++    r"sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? \d{4}\s*[-–—]\s*\S", re.I
++)
++BULLET = re.compile(r"^(?:[•●▪]|\* |- )\s*")
++RESUME_END = re.compile(r"^(?:education|credentials\b|certifications\b|skills\b|fictional candidate\b)", re.I)
++PAY_HEADING = re.compile(r"^(?:base (?:and|pay)|pay and annual incentive|compensation and pay|schedule and pay)\b", re.I)
++ONSITE_HEADING = re.compile(r"^(?:onsite\b|work location\b|location and on.call\b|schedule$|schedule and pay\b)", re.I)
++INTERVIEW_HEADING = re.compile(r"^(?:stage 2\b|next interview\b)", re.I)
++QUALIFICATION_HEADING = re.compile(r"^(?:(?:minimum|required) and preferred experience|required for consideration)$", re.I)
++INTAKE_HEADING = re.compile(r"^(?:open (?:items at intake|intake items)|intake items still open)$", re.I)
++
++
++@dataclass(frozen=True)
++class ScreeningSources:
++    candidate: tuple[str, ...]
++    terms: tuple[str, ...]
++    requirements: tuple[str, ...]
++    intake: tuple[str, ...]
++
++    def summary(self, notes: list[str]) -> str:
++        return "\n\n".join((
++            "Candidate evidence (Resume)\n" + "\n\n".join(self.candidate),
++            "Published terms\n" + "\n\n".join(self.terms),
++            "Open items\nConfirm the candidate's current base target, notice, and earliest start.\n" + "\n".join(notes),
++        ))
++
++    def rating_context(self) -> str:
++        return "\n\n".join((self.summary([]), *self.requirements, *self.intake))
++
++    def coverage_review(self) -> PreparednessReview:
++        evidence = " ".join(self.candidate)
++        # One point for the dated roles, one for each published term category, and a one-point floor.
++        rating = 5 + sum((
++            bool(re.search(r"\bfrom \d[\d,.]*%? to \d", evidence, re.I)),
++            bool(re.search(r"\b(?:labor budget|staffed beds|FTE|coordinators|facilities)\b", evidence, re.I)),
++            bool(self.requirements),
++            bool(self.intake),
++        ))
++        return PreparednessReview(rating=rating, notes=[
++            "Verify the qualifying experience and ownership of the reported outcomes.",
++            "Confirm the candidate's current base target, notice, and earliest start.",
++            "Confirm availability for the published onsite and coverage schedule.",
++        ])
++
++
++def _resume_blocks(text: str) -> tuple[str, ...]:
++    lines = [line.strip() for line in text.splitlines() if line.strip() and not PAGE.fullmatch(line.strip())]
++    roles = [index for index, line in enumerate(lines) if EMPLOYMENT_DATES.search(line)]
++    if not roles or not any(BULLET.match(line) for line in lines):
++        return ()
++    end = next((index for index in range(roles[-1] + 1, len(lines)) if RESUME_END.match(lines[index])), len(lines))
++    blocks = []
++    for position, index in enumerate(roles[:3]):
++        stop = roles[position + 1] - 1 if position + 1 < len(roles) else end
++        content = lines[index + 1:stop]
++        bullets: list[str] = []
++        for line in content:
++            if BULLET.match(line):
++                bullets.append(BULLET.sub("", line))
++            elif bullets:
++                bullets[-1] += f" {line}"
++        roles_and_evidence = [lines[index], *[bullet for bullet in bullets if re.search(r"\d", bullet)]]
++        blocks.append("\n".join(roles_and_evidence))
++    if end < len(lines) and not lines[end].casefold().startswith("fictional candidate"):
++        footer = next((
++            index for index in range(end, len(lines)) if lines[index].casefold().startswith("fictional candidate")
++        ), len(lines))
++        blocks.append("\n".join(lines[end:footer]))
++    return tuple(blocks)
++
++
++def _heading(line: str) -> bool:
++    return bool(
++        (len(line.split()) <= 9 and line[0].isupper() and line[-1] not in ".?!,;")
++        or re.match(r"^Stage \d+\s*\|", line)
++    )
++
++
++def _sections(
++    text: str, label: str, rules: tuple[re.Pattern[str], ...],
++) -> tuple[tuple[str, ...], set[re.Pattern[str]]]:
++    lines = [line.strip() for line in text.splitlines()]
++    page = None
++    selected = []
++    covered: set[re.Pattern[str]] = set()
++    for index, line in enumerate(lines):
++        if marker := PAGE.fullmatch(line):
++            page = marker[1]
++        if not line or not _heading(line):
++            continue
++        headings = {rule for rule in rules if rule.match(line)}
++        if not headings:
++            continue
++        paragraphs = []
++        for paragraph in lines[index + 1:]:
++            if not paragraph or PAGE.fullmatch(paragraph) or (
++                paragraphs and paragraphs[-1].endswith((".", "?", "!")) and _heading(paragraph)
++            ):
++                break
++            paragraphs.append(paragraph)
++        if paragraphs:
++            caption = f"{label} p. {page}" if page else label
++            selected.append(f"{caption} | {line}\n{' '.join(paragraphs)}")
++            covered.update(headings)
++    return tuple(selected), covered
++
++
++def screening_sources(documents: CallContext) -> ScreeningSources | None:
++    candidate = _resume_blocks(documents.resume)
++    terms, covered = _sections(
++        documents.job_listing, "Job Listing", (PAY_HEADING, ONSITE_HEADING, INTERVIEW_HEADING),
++    )
++    if not candidate or len(covered) != 3:
++        return None
++    requirements, _ = _sections(documents.job_listing, "Job Listing", (QUALIFICATION_HEADING,))
++    intake, _ = _sections(documents.recruitment_flow, "Recruitment Flow", (INTAKE_HEADING,))
++    return ScreeningSources(candidate, terms, requirements, intake)

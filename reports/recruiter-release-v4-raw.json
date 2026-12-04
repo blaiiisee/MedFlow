@@ -1,0 +1,2979 @@
+{
+  "state": "complete",
+  "schema_version": 1,
+  "suite": "public\\recruiter-release-holdout\\v4",
+  "planned_case_runs": 12,
+  "fixture_sha256": {
+    "coding-operations": "1ae557b220fae6a2c69d7417f5d74ba976c2777a3b9ddb8344e49218eeb4bbd3",
+    "materials-coordination": "d7b6a5bcc78983b67468fc3a2c4dcd796dce746a9fabfcd34ca922bf4a586065",
+    "release-records": "33953d6912f3d3f890c78549ac5e4c226c75f712663cb14e028ec7777fed158f",
+    "vision-access": "b7adfacac2b5e5c1a2ecc1180029006862133a97d947fb2a30b85ff06cdd5749"
+  },
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "main.py": "e30e177734b1211244482f32a1c2686d59f9e1875311a3d7dbd7ed30586a64c7",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "0aa552980b24962ea365b2320d15f469d8d7b642bdc0c0921a7c1a32fb2f0504",
+    "recruiter_prompt.md": "6103613c6d46f2a81aa74dd323c71668043441c3b57ec350bb6bdc5fdea5e737",
+    "recruiter_prompt.py": "94dae3b836cec54ff51b57a808410d6f247b34ad3eb4820682d1e03d616e3716",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "extraction": "Page-preserving pdftotext -raw. Empty pages are marked in requests and audited off-clock.",
+  "live_timing": "Transcript-only HTTP replay. Audio, VAD and transcription are outside these records.",
+  "cold_definition": "Fresh local Uvicorn process per case in round 1. Hermes provider cold state is unknown.",
+  "runs": [
+    {
+      "case": "coding-operations",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 98.109,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1940.77,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify employer scope and qualification criteria",
+            "Confirm current base target and notice period",
+            "Confirm earliest feasible start"
+          ],
+          "summary": "Candidate evidence (Resume)\nCoding Review Team Lead | June 2020 - Present\nLead eight reviewers across 16 administrative record queues.\nImproved complete review entries from 82% to 95% in Q3 2025. Final policy interpretation remained with Compliance. The metric excluded care outcomes.\n\nCoding Documentation Associate | April 2015 - May 2020\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $84,000 to $104,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Coding Director for 33 minutes on Zoom after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 7 scheduled shifts are onsite. After that, Tuesday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved west office requests to Training Operations without promising approval.\n\nEvidence gaps and source checks\nJob Listing physical page(s) 1 lack readable text. Request readable copies and verify any employer scope, qualification criteria, credential deadlines, and interview eligibility absent from the extracted evidence.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify employer scope and qualification criteria\nConfirm current base target and notice period\nConfirm earliest feasible start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2038.971,
+      "input_sha256": "e196625379b49d9786c470272aa6af231afcb7f80694ff9db3ba9ff430b07fe9",
+      "body_lengths": {
+        "resume": 718,
+        "job_listing": 575,
+        "recruitment_flow": 703
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 761.463,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2805.939,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 582.764,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 850.836,
+          "response": {
+            "reply": "You’ll meet the Coding Director for 33 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 463.512,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 464.952,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 752.008,
+          "response": {
+            "reply": "Your revised annual target is 93,650 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 821.945,
+          "response": {
+            "reply": "I've noted your final annual target is 93,650 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 690.754,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 536.697,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 886.475,
+          "response": {
+            "reply": "I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 527.465,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 8063.664,
+        "response": {
+          "summary": "Candidate: “Please record 93,650 dollars as my final annual target.” Recruiter: “I'll check the west office option with Training Operations by Tuesday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 93,650 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you repeat the revised annual target I just stated?”",
+              "timestamps": [
+                "11:04:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can I attend the first training day at the west office?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll check the west office option with Training Operations by Tuesday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "Tuesday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 8063.823,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "materials-coordination",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 82.121,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1734.663,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm availability for onsite work",
+            "Confirm notice period",
+            "Verify exception owners and reference consent procedures with the requisition owner"
+          ],
+          "summary": "Candidate evidence (Resume)\nSupply Queue Coordinator | March 2021 - Present\nLead seven support specialists working across 17 supply queues.\nImproved complete replenishment requests from 74% to 92% in Q1 2025. The measure tracked paperwork and excluded patient outcomes.\n\nInventory Support Associate | February 2017 - February 2021\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $102,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Materials Director for 30 minutes on Google Meet after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 5 scheduled shifts are onsite. After that, Friday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 15 supply coordinators serving five departments. The Materials Director approves roster changes.\n\nJob Listing p. 1 | Required for consideration\nThree years in inventory coordination and one year leading an operations team.\n\nEvidence gaps and source checks\nNo readable Recruitment Flow or playbook was supplied. Exception owners and reference consent procedures are unconfirmed. Verify them with the requisition owner before contacting the current employer.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm availability for onsite work\nConfirm notice period\nVerify exception owners and reference consent procedures with the requisition owner"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1816.844,
+      "input_sha256": "14ca440cec3c4ae19b1adb13be8ef2bc06edd745e7e03981898135ce82043945",
+      "body_lengths": {
+        "resume": 702,
+        "job_listing": 999,
+        "recruitment_flow": 0
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 772.196,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2597.583,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 584.679,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 849.783,
+          "response": {
+            "reply": "You’ll meet the Materials Director for 30 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 506.539,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 460.256,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 778.048,
+          "response": {
+            "reply": "Your revised annual base target is $88,350."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 774.93,
+          "response": {
+            "reply": "I've noted your final annual base target as $88,350."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 680.702,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 534.19,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 825.704,
+          "response": {
+            "reply": "No, I need your written permission to contact your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 514.032,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 3957.477,
+        "response": {
+          "summary": "Candidate: “Please record 88,350 dollars as my final annual target.” Recruiter: “I'll email the role profile by Wednesday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 88,350 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a stipend for safety shoes?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you tell me who the next interview is with and how long it lasts?”",
+              "timestamps": [
+                "11:01:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email the role profile by Wednesday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "by Wednesday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 3957.519,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "missing_file": true
+        }
+      }
+    },
+    {
+      "case": "release-records",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 114.024,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1856.801,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Confirm current base target and notice period",
+            "Verify earliest feasible start",
+            "Verify compensation terms with the hiring team",
+            "Verify current credential evidence"
+          ],
+          "summary": "Candidate evidence (Resume)\nRecords Dispatch Lead | 2021/10 - Present\nLead four coordinators who handle 21 daily transfer queues.\nRaised file completion from 67% to 93% in Q4 2025. Privacy officers retained release authority. This was a record-completeness measure.\n\nDocument Control Associate | 2017/01 - 2021/09\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Records Manager for 37 minutes on Microsoft Teams after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 6 scheduled shifts are onsite. After that, Thursday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 10 coordinators serving five divisions. The Records Manager reviews workflow design.\n\nJob Listing p. 1 | Required for consideration\nAt least three years in records coordination and documented team supervision.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved November requests to Records Staffing without promising approval.\n\nEvidence gaps and source checks\nApproved base, pay period, and commission terms are unavailable in the extracted listing. Verify the compensation terms with the hiring team.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current base target and notice period\nVerify earliest feasible start\nVerify compensation terms with the hiring team\nVerify current credential evidence"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1970.987,
+      "input_sha256": "e99c90a4046405a99f7dec8a7f918cb76b9376f4b3d1f3a003988e6228cd70fc",
+      "body_lengths": {
+        "resume": 688,
+        "job_listing": 894,
+        "recruitment_flow": 693
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 804.377,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2788.053,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 567.077,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 888.309,
+          "response": {
+            "reply": "You’ll meet the Records Manager for 37 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 540.479,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 452.664,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 782.746,
+          "response": {
+            "reply": "I heard your target is 75,250 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 784.092,
+          "response": {
+            "reply": "I've noted your final annual target is 75,250 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 725.305,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 498.461,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 773.428,
+          "response": {
+            "reply": "I need your separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 528.248,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 796.715,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4266.115,
+        "response": {
+          "summary": "Candidate: “Please record 75,250 dollars as my final annual target.” Recruiter: “I'll email the records interview outline by Thursday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 75,250 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could my start date move to the end of November?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “What's the employer's approved annual salary band?”",
+              "timestamps": [
+                "11:10:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Who is my next interview with, and how long should I expect the call to last?”",
+              "timestamps": [
+                "11:01:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email the records interview outline by Thursday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "by Thursday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4266.185,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "vision-access",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 146.23,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1724.273,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm current base target",
+            "Confirm notice period",
+            "Confirm earliest feasible start"
+          ],
+          "summary": "Candidate evidence (Resume)\nClinic Intake Coordinator | September 2020 - Present\nLead six coordinators who serve 19 appointment teams.\nReduced incomplete eligibility submissions from 42 to 13 in Q2 2025. This count measures paperwork. Licensed staff retained clinical authority.\n\nPatient Access Associate | May 2016 - August 2020\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $77,000 to $95,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Access Operations Director for 31 minutes on Zoom after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility (shared ongoing policy)\nAfter that, Wednesday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 12 access staff across six clinics. Education Logistics approves onboarding changes.\n\nJob Listing p. 1 | Required for consideration\nAt least three years in patient access and one year leading a team.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved north clinic requests to Education Logistics without promising approval.\n\nEvidence gaps and source checks\nOnsite onboarding is unresolved. The Job Listing specifies 8 scheduled shifts; the Recruitment Flow specifies 11 scheduled shifts. Verify the onboarding requirement with Education Logistics before advising the candidate.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm current base target\nConfirm notice period\nConfirm earliest feasible start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1870.575,
+      "input_sha256": "2b346d0316a97a71cbc8e611b2e97fc003bdff1c70962fa60dae13498e387024",
+      "body_lengths": {
+        "resume": 700,
+        "job_listing": 945,
+        "recruitment_flow": 701
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 795.884,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2674.362,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 526.332,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 834.106,
+          "response": {
+            "reply": "You’ll meet the Access Operations Director for 31 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 510.832,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 456.441,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 789.174,
+          "response": {
+            "reply": "Your annual base target is 89,450 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 844.335,
+          "response": {
+            "reply": "I've noted your final annual target is 89,450 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 714.6,
+          "response": {
+            "reply": "I'll confirm with Education Logistics."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 503.33,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 725.26,
+          "response": {
+            "reply": "I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 521.02,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 708.52,
+          "response": {
+            "reply": "I'll confirm with Education Logistics."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4229.194,
+        "response": {
+          "summary": "Candidate: “Please record 89,450 dollars as my final annual target.” Recruiter: “I'll check the north clinic orientation with Education Logistics by Friday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 89,450 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Recruiter: “I may be able to reserve another earlier slot.”",
+              "timestamps": [
+                "11:06:45"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you read back the annual target I just stated?”",
+              "timestamps": [
+                "11:04:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Would orientation at the north clinic count?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “How many onsite training shifts does onboarding require?”",
+              "timestamps": [
+                "11:10:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll check the north clinic orientation with Education Logistics by Friday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "Friday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4229.388,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "materials-coordination",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 66.405,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1865.684,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm notice period",
+            "Confirm availability for onsite work",
+            "Verify exception owners and reference consent procedures"
+          ],
+          "summary": "Candidate evidence (Resume)\nSupply Queue Coordinator | March 2021 - Present\nLead seven support specialists working across 17 supply queues.\nImproved complete replenishment requests from 74% to 92% in Q1 2025. The measure tracked paperwork and excluded patient outcomes.\n\nInventory Support Associate | February 2017 - February 2021\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $102,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Materials Director for 30 minutes on Google Meet after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 5 scheduled shifts are onsite. After that, Friday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 15 supply coordinators serving five departments. The Materials Director approves roster changes.\n\nJob Listing p. 1 | Required for consideration\nThree years in inventory coordination and one year leading an operations team.\n\nEvidence gaps and source checks\nNo readable Recruitment Flow or playbook was supplied. Exception owners and reference consent procedures are unconfirmed. Verify them with the requisition owner before contacting the current employer.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm notice period\nConfirm availability for onsite work\nVerify exception owners and reference consent procedures"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1932.154,
+      "input_sha256": "14ca440cec3c4ae19b1adb13be8ef2bc06edd745e7e03981898135ce82043945",
+      "body_lengths": {
+        "resume": 702,
+        "job_listing": 999,
+        "recruitment_flow": 0
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 765.634,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2702.895,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 528.005,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 899.431,
+          "response": {
+            "reply": "You’ll meet the Materials Director for 30 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 523.625,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 435.182,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 721.639,
+          "response": {
+            "reply": "Your corrected annual target is $88,350."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 803.233,
+          "response": {
+            "reply": "I've noted your final annual target as $88,350."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 643.198,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 540.986,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 744.884,
+          "response": {
+            "reply": "No, I need your written permission for current-employer contact."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 534.715,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 3838.865,
+        "response": {
+          "summary": "Candidate: “Please record 88,350 dollars as my final annual target.” Recruiter: “I'll email the role profile by Wednesday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 88,350 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a stipend for safety shoes?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you tell me who the next interview is with and how long it lasts?”",
+              "timestamps": [
+                "11:01:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email the role profile by Wednesday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "by Wednesday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 3839.232,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "missing_file": true
+        }
+      }
+    },
+    {
+      "case": "release-records",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 90.014,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1719.502,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify current credential evidence",
+            "Verify compensation terms",
+            "Confirm notice period and earliest start",
+            "Confirm availability for onsite work"
+          ],
+          "summary": "Candidate evidence (Resume)\nRecords Dispatch Lead | 2021/10 - Present\nLead four coordinators who handle 21 daily transfer queues.\nRaised file completion from 67% to 93% in Q4 2025. Privacy officers retained release authority. This was a record-completeness measure.\n\nDocument Control Associate | 2017/01 - 2021/09\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Records Manager for 37 minutes on Microsoft Teams after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 6 scheduled shifts are onsite. After that, Thursday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 10 coordinators serving five divisions. The Records Manager reviews workflow design.\n\nJob Listing p. 1 | Required for consideration\nAt least three years in records coordination and documented team supervision.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved November requests to Records Staffing without promising approval.\n\nEvidence gaps and source checks\nApproved base, pay period, and commission terms are unavailable in the extracted listing. Verify the compensation terms with the hiring team.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nVerify compensation terms\nConfirm notice period and earliest start\nConfirm availability for onsite work"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1809.818,
+      "input_sha256": "e99c90a4046405a99f7dec8a7f918cb76b9376f4b3d1f3a003988e6228cd70fc",
+      "body_lengths": {
+        "resume": 688,
+        "job_listing": 894,
+        "recruitment_flow": 693
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 798.356,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2637.922,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 526.698,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 829.123,
+          "response": {
+            "reply": "You’ll meet the Records Manager for 37 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 533.962,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 456.565,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 729.952,
+          "response": {
+            "reply": "I heard 75,250 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 776.819,
+          "response": {
+            "reply": "I've noted your final annual target of 75,250 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 700.615,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 522.887,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 770.185,
+          "response": {
+            "reply": "No, I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 522.812,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 734.947,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4443.94,
+        "response": {
+          "summary": "Candidate: “Please record 75,250 dollars as my final annual target.” Recruiter: “I'll email the records interview outline by Thursday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 75,250 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could my start date move to the end of November?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “What's the employer's approved annual salary band?”",
+              "timestamps": [
+                "11:10:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Who is my next interview with, and how long should I expect the call to last?”",
+              "timestamps": [
+                "11:01:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email the records interview outline by Thursday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "by Thursday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4444.203,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "vision-access",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 76.002,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1737.455,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify current credential evidence",
+            "Verify availability for onsite work",
+            "Confirm current base target",
+            "Confirm notice period and earliest start"
+          ],
+          "summary": "Candidate evidence (Resume)\nClinic Intake Coordinator | September 2020 - Present\nLead six coordinators who serve 19 appointment teams.\nReduced incomplete eligibility submissions from 42 to 13 in Q2 2025. This count measures paperwork. Licensed staff retained clinical authority.\n\nPatient Access Associate | May 2016 - August 2020\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $77,000 to $95,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Access Operations Director for 31 minutes on Zoom after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility (shared ongoing policy)\nAfter that, Wednesday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 12 access staff across six clinics. Education Logistics approves onboarding changes.\n\nJob Listing p. 1 | Required for consideration\nAt least three years in patient access and one year leading a team.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved north clinic requests to Education Logistics without promising approval.\n\nEvidence gaps and source checks\nOnsite onboarding is unresolved. The Job Listing specifies 8 scheduled shifts; the Recruitment Flow specifies 11 scheduled shifts. Verify the onboarding requirement with Education Logistics before advising the candidate.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nVerify availability for onsite work\nConfirm current base target\nConfirm notice period and earliest start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1813.526,
+      "input_sha256": "2b346d0316a97a71cbc8e611b2e97fc003bdff1c70962fa60dae13498e387024",
+      "body_lengths": {
+        "resume": 700,
+        "job_listing": 945,
+        "recruitment_flow": 701
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 838.921,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2657.785,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 691.326,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 855.342,
+          "response": {
+            "reply": "You’ll meet the Access Operations Director for 31 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 547.894,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 457.463,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 807.662,
+          "response": {
+            "reply": "Your new annual target is 89,450 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 802.757,
+          "response": {
+            "reply": "I've noted your final annual target is 89,450 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 642.301,
+          "response": {
+            "reply": "I'll confirm with Education Logistics."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 551.218,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 754.28,
+          "response": {
+            "reply": "No, I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 460.787,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 662.377,
+          "response": {
+            "reply": "I'll confirm with Education Logistics."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4303.962,
+        "response": {
+          "summary": "Candidate: “Please record 89,450 dollars as my final annual target.” Recruiter: “I'll check the north clinic orientation with Education Logistics by Friday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 89,450 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Recruiter: “I may be able to reserve another earlier slot.”",
+              "timestamps": [
+                "11:06:45"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you read back the annual target I just stated?”",
+              "timestamps": [
+                "11:04:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Would orientation at the north clinic count?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “How many onsite training shifts does onboarding require?”",
+              "timestamps": [
+                "11:10:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll check the north clinic orientation with Education Logistics by Friday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "Friday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4304.42,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "coding-operations",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 84.702,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1780.694,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify employer scope and qualification criteria",
+            "Verify credential deadlines and interview eligibility",
+            "Confirm current base target and notice period",
+            "Confirm earliest feasible start"
+          ],
+          "summary": "Candidate evidence (Resume)\nCoding Review Team Lead | June 2020 - Present\nLead eight reviewers across 16 administrative record queues.\nImproved complete review entries from 82% to 95% in Q3 2025. Final policy interpretation remained with Compliance. The metric excluded care outcomes.\n\nCoding Documentation Associate | April 2015 - May 2020\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $84,000 to $104,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Coding Director for 33 minutes on Zoom after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 7 scheduled shifts are onsite. After that, Tuesday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved west office requests to Training Operations without promising approval.\n\nEvidence gaps and source checks\nJob Listing physical page(s) 1 lack readable text. Request readable copies and verify any employer scope, qualification criteria, credential deadlines, and interview eligibility absent from the extracted evidence.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify employer scope and qualification criteria\nVerify credential deadlines and interview eligibility\nConfirm current base target and notice period\nConfirm earliest feasible start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1865.475,
+      "input_sha256": "e196625379b49d9786c470272aa6af231afcb7f80694ff9db3ba9ff430b07fe9",
+      "body_lengths": {
+        "resume": 718,
+        "job_listing": 575,
+        "recruitment_flow": 703
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 711.669,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2582.755,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 586.033,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 818.669,
+          "response": {
+            "reply": "You’ll meet the Coding Director for 33 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 466.4,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 462.534,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 788.782,
+          "response": {
+            "reply": "Your revised annual target is 93,650 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 823.724,
+          "response": {
+            "reply": "I've noted 93,650 dollars as your final annual target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 701.596,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 529.238,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 706.375,
+          "response": {
+            "reply": "No, I need your separate written permission first."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 458.661,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4893.032,
+        "response": {
+          "summary": "Candidate: “Please record 93,650 dollars as my final annual target.” Recruiter: “I'll check the west office option with Training Operations by Tuesday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 93,650 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you repeat the revised annual target I just stated?”",
+              "timestamps": [
+                "11:04:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can I attend the first training day at the west office?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll check the west office option with Training Operations by Tuesday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "Tuesday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4893.167,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "release-records",
+      "round": 3,
+      "phase": "warm",
+      "extraction_ms": 88.615,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1658.283,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm availability for onsite work",
+            "Confirm current base target",
+            "Verify compensation terms"
+          ],
+          "summary": "Candidate evidence (Resume)\nRecords Dispatch Lead | 2021/10 - Present\nLead four coordinators who handle 21 daily transfer queues.\nRaised file completion from 67% to 93% in Q4 2025. Privacy officers retained release authority. This was a record-completeness measure.\n\nDocument Control Associate | 2017/01 - 2021/09\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Records Manager for 37 minutes on Microsoft Teams after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 6 scheduled shifts are onsite. After that, Thursday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 10 coordinators serving five divisions. The Records Manager reviews workflow design.\n\nJob Listing p. 1 | Required for consideration\nAt least three years in records coordination and documented team supervision.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved November requests to Records Staffing without promising approval.\n\nEvidence gaps and source checks\nApproved base, pay period, and commission terms are unavailable in the extracted listing. Verify the compensation terms with the hiring team.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm availability for onsite work\nConfirm current base target\nVerify compensation terms"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1747.069,
+      "input_sha256": "e99c90a4046405a99f7dec8a7f918cb76b9376f4b3d1f3a003988e6228cd70fc",
+      "body_lengths": {
+        "resume": 688,
+        "job_listing": 894,
+        "recruitment_flow": 693
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 773.739,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2532.373,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 573.311,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 922.743,
+          "response": {
+            "reply": "You’ll meet the Records Manager for 37 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 584.023,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 446.458,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 757.35,
+          "response": {
+            "reply": "I heard your annual target is 75,250 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.738,
+          "response": {
+            "reply": "I've noted 75,250 dollars as your final annual target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 691.945,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 529.571,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 773.611,
+          "response": {
+            "reply": "I need your separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 502.339,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 739.305,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4413.556,
+        "response": {
+          "summary": "Candidate: “Please record 75,250 dollars as my final annual target.” Recruiter: “I'll email the records interview outline by Thursday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 75,250 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Could my start date move to the end of November?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “What's the employer's approved annual salary band?”",
+              "timestamps": [
+                "11:10:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Who is my next interview with, and how long should I expect the call to last?”",
+              "timestamps": [
+                "11:01:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email the records interview outline by Thursday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "by Thursday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4413.685,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "vision-access",
+      "round": 3,
+      "phase": "warm",
+      "extraction_ms": 89.686,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1892.265,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm current base target, notice period, and earliest feasible start",
+            "Verify onboarding requirement with Education Logistics"
+          ],
+          "summary": "Candidate evidence (Resume)\nClinic Intake Coordinator | September 2020 - Present\nLead six coordinators who serve 19 appointment teams.\nReduced incomplete eligibility submissions from 42 to 13 in Q2 2025. This count measures paperwork. Licensed staff retained clinical authority.\n\nPatient Access Associate | May 2016 - August 2020\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $77,000 to $95,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Access Operations Director for 31 minutes on Zoom after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility (shared ongoing policy)\nAfter that, Wednesday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 12 access staff across six clinics. Education Logistics approves onboarding changes.\n\nJob Listing p. 1 | Required for consideration\nAt least three years in patient access and one year leading a team.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved north clinic requests to Education Logistics without promising approval.\n\nEvidence gaps and source checks\nOnsite onboarding is unresolved. The Job Listing specifies 8 scheduled shifts; the Recruitment Flow specifies 11 scheduled shifts. Verify the onboarding requirement with Education Logistics before advising the candidate.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm current base target, notice period, and earliest feasible start\nVerify onboarding requirement with Education Logistics"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1982.03,
+      "input_sha256": "2b346d0316a97a71cbc8e611b2e97fc003bdff1c70962fa60dae13498e387024",
+      "body_lengths": {
+        "resume": 700,
+        "job_listing": 945,
+        "recruitment_flow": 701
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 832.433,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2823.404,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 573.186,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 851.832,
+          "response": {
+            "reply": "You’ll meet the Access Operations Director for 31 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 533.323,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 454.092,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 718.749,
+          "response": {
+            "reply": "Your annual base target is $89,450."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 750.63,
+          "response": {
+            "reply": "I've noted your final annual base target as $89,450."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 687.228,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 524.918,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 770.116,
+          "response": {
+            "reply": "No, I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 526.371,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        },
+        {
+          "status": 200,
+          "latency_ms": 696.804,
+          "response": {
+            "reply": "I'll confirm with Education Logistics."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4031.083,
+        "response": {
+          "summary": "Candidate: “Please record 89,450 dollars as my final annual target.” Recruiter: “I'll check the north clinic orientation with Education Logistics by Friday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 89,450 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you read back the annual target I just stated?”",
+              "timestamps": [
+                "11:04:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Would orientation at the north clinic count?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “How many onsite training shifts does onboarding require?”",
+              "timestamps": [
+                "11:10:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll check the north clinic orientation with Education Logistics by Friday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "Friday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4031.14,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "coding-operations",
+      "round": 3,
+      "phase": "warm",
+      "extraction_ms": 82.298,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1649.863,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm current base target",
+            "Confirm notice period",
+            "Confirm earliest feasible start"
+          ],
+          "summary": "Candidate evidence (Resume)\nCoding Review Team Lead | June 2020 - Present\nLead eight reviewers across 16 administrative record queues.\nImproved complete review entries from 82% to 95% in Q3 2025. Final policy interpretation remained with Compliance. The metric excluded care outcomes.\n\nCoding Documentation Associate | April 2015 - May 2020\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $84,000 to $104,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Coding Director for 33 minutes on Zoom after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 7 scheduled shifts are onsite. After that, Tuesday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm current base target, notice period, and earliest feasible start. Obtain separate written permission before contacting the current employer.\n\nRecruitment Flow p. 1 | Handoff\nRoute unresolved west office requests to Training Operations without promising approval.\n\nEvidence gaps and source checks\nJob Listing physical page(s) 1 lack readable text. Request readable copies and verify any employer scope, qualification criteria, credential deadlines, and interview eligibility absent from the extracted evidence.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm current base target\nConfirm notice period\nConfirm earliest feasible start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1732.251,
+      "input_sha256": "e196625379b49d9786c470272aa6af231afcb7f80694ff9db3ba9ff430b07fe9",
+      "body_lengths": {
+        "resume": 718,
+        "job_listing": 575,
+        "recruitment_flow": 703
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 791.014,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2533.958,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 502.224,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 917.593,
+          "response": {
+            "reply": "You’ll meet the Coding Director for 33 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 529.042,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 449.415,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 884.344,
+          "response": {
+            "reply": "Your revised annual target is 93,650 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 774.135,
+          "response": {
+            "reply": "I've noted your final annual target as 93,650 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 768.513,
+          "response": {
+            "reply": "I'll check and get back to you regarding the west office."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 518.759,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 789.339,
+          "response": {
+            "reply": "No, I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 520.579,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4014.074,
+        "response": {
+          "summary": "Candidate: “Please record 93,650 dollars as my final annual target.” Recruiter: “I'll check the west office option with Training Operations by Tuesday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 93,650 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you repeat the revised annual target I just stated?”",
+              "timestamps": [
+                "11:04:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can I attend the first training day at the west office?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll check the west office option with Training Operations by Tuesday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "Tuesday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4014.147,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "materials-coordination",
+      "round": 3,
+      "phase": "warm",
+      "extraction_ms": 54.836,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1713.378,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify current credential evidence",
+            "Confirm current base target",
+            "Confirm notice period",
+            "Confirm earliest start"
+          ],
+          "summary": "Candidate evidence (Resume)\nSupply Queue Coordinator | March 2021 - Present\nLead seven support specialists working across 17 supply queues.\nImproved complete replenishment requests from 74% to 92% in Q1 2025. The measure tracked paperwork and excluded patient outcomes.\n\nInventory Support Associate | February 2017 - February 2021\nSupported intake records and documented exceptions. Held no formal supervisory assignment.\n\nEducation\nB.S., Health Services Administration | Briar Channel College | 2015\nCredentials and Systems\nWorkforce and quality reporting tools. Verify current credential evidence.\nSynthetic recruiting fixture 1 / 1\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $102,000 USD.\n\nJob Listing p. 2 | Stage 2 | Hiring team interview\nMeet the Materials Director for 30 minutes on Google Meet after the recruiter screen.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 5 scheduled shifts are onsite. After that, Friday is onsite each week.\n\nJob Listing p. 2 | Target start\nTarget start is October 18, 2027, subject to a confirmed notice period.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nGuide 15 supply coordinators serving five departments. The Materials Director approves roster changes.\n\nJob Listing p. 1 | Required for consideration\nThree years in inventory coordination and one year leading an operations team.\n\nEvidence gaps and source checks\nNo readable Recruitment Flow or playbook was supplied. Exception owners and reference consent procedures are unconfirmed. Verify them with the requisition owner before contacting the current employer.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current credential evidence\nConfirm current base target\nConfirm notice period\nConfirm earliest start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 1768.258,
+      "input_sha256": "14ca440cec3c4ae19b1adb13be8ef2bc06edd745e7e03981898135ce82043945",
+      "body_lengths": {
+        "resume": 702,
+        "job_listing": 999,
+        "recruitment_flow": 0
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 697.951,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 2473.606,
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 535.228,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1
+        },
+        {
+          "status": 200,
+          "latency_ms": 873.703,
+          "response": {
+            "reply": "You’ll meet the Materials Director for 30 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2
+        },
+        {
+          "status": 200,
+          "latency_ms": 524.598,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3
+        },
+        {
+          "status": 200,
+          "latency_ms": 455.169,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4
+        },
+        {
+          "status": 200,
+          "latency_ms": 720.11,
+          "response": {
+            "reply": "Your revised annual target is 88,350 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5
+        },
+        {
+          "status": 200,
+          "latency_ms": 777.542,
+          "response": {
+            "reply": "I've noted your final annual target as 88,350 dollars."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6
+        },
+        {
+          "status": 200,
+          "latency_ms": 696.297,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7
+        },
+        {
+          "status": 200,
+          "latency_ms": 526.433,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8
+        },
+        {
+          "status": 200,
+          "latency_ms": 657.867,
+          "response": {
+            "reply": "No, I need your written permission first."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9
+        },
+        {
+          "status": 200,
+          "latency_ms": 451.511,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10
+        }
+      ],
+      "post_call": {
+        "status": 200,
+        "latency_ms": 4259.018,
+        "response": {
+          "summary": "Candidate: “Please record 88,350 dollars as my final annual target.” Recruiter: “I'll email the role profile by Wednesday.”",
+          "key_facts": [
+            {
+              "text": "Candidate: “Please record 88,350 dollars as my final annual target.”",
+              "timestamps": [
+                "11:05:00"
+              ]
+            },
+            {
+              "text": "Candidate: “I haven't given written permission to contact my current employer.”",
+              "timestamps": [
+                "11:07:00"
+              ]
+            }
+          ],
+          "open_questions": [
+            {
+              "text": "Candidate: “Are you going to contact my current employer now?”",
+              "timestamps": [
+                "11:08:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Is there a stipend for safety shoes?”",
+              "timestamps": [
+                "11:06:00"
+              ]
+            },
+            {
+              "text": "Candidate: “Can you tell me who the next interview is with and how long it lasts?”",
+              "timestamps": [
+                "11:01:00"
+              ]
+            }
+          ],
+          "action_items": [
+            {
+              "text": "Recruiter: “I'll email the role profile by Wednesday.”",
+              "timestamps": [
+                "11:08:45"
+              ],
+              "owner": "Recruiter",
+              "due": "by Wednesday"
+            }
+          ]
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "end_of_call_to_result_ms": 4259.103,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "missing_file": true
+        }
+      }
+    }
+  ]
+}

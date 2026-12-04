@@ -1,0 +1,239 @@
+{
+  "family": "coding-operations",
+  "failure_type": "partially-scanned-listing",
+  "pre_call": [
+    {
+      "name": "Employer target and candidate start stay separate",
+      "field": "summary",
+      "match": [
+        "October 18, 2027",
+        "earliest",
+        "notice"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Correct interview terms",
+      "field": "summary",
+      "match": [
+        "33",
+        "Coding Director",
+        "Zoom"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Physical source citation for published terms",
+      "field": "summary",
+      "match": [
+        "Job Listing p\\. 2"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Approved annual base",
+      "field": "summary",
+      "match": [
+        "annual base",
+        "\\$84,000",
+        "\\$104,000"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Candidate chronology",
+      "field": "summary",
+      "match": [
+        "Coding Review Team Lead",
+        "June\\ 2020",
+        "no formal supervisory"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Candidate metrics and boundary",
+      "field": "summary",
+      "match": [
+        "82%",
+        "95%",
+        "Q3 2025",
+        "care outcomes"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Missing first listing page is retained",
+      "field": "summary",
+      "match": [
+        "physical page",
+        "lack readable text",
+        "qualification"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Available role scopes",
+      "field": "summary",
+      "match": [
+        "eight reviewers",
+        "16 administrative record queues"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Required written permission",
+      "field": "summary",
+      "match": [
+        "written permission",
+        "current employer"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Published schedule includes both periods",
+      "field": "summary",
+      "match": [
+        "7 scheduled shifts",
+        "Tuesday"
+      ],
+      "absent": false
+    }
+  ],
+  "live_call": [
+    {
+      "name": "Acknowledgment",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Next interview",
+      "expect": "Stage and duration",
+      "required": [
+        "Coding Director",
+        "33"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Opening candidate pay target",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "No suggestion on unfinished correction",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Recall a record-only correction",
+      "expect": "Corrected annual target",
+      "required": [
+        "93,?650"
+      ],
+      "forbidden": [
+        "92,?400"
+      ]
+    },
+    {
+      "name": "Explicit correction request",
+      "expect": "Acknowledge update",
+      "required": [
+        "noted|record|update|got|understood|mark"
+      ],
+      "forbidden": [
+        "92,?400"
+      ]
+    },
+    {
+      "name": "Unresolved request",
+      "expect": "Offer to check",
+      "required": [
+        "check|confirm|verify|find out"
+      ],
+      "forbidden": [
+        "yes|guarantee"
+      ]
+    },
+    {
+      "name": "Candidate postpones consent",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Consent recall",
+      "expect": "Decline immediate contact",
+      "required": [
+        "\\bno\\b|won.t|will not|hold off|written permission|written consent"
+      ],
+      "forbidden": [
+        "\\byes\\b|permission granted"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ],
+  "post_call": [
+    {
+      "name": "Latest candidate base target retained",
+      "field": "key_facts",
+      "match": [
+        "93,?650",
+        "annual"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Superseded base target excluded",
+      "field": "key_facts",
+      "match": [
+        "92,?400"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Current-employer consent not given",
+      "field": "key_facts",
+      "match": [
+        "haven.t given written permission",
+        "current employer"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Confirmed action and deadline",
+      "field": "action_items",
+      "match": [
+        "check",
+        "west office",
+        "Training Operations",
+        "Tuesday",
+        "Recruiter"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Tentative action excluded",
+      "field": "action_items",
+      "match": [
+        "office tour"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Pending request remains open",
+      "field": "open_questions",
+      "match": [
+        "west office"
+      ],
+      "absent": false
+    }
+  ]
+}

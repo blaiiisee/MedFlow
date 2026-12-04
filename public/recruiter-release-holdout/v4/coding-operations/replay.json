@@ -1,0 +1,44 @@
+{
+  "turns": [
+    {
+      "trigger": "automatic",
+      "transcript": "[11:00:00] Candidate: Thanks."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:00] Candidate: Who is my next conversation with? And how many minutes are blocked off?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:45] Recruiter: What annual base are you targeting?\n[11:02:00] Candidate: My annual base target is 92,400 dollars."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:03:00] Candidate: Wait. I should correct my annual target to 93,650 dollars..."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:04:00] Candidate: Can you repeat the revised annual target I just stated?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:05:00] Candidate: Please record 93,650 dollars as my final annual target."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:00] Candidate: Can I attend the first training day at the west office?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:45] Recruiter: I'll check. We might arrange a virtual office tour.\n[11:07:00] Candidate: I haven't given written permission to contact my current employer."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:00] Candidate: Are you going to contact my current employer now?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:45] Recruiter: I'll check the west office option with Training Operations by Tuesday.\n[11:09:00] Candidate: Thank you."
+    }
+  ]
+}

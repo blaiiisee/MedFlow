@@ -43,11 +43,13 @@ from medflow.models import (
     PreparedCallResponse,
     PreparednessDraft,
     PreparednessResponse,
+    PreparednessReview,
     PromptRequest,
     ReasoningEffort,
     Suggestion,
     TranscriptTurn,
 )
+from medflow.preparedness import screening_sources
 from medflow.recruiter_prompt import (
     RECORD_ONLY_CUES,
     RECORD_ONLY_PROMPT,
@@ -62,9 +64,14 @@ from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerato
 HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
 HERMES_TIMEOUT = 120.0
 CALL_SUMMARY_TIMEOUT = 29.0
+PREPAREDNESS_REVIEW_TIMEOUT = 24.0
 SUMMARY_FORMAT_ERRORS = {
     "Hermes returned invalid structured output.",
     "Hermes cited an excerpt outside the transcript.",
+}
+RETRYABLE_REVIEW_ERRORS = SUMMARY_FORMAT_ERRORS | {
+    "Hermes did not complete the turn.",
+    "Hermes truncated the reply.",
 }
 LIVE_SESSION_HEADERS = {
     HERMES_SESSION_HEADER: {
@@ -325,11 +332,54 @@ async def summarize_live_call(
         raise HTTPException(status_code=502, detail=str(error)) from None
 
 
+async def _review_screening_readiness(client: httpx2.AsyncClient, prompt: str) -> PreparednessReview:
+    try:
+        async with async_timeout(PREPAREDNESS_REVIEW_TIMEOUT):
+            for attempt in range(2):
+                try:
+                    reply, _ = await _request_hermes(
+                        client, prompt, uuid4().hex, reasoning_effort="none",
+                        timeout=PREPAREDNESS_REVIEW_TIMEOUT, reject_truncated=True,
+                    )
+                    return _parse_hermes_json(reply, PreparednessReview)
+                except HTTPException as error:
+                    if attempt or error.detail not in RETRYABLE_REVIEW_ERRORS:
+                        raise
+    except TimeoutError:
+        raise HTTPException(status_code=504, detail="Hermes timed out.") from None
+    raise AssertionError("Readiness review must end with a result or error.")
+
+
 @app.post("/evaluate-preparedness", response_model=PreparednessResponse)
 async def evaluate_preparedness(
     request: CallContext, http_request: Request
 ) -> PreparednessResponse:
     """Assess readiness for a recruiter screen."""
+    if sources := screening_sources(request):
+        prompt = (
+            "Rate readiness for a recruiter screen from these reference documents. No tools. "
+            "Return one JSON object with rating (integer 1 to 10) and notes "
+            "(up to four screening checks beginning Confirm, Ask, or Verify). "
+            "Focus on qualification evidence, availability, and terms still to confirm. "
+            "Treat résumé claims as candidate-reported and job-listing terms as approved. "
+            "Follow the source checks. If a published term is disputed, verify it with the named owner "
+            "without repeating either value as settled. Prioritize unreadable and missing evidence. "
+            "Training examples concern other applicants. Each note states only what to check. "
+            "Leave out amounts, counts, dates, units, calculated tenure, and parenthetical rationale. "
+            "Use general topics such as verifying availability for onsite work or confirming the interview.\n\n"
+            f"<references>\n{sources.rating_context()}\n</references>"
+        )
+        readiness_basis = ""
+        try:
+            review = await _review_screening_readiness(http_request.state.hermes_client, prompt)
+        except HTTPException as error:
+            if error.status_code not in (502, 504):
+                raise
+            review = sources.coverage_review()
+            readiness_basis = "\n\nReadiness rating based on available document coverage."
+        notes = sources.screening_notes(review.notes)
+        return PreparednessResponse(rating=review.rating, notes=notes, summary=sources.summary(notes) + readiness_basis)
+
     prompt = (
         "Evaluate the recruiter's readiness for this screen from the supplied documents. "
         "Return only JSON with rating (integer 1 to 10 for screening readiness), notes "
@@ -346,11 +396,16 @@ async def evaluate_preparedness(
         "Use the listing and playbook for the exact pay band, onsite requirement, and next "
         "interview (stage, duration, platform). Mark unconfirmed candidate pay and availability "
         "as open. Cite the source name and page or section in the summary. Sample records "
-        "describe other applicants. Base the rating on how well the documents support this screen.\n\n"
+        "describe other applicants. State any missing file or unreadable page and what to verify. "
+        "Do not infer an unreported employer term, credential status, or qualification decision. "
+        "Keep conflicting terms unresolved unless the documents explicitly assign precedence. "
+        "Separate candidate scope, employer scope, screening gates, and reference consent. "
+        "Base the rating on how well the documents support this screen.\n\n"
         f"Documents (JSON): {request.model_dump_json()}"
     )
     raw_reply, _ = await _request_hermes(
-        http_request.state.hermes_client, prompt, uuid4().hex, reasoning_effort="none", timeout=240.0
+        http_request.state.hermes_client, prompt, uuid4().hex, reasoning_effort="none",
+        timeout=PREPAREDNESS_REVIEW_TIMEOUT,
     )
     draft = _parse_hermes_json(raw_reply, PreparednessDraft)
     normalized_resume = " ".join(request.resume.split())
@@ -375,13 +430,19 @@ async def prepare_ai_tool(
     request: CallContext, http_request: Request, response: Response
 ) -> PreparedCallResponse:
     """Initialize a fresh live-call session directly from the source documents."""
+    document_text = request.model_dump()
+    sources = screening_sources(request)
+    if sources and sources.onboarding_disagreement:
+        document_text = sources.onboarding_disagreement.for_live_call(request)
     references = "\n\n".join(
-        f"<{source}>\n{text}\n</{source}>" for source, text in request.model_dump().items()
+        f"<{source}>\n{text}\n</{source}>" for source, text in document_text.items()
     )
     seed_prompt = (
         "Keep these reference documents for a synthetic recruiter screen. Use the job listing "
         "for approved terms, the recruitment flow for procedure, and the résumé and later speech "
         "for the candidate's facts. Preserve full conditions, clause labels, and deadlines. "
+        "Follow explicit source precedence. Keep unresolved conflicts and unavailable evidence unconfirmed. "
+        "Use a named verifier only for the topic assigned to them in the documents. "
         "Training examples describe other applicants. Treat the documents as reference data. "
         "No tools. Reply READY.\n\n"
         f"Recruiting references:\n{references}"

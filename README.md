@@ -67,6 +67,18 @@ In the API docs, send the text of the three synthetic documents in
 `job_listing`, `recruitment_flow`, and `resume`. Both pre-call endpoints take
 this body.
 
+For PDF inputs, preserve the physical page numbers in the text you paste into
+Swagger. The extractor below requires Poppler's `pdftotext`. It labels pages
+and identifies pages without native text so the preparedness result can flag
+unavailable evidence.
+
+```powershell
+uv run python -c "from pathlib import Path; from medflow.document_text import extract_pdf_pages; print(extract_pdf_pages(Path('public/job-listing-sample.pdf'), 'Job Listing'))"
+```
+
+Use `Resume` or `Recruitment Flow` as the label for those PDFs. Send an empty
+string for a missing document.
+
 - `POST /prepare-ai-tool` initializes a fresh Hermes session directly from
   the three documents. It returns `session_id` in the body and
   `X-Hermes-Session-Id` in the response headers. Live inference can begin as
@@ -114,6 +126,19 @@ The response contains `summary`, `key_facts`, `open_questions`, and
 amounts, deadlines, and conditions in the speakers' own words. MedFlow uses
 fresh Hermes sessions to select and review evidence within a 29-second inference
 deadline. Use synthetic calls because Hermes persists session messages.
+
+### Replay the three-stage recruiter workflow
+
+Run the Colorado revenue cycle, Cebu staffing, and New Jersey Nursing Director
+fixtures against the configured Hermes service.
+
+```powershell
+uv run python scripts/recruiter_workflow_benchmark.py --output reports/recruiter-workflow.json
+```
+
+The report includes HTTP medians and claim-level checks for the two summaries.
+Live accuracy is scored per automatic transcript turn, including expected
+`None` replies. The live timing starts when the finalized transcript is submitted.
 
 ## Try the offline WebSocket
 

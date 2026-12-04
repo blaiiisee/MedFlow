@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "policy": "Follow-up families and expectations frozen before any v2 output.",
+  "files": {
+    "public/recruiter-release-holdout/v2/cardiac-diagnostics/job-listing.pdf": "2fef4610aa71c521e60bd97c960fee9d0db8ed29bcbbee76fa9d09a344c85c8e",
+    "public/recruiter-release-holdout/v2/cardiac-diagnostics/recruitment-flow.pdf": "c20b1a43de210a2590451c39a2ec93c71d714cdb76fed7160d7cfdd1b500b815",
+    "public/recruiter-release-holdout/v2/cardiac-diagnostics/replay.json": "c43d7f0212aaac3ab2b9c36d3384cd7081f947decca24ce20889b7229e0f6af5",
+    "public/recruiter-release-holdout/v2/cardiac-diagnostics/resume.pdf": "31c9820bcc9e6518a3f634448e953d56eea6a84fe03ffaa90940b9eb4808458c",
+    "public/recruiter-release-holdout/v2/pharmacy-revenue-integrity/job-listing.pdf": "929c2732c44732356e29d9aa0b04484816fb8a8c8dc162dfd8a39b6202b202dc",
+    "public/recruiter-release-holdout/v2/pharmacy-revenue-integrity/recruitment-flow.pdf": "f6b341e9d84b9b37ab75665b626f2d407d064cbc0ad12df6ebfcef6a2937117f",
+    "public/recruiter-release-holdout/v2/pharmacy-revenue-integrity/replay.json": "1dfe51e84705d571a7e42cfb45ff072488a213599cc5df0317f01b7112238d76",
+    "public/recruiter-release-holdout/v2/pharmacy-revenue-integrity/resume.pdf": "ae1e83b4697814f983ec0107946b6bd453b8ed1a26669c72e5e202ab7ba1176d",
+    "public/recruiter-release-holdout/v2/rehabilitation-intake/job-listing.pdf": "e7c37e1582f1e414954fd4019acee78d09afc30ffe864438fb179e5569f0ea4c",
+    "public/recruiter-release-holdout/v2/rehabilitation-intake/replay.json": "b7f342dc9a0eaabeae78991365fcd92bb9bbdf9d4f4e09d77029a3bac36bd52e",
+    "public/recruiter-release-holdout/v2/rehabilitation-intake/resume.pdf": "a2c08f3a44f4cab19d6fc46d36a55202e84059b6df24a418db17bc3eb80602ed",
+    "tests/fixtures/recruiter-release-holdout/v2/cardiac-diagnostics/workflow-checks.json": "180b75271e0ad6f4d0e2aaade3947fc225dc33883a6bc19245c53751c6f28b44",
+    "tests/fixtures/recruiter-release-holdout/v2/pharmacy-revenue-integrity/workflow-checks.json": "50d534fbcad453f2ca2a86ccfd191996637fd552cdc222cf7774d732a530f8eb",
+    "tests/fixtures/recruiter-release-holdout/v2/rehabilitation-intake/workflow-checks.json": "17b85231ad7f9b41f3166e96c2c7210a569353069f48b89102a6efecd0671855"
+  }
+}

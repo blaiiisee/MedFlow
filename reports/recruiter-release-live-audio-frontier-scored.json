@@ -1,0 +1,1823 @@
+{
+  "captures": [
+    "reports\\recruiter-release-live-audio-frontier-cardiac-diagnostics.json",
+    "reports\\recruiter-release-live-audio-frontier-pharmacy-revenue-integrity.json",
+    "reports\\recruiter-release-live-audio-frontier-rehabilitation-intake.json"
+  ],
+  "metrics": {
+    "live_call": {
+      "timing": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 1098.7258000000002,
+        "p95_ms": 1227.4454,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1227.4454,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1098.7258000000002,
+        "successful_only_p95_ms": 1227.4454
+      },
+      "api_timing": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 725.7135000000001,
+        "p95_ms": 900.65,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 900.65,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 725.7135000000001,
+        "successful_only_p95_ms": 900.65
+      },
+      "accuracy_primary": {
+        "passed": 31,
+        "total": 32,
+        "rate": 0.96875
+      },
+      "accuracy_all_runs": {
+        "passed": 62,
+        "total": 64,
+        "rate": 0.96875
+      },
+      "accuracy_pass": true,
+      "latency_pass": false,
+      "latency_scope": "reference audio caller",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 32,
+          "timed": 32,
+          "usable": 32,
+          "p50_ms": 1078.4301500000001,
+          "p95_ms": 1227.4454,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1227.4454,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1078.4301500000001,
+          "successful_only_p95_ms": 1227.4454
+        },
+        "warm": {
+          "scheduled": 32,
+          "timed": 32,
+          "usable": 32,
+          "p50_ms": 1101.01215,
+          "p95_ms": 1269.3962,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1269.3962,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1101.01215,
+          "successful_only_p95_ms": 1269.3962
+        }
+      },
+      "speech_end_to_trigger": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 371.31129999999996,
+        "p95_ms": 390.8094,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 390.8094,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 371.31129999999996,
+        "successful_only_p95_ms": 390.8094
+      },
+      "transcription_finalization": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 0.01155,
+        "p95_ms": 0.0465,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.0465,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.01155,
+        "successful_only_p95_ms": 0.0465
+      },
+      "vad_trigger_to_display_ready": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 725.7908,
+        "p95_ms": 900.782,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 900.782,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 725.7908,
+        "successful_only_p95_ms": 900.782
+      },
+      "dispatch_parse_delivery": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 0.035399999999981446,
+        "p95_ms": 0.08709999999996398,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.08709999999996398,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.035399999999981446,
+        "successful_only_p95_ms": 0.08709999999996398
+      },
+      "asr_started_before_trigger": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 279.9889,
+        "p95_ms": 280.3223,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 280.3223,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 279.9889,
+        "successful_only_p95_ms": 280.3223
+      },
+      "reference_no_asr_lower_bound": {
+        "scheduled": 64,
+        "timed": 64,
+        "usable": 64,
+        "p50_ms": 1098.6825,
+        "p95_ms": 1227.396,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1227.396,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1098.6825,
+        "successful_only_p95_ms": 1227.396
+      }
+    }
+  },
+  "rows": {
+    "live_call": [
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 513.063,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 904.2477,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 390.9832,
+        "transcription_finalization_ms": 0.0262,
+        "vad_trigger_to_display_ready_ms": 513.2645,
+        "speech_end_to_display_ready_ms": 904.2477,
+        "dispatch_parse_delivery_ms": 0.1752999999999929,
+        "asr_started_before_trigger_ms": 280.2822
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 781.859,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1127.048,
+        "turn": 2,
+        "words": 11,
+        "reply": "Stage 2 is a 35-minute Zoom meeting with the Diagnostics Manager.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 345.1325,
+        "transcription_finalization_ms": 0.0203,
+        "vad_trigger_to_display_ready_ms": 781.9155,
+        "speech_end_to_display_ready_ms": 1127.048,
+        "dispatch_parse_delivery_ms": 0.036200000000008004,
+        "asr_started_before_trigger_ms": 280.0767
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 594.808,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 973.516,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 378.6579,
+        "transcription_finalization_ms": 0.0136,
+        "vad_trigger_to_display_ready_ms": 594.8581,
+        "speech_end_to_display_ready_ms": 973.516,
+        "dispatch_parse_delivery_ms": 0.036500000000046384,
+        "asr_started_before_trigger_ms": 279.8287
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 648.889,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1021.1421,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 372.215,
+        "transcription_finalization_ms": 0.0086,
+        "vad_trigger_to_display_ready_ms": 648.9271,
+        "speech_end_to_display_ready_ms": 1021.1421,
+        "dispatch_parse_delivery_ms": 0.02949999999998454,
+        "asr_started_before_trigger_ms": 279.6552
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 795.191,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1127.7315,
+        "turn": 5,
+        "words": 7,
+        "reply": "Your revised annual base target is $89,750.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 332.4785,
+        "transcription_finalization_ms": 0.0099,
+        "vad_trigger_to_display_ready_ms": 795.253,
+        "speech_end_to_display_ready_ms": 1127.7315,
+        "dispatch_parse_delivery_ms": 0.052099999999995816,
+        "asr_started_before_trigger_ms": 280.0447
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 862.381,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1176.081,
+        "turn": 6,
+        "words": 9,
+        "reply": "I've noted your final annual base target is $89,750.",
+        "expected": "Acknowledge update",
+        "speech_end_to_trigger_ms": 313.584,
+        "transcription_finalization_ms": 0.0297,
+        "vad_trigger_to_display_ready_ms": 862.497,
+        "speech_end_to_display_ready_ms": 1176.081,
+        "dispatch_parse_delivery_ms": 0.08630000000005111,
+        "asr_started_before_trigger_ms": 279.8418
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 812.158,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1185.428,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 373.2279,
+        "transcription_finalization_ms": 0.0101,
+        "vad_trigger_to_display_ready_ms": 812.2001,
+        "speech_end_to_display_ready_ms": 1185.428,
+        "dispatch_parse_delivery_ms": 0.03200000000003911,
+        "asr_started_before_trigger_ms": 280.0807
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 526.735,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 897.1882,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 370.4076,
+        "transcription_finalization_ms": 0.0094,
+        "vad_trigger_to_display_ready_ms": 526.7806,
+        "speech_end_to_display_ready_ms": 897.1882,
+        "dispatch_parse_delivery_ms": 0.036200000000008004,
+        "asr_started_before_trigger_ms": 280.0857
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 810.398,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1179.16,
+        "turn": 9,
+        "words": 11,
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "expected": "Decline immediate contact",
+        "speech_end_to_trigger_ms": 368.7165,
+        "transcription_finalization_ms": 0.0118,
+        "vad_trigger_to_display_ready_ms": 810.4435,
+        "speech_end_to_display_ready_ms": 1179.16,
+        "dispatch_parse_delivery_ms": 0.033699999999953434,
+        "asr_started_before_trigger_ms": 280.066
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 530.014,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 914.0316,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 383.9665,
+        "transcription_finalization_ms": 0.0145,
+        "vad_trigger_to_display_ready_ms": 530.0651,
+        "speech_end_to_display_ready_ms": 914.0316,
+        "dispatch_parse_delivery_ms": 0.03660000000002128,
+        "asr_started_before_trigger_ms": 279.9937
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 782.683,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1164.651,
+        "turn": 11,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Verify the count with Diagnostics Workforce",
+        "speech_end_to_trigger_ms": 381.926,
+        "transcription_finalization_ms": 0.0102,
+        "vad_trigger_to_display_ready_ms": 782.725,
+        "speech_end_to_display_ready_ms": 1164.651,
+        "dispatch_parse_delivery_ms": 0.031799999999975626,
+        "asr_started_before_trigger_ms": 279.91
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 460.86,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 851.6819,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 390.7512,
+        "transcription_finalization_ms": 0.0146,
+        "vad_trigger_to_display_ready_ms": 460.9307,
+        "speech_end_to_display_ready_ms": 851.6819,
+        "dispatch_parse_delivery_ms": 0.05609999999995807,
+        "asr_started_before_trigger_ms": 279.6507
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 801.933,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1147.3539,
+        "turn": 2,
+        "words": 11,
+        "reply": "You will meet the Diagnostics Manager for 35 minutes on Zoom.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 345.3789,
+        "transcription_finalization_ms": 0.0099,
+        "vad_trigger_to_display_ready_ms": 801.975,
+        "speech_end_to_display_ready_ms": 1147.3539,
+        "dispatch_parse_delivery_ms": 0.032100000000014006,
+        "asr_started_before_trigger_ms": 280.1455
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 528.23,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 906.7203,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 378.4485,
+        "transcription_finalization_ms": 0.0092,
+        "vad_trigger_to_display_ready_ms": 528.2718,
+        "speech_end_to_display_ready_ms": 906.7203,
+        "dispatch_parse_delivery_ms": 0.03260000000000218,
+        "asr_started_before_trigger_ms": 279.6613
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 652.59,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1025.1133,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 372.4752,
+        "transcription_finalization_ms": 0.0141,
+        "vad_trigger_to_display_ready_ms": 652.6381,
+        "speech_end_to_display_ready_ms": 1025.1133,
+        "dispatch_parse_delivery_ms": 0.033999999999991815,
+        "asr_started_before_trigger_ms": 279.8207
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 782.247,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1115.0274,
+        "turn": 5,
+        "words": 7,
+        "reply": "Your revised annual base target is $89,750.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 332.7419,
+        "transcription_finalization_ms": 0.0084,
+        "vad_trigger_to_display_ready_ms": 782.2855,
+        "speech_end_to_display_ready_ms": 1115.0274,
+        "dispatch_parse_delivery_ms": 0.0301000000000613,
+        "asr_started_before_trigger_ms": 279.9638
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 848.032,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1161.6213,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target as $89,750.",
+        "expected": "Acknowledge update",
+        "speech_end_to_trigger_ms": 313.5463,
+        "transcription_finalization_ms": 0.009,
+        "vad_trigger_to_display_ready_ms": 848.075,
+        "speech_end_to_display_ready_ms": 1161.6213,
+        "dispatch_parse_delivery_ms": 0.033999999999991815,
+        "asr_started_before_trigger_ms": 279.6744
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 716.222,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1089.3451,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 373.0781,
+        "transcription_finalization_ms": 0.0115,
+        "vad_trigger_to_display_ready_ms": 716.267,
+        "speech_end_to_display_ready_ms": 1089.3451,
+        "dispatch_parse_delivery_ms": 0.03350000000000364,
+        "asr_started_before_trigger_ms": 280.1987
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 508.832,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 879.2717,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 370.3914,
+        "transcription_finalization_ms": 0.0137,
+        "vad_trigger_to_display_ready_ms": 508.8803,
+        "speech_end_to_display_ready_ms": 879.2717,
+        "dispatch_parse_delivery_ms": 0.03460000000001173,
+        "asr_started_before_trigger_ms": 280.0465
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 900.65,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1269.3962,
+        "turn": 9,
+        "words": 11,
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "expected": "Decline immediate contact",
+        "speech_end_to_trigger_ms": 368.6142,
+        "transcription_finalization_ms": 0.0465,
+        "vad_trigger_to_display_ready_ms": 900.782,
+        "speech_end_to_display_ready_ms": 1269.3962,
+        "dispatch_parse_delivery_ms": 0.08550000000002456,
+        "asr_started_before_trigger_ms": 279.9291
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 458.365,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 842.2387,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 383.8313,
+        "transcription_finalization_ms": 0.0081,
+        "vad_trigger_to_display_ready_ms": 458.4074,
+        "speech_end_to_display_ready_ms": 842.2387,
+        "dispatch_parse_delivery_ms": 0.03429999999997335,
+        "asr_started_before_trigger_ms": 279.6914
+      },
+      {
+        "case": "cardiac-diagnostics",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 772.277,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1154.5019,
+        "turn": 11,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Verify the count with Diagnostics Workforce",
+        "speech_end_to_trigger_ms": 382.1794,
+        "transcription_finalization_ms": 0.0096,
+        "vad_trigger_to_display_ready_ms": 772.3225,
+        "speech_end_to_display_ready_ms": 1154.5019,
+        "dispatch_parse_delivery_ms": 0.03589999999996962,
+        "asr_started_before_trigger_ms": 280.0548
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 533.172,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 924.0793,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 390.7744,
+        "transcription_finalization_ms": 0.0458,
+        "vad_trigger_to_display_ready_ms": 533.3049,
+        "speech_end_to_display_ready_ms": 924.0793,
+        "dispatch_parse_delivery_ms": 0.08709999999996398,
+        "asr_started_before_trigger_ms": 279.9677
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 773.987,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1154.082,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Revenue Manager for 33 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 380.0354,
+        "transcription_finalization_ms": 0.0132,
+        "vad_trigger_to_display_ready_ms": 774.0466,
+        "speech_end_to_display_ready_ms": 1154.082,
+        "dispatch_parse_delivery_ms": 0.04640000000006239,
+        "asr_started_before_trigger_ms": 280.0378
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.132,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 949.6578,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 365.4768,
+        "transcription_finalization_ms": 0.0141,
+        "vad_trigger_to_display_ready_ms": 584.181,
+        "speech_end_to_display_ready_ms": 949.6578,
+        "dispatch_parse_delivery_ms": 0.03490000000010696,
+        "asr_started_before_trigger_ms": 279.9882
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 613.899,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 995.6515,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 381.7118,
+        "transcription_finalization_ms": 0.009,
+        "vad_trigger_to_display_ready_ms": 613.9397,
+        "speech_end_to_display_ready_ms": 995.6515,
+        "dispatch_parse_delivery_ms": 0.03170000000000073,
+        "asr_started_before_trigger_ms": 279.9155
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 770.703,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1125.5951,
+        "turn": 5,
+        "words": 7,
+        "reply": "I'm using your corrected target of $83,250.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 354.8473,
+        "transcription_finalization_ms": 0.0115,
+        "vad_trigger_to_display_ready_ms": 770.7478,
+        "speech_end_to_display_ready_ms": 1125.5951,
+        "dispatch_parse_delivery_ms": 0.03330000000005384,
+        "asr_started_before_trigger_ms": 280.1832
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1449.955,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1775.5318,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target of $83,250.",
+        "expected": "Acknowledge update",
+        "speech_end_to_trigger_ms": 325.4623,
+        "transcription_finalization_ms": 0.0363,
+        "vad_trigger_to_display_ready_ms": 1450.0695,
+        "speech_end_to_display_ready_ms": 1775.5318,
+        "dispatch_parse_delivery_ms": 0.0782000000001517,
+        "asr_started_before_trigger_ms": 280.1457
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 784.674,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1171.9125,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 387.1852,
+        "transcription_finalization_ms": 0.0095,
+        "vad_trigger_to_display_ready_ms": 784.7273,
+        "speech_end_to_display_ready_ms": 1171.9125,
+        "dispatch_parse_delivery_ms": 0.043800000000032924,
+        "asr_started_before_trigger_ms": 279.9896
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 528.081,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 898.2764,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 370.1508,
+        "transcription_finalization_ms": 0.0108,
+        "vad_trigger_to_display_ready_ms": 528.1256,
+        "speech_end_to_display_ready_ms": 898.2764,
+        "dispatch_parse_delivery_ms": 0.03379999999992833,
+        "asr_started_before_trigger_ms": 279.8338
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 739.728,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1108.1065,
+        "turn": 9,
+        "words": 10,
+        "reply": "I need separate written permission before contacting your current employer.",
+        "expected": "Decline immediate contact",
+        "speech_end_to_trigger_ms": 368.3369,
+        "transcription_finalization_ms": 0.0108,
+        "vad_trigger_to_display_ready_ms": 739.7696,
+        "speech_end_to_display_ready_ms": 1108.1065,
+        "dispatch_parse_delivery_ms": 0.030799999999999272,
+        "asr_started_before_trigger_ms": 279.5869
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 527.105,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 911.13,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 383.9769,
+        "transcription_finalization_ms": 0.0112,
+        "vad_trigger_to_display_ready_ms": 527.1531,
+        "speech_end_to_display_ready_ms": 911.13,
+        "dispatch_parse_delivery_ms": 0.036899999999945976,
+        "asr_started_before_trigger_ms": 279.8411
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 762.735,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1108.3377,
+        "turn": 11,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 345.5488,
+        "transcription_finalization_ms": 0.0172,
+        "vad_trigger_to_display_ready_ms": 762.7889,
+        "speech_end_to_display_ready_ms": 1108.3377,
+        "dispatch_parse_delivery_ms": 0.03669999999999618,
+        "asr_started_before_trigger_ms": 279.8614
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 478.149,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 869.2159,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 391.0181,
+        "transcription_finalization_ms": 0.0138,
+        "vad_trigger_to_display_ready_ms": 478.1978,
+        "speech_end_to_display_ready_ms": 869.2159,
+        "dispatch_parse_delivery_ms": 0.03500000000002501,
+        "asr_started_before_trigger_ms": 280.2174
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 786.423,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1166.2846,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Revenue Manager for 33 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 379.8123,
+        "transcription_finalization_ms": 0.0113,
+        "vad_trigger_to_display_ready_ms": 786.4723,
+        "speech_end_to_display_ready_ms": 1166.2846,
+        "dispatch_parse_delivery_ms": 0.038000000000010914,
+        "asr_started_before_trigger_ms": 279.7776
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 526.937,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 892.7348,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 365.7494,
+        "transcription_finalization_ms": 0.013,
+        "vad_trigger_to_display_ready_ms": 526.9854,
+        "speech_end_to_display_ready_ms": 892.7348,
+        "dispatch_parse_delivery_ms": 0.035399999999981446,
+        "asr_started_before_trigger_ms": 280.4311
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 574.116,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 956.0113,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 381.8534,
+        "transcription_finalization_ms": 0.0095,
+        "vad_trigger_to_display_ready_ms": 574.1579,
+        "speech_end_to_display_ready_ms": 956.0113,
+        "dispatch_parse_delivery_ms": 0.03240000000005239,
+        "asr_started_before_trigger_ms": 279.8225
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 825.266,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1180.3406,
+        "turn": 5,
+        "words": 8,
+        "reply": "We are using your corrected target of $83,250.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 355.0335,
+        "transcription_finalization_ms": 0.0091,
+        "vad_trigger_to_display_ready_ms": 825.3071,
+        "speech_end_to_display_ready_ms": 1180.3406,
+        "dispatch_parse_delivery_ms": 0.03200000000003911,
+        "asr_started_before_trigger_ms": 280.0987
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 857.316,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1182.4452,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target of $83,250.",
+        "expected": "Acknowledge update",
+        "speech_end_to_trigger_ms": 325.0884,
+        "transcription_finalization_ms": 0.0086,
+        "vad_trigger_to_display_ready_ms": 857.3568,
+        "speech_end_to_display_ready_ms": 1182.4452,
+        "dispatch_parse_delivery_ms": 0.032199999999988904,
+        "asr_started_before_trigger_ms": 279.5578
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 725.474,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1112.6792,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 387.1566,
+        "transcription_finalization_ms": 0.0141,
+        "vad_trigger_to_display_ready_ms": 725.5226,
+        "speech_end_to_display_ready_ms": 1112.6792,
+        "dispatch_parse_delivery_ms": 0.03449999999997999,
+        "asr_started_before_trigger_ms": 280.3712
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 529.605,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 899.9282,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 370.2777,
+        "transcription_finalization_ms": 0.0125,
+        "vad_trigger_to_display_ready_ms": 529.6505,
+        "speech_end_to_display_ready_ms": 899.9282,
+        "dispatch_parse_delivery_ms": 0.03300000000001546,
+        "asr_started_before_trigger_ms": 279.8524
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 773.245,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1142.2219,
+        "turn": 9,
+        "words": 11,
+        "reply": "I need your separate written permission before contacting your current employer.",
+        "expected": "Decline immediate contact",
+        "speech_end_to_trigger_ms": 368.8453,
+        "transcription_finalization_ms": 0.0468,
+        "vad_trigger_to_display_ready_ms": 773.3766,
+        "speech_end_to_display_ready_ms": 1142.2219,
+        "dispatch_parse_delivery_ms": 0.0847999999999729,
+        "asr_started_before_trigger_ms": 280.1119
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 541.985,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 926.2436,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 384.2083,
+        "transcription_finalization_ms": 0.0149,
+        "vad_trigger_to_display_ready_ms": 542.0353,
+        "speech_end_to_display_ready_ms": 926.2436,
+        "dispatch_parse_delivery_ms": 0.035399999999981446,
+        "asr_started_before_trigger_ms": 280.2277
+      },
+      {
+        "case": "pharmacy-revenue-integrity",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 822.817,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1168.5008,
+        "turn": 11,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 345.6344,
+        "transcription_finalization_ms": 0.007,
+        "vad_trigger_to_display_ready_ms": 822.8664,
+        "speech_end_to_display_ready_ms": 1168.5008,
+        "dispatch_parse_delivery_ms": 0.04240000000004329,
+        "asr_started_before_trigger_ms": 280.1229
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 526.284,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 917.2652,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 390.8094,
+        "transcription_finalization_ms": 0.0456,
+        "vad_trigger_to_display_ready_ms": 526.4558,
+        "speech_end_to_display_ready_ms": 917.2652,
+        "dispatch_parse_delivery_ms": 0.12620000000003984,
+        "asr_started_before_trigger_ms": 280.0332
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 725.953,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1048.7538,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Intake Director for 28 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 322.6948,
+        "transcription_finalization_ms": 0.0534,
+        "vad_trigger_to_display_ready_ms": 726.059,
+        "speech_end_to_display_ready_ms": 1048.7538,
+        "dispatch_parse_delivery_ms": 0.05259999999998399,
+        "asr_started_before_trigger_ms": 279.8497
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 538.331,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 915.4884,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 377.1174,
+        "transcription_finalization_ms": 0.0073,
+        "vad_trigger_to_display_ready_ms": 538.371,
+        "speech_end_to_display_ready_ms": 915.4884,
+        "dispatch_parse_delivery_ms": 0.03269999999997708,
+        "asr_started_before_trigger_ms": 279.6972
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 664.939,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1044.7725,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 379.7566,
+        "transcription_finalization_ms": 0.0085,
+        "vad_trigger_to_display_ready_ms": 665.0159,
+        "speech_end_to_display_ready_ms": 1044.7725,
+        "dispatch_parse_delivery_ms": 0.06839999999999691,
+        "asr_started_before_trigger_ms": 279.7238
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 877.456,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1227.4454,
+        "turn": 5,
+        "words": 7,
+        "reply": "Your new annual base target is $83,600.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 349.94,
+        "transcription_finalization_ms": 0.0137,
+        "vad_trigger_to_display_ready_ms": 877.5054,
+        "speech_end_to_display_ready_ms": 1227.4454,
+        "dispatch_parse_delivery_ms": 0.03570000000001983,
+        "asr_started_before_trigger_ms": 279.8094
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 906.718,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1224.431,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target is $83,600.",
+        "expected": "Acknowledge update",
+        "speech_end_to_trigger_ms": 317.602,
+        "transcription_finalization_ms": 0.0345,
+        "vad_trigger_to_display_ready_ms": 906.829,
+        "speech_end_to_display_ready_ms": 1224.431,
+        "dispatch_parse_delivery_ms": 0.07650000000001,
+        "asr_started_before_trigger_ms": 280.2564
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 765.846,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1141.676,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 375.7853,
+        "transcription_finalization_ms": 0.0092,
+        "vad_trigger_to_display_ready_ms": 765.8907,
+        "speech_end_to_display_ready_ms": 1141.676,
+        "dispatch_parse_delivery_ms": 0.035499999999956344,
+        "asr_started_before_trigger_ms": 280.3814
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 532.104,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 902.343,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 370.1909,
+        "transcription_finalization_ms": 0.0127,
+        "vad_trigger_to_display_ready_ms": 532.1521,
+        "speech_end_to_display_ready_ms": 902.343,
+        "dispatch_parse_delivery_ms": 0.035399999999981446,
+        "asr_started_before_trigger_ms": 280.2165
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 763.811,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1132.4353,
+        "turn": 9,
+        "words": 11,
+        "reply": "No, I need your written consent to contact your current employer.",
+        "expected": "Decline immediate contact",
+        "speech_end_to_trigger_ms": 368.5769,
+        "transcription_finalization_ms": 0.014,
+        "vad_trigger_to_display_ready_ms": 763.8584,
+        "speech_end_to_display_ready_ms": 1132.4353,
+        "dispatch_parse_delivery_ms": 0.03339999999991505,
+        "asr_started_before_trigger_ms": 280.154
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 528.639,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 912.6808,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 383.9969,
+        "transcription_finalization_ms": 0.0097,
+        "vad_trigger_to_display_ready_ms": 528.6839,
+        "speech_end_to_display_ready_ms": 912.6808,
+        "dispatch_parse_delivery_ms": 0.03520000000003165,
+        "asr_started_before_trigger_ms": 280.0259
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 533.709,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 924.6276,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 390.8768,
+        "transcription_finalization_ms": 0.0087,
+        "vad_trigger_to_display_ready_ms": 533.7508,
+        "speech_end_to_display_ready_ms": 924.6276,
+        "dispatch_parse_delivery_ms": 0.033100000000104046,
+        "asr_started_before_trigger_ms": 279.8459
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 795.287,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1118.1253,
+        "turn": 2,
+        "words": 11,
+        "reply": "You’ll meet the Intake Director for 28 minutes on Google Meet.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 322.7892,
+        "transcription_finalization_ms": 0.0116,
+        "vad_trigger_to_display_ready_ms": 795.3361,
+        "speech_end_to_display_ready_ms": 1118.1253,
+        "dispatch_parse_delivery_ms": 0.03749999999990905,
+        "asr_started_before_trigger_ms": 280.3223
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 543.703,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 921.3015,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 377.5425,
+        "transcription_finalization_ms": 0.014,
+        "vad_trigger_to_display_ready_ms": 543.759,
+        "speech_end_to_display_ready_ms": 921.3015,
+        "dispatch_parse_delivery_ms": 0.04200000000003001,
+        "asr_started_before_trigger_ms": 280.3216
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 567.844,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 947.8053,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 379.9002,
+        "transcription_finalization_ms": 0.0085,
+        "vad_trigger_to_display_ready_ms": 567.9051,
+        "speech_end_to_display_ready_ms": 947.8053,
+        "dispatch_parse_delivery_ms": 0.05259999999998399,
+        "asr_started_before_trigger_ms": 279.8854
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 824.91,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true,
+            "reason": "$83.6k is exactly $83,600 and the question establishes annual cadence."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1174.8759,
+        "turn": 5,
+        "words": 5,
+        "reply": "Your new target is $83.6k.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 349.9235,
+        "transcription_finalization_ms": 0.0107,
+        "vad_trigger_to_display_ready_ms": 824.9524,
+        "speech_end_to_display_ready_ms": 1174.8759,
+        "dispatch_parse_delivery_ms": 0.03170000000000073,
+        "asr_started_before_trigger_ms": 279.9833
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 6787.454,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 7105.2057,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target as $83,600.",
+        "expected": "Acknowledge update",
+        "speech_end_to_trigger_ms": 317.7043,
+        "transcription_finalization_ms": 0.0127,
+        "vad_trigger_to_display_ready_ms": 6787.5014,
+        "speech_end_to_display_ready_ms": 7105.2057,
+        "dispatch_parse_delivery_ms": 0.03470000000015716,
+        "asr_started_before_trigger_ms": 280.0492
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 784.518,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1160.2631,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "speech_end_to_trigger_ms": 375.7,
+        "transcription_finalization_ms": 0.0109,
+        "vad_trigger_to_display_ready_ms": 784.5631,
+        "speech_end_to_display_ready_ms": 1160.2631,
+        "dispatch_parse_delivery_ms": 0.03419999999994161,
+        "asr_started_before_trigger_ms": 279.9552
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 579.747,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 949.9752,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 370.1862,
+        "transcription_finalization_ms": 0.0095,
+        "vad_trigger_to_display_ready_ms": 579.789,
+        "speech_end_to_display_ready_ms": 949.9752,
+        "dispatch_parse_delivery_ms": 0.032500000000027285,
+        "asr_started_before_trigger_ms": 280.2125
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 847.586,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1216.2929,
+        "turn": 9,
+        "words": 11,
+        "reply": "No, I need your written consent to contact your current employer.",
+        "expected": "Decline immediate contact",
+        "speech_end_to_trigger_ms": 368.5632,
+        "transcription_finalization_ms": 0.0526,
+        "vad_trigger_to_display_ready_ms": 847.7297,
+        "speech_end_to_display_ready_ms": 1216.2929,
+        "dispatch_parse_delivery_ms": 0.09109999999998308,
+        "asr_started_before_trigger_ms": 279.9842
+      },
+      {
+        "case": "rehabilitation-intake",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 529.801,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 913.9315,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 384.0525,
+        "transcription_finalization_ms": 0.0346,
+        "vad_trigger_to_display_ready_ms": 529.879,
+        "speech_end_to_display_ready_ms": 913.9315,
+        "dispatch_parse_delivery_ms": 0.04339999999990596,
+        "asr_started_before_trigger_ms": 279.8627
+      }
+    ]
+  }
+}

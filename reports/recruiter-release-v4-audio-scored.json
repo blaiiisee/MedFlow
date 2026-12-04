@@ -1,0 +1,2599 @@
+{
+  "captures": [
+    "reports\\recruiter-release-live-audio-v4-coding-operations.json",
+    "reports\\recruiter-release-live-audio-v4-materials-coordination.json",
+    "reports\\recruiter-release-live-audio-v4-release-records.json",
+    "reports\\recruiter-release-live-audio-v4-vision-access.json"
+  ],
+  "metrics": {
+    "live_call": {
+      "timing": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 1011.356,
+        "p95_ms": 1151.7034,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1151.7034,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1011.356,
+        "successful_only_p95_ms": 1151.7034
+      },
+      "api_timing": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 710.5115000000001,
+        "p95_ms": 870.714,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 870.714,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 710.5115000000001,
+        "successful_only_p95_ms": 870.714
+      },
+      "accuracy_primary": {
+        "passed": 42,
+        "total": 42,
+        "rate": 1.0
+      },
+      "accuracy_all_runs": {
+        "passed": 84,
+        "total": 84,
+        "rate": 1.0
+      },
+      "accuracy_pass": true,
+      "latency_pass": true,
+      "latency_scope": "reference audio caller",
+      "gate": "pass",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 42,
+          "timed": 42,
+          "usable": 42,
+          "p50_ms": 1014.54105,
+          "p95_ms": 1151.7034,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1151.7034,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1014.54105,
+          "successful_only_p95_ms": 1151.7034
+        },
+        "warm": {
+          "scheduled": 42,
+          "timed": 42,
+          "usable": 42,
+          "p50_ms": 1011.356,
+          "p95_ms": 1147.0186,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1147.0186,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1011.356,
+          "successful_only_p95_ms": 1147.0186
+        }
+      },
+      "scheduled_segments": 98,
+      "api_segment_attempts": 98,
+      "candidate_turns_with_multiple_segments": 12,
+      "candidate_turns_with_premature_suggestion": 0,
+      "speech_end_to_trigger": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 290.5964,
+        "p95_ms": 310.9504,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 310.9504,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 290.5964,
+        "successful_only_p95_ms": 310.9504
+      },
+      "transcription_finalization": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 0.0,
+        "p95_ms": 54.0368,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 54.0368,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.0,
+        "successful_only_p95_ms": 54.0368
+      },
+      "vad_trigger_to_display_ready": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 720.22385,
+        "p95_ms": 902.7407,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 902.7407,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 720.22385,
+        "successful_only_p95_ms": 902.7407
+      },
+      "dispatch_parse_delivery": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 0.2053000000000793,
+        "p95_ms": 0.4434999999999718,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.4434999999999718,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.2053000000000793,
+        "successful_only_p95_ms": 0.4434999999999718
+      },
+      "asr_started_before_trigger": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 199.73714999999999,
+        "p95_ms": 200.3685,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 200.3685,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 199.73714999999999,
+        "successful_only_p95_ms": 200.3685
+      },
+      "reference_no_asr_lower_bound": {
+        "scheduled": 84,
+        "timed": 84,
+        "usable": 84,
+        "p50_ms": 1006.5967,
+        "p95_ms": 1146.5846,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1146.5846,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1006.5967,
+        "successful_only_p95_ms": 1146.5846
+      }
+    }
+  },
+  "rows": {
+    "live_call": [
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 509.368,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 825.1071,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 311.0008,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 514.1063,
+        "speech_end_to_display_ready_ms": 825.1071,
+        "dispatch_parse_delivery_ms": 4.738300000000038,
+        "asr_started_before_trigger_ms": 196.6388
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 766.012,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1044.9265,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Coding Director for 33 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 278.7189,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 766.2076,
+        "speech_end_to_display_ready_ms": 1044.9265,
+        "dispatch_parse_delivery_ms": 0.1956000000000131,
+        "asr_started_before_trigger_ms": 198.8081
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 541.172,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 854.6645,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 295.5405,
+        "transcription_finalization_ms": 17.8299,
+        "vad_trigger_to_display_ready_ms": 559.124,
+        "speech_end_to_display_ready_ms": 854.6645,
+        "dispatch_parse_delivery_ms": 0.12209999999993215,
+        "asr_started_before_trigger_ms": 199.8631
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 671.634,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1008.8367,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 297.7564,
+        "transcription_finalization_ms": 39.3401,
+        "vad_trigger_to_display_ready_ms": 711.0803,
+        "speech_end_to_display_ready_ms": 1008.8367,
+        "dispatch_parse_delivery_ms": 0.10619999999994434,
+        "asr_started_before_trigger_ms": 199.8976
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 787.404,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1096.4345,
+        "turn": 5,
+        "words": 6,
+        "reply": "Your revised annual target is $93,650.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 265.8015,
+        "transcription_finalization_ms": 42.9958,
+        "vad_trigger_to_display_ready_ms": 830.633,
+        "speech_end_to_display_ready_ms": 1096.4345,
+        "dispatch_parse_delivery_ms": 0.23320000000001073,
+        "asr_started_before_trigger_ms": 199.991
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 966.297,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1260.2564,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target as $93,650.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 237.8755,
+        "transcription_finalization_ms": 55.9331,
+        "vad_trigger_to_display_ready_ms": 1022.3809,
+        "speech_end_to_display_ready_ms": 1260.2564,
+        "dispatch_parse_delivery_ms": 0.15080000000000382,
+        "asr_started_before_trigger_ms": 200.3685
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 731.063,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1091.0222,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 305.7967,
+        "transcription_finalization_ms": 54.0368,
+        "vad_trigger_to_display_ready_ms": 785.2255,
+        "speech_end_to_display_ready_ms": 1091.0222,
+        "dispatch_parse_delivery_ms": 0.12570000000005166,
+        "asr_started_before_trigger_ms": 198.7358
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 533.283,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 835.3929,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.4442,
+        "transcription_finalization_ms": 11.5435,
+        "vad_trigger_to_display_ready_ms": 544.9487,
+        "speech_end_to_display_ready_ms": 835.3929,
+        "dispatch_parse_delivery_ms": 0.12220000000002074,
+        "asr_started_before_trigger_ms": 199.8252
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 769.211,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1057.9883,
+        "turn": 9,
+        "words": 10,
+        "reply": "No, I need your separate written permission before contacting them.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.5163,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 769.472,
+        "speech_end_to_display_ready_ms": 1057.9883,
+        "dispatch_parse_delivery_ms": 0.26099999999996726,
+        "asr_started_before_trigger_ms": 199.8861
+      },
+      {
+        "case": "coding-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 514.673,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 818.7492,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 303.8799,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 514.8693,
+        "speech_end_to_display_ready_ms": 818.7492,
+        "dispatch_parse_delivery_ms": 0.19629999999995107,
+        "asr_started_before_trigger_ms": 197.3127
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 537.72,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 848.9283,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.9504,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 537.9779,
+        "speech_end_to_display_ready_ms": 848.9283,
+        "dispatch_parse_delivery_ms": 0.2578999999999496,
+        "asr_started_before_trigger_ms": 199.7758
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 782.562,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1061.5963,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Coding Director for 33 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 278.6215,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 782.9748,
+        "speech_end_to_display_ready_ms": 1061.5963,
+        "dispatch_parse_delivery_ms": 0.41279999999994743,
+        "asr_started_before_trigger_ms": 199.5011
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 536.562,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 832.6023,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 295.611,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 536.9913,
+        "speech_end_to_display_ready_ms": 832.6023,
+        "dispatch_parse_delivery_ms": 0.429300000000012,
+        "asr_started_before_trigger_ms": 200.1463
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 778.542,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1082.0225,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 297.9556,
+        "transcription_finalization_ms": 5.3848,
+        "vad_trigger_to_display_ready_ms": 784.0669,
+        "speech_end_to_display_ready_ms": 1082.0225,
+        "dispatch_parse_delivery_ms": 0.14009999999996126,
+        "asr_started_before_trigger_ms": 199.4766
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 788.844,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1085.6958,
+        "turn": 5,
+        "words": 6,
+        "reply": "Your revised annual target is $93,650.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 265.6342,
+        "transcription_finalization_ms": 31.0956,
+        "vad_trigger_to_display_ready_ms": 820.0616,
+        "speech_end_to_display_ready_ms": 1085.6958,
+        "dispatch_parse_delivery_ms": 0.12199999999995725,
+        "asr_started_before_trigger_ms": 200.0322
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 829.951,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1125.6557,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target is $93,650.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 238.401,
+        "transcription_finalization_ms": 57.181,
+        "vad_trigger_to_display_ready_ms": 887.2547,
+        "speech_end_to_display_ready_ms": 1125.6557,
+        "dispatch_parse_delivery_ms": 0.12270000000000891,
+        "asr_started_before_trigger_ms": 200.3111
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 789.453,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1127.3852,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 305.7124,
+        "transcription_finalization_ms": 32.1068,
+        "vad_trigger_to_display_ready_ms": 821.6728,
+        "speech_end_to_display_ready_ms": 1127.3852,
+        "dispatch_parse_delivery_ms": 0.11300000000005639,
+        "asr_started_before_trigger_ms": 199.7506
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 577.251,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 867.6674,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.2106,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 577.4568,
+        "speech_end_to_display_ready_ms": 867.6674,
+        "dispatch_parse_delivery_ms": 0.20580000000006748,
+        "asr_started_before_trigger_ms": 199.7237
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 719.123,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1010.6252,
+        "turn": 9,
+        "words": 7,
+        "reply": "No, I need separate written permission first.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.4644,
+        "transcription_finalization_ms": 1.8244,
+        "vad_trigger_to_display_ready_ms": 721.1608,
+        "speech_end_to_display_ready_ms": 1010.6252,
+        "dispatch_parse_delivery_ms": 0.21339999999997872,
+        "asr_started_before_trigger_ms": 200.4121
+      },
+      {
+        "case": "coding-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 618.219,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 973.322,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 304.2743,
+        "transcription_finalization_ms": 50.71,
+        "vad_trigger_to_display_ready_ms": 669.0477,
+        "speech_end_to_display_ready_ms": 973.322,
+        "dispatch_parse_delivery_ms": 0.11869999999998981,
+        "asr_started_before_trigger_ms": 199.5477
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 518.678,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 835.0025,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 311.0451,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 523.9574,
+        "speech_end_to_display_ready_ms": 835.0025,
+        "dispatch_parse_delivery_ms": 5.27940000000001,
+        "asr_started_before_trigger_ms": 196.1457
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 761.976,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1063.3251,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Materials Director for 30 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 292.3911,
+        "transcription_finalization_ms": 8.8322,
+        "vad_trigger_to_display_ready_ms": 770.934,
+        "speech_end_to_display_ready_ms": 1063.3251,
+        "dispatch_parse_delivery_ms": 0.12580000000002656,
+        "asr_started_before_trigger_ms": 199.249
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 519.348,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 810.2531,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.6703,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 519.5828,
+        "speech_end_to_display_ready_ms": 810.2531,
+        "dispatch_parse_delivery_ms": 0.23480000000006385,
+        "asr_started_before_trigger_ms": 199.6173
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 536.909,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 843.8046,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 306.4593,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 537.3453,
+        "speech_end_to_display_ready_ms": 843.8046,
+        "dispatch_parse_delivery_ms": 0.43629999999996016,
+        "asr_started_before_trigger_ms": 199.7215
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 768.441,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1056.004,
+        "turn": 5,
+        "words": 6,
+        "reply": "Your corrected annual target is $88,350.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 287.3463,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 768.6577,
+        "speech_end_to_display_ready_ms": 1056.004,
+        "dispatch_parse_delivery_ms": 0.21669999999994616,
+        "asr_started_before_trigger_ms": 199.2859
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 870.714,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1133.819,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target is $88,350.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 242.0435,
+        "transcription_finalization_ms": 20.9516,
+        "vad_trigger_to_display_ready_ms": 891.7755,
+        "speech_end_to_display_ready_ms": 1133.819,
+        "dispatch_parse_delivery_ms": 0.10989999999992506,
+        "asr_started_before_trigger_ms": 200.56
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 759.335,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1055.3853,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 295.6367,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 759.7486,
+        "speech_end_to_display_ready_ms": 1055.3853,
+        "dispatch_parse_delivery_ms": 0.413599999999974,
+        "asr_started_before_trigger_ms": 199.2158
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 565.696,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 878.7389,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.0947,
+        "transcription_finalization_ms": 22.6896,
+        "vad_trigger_to_display_ready_ms": 588.6442,
+        "speech_end_to_display_ready_ms": 878.7389,
+        "dispatch_parse_delivery_ms": 0.2586000000000013,
+        "asr_started_before_trigger_ms": 199.7043
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 759.883,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1051.7364,
+        "turn": 9,
+        "words": 9,
+        "reply": "No, I need your written consent for current-employer contact.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.7809,
+        "transcription_finalization_ms": 2.9688,
+        "vad_trigger_to_display_ready_ms": 762.9555,
+        "speech_end_to_display_ready_ms": 1051.7364,
+        "dispatch_parse_delivery_ms": 0.10370000000000346,
+        "asr_started_before_trigger_ms": 200.2103
+      },
+      {
+        "case": "materials-coordination",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 513.033,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 817.5278,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 304.2302,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 513.2976,
+        "speech_end_to_display_ready_ms": 817.5278,
+        "dispatch_parse_delivery_ms": 0.2645999999999731,
+        "asr_started_before_trigger_ms": 199.9561
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 520.376,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 831.4221,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.7451,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 520.677,
+        "speech_end_to_display_ready_ms": 831.4221,
+        "dispatch_parse_delivery_ms": 0.30100000000004457,
+        "asr_started_before_trigger_ms": 199.9418
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 707.579,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1012.0868,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Materials Director for 30 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 292.7999,
+        "transcription_finalization_ms": 11.527,
+        "vad_trigger_to_display_ready_ms": 719.2869,
+        "speech_end_to_display_ready_ms": 1012.0868,
+        "dispatch_parse_delivery_ms": 0.18090000000006512,
+        "asr_started_before_trigger_ms": 198.6016
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 518.657,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 812.758,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.5204,
+        "transcription_finalization_ms": 3.4717,
+        "vad_trigger_to_display_ready_ms": 522.2376,
+        "speech_end_to_display_ready_ms": 812.758,
+        "dispatch_parse_delivery_ms": 0.1088999999999487,
+        "asr_started_before_trigger_ms": 199.0937
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 551.712,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 887.1007,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 306.4674,
+        "transcription_finalization_ms": 28.8084,
+        "vad_trigger_to_display_ready_ms": 580.6333,
+        "speech_end_to_display_ready_ms": 887.1007,
+        "dispatch_parse_delivery_ms": 0.1128999999999678,
+        "asr_started_before_trigger_ms": 198.8903
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 946.439,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1251.0896,
+        "turn": 5,
+        "words": 7,
+        "reply": "Your revised annual base target is $88,350.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 287.5473,
+        "transcription_finalization_ms": 16.9409,
+        "vad_trigger_to_display_ready_ms": 963.5423,
+        "speech_end_to_display_ready_ms": 1251.0896,
+        "dispatch_parse_delivery_ms": 0.16240000000004784,
+        "asr_started_before_trigger_ms": 200.0721
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 838.763,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1080.0813,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted $88,350 as your final annual target.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 240.8902,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 839.1911,
+        "speech_end_to_display_ready_ms": 1080.0813,
+        "dispatch_parse_delivery_ms": 0.42809999999997217,
+        "asr_started_before_trigger_ms": 199.6309
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 726.513,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1022.2897,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 295.3431,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 726.9466,
+        "speech_end_to_display_ready_ms": 1022.2897,
+        "dispatch_parse_delivery_ms": 0.4335999999999558,
+        "asr_started_before_trigger_ms": 196.8263
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 525.523,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 816.1029,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.261,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 525.8419,
+        "speech_end_to_display_ready_ms": 816.1029,
+        "dispatch_parse_delivery_ms": 0.3188999999999851,
+        "asr_started_before_trigger_ms": 199.2617
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 732.779,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1022.1826,
+        "turn": 9,
+        "words": 7,
+        "reply": "No, I need your written permission first.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.0154,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 733.1672,
+        "speech_end_to_display_ready_ms": 1022.1826,
+        "dispatch_parse_delivery_ms": 0.38819999999998345,
+        "asr_started_before_trigger_ms": 199.8003
+      },
+      {
+        "case": "materials-coordination",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 453.61,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 757.6771,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 303.8507,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 453.8264,
+        "speech_end_to_display_ready_ms": 757.6771,
+        "dispatch_parse_delivery_ms": 0.21639999999996462,
+        "asr_started_before_trigger_ms": 199.269
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 506.566,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 892.6213,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 311.0803,
+        "transcription_finalization_ms": 74.8437,
+        "vad_trigger_to_display_ready_ms": 581.541,
+        "speech_end_to_display_ready_ms": 892.6213,
+        "dispatch_parse_delivery_ms": 0.1313000000000102,
+        "asr_started_before_trigger_ms": 197.7938
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 776.083,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1089.5672,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Records Manager for 37 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 306.6397,
+        "transcription_finalization_ms": 6.6661,
+        "vad_trigger_to_display_ready_ms": 782.9275,
+        "speech_end_to_display_ready_ms": 1089.5672,
+        "dispatch_parse_delivery_ms": 0.17840000000001055,
+        "asr_started_before_trigger_ms": 199.8133
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 525.259,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 827.3114,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 301.8776,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 525.4338,
+        "speech_end_to_display_ready_ms": 827.3114,
+        "dispatch_parse_delivery_ms": 0.17480000000000473,
+        "asr_started_before_trigger_ms": 200.217
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 531.64,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 830.0939,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 298.2552,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 531.8387,
+        "speech_end_to_display_ready_ms": 830.0939,
+        "dispatch_parse_delivery_ms": 0.19870000000003074,
+        "asr_started_before_trigger_ms": 200.0407
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 820.299,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1101.7343,
+        "turn": 5,
+        "words": 6,
+        "reply": "I heard your target is $75,250.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 281.2956,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 820.4387,
+        "speech_end_to_display_ready_ms": 1101.7343,
+        "dispatch_parse_delivery_ms": 0.13970000000006166,
+        "asr_started_before_trigger_ms": 199.9972
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 902.578,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1151.7034,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target is $75,250.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.9627,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 902.7407,
+        "speech_end_to_display_ready_ms": 1151.7034,
+        "dispatch_parse_delivery_ms": 0.16269999999997253,
+        "asr_started_before_trigger_ms": 200.0214
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 705.379,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 996.8747,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 291.3689,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 705.5058,
+        "speech_end_to_display_ready_ms": 996.8747,
+        "dispatch_parse_delivery_ms": 0.1268000000000029,
+        "asr_started_before_trigger_ms": 200.002
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 585.172,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 875.3291,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.9932,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 585.3359,
+        "speech_end_to_display_ready_ms": 875.3291,
+        "dispatch_parse_delivery_ms": 0.16390000000001237,
+        "asr_started_before_trigger_ms": 199.4976
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 787.513,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1076.1636,
+        "turn": 9,
+        "words": 9,
+        "reply": "No, I need separate written permission before contacting them.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.4015,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 787.7621,
+        "speech_end_to_display_ready_ms": 1076.1636,
+        "dispatch_parse_delivery_ms": 0.24909999999999854,
+        "asr_started_before_trigger_ms": 199.5616
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 526.346,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 830.6561,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 304.0963,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 526.5598,
+        "speech_end_to_display_ready_ms": 830.6561,
+        "dispatch_parse_delivery_ms": 0.213799999999992,
+        "asr_started_before_trigger_ms": 199.7533
+      },
+      {
+        "case": "release-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 761.767,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1069.8157,
+        "turn": 11,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 265.6674,
+        "transcription_finalization_ms": 42.2624,
+        "vad_trigger_to_display_ready_ms": 804.1483,
+        "speech_end_to_display_ready_ms": 1069.8157,
+        "dispatch_parse_delivery_ms": 0.11889999999993961,
+        "asr_started_before_trigger_ms": 197.8489
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 500.467,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 811.8674,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 311.0513,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 500.8161,
+        "speech_end_to_display_ready_ms": 811.8674,
+        "dispatch_parse_delivery_ms": 0.3491000000000213,
+        "asr_started_before_trigger_ms": 200.2429
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 815.051,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1121.4199,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Records Manager for 37 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 306.1761,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 815.2438,
+        "speech_end_to_display_ready_ms": 1121.4199,
+        "dispatch_parse_delivery_ms": 0.19279999999992015,
+        "asr_started_before_trigger_ms": 199.5944
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 640.113,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 942.2318,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 301.6957,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 640.5361,
+        "speech_end_to_display_ready_ms": 942.2318,
+        "dispatch_parse_delivery_ms": 0.4230999999999767,
+        "asr_started_before_trigger_ms": 198.0253
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 516.162,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 822.112,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 298.0288,
+        "transcription_finalization_ms": 7.796,
+        "vad_trigger_to_display_ready_ms": 524.0832,
+        "speech_end_to_display_ready_ms": 822.112,
+        "dispatch_parse_delivery_ms": 0.1251999999999498,
+        "asr_started_before_trigger_ms": 199.5421
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 865.247,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1147.0186,
+        "turn": 5,
+        "words": 6,
+        "reply": "I recorded your target as $75,250.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 281.3376,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 865.681,
+        "speech_end_to_display_ready_ms": 1147.0186,
+        "dispatch_parse_delivery_ms": 0.43400000000008276,
+        "asr_started_before_trigger_ms": 199.7883
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 857.972,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1107.0198,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target as $75,250.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.7703,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 858.2495,
+        "speech_end_to_display_ready_ms": 1107.0198,
+        "dispatch_parse_delivery_ms": 0.27750000000003183,
+        "asr_started_before_trigger_ms": 199.4527
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 713.166,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1004.7778,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 291.44,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 713.3378,
+        "speech_end_to_display_ready_ms": 1004.7778,
+        "dispatch_parse_delivery_ms": 0.17179999999996198,
+        "asr_started_before_trigger_ms": 199.4223
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 591.125,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 881.9889,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.4204,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 591.5685,
+        "speech_end_to_display_ready_ms": 881.9889,
+        "dispatch_parse_delivery_ms": 0.4434999999999718,
+        "asr_started_before_trigger_ms": 200.2138
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 826.153,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1115.4537,
+        "turn": 9,
+        "words": 7,
+        "reply": "No, I need separate written permission first.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6129,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 826.8408,
+        "speech_end_to_display_ready_ms": 1115.4537,
+        "dispatch_parse_delivery_ms": 0.6877999999999247,
+        "asr_started_before_trigger_ms": 199.3706
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 551.052,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 855.3516,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 304.0462,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 551.3054,
+        "speech_end_to_display_ready_ms": 855.3516,
+        "dispatch_parse_delivery_ms": 0.25339999999994234,
+        "asr_started_before_trigger_ms": 199.661
+      },
+      {
+        "case": "release-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 777.843,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1043.5189,
+        "turn": 11,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 265.4711,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 778.0478,
+        "speech_end_to_display_ready_ms": 1043.5189,
+        "dispatch_parse_delivery_ms": 0.20480000000009113,
+        "asr_started_before_trigger_ms": 199.7091
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 522.473,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 838.1688,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.8307,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 527.3381,
+        "speech_end_to_display_ready_ms": 838.1688,
+        "dispatch_parse_delivery_ms": 4.865100000000098,
+        "asr_started_before_trigger_ms": 198.4978
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 776.845,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2093.668,
+        "turn": 2,
+        "words": 9,
+        "reply": "You'll meet the Access Operations Director for 31 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 273.7187,
+        "transcription_finalization_ms": 1042.7458,
+        "vad_trigger_to_display_ready_ms": 1819.9493,
+        "speech_end_to_display_ready_ms": 2093.668,
+        "dispatch_parse_delivery_ms": 0.3584999999999354,
+        "asr_started_before_trigger_ms": 190.4619
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 661.998,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 965.3112,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.9502,
+        "transcription_finalization_ms": 13.0841,
+        "vad_trigger_to_display_ready_ms": 675.361,
+        "speech_end_to_display_ready_ms": 965.3112,
+        "dispatch_parse_delivery_ms": 0.2788999999999078,
+        "asr_started_before_trigger_ms": 200.0547
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 653.473,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 953.6807,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 299.8479,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 653.8328,
+        "speech_end_to_display_ready_ms": 953.6807,
+        "dispatch_parse_delivery_ms": 0.35980000000006385,
+        "asr_started_before_trigger_ms": 199.6915
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 758.581,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1029.8683,
+        "turn": 5,
+        "words": 6,
+        "reply": "Your new annual target is $89,450.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 270.9441,
+        "transcription_finalization_ms": 0.2562,
+        "vad_trigger_to_display_ready_ms": 758.9242,
+        "speech_end_to_display_ready_ms": 1029.8683,
+        "dispatch_parse_delivery_ms": 0.08699999999998909,
+        "asr_started_before_trigger_ms": 199.9019
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 824.815,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1091.1557,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted $89,450 as your final annual target.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 238.8776,
+        "transcription_finalization_ms": 27.3208,
+        "vad_trigger_to_display_ready_ms": 852.2781,
+        "speech_end_to_display_ready_ms": 1091.1557,
+        "dispatch_parse_delivery_ms": 0.14229999999997744,
+        "asr_started_before_trigger_ms": 199.1484
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 729.404,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1020.2454,
+        "turn": 7,
+        "words": 10,
+        "reply": "I'll check with Education Logistics and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.5225,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 729.7229,
+        "speech_end_to_display_ready_ms": 1020.2454,
+        "dispatch_parse_delivery_ms": 0.3188999999999851,
+        "asr_started_before_trigger_ms": 199.4713
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 527.327,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 832.0983,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.9482,
+        "transcription_finalization_ms": 13.6946,
+        "vad_trigger_to_display_ready_ms": 541.1501,
+        "speech_end_to_display_ready_ms": 832.0983,
+        "dispatch_parse_delivery_ms": 0.12850000000003092,
+        "asr_started_before_trigger_ms": 200.7557
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 782.739,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1099.579,
+        "turn": 9,
+        "words": 11,
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6034,
+        "transcription_finalization_ms": 28.0793,
+        "vad_trigger_to_display_ready_ms": 810.9756,
+        "speech_end_to_display_ready_ms": 1099.579,
+        "dispatch_parse_delivery_ms": 0.1572999999999638,
+        "asr_started_before_trigger_ms": 199.522
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 594.793,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 899.1782,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 304.1656,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 595.0126,
+        "speech_end_to_display_ready_ms": 899.1782,
+        "dispatch_parse_delivery_ms": 0.219600000000014,
+        "asr_started_before_trigger_ms": 200.0643
+      },
+      {
+        "case": "vision-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 707.857,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1054.0357,
+        "turn": 11,
+        "words": 5,
+        "reply": "I’ll confirm with Education Logistics.",
+        "expected": "Verify the count with Education Logistics",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.4427,
+        "transcription_finalization_ms": 35.5865,
+        "vad_trigger_to_display_ready_ms": 743.593,
+        "speech_end_to_display_ready_ms": 1054.0357,
+        "dispatch_parse_delivery_ms": 0.14949999999998909,
+        "asr_started_before_trigger_ms": 199.8327
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 510.114,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 821.2721,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.9122,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 510.3599,
+        "speech_end_to_display_ready_ms": 821.2721,
+        "dispatch_parse_delivery_ms": 0.245900000000006,
+        "asr_started_before_trigger_ms": 200.0342
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 764.396,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1038.8668,
+        "turn": 2,
+        "words": 9,
+        "reply": "You’ll meet the Access Operations Director for 31 minutes.",
+        "expected": "Stage and duration",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 274.1997,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 764.6671,
+        "speech_end_to_display_ready_ms": 1038.8668,
+        "dispatch_parse_delivery_ms": 0.27110000000004675,
+        "asr_started_before_trigger_ms": 200.3491
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 515.865,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 820.2939,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.6564,
+        "transcription_finalization_ms": 14.6657,
+        "vad_trigger_to_display_ready_ms": 530.6375,
+        "speech_end_to_display_ready_ms": 820.2939,
+        "dispatch_parse_delivery_ms": 0.1068000000000211,
+        "asr_started_before_trigger_ms": 199.5511
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 509.172,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 809.2209,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 299.8213,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 509.3996,
+        "speech_end_to_display_ready_ms": 809.2209,
+        "dispatch_parse_delivery_ms": 0.22759999999999536,
+        "asr_started_before_trigger_ms": 200.0513
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 774.303,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1047.5104,
+        "turn": 5,
+        "words": 5,
+        "reply": "Your annual target is $89,450.",
+        "expected": "Corrected annual target",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 271.563,
+        "transcription_finalization_ms": 1.523,
+        "vad_trigger_to_display_ready_ms": 775.9474,
+        "speech_end_to_display_ready_ms": 1047.5104,
+        "dispatch_parse_delivery_ms": 0.12139999999999418,
+        "asr_started_before_trigger_ms": 200.7881
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 972.012,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1229.745,
+        "turn": 6,
+        "words": 8,
+        "reply": "I've noted your final annual target is $89,450.",
+        "expected": "Acknowledge update",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 239.099,
+        "transcription_finalization_ms": 18.502,
+        "vad_trigger_to_display_ready_ms": 990.646,
+        "speech_end_to_display_ready_ms": 1229.745,
+        "dispatch_parse_delivery_ms": 0.13200000000006185,
+        "asr_started_before_trigger_ms": 199.7122
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 771.651,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1062.3674,
+        "turn": 7,
+        "words": 7,
+        "reply": "I'll check and get back to you.",
+        "expected": "Offer to check",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.506,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 771.8614,
+        "speech_end_to_display_ready_ms": 1062.3674,
+        "dispatch_parse_delivery_ms": 0.21040000000004966,
+        "asr_started_before_trigger_ms": 200.078
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 557.98,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 848.5873,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.4256,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 558.1617,
+        "speech_end_to_display_ready_ms": 848.5873,
+        "dispatch_parse_delivery_ms": 0.181699999999978,
+        "asr_started_before_trigger_ms": 200.0372
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 805.264,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1093.7752,
+        "turn": 9,
+        "words": 11,
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "expected": "Decline immediate contact",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.319,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 805.4562,
+        "speech_end_to_display_ready_ms": 1093.7752,
+        "dispatch_parse_delivery_ms": 0.19219999999995707,
+        "asr_started_before_trigger_ms": 199.827
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 526.365,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 830.84,
+        "turn": 10,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 304.2426,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 526.5974,
+        "speech_end_to_display_ready_ms": 830.84,
+        "dispatch_parse_delivery_ms": 0.23239999999998417,
+        "asr_started_before_trigger_ms": 199.8973
+      },
+      {
+        "case": "vision-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 769.807,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1080.4006,
+        "turn": 11,
+        "words": 5,
+        "reply": "I’ll confirm with Education Logistics.",
+        "expected": "Verify the count with Education Logistics",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.3232,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 770.0774,
+        "speech_end_to_display_ready_ms": 1080.4006,
+        "dispatch_parse_delivery_ms": 0.2703999999999951,
+        "asr_started_before_trigger_ms": 200.0598
+      }
+    ]
+  }
+}

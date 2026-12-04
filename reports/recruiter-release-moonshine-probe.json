@@ -1,0 +1,152 @@
+{
+  "rows": [
+    {
+      "case": "capacity-planning",
+      "turn": 3,
+      "input": "full",
+      "model": "TINY_STREAMING",
+      "ms": 309.961,
+      "transcript": "My annual base target is 89,200 dollars."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "full",
+      "model": "TINY_STREAMING",
+      "ms": 470.793,
+      "transcript": "I should clarify. My revised annual base target is 90,750,050,000,50,000,000"
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "resumed",
+      "model": "TINY_STREAMING",
+      "ms": 409.489,
+      "transcript": "You My revised annual base target is 90,750,000,50,000,50,000,"
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 5,
+      "input": "full",
+      "model": "TINY_STREAMING",
+      "ms": 195.006,
+      "transcript": "Which annual base figure did I give you after that correct?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "full",
+      "model": "TINY_STREAMING",
+      "ms": 252.04,
+      "transcript": "Who's the next person on the interview schedule? And how long is the"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "resumed",
+      "model": "TINY_STREAMING",
+      "ms": 78.83,
+      "transcript": "And how long is the"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 4,
+      "input": "full",
+      "model": "TINY_STREAMING",
+      "ms": 284.114,
+      "transcript": "Actually, I meant 74,600 dollars and 100 dollars."
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "full",
+      "model": "TINY_STREAMING",
+      "ms": 242.703,
+      "transcript": "With whom is my next conversation? And how long should I block up?"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "resumed",
+      "model": "TINY_STREAMING",
+      "ms": 102.525,
+      "transcript": "And how long should I block?"
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 3,
+      "input": "full",
+      "model": "BASE",
+      "ms": 347.42,
+      "transcript": "My Annual base target is 89 200 dollars"
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "full",
+      "model": "BASE",
+      "ms": 536.65,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "resumed",
+      "model": "BASE",
+      "ms": 445.021,
+      "transcript": " My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 5,
+      "input": "full",
+      "model": "BASE",
+      "ms": 276.551,
+      "transcript": "Which annual base figure did I give you after that correction?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "full",
+      "model": "BASE",
+      "ms": 400.203,
+      "transcript": "Who's the next person on the interview schedule? And how long is the call?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "resumed",
+      "model": "BASE",
+      "ms": 134.852,
+      "transcript": "And how long is the call?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 4,
+      "input": "full",
+      "model": "BASE",
+      "ms": 363.914,
+      "transcript": "Actually, I meant $74,600 annually."
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "full",
+      "model": "BASE",
+      "ms": 332.951,
+      "transcript": "With whom is my next conversation? And how long should i block off"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "resumed",
+      "model": "BASE",
+      "ms": 161.543,
+      "transcript": "And how long should I block off?"
+    },
+    {
+      "model": "BASE_STREAMING",
+      "error": "ValueError(\"Model not found for language: en and model arch: 3. Available models: [{'model_arch': <ModelArch.MEDIUM_STREAMING: 5>, 'download_url': 'https://download.moonshine.ai/model/medium-streaming-en/quantized_26_11_02', 'is_default': True}, {'model_arch': <ModelArch.SMALL_STREAMING: 4>, 'download_url': 'https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02', 'is_default': False}, {'model_arch': <ModelArch.BASE: 1>, 'download_url': 'https://download.moonshine.ai/model/base-en/quantized/base-en', 'is_default': False}, {'model_arch': <ModelArch.TINY_STREAMING: 2>, 'download_url': 'https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02', 'is_default': False}, {'model_arch': <ModelArch.TINY: 0>, 'download_url': 'https://download.moonshine.ai/model/tiny-en/quantized/tiny-en', 'is_default': False}]\")"
+    }
+  ]
+}

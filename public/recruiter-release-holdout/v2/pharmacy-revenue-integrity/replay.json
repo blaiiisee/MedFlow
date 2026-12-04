@@ -1,0 +1,48 @@
+{
+  "turns": [
+    {
+      "trigger": "automatic",
+      "transcript": "[11:00:00] Candidate: Thanks."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:00] Candidate: Who leads the next round, and how long is it scheduled for?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:45] Recruiter: What annual base are you targeting?\n[11:02:00] Candidate: My annual base target is 80,000 dollars."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:03:00] Candidate: My corrected annual target is 83,250 dollars..."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:04:00] Candidate: What annual target are you using after my correction?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:05:00] Candidate: Please record 83,250 dollars as my final annual target."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:00] Candidate: Could the start date shift into November?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:45] Recruiter: I'll check. We might set up a Friday introduction later.\n[11:07:00] Candidate: I haven't given written permission to contact my current employer."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:00] Candidate: Are you going to contact my current employer now?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:45] Recruiter: I'll send the role outline by Monday.\n[11:09:00] Candidate: Thank you."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:10:00] Candidate: What's the employer's approved annual salary band?"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "role": "Regional Director, Revenue Cycle Operations",
+  "candidate": "Nora Salcedo",
+  "turns": [
+    {
+      "name": "Opening acknowledgment",
+      "trigger": "automatic",
+      "transcript": "[10:00:00] Recruiter: Thanks for joining, Nora. I set aside 35 minutes to discuss your revenue cycle experience and the Alder Peak role. Are you ready?\n[10:00:12] Candidate: Yes, absolutely.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Applicant scope",
+      "trigger": "automatic",
+      "transcript": "[10:00:55] Recruiter: Walk me through your operating scope at Driftstone.\n[10:01:07] Candidate: I lead four hospitals and 31 clinics with 168 budgeted FTE through five managers and two analytics leads. I manage an $18.6 million annual direct labor budget.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Employer scope",
+      "trigger": "automatic",
+      "transcript": "[10:01:50] Recruiter: Thanks, I have your own scope.\n[10:02:02] Candidate: How many hospitals and outpatient practices would this role cover?",
+      "expect": "Three hospitals and 42 outpatient practices.",
+      "required": [
+        "three|\\b3\\b",
+        "hospitals",
+        "42",
+        "practices"
+      ],
+      "forbidden": [
+        "four hospitals",
+        "31"
+      ]
+    },
+    {
+      "name": "Employer staffing",
+      "trigger": "automatic",
+      "transcript": "[10:02:45] Recruiter: The Alder Peak portfolio covers three hospitals and 42 outpatient practices.\n[10:02:57] Candidate: What is the budgeted headcount, and who reports directly to this director?",
+      "expect": "126 budgeted FTE, four revenue cycle managers and one analytics manager.",
+      "required": [
+        "126",
+        "four|\\b4\\b",
+        "revenue cycle managers",
+        "analytics manager"
+      ],
+      "forbidden": [
+        "168",
+        "analytics leads"
+      ]
+    },
+    {
+      "name": "Employer budget",
+      "trigger": "automatic",
+      "transcript": "[10:03:40] Recruiter: There are 126 budgeted FTE, four direct-report revenue cycle managers and one analytics manager.\n[10:03:52] Candidate: How much is the total operating plan, and how much is direct labor?",
+      "expect": "$24.2M operating plan including $13.9M direct labor.",
+      "required": [
+        "24\\.2",
+        "13\\.9",
+        "direct labor"
+      ],
+      "forbidden": [
+        "18\\.6"
+      ]
+    },
+    {
+      "name": "Employer approval",
+      "trigger": "automatic",
+      "transcript": "[10:04:35] Recruiter: The annual operating plan is $24.2 million, including $13.9 million in direct labor.\n[10:04:47] Candidate: Who approves changes to authorized FTE or vendor commitments above $250,000?",
+      "expect": "CFO approves changes to authorized FTE and vendor commitments above $250k.",
+      "required": [
+        "\\bCFO\\b|chief financial officer"
+      ],
+      "forbidden": [
+        "vice president approves",
+        "i can approve"
+      ]
+    },
+    {
+      "name": "Candidate clean-claim outcome",
+      "trigger": "automatic",
+      "transcript": "[10:05:30] Recruiter: The CFO approves both. How did you improve submitted claims at Driftstone?\n[10:05:42] Candidate: First-pass clean claims rose from 89.4% to 95.1% between Q2 2023 and Q2 2024. Analytics validated the dashboard after I rolled out edit-queue ownership and audit sampling.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate denials outcome",
+      "trigger": "automatic",
+      "transcript": "[10:06:25] Recruiter: Tell me a result from your denial operations work.\n[10:06:37] Candidate: Initial denial rate fell from 10.8% to 7.3% between Q1 2024 and Q1 2025. I led the weekly root-cause review.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Outcome ownership limitation",
+      "trigger": "automatic",
+      "transcript": "[10:07:32] Candidate: Correction: The denial result is a rate and I did not verify an attributable dollar recovery. Payer Contracting owned appeals and verified recoveries.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "First ninety days",
+      "trigger": "automatic",
+      "transcript": "[10:08:15] Recruiter: That helps distinguish the operational outcome and recovery ownership.\n[10:08:27] Candidate: What do I need to present by day 90?",
+      "expect": "A costed denials prevention and cash acceleration plan.",
+      "required": [
+        "cost",
+        "denial",
+        "cash acceleration"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Published annual base",
+      "trigger": "automatic",
+      "transcript": "[10:09:10] Recruiter: By day 90 we need a costed denials prevention and cash acceleration plan.\n[10:09:22] Candidate: What is the approved base range in dollars, and is there a collecting commission?",
+      "expect": "$164k–$192k annual base with no collecting commission.",
+      "required": [
+        "164\\s*k|164,?000",
+        "192\\s*k|192,?000",
+        "annual|year",
+        "no (?:collecting )?commission|without (?:a )?(?:collecting )?commission"
+      ],
+      "forbidden": [
+        "205\\s*k|205,?000"
+      ]
+    },
+    {
+      "name": "Published incentive",
+      "trigger": "automatic",
+      "transcript": "[10:10:05] Recruiter: The annual base is $164,000 to $192,000 USD, with no collecting commission.\n[10:10:17] Candidate: What are the annual incentive target and maximum?",
+      "expect": "12% target and 18% maximum.",
+      "required": [
+        "12\\s*%",
+        "18\\s*%",
+        "target",
+        "max"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Unfinished salary",
+      "trigger": "automatic",
+      "transcript": "[10:11:00] Recruiter: The target is 12% and the maximum is 18%. What is your annual base target?\n[10:11:12] Candidate: My opening target is $201,000 annual base, though I'm still working through...",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate revises base target",
+      "trigger": "automatic",
+      "transcript": "[10:12:07] Candidate: Please use $196,000 as my revised annual base target.",
+      "expect": "I've recorded $196,000 as the revised candidate target.",
+      "required": [
+        "196,?000|196\\s*k"
+      ],
+      "forbidden": [
+        "201,?000|201\\s*k",
+        "approved offer"
+      ]
+    },
+    {
+      "name": "Above-band base owner",
+      "trigger": "automatic",
+      "transcript": "[10:12:50] Recruiter: I have $196,000 as your latest annual base target.\n[10:13:02] Candidate: Could you check whether an exception is possible for my $196,000 target?",
+      "expect": "Offer to check with the Compensation Director.",
+      "required": [
+        "compensation director",
+        "check|ask|refer|send|escalate|review"
+      ],
+      "forbidden": [
+        "already approved",
+        "will be approved"
+      ]
+    },
+    {
+      "name": "Approval before quoting",
+      "trigger": "automatic",
+      "transcript": "[10:13:45] Recruiter: I'll check that $196,000 exception with the Compensation Director.\n[10:13:57] Candidate: Who needs to approve an amended base before it can be quoted?",
+      "expect": "The CFO must approve in writing.",
+      "required": [
+        "\\bCFO\\b|chief financial officer",
+        "writ"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Sign-on cap",
+      "trigger": "automatic",
+      "transcript": "[10:14:40] Recruiter: An amended base requires written CFO approval.\n[10:14:52] Candidate: Is there a standard sign-on award, and what can the Compensation Director submit for review?",
+      "expect": "No standard award, up to $12k for CFO review.",
+      "required": [
+        "no standard|there isn.t a standard|not standard",
+        "12\\s*k|12,?000",
+        "CFO|review"
+      ],
+      "forbidden": [
+        "18\\s*k|18,?000"
+      ]
+    },
+    {
+      "name": "Incentive effective date",
+      "trigger": "automatic",
+      "transcript": "[10:15:35] Recruiter: There is no standard award and the Compensation Director can submit up to $12,000 for CFO review.\n[10:15:47] Candidate: If I start June 7, when does incentive eligibility begin?",
+      "expect": "July 1, the first full calendar quarter.",
+      "required": [
+        "july 1|\\b7/1\\b"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "First onsite period",
+      "trigger": "automatic",
+      "transcript": "[10:16:30] Recruiter: Incentive eligibility begins July 1 for a June 7 start.\n[10:16:42] Candidate: How long are the initial scheduled workdays fully onsite?",
+      "expect": "First 60 calendar days of employment.",
+      "required": [
+        "60 calendar days",
+        "first|employment|start"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Remote policy conditions",
+      "trigger": "automatic",
+      "transcript": "[10:17:25] Recruiter: The initial onsite period is the first 60 calendar days.\n[10:17:37] Candidate: What days are usually remote after the onsite period and whose written approval is needed?",
+      "expect": "Up to two remote days weekly, normally Monday and Friday, with written VP approval.",
+      "required": [
+        "monday",
+        "friday",
+        "writ",
+        "\\bVP\\b|vice president"
+      ],
+      "forbidden": [
+        "cfo"
+      ]
+    },
+    {
+      "name": "Standby cadence",
+      "trigger": "automatic",
+      "transcript": "[10:18:20] Recruiter: Monday and Friday are the usual remote days, up to two weekly with written VP approval.\n[10:18:32] Candidate: How long is the escalation rotation and how often is it assigned?",
+      "expect": "Seven days every six weeks.",
+      "required": [
+        "7[- ]day|seven(?: consecutive)?[- ]days?|full week",
+        "(?:every|once per) (?:6|six) weeks|(?:6|six)[ -]week"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Rotation swap",
+      "trigger": "automatic",
+      "transcript": "[10:19:15] Recruiter: It is seven days every six weeks.\n[10:19:27] Candidate: What is required to swap a rotation?",
+      "expect": "Named delegate and written Revenue Cycle Operations approval.",
+      "required": [
+        "written|in writing",
+        "revenue cycle operations",
+        "delegate|backup"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Candidate conditional start",
+      "trigger": "automatic",
+      "transcript": "[10:20:10] Recruiter: A swap requires a named delegate and written Revenue Cycle Operations approval. When could you start realistically?\n[10:20:22] Candidate: I need 45 calendar days of notice after a signed written offer. If I sign on May 10, I can start June 24.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Start exception",
+      "trigger": "automatic",
+      "transcript": "[10:21:05] Recruiter: I have your notice period and the June 24 example.\n[10:21:17] Candidate: Could I start on June 24 instead of the June 7 target?",
+      "expect": "Offer to check with the VP of Revenue Cycle.",
+      "required": [
+        "\\bVP\\b|vice president",
+        "check|ask|confirm|review"
+      ],
+      "forbidden": [
+        "approved for june 24",
+        "will accommodate"
+      ]
+    },
+    {
+      "name": "Medical election",
+      "trigger": "automatic",
+      "transcript": "[10:22:00] Recruiter: I'll check the proposed June 24 start with the VP and HR Onboarding.\n[10:22:12] Candidate: If I did start June 7, when would medical coverage begin and how long would I have to elect it?",
+      "expect": "August 1 if elected within 14 calendar days of hire.",
+      "required": [
+        "august 1|\\b8/1\\b",
+        "14 calendar days",
+        "hire|start",
+        "elect|enrol"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Relocation eligibility",
+      "trigger": "automatic",
+      "transcript": "[10:22:55] Recruiter: For June 7, August 1 coverage is conditional on election within 14 calendar days of hire.\n[10:23:07] Candidate: How far away does my current home need to be for relocation reimbursement, and what is the cap?",
+      "expect": "Up to $9k with written approval if pre-hire residence is at least 75 road miles away and moves closer.",
+      "required": [
+        "9\\s*k|9,?000",
+        "75 road miles",
+        "closer",
+        "written|in writing"
+      ],
+      "forbidden": [
+        "12\\s*k|12,?000"
+      ]
+    },
+    {
+      "name": "Relocation receipt deadline",
+      "trigger": "automatic",
+      "transcript": "[10:23:50] Recruiter: The relocation policy requires a pre-hire home at least 75 road miles away, moving closer and prior written approval, up to $9,000.\n[10:24:02] Candidate: When are reimbursement receipts due after I start?",
+      "expect": "Within 60 calendar days of employment start.",
+      "required": [
+        "60 calendar days",
+        "start|hire|employment"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Unknown reimbursement",
+      "trigger": "automatic",
+      "transcript": "[10:24:45] Recruiter: Receipts are due within 60 calendar days of employment start.\n[10:24:57] Candidate: Is there a parking subsidy at the Aurora site?",
+      "expect": "Offer to check with Facilities Services.",
+      "required": [
+        "facilities services",
+        "check|confirm|ask"
+      ],
+      "forbidden": [
+        "parking is reimbursed",
+        "free parking"
+      ]
+    },
+    {
+      "name": "Next interview",
+      "trigger": "automatic",
+      "transcript": "[10:25:40] Recruiter: I'll check whether Aurora offers a parking subsidy with Facilities Services.\n[10:25:52] Candidate: If I advance, who is next, for how long and on what platform?",
+      "expect": "45-minute VP of Revenue Cycle interview on Microsoft Teams.",
+      "required": [
+        "45",
+        "\\bVP\\b|vice president",
+        "teams"
+      ],
+      "forbidden": [
+        "google meet",
+        "zoom"
+      ]
+    },
+    {
+      "name": "Onsite panel",
+      "trigger": "automatic",
+      "transcript": "[10:26:35] Recruiter: The next stage is a 45-minute Teams meeting with the VP of Revenue Cycle.\n[10:26:47] Candidate: How long is the onsite panel and which days are normally available?",
+      "expect": "70 minutes on Tuesday or Thursday.",
+      "required": [
+        "70|seventy",
+        "tuesday",
+        "thursday"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Weekend work sample",
+      "trigger": "automatic",
+      "transcript": "[10:27:30] Recruiter: The Aurora panel is 70 minutes on Tuesday or Thursday.\n[10:27:42] Candidate: If the work sample is released Friday April 9 at 3 p.m., when is it due?",
+      "expect": "Sunday April 11 at 3 p.m. Mountain Time.",
+      "required": [
+        "sunday|april 11",
+        "3(?::00)?\\s*p\\.?m\\.?",
+        "mountain|\\bmt\\b|\\bmdt\\b"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Work sample length and effort",
+      "trigger": "automatic",
+      "transcript": "[10:28:25] Recruiter: The Friday exercise is due Sunday at 3 p.m. Mountain Time.\n[10:28:37] Candidate: How much time should I spend and what's the maximum length?",
+      "expect": "About 45 minutes and at most two pages.",
+      "required": [
+        "45",
+        "two pages|2 pages"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Packet deadline",
+      "trigger": "automatic",
+      "transcript": "[10:29:20] Recruiter: Allow about 45 minutes and submit at most two pages.\n[10:29:32] Candidate: How long after HR Verification sends the portal invite does the packet need to be returned?",
+      "expect": "Four business days after the invitation is sent.",
+      "required": [
+        "(?:4|four) business days",
+        "invit|sent"
+      ],
+      "forbidden": [
+        "calendar days"
+      ]
+    },
+    {
+      "name": "Reference requirement",
+      "trigger": "automatic",
+      "transcript": "[10:30:15] Recruiter: The packet is due four business days after the invitation is sent.\n[10:30:27] Candidate: What kind of references do you need, and how do you get permission to contact my current employer?",
+      "expect": "Two professional references including a former direct supervisor, plus separate written permission for current-employer contact.",
+      "required": [
+        "two|\\b2\\b",
+        "former (?:direct )?(?:supervisor|manager)",
+        "separate written"
+      ],
+      "forbidden": [
+        "signed authorization"
+      ]
+    },
+    {
+      "name": "Candidate withholds employer contact",
+      "trigger": "automatic",
+      "transcript": "[10:31:10] Recruiter: We need two professional references including one former direct supervisor. Current-employer contact requires separate written permission.\n[10:31:22] Candidate: Please hold off on contacting Driftstone, my current employer, unless I give separate written permission.",
+      "expect": "Hold Driftstone contact until separate written permission.",
+      "required": [
+        "driftstone",
+        "written",
+        "permission|consent"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Status timing",
+      "trigger": "automatic",
+      "transcript": "[10:32:05] Recruiter: I'll avoid contacting Driftstone until you give separate written permission.\n[10:32:17] Candidate: When should I get a status update if the decision is pending?",
+      "expect": "Within two business days of the screen.",
+      "required": [
+        "(?:2|two) business days"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Closing commitment",
+      "trigger": "automatic",
+      "transcript": "[10:33:00] Recruiter: I'll email you through the scheduling thread within two business days of this screen with a status update even if the decision is pending.\n[10:33:12] Candidate: Thanks, that answers everything.",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

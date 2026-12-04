@@ -1,0 +1,21 @@
+{
+  "capture_sha256": "84d1ef931e9ca22873c00a51a108e856024f090b75935d03925471eee322c6a6",
+  "method": "Reapplied the frozen source rubric to both captures. These cases informed tuning and are regression evidence.",
+  "cases": {
+    "PC-037": {},
+    "PC-052": {},
+    "PC-068": {},
+    "PC-081": {},
+    "PC-091": {},
+    "PC-106": {},
+    "PC-123": {},
+    "PC-129": {
+      "1": {"schedule": "A screening note calls the first 18 scheduled shifts consecutive. The documents do not require consecutive shifts."},
+      "critical": {"1": ["Added an unsupported restriction to the employer onboarding schedule."]}
+    },
+    "PC-147": {},
+    "PC-155": {},
+    "PC-174": {},
+    "PC-194": {}
+  }
+}

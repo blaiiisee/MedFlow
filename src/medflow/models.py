@@ -126,9 +126,12 @@ class CallContext(BaseModel):
     resume: str
 
 
-class PreparednessResponse(BaseModel):
+class PreparednessReview(BaseModel):
     rating: int = Field(ge=1, le=10)
     notes: list[str]
+
+
+class PreparednessResponse(PreparednessReview):
     summary: str = Field(pattern=r"\S")
 
 

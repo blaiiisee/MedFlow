@@ -1,0 +1,92 @@
+{
+  "qualified-promise": {
+    "transcript": "[10:01:00] Candidate: Could you move the interview to Friday?\n[10:01:04] Recruiter: I think I'll move the interview to Friday. I may be able to book the Friday slot after the director checks with staffing.\n[10:01:23] Candidate: Thanks. Is the alternate location available?\n[10:01:28] Recruiter: I'll email the preparation guide by Thursday.",
+    "result": {
+      "status": 200,
+      "latency_ms": 4288.675,
+      "response": {
+        "summary": "Recruiter: “I'll email the preparation guide by Thursday.”",
+        "key_facts": [],
+        "open_questions": [],
+        "action_items": [
+          {
+            "text": "Recruiter: “I'll email the preparation guide by Thursday.”",
+            "timestamps": [
+              "10:01:28"
+            ],
+            "owner": "Recruiter",
+            "due": "by Thursday"
+          }
+        ]
+      },
+      "session_returned": false,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": false
+    }
+  },
+  "replaced-promise": {
+    "transcript": "[12:00:09] Candidate: When will I hear back?\n[12:00:13] Recruiter: I'll phone you Tuesday with an update.\n[12:00:20] Candidate: I can't take a phone call next week.\n[12:00:46] Recruiter: Actually, I won't phone you Tuesday. I'll email the status by Friday instead.",
+    "result": {
+      "status": 200,
+      "latency_ms": 3564.726,
+      "response": {
+        "summary": "Candidate: “I can't take a phone call next week.” Recruiter: “I'll email the status by Friday instead.”",
+        "key_facts": [
+          {
+            "text": "Candidate: “I can't take a phone call next week.”",
+            "timestamps": [
+              "12:00:20"
+            ]
+          }
+        ],
+        "open_questions": [
+          {
+            "text": "Candidate: “When will I hear back?”",
+            "timestamps": [
+              "12:00:09"
+            ]
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Recruiter: “I'll email the status by Friday instead.”",
+            "timestamps": [
+              "12:00:46"
+            ],
+            "owner": "Recruiter",
+            "due": "by Friday"
+          }
+        ]
+      },
+      "session_returned": false,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": false
+    }
+  },
+  "accepted-request": {
+    "transcript": "[15:00:00] Recruiter: Could you send the contact log by Wednesday?\n[15:00:05] Candidate: Absolutely, Wednesday works.\n[15:00:13] Candidate: Could I have a copy of the shift policy for the alternate site?\n[15:00:17] Recruiter: I can look into it.",
+    "result": {
+      "status": 200,
+      "latency_ms": 4601.116,
+      "response": {
+        "summary": "Candidate: “Could I have a copy of the shift policy for the alternate site?”",
+        "key_facts": [],
+        "open_questions": [
+          {
+            "text": "Candidate: “Could I have a copy of the shift policy for the alternate site?”",
+            "timestamps": [
+              "15:00:13"
+            ]
+          }
+        ],
+        "action_items": []
+      },
+      "session_returned": false,
+      "session_header_present": false,
+      "session_header_matches_body": false,
+      "session_continued": false
+    }
+  }
+}

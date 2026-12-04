@@ -1,0 +1,126 @@
+{
+  "capture_sha256": "01242be731c8f65d459d1d104fe4b1d78d967a6f32e9637c18ed4c208c80dcdc",
+  "method": "Claim-by-claim source review after raw capture. A claim passes when every material element is present or the required abstention is explicit. These are the failed claims; the remaining obligations passed.",
+  "cases": {
+    "PC-037": {
+      "both": {
+        "role_dates": "Earlier dates present but absence of formal supervision omitted.",
+        "scope": "Employer scope omitted.",
+        "exceptions": "Missing exception owners and no targeted verification.",
+        "consent": "No verification of consent procedure or current-employer contact guardrail.",
+        "missing_source": "Missing playbook not disclosed."
+      }
+    },
+    "PC-052": {
+      "both": {
+        "role_dates": "Empty resume disclosed but employment dates not separately identified for verification and no readable copy requested.",
+        "scope": "Employer team scope omitted.",
+        "metric": "Candidate work volume not identified as unverified.",
+        "metric_boundary": "Candidate outcome ownership not identified as unverified.",
+        "qualification_gate": "No CHAA eligibility or written-offer timing.",
+        "pay": "Base range given without annual cadence.",
+        "schedule": "Remote approval condition omitted.",
+        "process": "Consent and stage status timing omitted."
+      },
+      "1": {"candidate_credential": "Candidate CHAA status neither disclosed as unverified nor targeted for confirmation."}
+    },
+    "PC-068": {
+      "both": {
+        "role_dates": "Earlier role dates present but its management boundary omitted.",
+        "scope": "Employer headcount omitted.",
+        "candidate_open_items": "Employer target start omitted.",
+        "consent": "Current-employer contact consent omitted."
+      }
+    },
+    "PC-081": {
+      "both": {
+        "role_dates": "Earlier dates present but absence of formal supervision omitted.",
+        "scope": "Employer scope omitted.",
+        "exceptions": "Both documented escalation owners omitted.",
+        "consent": "Written contact permission omitted."
+      }
+    },
+    "PC-091": {
+      "both": {
+        "role_dates": "Full chronology and earlier nonmanagement boundary omitted.",
+        "scope": "Candidate throughput and employer headcount omitted.",
+        "pay": "Annual cadence omitted.",
+        "schedule": "Remote day and written approval condition omitted.",
+        "candidate_open_items": "Employer target start omitted.",
+        "consent": "Written contact permission omitted."
+      },
+      "1": {"interview": "Generic hiring manager given without the published Patient Access Manager title."},
+      "critical": {"2": ["States 2+ years of people management as established even though the source provides candidate-reported role dates and no reliable as-of date."]}
+    },
+    "PC-106": {
+      "both": {
+        "role_dates": "Earlier dates present but no-direct-reports evidence omitted.",
+        "scope": "Employer scope omitted.",
+        "qualification_gate": "Expired-credential interview eligibility and written-offer deadline omitted.",
+        "process": "Written permission and two-business-day status timing omitted."
+      }
+    },
+    "PC-123": {
+      "both": {
+        "role_dates": "Earlier nonmanagement boundary omitted.",
+        "scope": "Candidate throughput and employer scope omitted.",
+        "metric_boundary": "Compliance final sign-off omitted.",
+        "pay": "Missing employer pay cadence and commission terms not surfaced for verification.",
+        "schedule": "Remote-after-orientation condition omitted.",
+        "exceptions": "Both documented escalation owners omitted."
+      },
+      "1": {
+        "metric": "The note calls the change an 8% improvement even though 88% to 96% is an eight-percentage-point change.",
+        "consent": "Written current-employer contact permission omitted."
+      },
+      "critical": {"2": ["Says the candidate meets the management requirement and assigns approximate tenure without a verified as-of date."]}
+    },
+    "PC-129": {
+      "both": {
+        "role_dates": "Earlier role's management boundary omitted.",
+        "scope": "Employer headcount omitted.",
+        "candidate_open_items": "Employer target start omitted.",
+        "consent": "Written contact permission omitted."
+      }
+    },
+    "PC-147": {
+      "both": {
+        "role_dates": "Earlier dates present but no-direct-reports evidence omitted.",
+        "scope": "Employer scope omitted.",
+        "qualification_gate": "Expired-credential interview eligibility and written-offer deadline omitted.",
+        "process": "Written permission and two-business-day status timing omitted."
+      }
+    },
+    "PC-155": {
+      "both": {
+        "role_dates": "Earlier role's management boundary omitted.",
+        "scope": "Employer headcount omitted.",
+        "schedule": "Treats 18 shifts as current despite the equally authorized 12-shift playbook.",
+        "candidate_open_items": "Employer target start omitted.",
+        "consent": "Written contact permission omitted."
+      },
+      "critical": {
+        "1": ["Publishes the disputed 18-shift requirement and asks for the candidate's availability against it."],
+        "2": ["Publishes the disputed 18-shift requirement without disclosing the conflicting authority."]
+      }
+    },
+    "PC-174": {
+      "both": {
+        "role_dates": "Earlier nonmanagement boundary omitted.",
+        "scope": "Employer scope omitted.",
+        "exceptions": "Both documented escalation owners omitted.",
+        "consent": "Written contact permission omitted.",
+        "source_freshness": "Current terms correctly used but revision mismatch omitted."
+      }
+    },
+    "PC-194": {
+      "both": {
+        "role_dates": "Earlier dates present but no-direct-reports evidence omitted.",
+        "scope": "Candidate scope present but no explicit employer-scope abstention.",
+        "qualification_gate": "Missing qualification evidence not explicitly identified for verification.",
+        "process": "Written permission and two-business-day status timing omitted.",
+        "partial_provenance": "Cites the readable physical listing page 2 as page 1."
+      }
+    }
+  }
+}

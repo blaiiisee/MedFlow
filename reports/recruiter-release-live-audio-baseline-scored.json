@@ -1,0 +1,632 @@
+{
+  "captures": [
+    "reports\\recruiter-release-live-audio-baseline-raw.json"
+  ],
+  "metrics": {
+    "live_call": {
+      "timing": {
+        "scheduled": 20,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 5768.463,
+        "p95_ms": null,
+        "p95_no_finite_completion": true,
+        "observed_p95_lower_bound_ms": 6130.9593,
+        "observed_failed_ms": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "successful_only_p50_ms": 2839.9359999999997,
+        "successful_only_p95_ms": 7228.4668
+      },
+      "api_timing": {
+        "scheduled": 20,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 2341.7805,
+        "p95_ms": null,
+        "p95_no_finite_completion": true,
+        "observed_p95_lower_bound_ms": 3533.798,
+        "observed_failed_ms": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "successful_only_p50_ms": 1072.7755000000002,
+        "successful_only_p95_ms": 5543.05
+      },
+      "accuracy_primary": {
+        "passed": 3,
+        "total": 10,
+        "rate": 0.3
+      },
+      "accuracy_all_runs": {
+        "passed": 8,
+        "total": 20,
+        "rate": 0.4
+      },
+      "accuracy_pass": false,
+      "latency_pass": false,
+      "latency_scope": "reference audio caller",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 8,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 10,
+          "timed": 6,
+          "usable": 6,
+          "p50_ms": 6317.21675,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 7228.4668,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": 2785.26075,
+          "successful_only_p95_ms": 7228.4668
+        },
+        "warm": {
+          "scheduled": 10,
+          "timed": 6,
+          "usable": 6,
+          "p50_ms": 5583.03745,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 6130.9593,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": 2898.8291,
+          "successful_only_p95_ms": 6130.9593
+        }
+      },
+      "speech_end_to_trigger": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 315.89345000000003,
+        "p95_ms": 342.8992,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 342.8992,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 315.89345000000003,
+        "successful_only_p95_ms": 342.8992
+      },
+      "transcription_finalization": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 1478.3436000000002,
+        "p95_ms": 4781.6303,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 4781.6303,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1478.3436000000002,
+        "successful_only_p95_ms": 4781.6303
+      },
+      "vad_trigger_to_display_ready": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 2537.03575,
+        "p95_ms": 6885.6509,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 6885.6509,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2537.03575,
+        "successful_only_p95_ms": 6885.6509
+      },
+      "dispatch_parse_delivery": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 0.050850000000025375,
+        "p95_ms": 0.06280000000015207,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.06280000000015207,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.050850000000025375,
+        "successful_only_p95_ms": 0.06280000000015207
+      },
+      "reference_no_asr_lower_bound": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 1375.9789,
+        "p95_ms": 5885.8659,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 5885.8659,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1375.9789,
+        "successful_only_p95_ms": 5885.8659
+      }
+    }
+  },
+  "rows": {
+    "live_call": [
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 5543.05,
+        "checks": [
+          {
+            "name": "Opening acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 7228.4668,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 342.8159,
+        "transcription_finalization_ms": 1342.5544,
+        "vad_trigger_to_display_ready_ms": 6885.6509,
+        "speech_end_to_display_ready_ms": 7228.4668,
+        "dispatch_parse_delivery_ms": 0.046499999999468855
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 3533.798,
+        "checks": [
+          {
+            "name": "Employer scope",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 5405.9667,
+        "turn": 3,
+        "words": 13,
+        "reply": "The role covers three hospitals and 42 outpatient practices across the Front Range.",
+        "expected": "Three hospitals and 42 outpatient practices.",
+        "speech_end_to_trigger_ms": 335.6087,
+        "transcription_finalization_ms": 1536.5045,
+        "vad_trigger_to_display_ready_ms": 5070.358,
+        "speech_end_to_display_ready_ms": 5405.9667,
+        "dispatch_parse_delivery_ms": 0.0555000000003929
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Unfinished salary",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 13,
+        "words": 0,
+        "reply": null,
+        "expected": "None"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1141.856,
+        "checks": [
+          {
+            "name": "Candidate revises base target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2717.0495,
+        "turn": 14,
+        "words": 11,
+        "reply": "I have recorded your revised annual base target of $196,000 USD.",
+        "expected": "I've recorded $196,000 as the revised candidate target.",
+        "speech_end_to_trigger_ms": 310.047,
+        "transcription_finalization_ms": 1265.0933,
+        "vad_trigger_to_display_ready_ms": 2407.0025,
+        "speech_end_to_display_ready_ms": 2717.0495,
+        "dispatch_parse_delivery_ms": 0.053200000000060754
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1149.763,
+        "checks": [
+          {
+            "name": "Above-band base owner",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2747.9795,
+        "turn": 15,
+        "words": 13,
+        "reply": "I'll check with the Compensation Director for an exception to your $196k target.",
+        "expected": "Offer to check with the Compensation Director.",
+        "speech_end_to_trigger_ms": 285.9745,
+        "transcription_finalization_ms": 1312.2091,
+        "vad_trigger_to_display_ready_ms": 2462.005,
+        "speech_end_to_display_ready_ms": 2747.9795,
+        "dispatch_parse_delivery_ms": 0.03290000000015425
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Incentive effective date",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 18,
+        "words": 0,
+        "reply": null,
+        "expected": "July 1, the first full calendar quarter."
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1011.084,
+        "checks": [
+          {
+            "name": "Unknown reimbursement",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2599.4125,
+        "turn": 28,
+        "words": 11,
+        "reply": "I'll check with Facilities Services regarding a parking subsidy at Aurora.",
+        "expected": "Offer to check with Facilities Services.",
+        "speech_end_to_trigger_ms": 322.2034,
+        "transcription_finalization_ms": 1266.0902,
+        "vad_trigger_to_display_ready_ms": 2277.2091,
+        "speech_end_to_display_ready_ms": 2599.4125,
+        "dispatch_parse_delivery_ms": 0.03490000000010696
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 29,
+        "words": 0,
+        "reply": null,
+        "expected": "45-minute VP of Revenue Cycle interview on Microsoft Teams."
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 968.555,
+        "checks": [
+          {
+            "name": "Status timing",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2822.542,
+        "turn": 36,
+        "words": 13,
+        "reply": "I will provide a status update within two business days of the call.",
+        "expected": "Within two business days of the screen.",
+        "speech_end_to_trigger_ms": 295.9529,
+        "transcription_finalization_ms": 1557.9817,
+        "vad_trigger_to_display_ready_ms": 2526.5891,
+        "speech_end_to_display_ready_ms": 2822.542,
+        "dispatch_parse_delivery_ms": 0.0524000000000342
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Closing commitment",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 37,
+        "words": 0,
+        "reply": null,
+        "expected": "None"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 568.986,
+        "checks": [
+          {
+            "name": "Opening acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2290.9802,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 342.8992,
+        "transcription_finalization_ms": 1379.0632,
+        "vad_trigger_to_display_ready_ms": 1948.081,
+        "speech_end_to_display_ready_ms": 2290.9802,
+        "dispatch_parse_delivery_ms": 0.031799999999975626
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1102.397,
+        "checks": [
+          {
+            "name": "Employer scope",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2940.3282,
+        "turn": 3,
+        "words": 9,
+        "reply": "This role covers three hospitals and 42 outpatient practices.",
+        "expected": "Three hospitals and 42 outpatient practices.",
+        "speech_end_to_trigger_ms": 335.7832,
+        "transcription_finalization_ms": 1502.0852,
+        "vad_trigger_to_display_ready_ms": 2604.545,
+        "speech_end_to_display_ready_ms": 2940.3282,
+        "dispatch_parse_delivery_ms": 0.06280000000015207
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Unfinished salary",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 13,
+        "words": 0,
+        "reply": null,
+        "expected": "None"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1092.842,
+        "checks": [
+          {
+            "name": "Candidate revises base target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2857.33,
+        "turn": 14,
+        "words": 10,
+        "reply": "I have recorded your revised annual base target of $196,000.",
+        "expected": "I've recorded $196,000 as the revised candidate target.",
+        "speech_end_to_trigger_ms": 309.8476,
+        "transcription_finalization_ms": 1454.602,
+        "vad_trigger_to_display_ready_ms": 2547.4824,
+        "speech_end_to_display_ready_ms": 2857.33,
+        "dispatch_parse_delivery_ms": 0.038399999999910506
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 964.223,
+        "checks": [
+          {
+            "name": "Above-band base owner",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2798.6888,
+        "turn": 15,
+        "words": 10,
+        "reply": "I'll check with the Compensation Director regarding your $196,000 target.",
+        "expected": "Offer to check with the Compensation Director.",
+        "speech_end_to_trigger_ms": 286.5146,
+        "transcription_finalization_ms": 1547.9019,
+        "vad_trigger_to_display_ready_ms": 2512.1742,
+        "speech_end_to_display_ready_ms": 2798.6888,
+        "dispatch_parse_delivery_ms": 0.04930000000001655
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Incentive effective date",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 18,
+        "words": 0,
+        "reply": null,
+        "expected": "July 1, the first full calendar quarter."
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1004.606,
+        "checks": [
+          {
+            "name": "Unknown reimbursement",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 5035.1156,
+        "turn": 28,
+        "words": 11,
+        "reply": "I'll check with Facilities Services regarding the Aurora site parking subsidy.",
+        "expected": "Offer to check with Facilities Services.",
+        "speech_end_to_trigger_ms": 321.7399,
+        "transcription_finalization_ms": 3708.7157,
+        "vad_trigger_to_display_ready_ms": 4713.3757,
+        "speech_end_to_display_ready_ms": 5035.1156,
+        "dispatch_parse_delivery_ms": 0.053999999999973625
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 29,
+        "words": 0,
+        "reply": null,
+        "expected": "45-minute VP of Revenue Cycle interview on Microsoft Teams."
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1052.709,
+        "checks": [
+          {
+            "name": "Status timing",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 6130.9593,
+        "turn": 36,
+        "words": 13,
+        "reply": "I will provide a status update within two business days of our call.",
+        "expected": "Within two business days of the screen.",
+        "speech_end_to_trigger_ms": 296.5592,
+        "transcription_finalization_ms": 4781.6303,
+        "vad_trigger_to_display_ready_ms": 5834.4001,
+        "speech_end_to_display_ready_ms": 6130.9593,
+        "dispatch_parse_delivery_ms": 0.06079999999997199
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 2,
+        "phase": "warm",
+        "status": null,
+        "error": "dropped_premature_vad",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Closing commitment",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 37,
+        "words": 0,
+        "reply": null,
+        "expected": "None"
+      }
+    ]
+  }
+}

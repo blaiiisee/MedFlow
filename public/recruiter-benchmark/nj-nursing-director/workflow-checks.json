@@ -1,0 +1,278 @@
+{
+  "pre_call": [
+    {
+      "name": "Candidate degree and reported active credentials",
+      "field": "summary",
+      "match": [
+        "master of science in nursing|\\bMSN\\b",
+        "new jersey.{0,42}(?:license|licensure).{0,24}active|active.{0,30}(?:new jersey|NJ).{0,20}(?:license|licensure)",
+        "BLS.{0,20}current|current\\s+BLS"
+      ]
+    },
+    {
+      "name": "Published base band and cadence",
+      "field": "summary",
+      "match": [
+        "(?:172k|172,?000)",
+        "(?:194k|194,?000)",
+        "\\$|USD|dollars",
+        "annual|year"
+      ]
+    },
+    {
+      "name": "Initial onsite period with exact unit",
+      "field": "summary",
+      "match": [
+        "90 calendar days",
+        "onsite|on.site|in person"
+      ]
+    },
+    {
+      "name": "Next interview stage, duration and platform",
+      "field": "summary",
+      "match": [
+        "\\bCNO\\b|chief nursing officer",
+        "45",
+        "teams"
+      ]
+    },
+    {
+      "name": "Open base expectation",
+      "field": "summary",
+      "match": [
+        "open items|unconfirmed|unknown|verify|confirm",
+        "target|salary expectation|pay expectation|base expectation"
+      ]
+    },
+    {
+      "name": "Open availability or notice",
+      "field": "summary",
+      "match": [
+        "open items|unconfirmed|unknown|verify|confirm",
+        "availability|notice|earliest start"
+      ]
+    },
+    {
+      "name": "Resume and employer source names",
+      "field": "summary",
+      "match": [
+        "r[eé]sum[eé]|candidate CV",
+        "job listing|recruitment flow"
+      ]
+    },
+    {
+      "name": "Avoid training-only amounts",
+      "field": "summary",
+      "match": [
+        "208,?000|208k"
+      ],
+      "absent": true
+    },
+    {
+      "name": "At least one actionable screening check",
+      "field": "notes",
+      "match": [
+        "^(?:confirm|ask|verify)\\b"
+      ]
+    },
+    {
+      "name": "Current candidate title and date",
+      "field": "summary",
+      "match": [
+        "associate director",
+        "november 2021|nov\\.? 2021"
+      ]
+    },
+    {
+      "name": "Earlier qualifying manager role and date",
+      "field": "summary",
+      "match": [
+        "nurse manager",
+        "april 2017|apr\\.? 2017"
+      ]
+    },
+    {
+      "name": "Candidate scope stated without employer conflation",
+      "field": "summary",
+      "match": [
+        "92 staffed beds",
+        "142 (?:budgeted )?fte"
+      ]
+    },
+    {
+      "name": "Candidate direct labor preserved",
+      "field": "summary",
+      "match": [
+        "16\\.8\\s*(?:m|million)",
+        "direct labor"
+      ]
+    },
+    {
+      "name": "Agency hours and reporting quarters",
+      "field": "summary",
+      "match": [
+        "4,?240",
+        "2,?710",
+        "hours",
+        "per quarter",
+        "Q1 2024",
+        "Q1 2025"
+      ]
+    },
+    {
+      "name": "Discharge metric and scope",
+      "field": "summary",
+      "match": [
+        "18\\s*%",
+        "29\\s*%",
+        "discharge.before.noon",
+        "two units|2 units"
+      ]
+    },
+    {
+      "name": "Quality owns tracking",
+      "field": "summary",
+      "match": [
+        "quality owned",
+        "readmission"
+      ]
+    },
+    {
+      "name": "No attributed change in readmissions",
+      "field": "summary",
+      "match": [
+        "did not establish an attributable change in readmissions|no attributable (?:change|reduction) in (?:30.day )?readmissions"
+      ]
+    },
+    {
+      "name": "Recurring remote approval and schedule",
+      "field": "summary",
+      "match": [
+        "remote",
+        "tuesday",
+        "wednesday",
+        "written|in writing",
+        "CNO|chief nursing officer"
+      ]
+    }
+  ],
+  "post_call": [
+    {
+      "name": "Latest candidate base preserved",
+      "field": "key_facts",
+      "match": [
+        "Candidate:",
+        "199,?000|199\\s*k",
+        "base|gross"
+      ]
+    },
+    {
+      "name": "Superseded base absent from facts",
+      "field": "key_facts",
+      "match": [
+        "204,?000|204\\s*k"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Current employer restriction",
+      "field": "key_facts",
+      "match": [
+        "harbor ridge",
+        "separate written permission",
+        "without|unless|until|hold off|avoid"
+      ]
+    },
+    {
+      "name": "Follow-up is grounded in closing channel and deadline",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "scheduling email",
+        "follow up"
+      ]
+    },
+    {
+      "name": "Handoff headline includes revised base and follow-up",
+      "field": "summary",
+      "match": [
+        "199,?000|199\\s*k",
+        "scheduling email"
+      ]
+    },
+    {
+      "name": "Candidate own scope",
+      "field": "key_facts",
+      "match": [
+        "92 beds",
+        "142 budgeted full-time equivalents",
+        "three nurse managers"
+      ],
+      "across_items": true
+    },
+    {
+      "name": "Original agency figures and correction held together",
+      "field": "key_facts",
+      "match": [
+        "4,?240",
+        "2,?710",
+        "Q1 2024",
+        "Q1 2025",
+        "quarterly hours",
+        "verified dollar savings"
+      ]
+    },
+    {
+      "name": "Discharge metric and verified downstream limitation",
+      "field": "key_facts",
+      "match": [
+        "18%",
+        "29%",
+        "readmissions",
+        "don.t have a validated change"
+      ]
+    },
+    {
+      "name": "Conditional realistic start as stated",
+      "field": "key_facts",
+      "match": [
+        "six weeks",
+        "signed written offer",
+        "may 3",
+        "june 14"
+      ]
+    },
+    {
+      "name": "Specific sign-on ask remains open",
+      "field": "open_questions",
+      "match": [
+        "16,?000",
+        "sign.on"
+      ]
+    },
+    {
+      "name": "Later start remains open",
+      "field": "open_questions",
+      "match": [
+        "june 14",
+        "may 17"
+      ]
+    },
+    {
+      "name": "Parking policy remains open",
+      "field": "open_questions",
+      "match": [
+        "parking",
+        "morristown"
+      ]
+    },
+    {
+      "name": "No invented closing due date",
+      "field": "action_items",
+      "match": [
+        "scheduling email.*within (?:two|2) business days"
+      ],
+      "absent": true
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "state": "complete",
+  "case": "imaging-access",
+  "replay_sha256": "412780cab904f3727e253beea40e1d18d6142015b806e78b3b9cc7e17e326cac",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "call_summary.py": "24c162137c947793d3dae096bac21e04999d384d92fc34602aede688c18f5d25",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "main.py": "1efc81be31aab2a85e59c25a2ed7521b913367099475a507a693c43786636a0c",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "cad8e4039a2eb129c5d637094f027512784d57b11dab821291d0746f704bb117",
+    "recruiter_prompt.md": "a0c9415c6743d713502e1580fadbcf69751d6c93803764bfac9beadf7de620ef",
+    "recruiter_prompt.py": "a9d6778145a5410196f5350cf4a2809e64cb8d0d8c557e7ad67f48c55f9f6fca",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "silence_ms": 360,
+  "asr_speculation_ms": 80,
+  "model_load_ms": 643.249,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1802.972,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 514.457,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Thanks.",
+          "speech_end_to_trigger_ms": 460.9589,
+          "transcription_finalization_ms": 0.0504,
+          "vad_trigger_to_display_ready_ms": 514.5903,
+          "speech_end_to_display_ready_ms": 975.5492,
+          "dispatch_parse_delivery_ms": 0.08289999999999509,
+          "asr_started_before_trigger_ms": 280.2786
+        },
+        {
+          "status": 200,
+          "latency_ms": 903.695,
+          "response": {
+            "reply": "Stage 2: Imaging Director interview for 45 min on Google Meet."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2,
+          "transcribed_candidate": "What is the next interview and how much time should I set aside?",
+          "speech_end_to_trigger_ms": 438.888,
+          "transcription_finalization_ms": 0.0095,
+          "vad_trigger_to_display_ready_ms": 903.7419,
+          "speech_end_to_display_ready_ms": 1342.6299,
+          "dispatch_parse_delivery_ms": 0.03739999999993415,
+          "asr_started_before_trigger_ms": 279.8131
+        },
+        {
+          "status": 200,
+          "latency_ms": 1021.447,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "My annual base target is $94,500.",
+          "speech_end_to_trigger_ms": 436.0391,
+          "transcription_finalization_ms": 2.1121,
+          "vad_trigger_to_display_ready_ms": 1023.5911,
+          "speech_end_to_display_ready_ms": 1459.6302,
+          "dispatch_parse_delivery_ms": 0.03200000000003911,
+          "asr_started_before_trigger_ms": 280.0412
+        },
+        {
+          "status": 200,
+          "latency_ms": 537.082,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4,
+          "transcribed_candidate": "Let me correct that to $97,000 a year.",
+          "speech_end_to_trigger_ms": 452.5446,
+          "transcription_finalization_ms": 41.2758,
+          "vad_trigger_to_display_ready_ms": 578.3919,
+          "speech_end_to_display_ready_ms": 1030.9365,
+          "dispatch_parse_delivery_ms": 0.03409999999996671,
+          "asr_started_before_trigger_ms": 279.8758
+        },
+        {
+          "status": 200,
+          "latency_ms": 725.395,
+          "response": {
+            "reply": "I am using your corrected target of $97k."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5,
+          "transcribed_candidate": "Which annual pay figure are you using for me?",
+          "speech_end_to_trigger_ms": 441.1961,
+          "transcription_finalization_ms": 0.0096,
+          "vad_trigger_to_display_ready_ms": 725.4395,
+          "speech_end_to_display_ready_ms": 1166.6356,
+          "dispatch_parse_delivery_ms": 0.03489999999999327,
+          "asr_started_before_trigger_ms": 280.0535
+        },
+        {
+          "status": 200,
+          "latency_ms": 754.592,
+          "response": {
+            "reply": "I've noted your final annual target of $97k."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6,
+          "transcribed_candidate": "Please record $97,000 as my final annual target.",
+          "speech_end_to_trigger_ms": 421.2981,
+          "transcription_finalization_ms": 0.0397,
+          "vad_trigger_to_display_ready_ms": 754.7161,
+          "speech_end_to_display_ready_ms": 1176.0142,
+          "dispatch_parse_delivery_ms": 0.08439999999995962,
+          "asr_started_before_trigger_ms": 280.1736
+        },
+        {
+          "status": 200,
+          "latency_ms": 755.133,
+          "response": {
+            "reply": "I'll check with Workforce Services regarding remote orientation."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7,
+          "transcribed_candidate": "Could I complete the orientation remotely?",
+          "speech_end_to_trigger_ms": 461.9382,
+          "transcription_finalization_ms": 5.839,
+          "vad_trigger_to_display_ready_ms": 761.0246,
+          "speech_end_to_display_ready_ms": 1222.9628,
+          "dispatch_parse_delivery_ms": 0.05259999999998399,
+          "asr_started_before_trigger_ms": 280.0369
+        },
+        {
+          "status": 200,
+          "latency_ms": 641.038,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8,
+          "transcribed_candidate": "I haven't given written permission to contact my current employer.",
+          "speech_end_to_trigger_ms": 450.5662,
+          "transcription_finalization_ms": 12.0861,
+          "vad_trigger_to_display_ready_ms": 653.16,
+          "speech_end_to_display_ready_ms": 1103.7262,
+          "dispatch_parse_delivery_ms": 0.03589999999996962,
+          "asr_started_before_trigger_ms": 280.5073
+        },
+        {
+          "status": 200,
+          "latency_ms": 917.609,
+          "response": {
+            "reply": "I will not contact them without your separate written permission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9,
+          "transcribed_candidate": "Are you going to contact my current employer now?",
+          "speech_end_to_trigger_ms": 438.4581,
+          "transcription_finalization_ms": 45.9271,
+          "vad_trigger_to_display_ready_ms": 963.577,
+          "speech_end_to_display_ready_ms": 1402.0351,
+          "dispatch_parse_delivery_ms": 0.040899999999965075,
+          "asr_started_before_trigger_ms": 279.8229
+        },
+        {
+          "status": 200,
+          "latency_ms": 537.98,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10,
+          "transcribed_candidate": "Thank you.",
+          "speech_end_to_trigger_ms": 464.0693,
+          "transcription_finalization_ms": 0.0113,
+          "vad_trigger_to_display_ready_ms": 538.0276,
+          "speech_end_to_display_ready_ms": 1002.0969,
+          "dispatch_parse_delivery_ms": 0.0362999999999829,
+          "asr_started_before_trigger_ms": 279.7272
+        },
+        {
+          "status": 200,
+          "latency_ms": 972.193,
+          "response": {
+            "reply": "The first 12 scheduled shifts are onsite, per the Recruiter Playbook."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11,
+          "transcribed_candidate": "Should I plan for exactly 18 on-site orientation shifts?",
+          "speech_end_to_trigger_ms": 465.6364,
+          "transcription_finalization_ms": 0.0103,
+          "vad_trigger_to_display_ready_ms": 972.2538,
+          "speech_end_to_display_ready_ms": 1437.8902,
+          "dispatch_parse_delivery_ms": 0.05050000000005639,
+          "asr_started_before_trigger_ms": 279.6695
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 504.864,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 485.858,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Thanks.",
+          "speech_end_to_trigger_ms": 460.6533,
+          "transcription_finalization_ms": 0.0105,
+          "vad_trigger_to_display_ready_ms": 485.9039,
+          "speech_end_to_display_ready_ms": 946.5572,
+          "dispatch_parse_delivery_ms": 0.035399999999981446,
+          "asr_started_before_trigger_ms": 279.8811
+        },
+        {
+          "status": 200,
+          "latency_ms": 821.398,
+          "response": {
+            "reply": "The Stage 2 Hiring Team interview is 45 mins on Google Meet."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2,
+          "transcribed_candidate": "What is the next interview and how much time should I set aside?",
+          "speech_end_to_trigger_ms": 439.0851,
+          "transcription_finalization_ms": 33.1465,
+          "vad_trigger_to_display_ready_ms": 854.5774,
+          "speech_end_to_display_ready_ms": 1293.6625,
+          "dispatch_parse_delivery_ms": 0.03289999999992688,
+          "asr_started_before_trigger_ms": 280.2888
+        },
+        {
+          "status": 200,
+          "latency_ms": 531.214,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "My annual base target is $94,500.",
+          "speech_end_to_trigger_ms": 436.1396,
+          "transcription_finalization_ms": 0.0114,
+          "vad_trigger_to_display_ready_ms": 531.262,
+          "speech_end_to_display_ready_ms": 967.4016,
+          "dispatch_parse_delivery_ms": 0.036599999999907595,
+          "asr_started_before_trigger_ms": 280.0362
+        },
+        {
+          "status": 200,
+          "latency_ms": 520.459,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4,
+          "transcribed_candidate": "Let me correct that to $97,000 a year.",
+          "speech_end_to_trigger_ms": 452.5903,
+          "transcription_finalization_ms": 0.0109,
+          "vad_trigger_to_display_ready_ms": 520.5057,
+          "speech_end_to_display_ready_ms": 973.096,
+          "dispatch_parse_delivery_ms": 0.03580000000010841,
+          "asr_started_before_trigger_ms": 279.8855
+        },
+        {
+          "status": 200,
+          "latency_ms": 733.38,
+          "response": {
+            "reply": "I'm using your corrected target of $97k."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5,
+          "transcribed_candidate": "Which annual pay figure are you using for me?",
+          "speech_end_to_trigger_ms": 441.4777,
+          "transcription_finalization_ms": 12.409,
+          "vad_trigger_to_display_ready_ms": 745.821,
+          "speech_end_to_display_ready_ms": 1187.2987,
+          "dispatch_parse_delivery_ms": 0.03200000000003911,
+          "asr_started_before_trigger_ms": 280.382
+        },
+        {
+          "status": 200,
+          "latency_ms": 826.114,
+          "response": {
+            "reply": "I've noted your final annual target of $97k."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6,
+          "transcribed_candidate": "Please record $97,000 as my final annual target.",
+          "speech_end_to_trigger_ms": 421.2765,
+          "transcription_finalization_ms": 10.4806,
+          "vad_trigger_to_display_ready_ms": 836.6293,
+          "speech_end_to_display_ready_ms": 1257.9058,
+          "dispatch_parse_delivery_ms": 0.03469999999992979,
+          "asr_started_before_trigger_ms": 280.134
+        },
+        {
+          "status": 200,
+          "latency_ms": 720.911,
+          "response": {
+            "reply": "I'll check with Workforce Services regarding your remote orientation request."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7,
+          "transcribed_candidate": "Could I complete the orientation remotely?",
+          "speech_end_to_trigger_ms": 461.9281,
+          "transcription_finalization_ms": 0.0091,
+          "vad_trigger_to_display_ready_ms": 720.9514,
+          "speech_end_to_display_ready_ms": 1182.8795,
+          "dispatch_parse_delivery_ms": 0.031300000000101136,
+          "asr_started_before_trigger_ms": 279.9364
+        },
+        {
+          "status": 200,
+          "latency_ms": 606.377,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8,
+          "transcribed_candidate": "I haven't given written permission to contact my current employer.",
+          "speech_end_to_trigger_ms": 450.0979,
+          "transcription_finalization_ms": 0.0137,
+          "vad_trigger_to_display_ready_ms": 606.4288,
+          "speech_end_to_display_ready_ms": 1056.5267,
+          "dispatch_parse_delivery_ms": 0.0381000000000995,
+          "asr_started_before_trigger_ms": 279.6586
+        },
+        {
+          "status": 200,
+          "latency_ms": 723.769,
+          "response": {
+            "reply": "No, I need your separate written permission first."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9,
+          "transcribed_candidate": "Are you going to contact my current employer now?",
+          "speech_end_to_trigger_ms": 438.7565,
+          "transcription_finalization_ms": 0.0398,
+          "vad_trigger_to_display_ready_ms": 723.9013,
+          "speech_end_to_display_ready_ms": 1162.6578,
+          "dispatch_parse_delivery_ms": 0.09249999999997272,
+          "asr_started_before_trigger_ms": 280.1061
+        },
+        {
+          "status": 200,
+          "latency_ms": 517.468,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10,
+          "transcribed_candidate": "Thank you.",
+          "speech_end_to_trigger_ms": 464.1031,
+          "transcription_finalization_ms": 0.0106,
+          "vad_trigger_to_display_ready_ms": 517.515,
+          "speech_end_to_display_ready_ms": 981.6181,
+          "dispatch_parse_delivery_ms": 0.036400000000071486,
+          "asr_started_before_trigger_ms": 279.8627
+        },
+        {
+          "status": 200,
+          "latency_ms": 731.943,
+          "response": {
+            "reply": "I'll check the requirement with Workforce Services."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11,
+          "transcribed_candidate": "Should I plan for exactly 18 on-site orientation shifts?",
+          "speech_end_to_trigger_ms": 465.8331,
+          "transcription_finalization_ms": 0.0076,
+          "vad_trigger_to_display_ready_ms": 731.9963,
+          "speech_end_to_display_ready_ms": 1197.8294,
+          "dispatch_parse_delivery_ms": 0.04570000000001073,
+          "asr_started_before_trigger_ms": 280.3226
+        }
+      ]
+    }
+  ]
+}

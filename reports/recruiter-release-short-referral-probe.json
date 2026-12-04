@@ -1,0 +1,190 @@
+{
+  "state": "complete",
+  "case": "referral-records",
+  "replay_sha256": "358c2e17a277d45e8cfb2bf85de8026dd8851a369839f5fb65c52f420ef2c8c5",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "main.py": "e30e177734b1211244482f32a1c2686d59f9e1875311a3d7dbd7ed30586a64c7",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "0aa552980b24962ea365b2320d15f469d8d7b642bdc0c0921a7c1a32fb2f0504",
+    "recruiter_prompt.md": "6103613c6d46f2a81aa74dd323c71668043441c3b57ec350bb6bdc5fdea5e737",
+    "recruiter_prompt.py": "94dae3b836cec54ff51b57a808410d6f247b34ad3eb4820682d1e03d616e3716",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "asr_cpu_threads": 8,
+  "silence_ms": 220,
+  "vad_mode": 2,
+  "frame_ms": 10,
+  "asr_speculation_ms": 20,
+  "asr_beam_size": 3,
+  "asr_short_window_seconds": 12,
+  "continue_after_pause": true,
+  "model_load_ms": 567.13,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 810.599,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 702.468,
+          "response": {
+            "reply": "You’ll meet the Quality Director for 36 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "And how long should I block off?",
+          "trigger_ns": 1340817631500,
+          "finalized_ns": 1340817631500,
+          "ready_ns": 1341520415800,
+          "asr_started_ns": 1340617929800,
+          "suggestion_visible": true,
+          "candidate_resumed_before_ready": false,
+          "turn": 2,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 785.809,
+              "response": {
+                "reply": "You’ll meet the Quality Director for 36 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "With whom is my next conversation?",
+              "trigger_ns": 1338797829900,
+              "finalized_ns": 1338822631200,
+              "ready_ns": 1339608855700,
+              "asr_started_ns": 1338598457300,
+              "suggestion_visible": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 702.468,
+              "response": {
+                "reply": "You’ll meet the Quality Director for 36 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "And how long should I block off?",
+              "trigger_ns": 1340817631500,
+              "finalized_ns": 1340817631500,
+              "ready_ns": 1341520415800,
+              "asr_started_ns": 1340617929800,
+              "suggestion_visible": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 300.5264,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 702.7843,
+          "speech_end_to_display_ready_ms": 1003.3107,
+          "dispatch_parse_delivery_ms": 0.3163000000000693,
+          "asr_started_before_trigger_ms": 199.7017
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 391.024,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 784.275,
+          "response": {
+            "reply": "You’ll meet the Quality Director for 36 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "And how long should I block off?",
+          "trigger_ns": 1346225480600,
+          "finalized_ns": 1346225480600,
+          "ready_ns": 1347010241900,
+          "asr_started_ns": 1346026026900,
+          "suggestion_visible": true,
+          "candidate_resumed_before_ready": false,
+          "turn": 2,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 855.73,
+              "response": {
+                "reply": "You’ll meet the Quality Director for 36 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "With whom is my next conversation?",
+              "trigger_ns": 1344205495300,
+              "finalized_ns": 1344205495300,
+              "ready_ns": 1345061704500,
+              "asr_started_ns": 1344006859900,
+              "suggestion_visible": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 784.275,
+              "response": {
+                "reply": "You’ll meet the Quality Director for 36 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "And how long should I block off?",
+              "trigger_ns": 1346225480600,
+              "finalized_ns": 1346225480600,
+              "ready_ns": 1347010241900,
+              "asr_started_ns": 1346026026900,
+              "suggestion_visible": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 300.4715,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 784.7613,
+          "speech_end_to_display_ready_ms": 1085.2328,
+          "dispatch_parse_delivery_ms": 0.4863000000000284,
+          "asr_started_before_trigger_ms": 199.4537
+        }
+      ]
+    }
+  ]
+}

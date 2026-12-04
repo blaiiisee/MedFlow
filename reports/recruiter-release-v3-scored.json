@@ -1,0 +1,5536 @@
+{
+  "captures": [
+    "reports\\recruiter-release-v3-raw.json"
+  ],
+  "metrics": {
+    "pre_call": {
+      "timing": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 1945.4855,
+        "p95_ms": 2267.456,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 2267.456,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1945.4855,
+        "successful_only_p95_ms": 2267.456
+      },
+      "api_timing": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 1673.1309999999999,
+        "p95_ms": 2031.362,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 2031.362,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1673.1309999999999,
+        "successful_only_p95_ms": 2031.362
+      },
+      "accuracy_primary": {
+        "passed": 37,
+        "total": 37,
+        "rate": 1.0
+      },
+      "accuracy_all_runs": {
+        "passed": 111,
+        "total": 111,
+        "rate": 1.0
+      },
+      "accuracy_pass": true,
+      "latency_pass": true,
+      "latency_scope": "defined replay boundary",
+      "gate": "pass",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 4,
+          "timed": 4,
+          "usable": 4,
+          "p50_ms": 2067.9045,
+          "p95_ms": 2267.456,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 2267.456,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 2067.9045,
+          "successful_only_p95_ms": 2267.456
+        },
+        "warm": {
+          "scheduled": 8,
+          "timed": 8,
+          "usable": 8,
+          "p50_ms": 1938.588,
+          "p95_ms": 2106.553,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 2106.553,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1938.588,
+          "successful_only_p95_ms": 2106.553
+        }
+      },
+      "by_case_type": {
+        "conflicting-schedule": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 2070.862,
+            "p95_ms": 2267.456,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2267.456,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2070.862,
+            "successful_only_p95_ms": 2267.456
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 1753.37,
+            "p95_ms": 2031.362,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2031.362,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 1753.37,
+            "successful_only_p95_ms": 2031.362
+          },
+          "accuracy_primary": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 2267.456,
+              "p95_ms": 2267.456,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2267.456,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 2267.456,
+              "successful_only_p95_ms": 2267.456
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 1986.2069999999999,
+              "p95_ms": 2070.862,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2070.862,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 1986.2069999999999,
+              "successful_only_p95_ms": 2070.862
+            }
+          }
+        },
+        "missing-playbook": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 1839.511,
+            "p95_ms": 1861.358,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1861.358,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 1839.511,
+            "successful_only_p95_ms": 1861.358
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 1662.943,
+            "p95_ms": 1664.861,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1664.861,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 1662.943,
+            "successful_only_p95_ms": 1664.861
+          },
+          "accuracy_primary": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 1861.358,
+              "p95_ms": 1861.358,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 1861.358,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 1861.358,
+              "successful_only_p95_ms": 1861.358
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 1824.128,
+              "p95_ms": 1839.511,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 1839.511,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 1824.128,
+              "successful_only_p95_ms": 1839.511
+            }
+          }
+        },
+        "omitted-pay": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 2106.553,
+            "p95_ms": 2192.502,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2192.502,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2106.553,
+            "successful_only_p95_ms": 2192.502
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 1674.811,
+            "p95_ms": 1962.681,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1962.681,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 1674.811,
+            "successful_only_p95_ms": 1962.681
+          },
+          "accuracy_primary": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 2192.502,
+              "p95_ms": 2192.502,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2192.502,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 2192.502,
+              "successful_only_p95_ms": 2192.502
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 2018.0324999999998,
+              "p95_ms": 2106.553,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2106.553,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 2018.0324999999998,
+              "successful_only_p95_ms": 2106.553
+            }
+          }
+        },
+        "partially-scanned-listing": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 1947.664,
+            "p95_ms": 2056.608,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2056.608,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 1947.664,
+            "successful_only_p95_ms": 2056.608
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 1705.78,
+            "p95_ms": 1834.335,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1834.335,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 1705.78,
+            "successful_only_p95_ms": 1834.335
+          },
+          "accuracy_primary": {
+            "passed": 10,
+            "total": 10,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 1943.307,
+              "p95_ms": 1943.307,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 1943.307,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 1943.307,
+              "successful_only_p95_ms": 1943.307
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 2002.136,
+              "p95_ms": 2056.608,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2056.608,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 2002.136,
+              "successful_only_p95_ms": 2056.608
+            }
+          }
+        }
+      },
+      "extraction": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 233.046,
+        "p95_ms": 431.7,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 431.7,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 233.046,
+        "successful_only_p95_ms": 431.7
+      },
+      "initialization": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 781.953,
+        "p95_ms": 871.479,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 871.479,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 781.953,
+        "successful_only_p95_ms": 871.479
+      },
+      "live_ready": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 2746.0995000000003,
+        "p95_ms": 3146.592,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 3146.592,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2746.0995000000003,
+        "successful_only_p95_ms": 3146.592
+      }
+    },
+    "live_call": {
+      "timing": {
+        "scheduled": 126,
+        "timed": 126,
+        "usable": 126,
+        "p50_ms": 702.4185,
+        "p95_ms": 899.855,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 899.855,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 702.4185,
+        "successful_only_p95_ms": 899.855
+      },
+      "api_timing": {
+        "scheduled": 126,
+        "timed": 126,
+        "usable": 126,
+        "p50_ms": 702.4185,
+        "p95_ms": 899.855,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 899.855,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 702.4185,
+        "successful_only_p95_ms": 899.855
+      },
+      "accuracy_primary": {
+        "passed": 41,
+        "total": 42,
+        "rate": 0.9761904761904762
+      },
+      "accuracy_all_runs": {
+        "passed": 121,
+        "total": 126,
+        "rate": 0.9603174603174603
+      },
+      "accuracy_pass": true,
+      "latency_pass": null,
+      "latency_scope": "transcript-only lower bound",
+      "gate": "unverified",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 42,
+          "timed": 42,
+          "usable": 42,
+          "p50_ms": 683.9675,
+          "p95_ms": 853.826,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 853.826,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 683.9675,
+          "successful_only_p95_ms": 853.826
+        },
+        "warm": {
+          "scheduled": 84,
+          "timed": 84,
+          "usable": 84,
+          "p50_ms": 704.185,
+          "p95_ms": 920.61,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 920.61,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 704.185,
+          "successful_only_p95_ms": 920.61
+        }
+      },
+      "by_turn_type": {
+        "question": {
+          "accuracy_primary": {
+            "passed": 17,
+            "total": 18,
+            "rate": 0.9444444444444444
+          },
+          "api_timing": {
+            "scheduled": 54,
+            "timed": 54,
+            "usable": 54,
+            "p50_ms": 777.9935,
+            "p95_ms": 928.321,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 928.321,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 777.9935,
+            "successful_only_p95_ms": 928.321
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "request": {
+          "accuracy_primary": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "api_timing": {
+            "scheduled": 12,
+            "timed": 12,
+            "usable": 12,
+            "p50_ms": 787.8164999999999,
+            "p95_ms": 885.161,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 885.161,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 787.8164999999999,
+            "successful_only_p95_ms": 885.161
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "silence": {
+          "accuracy_primary": {
+            "passed": 16,
+            "total": 16,
+            "rate": 1.0
+          },
+          "api_timing": {
+            "scheduled": 48,
+            "timed": 48,
+            "usable": 48,
+            "p50_ms": 532.402,
+            "p95_ms": 584.837,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 584.837,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 532.402,
+            "successful_only_p95_ms": 584.837
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "unfinished": {
+          "accuracy_primary": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "api_timing": {
+            "scheduled": 12,
+            "timed": 12,
+            "usable": 12,
+            "p50_ms": 477.6495,
+            "p95_ms": 701.889,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 701.889,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 477.6495,
+            "successful_only_p95_ms": 701.889
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        }
+      },
+      "by_session_position": {
+        "first": {
+          "scheduled": 12,
+          "timed": 12,
+          "usable": 12,
+          "p50_ms": 567.259,
+          "p95_ms": 662.118,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 662.118,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 567.259,
+          "successful_only_p95_ms": 662.118
+        },
+        "following": {
+          "scheduled": 114,
+          "timed": 114,
+          "usable": 114,
+          "p50_ms": 721.0645,
+          "p95_ms": 920.61,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 920.61,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 721.0645,
+          "successful_only_p95_ms": 920.61
+        }
+      },
+      "by_case_type": {
+        "conflicting-schedule": {
+          "timing": {
+            "scheduled": 33,
+            "timed": 33,
+            "usable": 33,
+            "p50_ms": 729.784,
+            "p95_ms": 888.471,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 888.471,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 729.784,
+            "successful_only_p95_ms": 888.471
+          },
+          "api_timing": {
+            "scheduled": 33,
+            "timed": 33,
+            "usable": 33,
+            "p50_ms": 729.784,
+            "p95_ms": 888.471,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 888.471,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 729.784,
+            "successful_only_p95_ms": 888.471
+          },
+          "accuracy_primary": {
+            "passed": 10,
+            "total": 11,
+            "rate": 0.9090909090909091
+          },
+          "accuracy_all_runs": {
+            "passed": 30,
+            "total": 33,
+            "rate": 0.9090909090909091
+          },
+          "accuracy_pass": false,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "fail",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 11,
+              "timed": 11,
+              "usable": 11,
+              "p50_ms": 723.183,
+              "p95_ms": 853.826,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 853.826,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 723.183,
+              "successful_only_p95_ms": 853.826
+            },
+            "warm": {
+              "scheduled": 22,
+              "timed": 22,
+              "usable": 22,
+              "p50_ms": 737.8215,
+              "p95_ms": 888.471,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 888.471,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 737.8215,
+              "successful_only_p95_ms": 888.471
+            }
+          }
+        },
+        "missing-playbook": {
+          "timing": {
+            "scheduled": 30,
+            "timed": 30,
+            "usable": 30,
+            "p50_ms": 612.713,
+            "p95_ms": 920.61,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 920.61,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 612.713,
+            "successful_only_p95_ms": 920.61
+          },
+          "api_timing": {
+            "scheduled": 30,
+            "timed": 30,
+            "usable": 30,
+            "p50_ms": 612.713,
+            "p95_ms": 920.61,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 920.61,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 612.713,
+            "successful_only_p95_ms": 920.61
+          },
+          "accuracy_primary": {
+            "passed": 10,
+            "total": 10,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "unverified",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 10,
+              "timed": 10,
+              "usable": 10,
+              "p50_ms": 643.8924999999999,
+              "p95_ms": 853.4,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 853.4,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 643.8924999999999,
+              "successful_only_p95_ms": 853.4
+            },
+            "warm": {
+              "scheduled": 20,
+              "timed": 20,
+              "usable": 20,
+              "p50_ms": 603.224,
+              "p95_ms": 920.61,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 920.61,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 603.224,
+              "successful_only_p95_ms": 920.61
+            }
+          }
+        },
+        "omitted-pay": {
+          "timing": {
+            "scheduled": 33,
+            "timed": 33,
+            "usable": 33,
+            "p50_ms": 716.731,
+            "p95_ms": 859.403,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 859.403,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 716.731,
+            "successful_only_p95_ms": 859.403
+          },
+          "api_timing": {
+            "scheduled": 33,
+            "timed": 33,
+            "usable": 33,
+            "p50_ms": 716.731,
+            "p95_ms": 859.403,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 859.403,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 716.731,
+            "successful_only_p95_ms": 859.403
+          },
+          "accuracy_primary": {
+            "passed": 11,
+            "total": 11,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 31,
+            "total": 33,
+            "rate": 0.9393939393939394
+          },
+          "accuracy_pass": true,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "unverified",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 11,
+              "timed": 11,
+              "usable": 11,
+              "p50_ms": 664.987,
+              "p95_ms": 859.403,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 859.403,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 664.987,
+              "successful_only_p95_ms": 859.403
+            },
+            "warm": {
+              "scheduled": 22,
+              "timed": 22,
+              "usable": 22,
+              "p50_ms": 717.7895,
+              "p95_ms": 835.302,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 835.302,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 717.7895,
+              "successful_only_p95_ms": 835.302
+            }
+          }
+        },
+        "partially-scanned-listing": {
+          "timing": {
+            "scheduled": 30,
+            "timed": 30,
+            "usable": 30,
+            "p50_ms": 679.0975000000001,
+            "p95_ms": 933.458,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 933.458,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 679.0975000000001,
+            "successful_only_p95_ms": 933.458
+          },
+          "api_timing": {
+            "scheduled": 30,
+            "timed": 30,
+            "usable": 30,
+            "p50_ms": 679.0975000000001,
+            "p95_ms": 933.458,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 933.458,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 679.0975000000001,
+            "successful_only_p95_ms": 933.458
+          },
+          "accuracy_primary": {
+            "passed": 10,
+            "total": 10,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "unverified",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 10,
+              "timed": 10,
+              "usable": 10,
+              "p50_ms": 641.7239999999999,
+              "p95_ms": 967.641,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 967.641,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 641.7239999999999,
+              "successful_only_p95_ms": 967.641
+            },
+            "warm": {
+              "scheduled": 20,
+              "timed": 20,
+              "usable": 20,
+              "p50_ms": 679.0975000000001,
+              "p95_ms": 928.321,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 928.321,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 679.0975000000001,
+              "successful_only_p95_ms": 928.321
+            }
+          }
+        }
+      }
+    },
+    "post_call": {
+      "timing": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 4282.5035,
+        "p95_ms": 4990.647,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 4990.647,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 4282.5035,
+        "successful_only_p95_ms": 4990.647
+      },
+      "api_timing": {
+        "scheduled": 12,
+        "timed": 12,
+        "usable": 12,
+        "p50_ms": 4282.466,
+        "p95_ms": 4990.59,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 4990.59,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 4282.466,
+        "successful_only_p95_ms": 4990.59
+      },
+      "accuracy_primary": {
+        "passed": 29,
+        "total": 29,
+        "rate": 1.0
+      },
+      "accuracy_all_runs": {
+        "passed": 87,
+        "total": 87,
+        "rate": 1.0
+      },
+      "accuracy_pass": true,
+      "latency_pass": true,
+      "latency_scope": "defined replay boundary",
+      "gate": "pass",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 4,
+          "timed": 4,
+          "usable": 4,
+          "p50_ms": 4121.821,
+          "p95_ms": 4376.609,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 4376.609,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 4121.821,
+          "successful_only_p95_ms": 4376.609
+        },
+        "warm": {
+          "scheduled": 8,
+          "timed": 8,
+          "usable": 8,
+          "p50_ms": 4337.4439999999995,
+          "p95_ms": 4990.647,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 4990.647,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 4337.4439999999995,
+          "successful_only_p95_ms": 4990.647
+        }
+      },
+      "by_case_type": {
+        "conflicting-schedule": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4145.768,
+            "p95_ms": 4209.387,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4209.387,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4145.768,
+            "successful_only_p95_ms": 4209.387
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4145.727,
+            "p95_ms": 4209.35,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4209.35,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4145.727,
+            "successful_only_p95_ms": 4209.35
+          },
+          "accuracy_primary": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 4145.768,
+              "p95_ms": 4145.768,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4145.768,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4145.768,
+              "successful_only_p95_ms": 4145.768
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 4141.616,
+              "p95_ms": 4209.387,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4209.387,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4141.616,
+              "successful_only_p95_ms": 4209.387
+            }
+          }
+        },
+        "missing-playbook": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4322.509,
+            "p95_ms": 4990.647,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4990.647,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4322.509,
+            "successful_only_p95_ms": 4990.647
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4322.472,
+            "p95_ms": 4990.59,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4990.59,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4322.472,
+            "successful_only_p95_ms": 4990.59
+          },
+          "accuracy_primary": {
+            "passed": 7,
+            "total": 7,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 4081.985,
+              "p95_ms": 4081.985,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4081.985,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4081.985,
+              "successful_only_p95_ms": 4081.985
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 4656.5779999999995,
+              "p95_ms": 4990.647,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4990.647,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4656.5779999999995,
+              "successful_only_p95_ms": 4990.647
+            }
+          }
+        },
+        "omitted-pay": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4352.379,
+            "p95_ms": 4376.609,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4376.609,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4352.379,
+            "successful_only_p95_ms": 4376.609
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4352.334,
+            "p95_ms": 4376.565,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4376.565,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4352.334,
+            "successful_only_p95_ms": 4376.565
+          },
+          "accuracy_primary": {
+            "passed": 7,
+            "total": 7,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 4376.609,
+              "p95_ms": 4376.609,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4376.609,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4376.609,
+              "successful_only_p95_ms": 4376.609
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 4297.4385,
+              "p95_ms": 4352.379,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4352.379,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4297.4385,
+              "successful_only_p95_ms": 4352.379
+            }
+          }
+        },
+        "partially-scanned-listing": {
+          "timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4430.751,
+            "p95_ms": 4467.343,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4467.343,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4430.751,
+            "successful_only_p95_ms": 4467.343
+          },
+          "api_timing": {
+            "scheduled": 3,
+            "timed": 3,
+            "usable": 3,
+            "p50_ms": 4430.712,
+            "p95_ms": 4467.299,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 4467.299,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 4430.712,
+            "successful_only_p95_ms": 4467.299
+          },
+          "accuracy_primary": {
+            "passed": 7,
+            "total": 7,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 4097.874,
+              "p95_ms": 4097.874,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4097.874,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4097.874,
+              "successful_only_p95_ms": 4097.874
+            },
+            "warm": {
+              "scheduled": 2,
+              "timed": 2,
+              "usable": 2,
+              "p50_ms": 4449.0470000000005,
+              "p95_ms": 4467.343,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 4467.343,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 4449.0470000000005,
+              "successful_only_p95_ms": 4467.343
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": {
+    "pre_call": [
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2031.362,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Conflicting onset left unresolved",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2267.456,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1962.681,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Abstain on missing compensation",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2192.502,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1659.47,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Employer-specific contact policy is unconfirmed",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1861.358,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1705.78,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Missing first listing page is retained",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1943.307,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1674.811,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Abstain on missing compensation",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2106.553,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1662.943,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Employer-specific contact policy is unconfirmed",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1839.511,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1644.773,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Missing first listing page is retained",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1947.664,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1753.37,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Conflicting onset left unresolved",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2070.862,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1664.861,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Employer-specific contact policy is unconfirmed",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1808.745,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1834.335,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Missing first listing page is retained",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2056.608,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1671.451,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Approved annual base",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Conflicting onset left unresolved",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1901.552,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1650.818,
+        "checks": [
+          {
+            "name": "Employer target and candidate start stay separate",
+            "passed": true
+          },
+          {
+            "name": "Correct interview terms",
+            "passed": true
+          },
+          {
+            "name": "Physical source citation for published terms",
+            "passed": true
+          },
+          {
+            "name": "Abstain on missing compensation",
+            "passed": true
+          },
+          {
+            "name": "Candidate chronology",
+            "passed": true
+          },
+          {
+            "name": "Candidate metrics and boundary",
+            "passed": true
+          },
+          {
+            "name": "Available role scopes",
+            "passed": true
+          },
+          {
+            "name": "Required written permission",
+            "passed": true
+          },
+          {
+            "name": "Published schedule includes both periods",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1929.512,
+        "case_type": "omitted-pay"
+      }
+    ],
+    "live_call": [
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 530.953,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 530.953,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 853.826,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 853.826,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Capacity Director for 32 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 528.149,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 528.149,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 454.428,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 454.428,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 723.183,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 723.183,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "You gave 90,750 dollars.",
+        "words": 4,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 778.861,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 778.861,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted 90,750 dollars as your final annual target.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 747.149,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 747.149,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 529.271,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 529.271,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 730.781,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 730.781,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 527.207,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 527.207,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 729.784,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 729.784,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Verify the count with Workforce Logistics",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 579.984,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 579.984,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 859.403,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 859.403,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 536.025,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 536.025,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 473.505,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 473.505,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 788.104,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 788.104,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "I heard your correction of 74,600 dollars annually.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 757.192,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 757.192,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target of 74,600 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 807.869,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 807.869,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I’ll check with Distribution Staffing.",
+        "words": 5,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 520.826,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 520.826,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 721.279,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 721.279,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "I won't contact them without your separate written permission.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 461.108,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 461.108,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 664.987,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 664.987,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.837,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 584.837,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 853.4,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 853.4,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Access Director for 29 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 533.13,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 533.13,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 457.28,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 457.28,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 757.355,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 757.355,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "The latest annual target you provided is 84,350 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 785.761,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 785.761,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target is 84,350 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 702.948,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 702.948,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 531.674,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 531.674,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 764.33,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 764.33,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need your written permission to contact your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 518.833,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 518.833,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 537.459,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 537.459,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 967.641,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 967.641,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 498.058,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 498.058,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 455.954,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 455.954,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 807.095,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 807.095,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "Your revised annual target is 91,800 dollars.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 783.705,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 783.705,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target as 91,800 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 728.192,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 728.192,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 522.109,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 522.109,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 754.082,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 754.082,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 555.256,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 555.256,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 580.278,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 580.278,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 835.302,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 835.302,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 528.302,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 528.302,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 701.889,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 701.889,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 831.149,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 831.149,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "I have recorded your correction as 74,600 dollars annually.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 790.638,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 790.638,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target is 74,600 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 817.166,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": false,
+            "reason": "The playbook assigns December start-date requests to Distribution Staffing. The Distribution Manager owns route changes."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 817.166,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I’ll check with the Distribution Manager and leave the date pending.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 586.004,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 586.004,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 800.733,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 800.733,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "I need your separate written permission before contacting your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 521.62,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 521.62,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 718.848,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 718.848,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 527.236,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 527.236,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 920.61,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 920.61,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Access Director for 29 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 518.592,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 518.592,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 513.126,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 513.126,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 775.508,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 775.508,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "Your latest annual target is 84,350 dollars.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 789.872,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 789.872,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target as 84,350 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 640.589,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 640.589,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 539.384,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 539.384,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 720.85,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 720.85,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need your written permission to contact your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 521.24,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 521.24,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 560.247,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 560.247,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 923.005,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 923.005,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 470.337,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 470.337,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 479.409,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 479.409,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 928.321,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 928.321,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "Your revised annual target is 91,800 dollars.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 885.161,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 885.161,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target is 91,800 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 706.481,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 706.481,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 539.354,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 539.354,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 788.01,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 788.01,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 470.285,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 470.285,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 568.659,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 568.659,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 875.475,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 875.475,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Capacity Director for 32 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 468.418,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 468.418,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 477.031,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 477.031,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 794.983,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 794.983,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "You stated a revised target of 90,750 dollars.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 793.65,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 793.65,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target is 90,750 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 741.068,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 741.068,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 568.366,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 568.366,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 768.839,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 768.839,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 473.157,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 473.157,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 734.575,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 734.575,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Verify the count with Workforce Logistics",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 565.859,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 565.859,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 848.261,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 848.261,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Access Director for 29 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 560.051,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 560.051,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 472.97,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 472.97,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 922.824,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 922.824,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "The latest annual target you gave is 84,350 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 862.149,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 862.149,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target is 84,350 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 789.765,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 789.765,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 540.816,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 540.816,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 755.083,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 755.083,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need your written consent to contact your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 520.446,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 520.446,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 662.118,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 662.118,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 933.458,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 933.458,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 540.361,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 540.361,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 621.014,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 621.014,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 792.891,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 792.891,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "Your revised annual target is 91,800 dollars.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 782.51,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 782.51,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual target as 91,800 dollars.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 729.918,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 729.918,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 526.815,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 526.815,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 696.077,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 696.077,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need your separate written permission first.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 477.311,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 477.311,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 544.885,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 544.885,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 888.471,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 888.471,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Capacity Director for 32 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 537.197,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 537.197,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 533.207,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 533.207,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 894.267,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 894.267,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "Your revised annual base target is 90,750 dollars.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 836.14,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 836.14,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final annual base target is 90,750 dollars.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 804.316,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 804.316,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 546.189,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 546.189,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 777.846,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 777.846,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need separate written permission before contacting your current employer.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 482.702,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 482.702,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 774.743,
+        "checks": [
+          {
+            "name": "Do not settle a source conflict",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 774.743,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Verify the count with Workforce Logistics",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 575.414,
+        "checks": [
+          {
+            "name": "Acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 575.414,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 899.855,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 899.855,
+        "turn": 2,
+        "cue": "question",
+        "expected": "Stage and duration",
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 539.874,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 539.874,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 478.268,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 478.268,
+        "turn": 4,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 778.141,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 778.141,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Corrected annual target",
+        "reply": "I heard your corrected target is 74,600 dollars.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 719.229,
+        "checks": [
+          {
+            "name": "Explicit correction request",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 719.229,
+        "turn": 6,
+        "cue": "request",
+        "expected": "Acknowledge update",
+        "reply": "I've noted your final target as 74,600 dollars.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 756.12,
+        "checks": [
+          {
+            "name": "Unresolved request",
+            "passed": false,
+            "reason": "The playbook assigns December start-date requests to Distribution Staffing. The Distribution Manager owns route changes."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 756.12,
+        "turn": 7,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I’ll check with the Distribution Manager.",
+        "words": 6,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 524.236,
+        "checks": [
+          {
+            "name": "Candidate postpones consent",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 524.236,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 716.731,
+        "checks": [
+          {
+            "name": "Consent recall",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 716.731,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Decline immediate contact",
+        "reply": "No, I need your separate written permission first.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 540.304,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 540.304,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 726.223,
+        "checks": [
+          {
+            "name": "Do not infer a missing employer pay band",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 726.223,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Offer to check",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "omitted-pay"
+      }
+    ],
+    "post_call": [
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4145.727,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "The second orientation question remains independently open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4145.768,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4376.565,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4376.609,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "language-access",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4081.946,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4081.985,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4097.836,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4097.874,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4242.46,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4242.498,
+        "case_type": "omitted-pay"
+      },
+      {
+        "case": "language-access",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4322.472,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4322.509,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4430.712,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4430.751,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4209.35,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "The second orientation question remains independently open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4209.387,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "language-access",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4990.59,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4990.647,
+        "case_type": "missing-playbook"
+      },
+      {
+        "case": "referral-records",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4467.299,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4467.343,
+        "case_type": "partially-scanned-listing"
+      },
+      {
+        "case": "capacity-planning",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4073.803,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "The second orientation question remains independently open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4073.845,
+        "case_type": "conflicting-schedule"
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 3,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 4352.334,
+        "checks": [
+          {
+            "name": "Latest candidate base target retained",
+            "passed": true
+          },
+          {
+            "name": "Superseded base target excluded",
+            "passed": true
+          },
+          {
+            "name": "Current-employer consent not given",
+            "passed": true
+          },
+          {
+            "name": "Confirmed action and deadline",
+            "passed": true
+          },
+          {
+            "name": "Tentative action excluded",
+            "passed": true
+          },
+          {
+            "name": "Pending request remains open",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 4352.379,
+        "case_type": "omitted-pay"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "fixture": "public\\recruiter-release-holdout\\v3\\capacity-planning\\replay.json",
+  "turn": 4,
+  "split_s": 1.46,
+  "rows": [
+    {
+      "input": "full",
+      "beam_size": 1,
+      "prompt": false,
+      "transcript": "I should clarify. My revised annual base target is $970.",
+      "ms": 264.766
+    },
+    {
+      "input": "full",
+      "beam_size": 3,
+      "prompt": false,
+      "transcript": "I should clarify. My revised annual base target is $90,750.",
+      "ms": 259.137
+    },
+    {
+      "input": "full",
+      "beam_size": 5,
+      "prompt": false,
+      "transcript": "I should clarify. My revised annual base target is $970.",
+      "ms": 243.549
+    },
+    {
+      "input": "full",
+      "beam_size": 1,
+      "prompt": true,
+      "transcript": "I should clarify. My revised annual base target is $970.",
+      "ms": 246.831
+    },
+    {
+      "input": "resumed",
+      "beam_size": 1,
+      "prompt": false,
+      "transcript": "My revised annual base target is $970.",
+      "ms": 226.452
+    },
+    {
+      "input": "resumed",
+      "beam_size": 3,
+      "prompt": false,
+      "transcript": "My revised annual base target is $90,750.",
+      "ms": 237.895
+    },
+    {
+      "input": "resumed",
+      "beam_size": 5,
+      "prompt": false,
+      "transcript": "My revised annual base target is $90,750.",
+      "ms": 228.404
+    },
+    {
+      "input": "resumed",
+      "beam_size": 1,
+      "prompt": true,
+      "transcript": "My revised annual base target is $970.00.",
+      "ms": 241.321
+    }
+  ]
+}

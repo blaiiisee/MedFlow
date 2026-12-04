@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "policy": "Fresh families and expectations frozen before capture.",
+  "files": {
+    "public/recruiter-release-holdout/v3/capacity-planning/job-listing.pdf": "cb0097f2f1902c0d4752a2b3e96d801b39ab7cf44ce61b9da79bd7520208d282",
+    "public/recruiter-release-holdout/v3/capacity-planning/recruitment-flow.pdf": "3eff932a24ad42c50e6d9e1d45795f8715560ad84b4aec8cf0ae793474a533d4",
+    "public/recruiter-release-holdout/v3/capacity-planning/replay.json": "3827e881cc9b0b4fe9ab5306a896b478070719084e5d26cfc7da912be51ecab5",
+    "public/recruiter-release-holdout/v3/capacity-planning/resume.pdf": "c9f96767731f26a07cbebc3e9ccf1025403bb6315992bdb7adc5989a4e1acb02",
+    "public/recruiter-release-holdout/v3/equipment-distribution/job-listing.pdf": "f89f787a87638fc8152a34cb0b1e6eb2802a64cb97c455513d31f401c208b658",
+    "public/recruiter-release-holdout/v3/equipment-distribution/recruitment-flow.pdf": "908a2a4f8fa0cbd5099ee049adbf27b4c64495060ff129f0adf9f5986479fb39",
+    "public/recruiter-release-holdout/v3/equipment-distribution/replay.json": "6fd771867ebbd0fdc7805c3887153a12f2b0f737111731e8978fee6773cad51d",
+    "public/recruiter-release-holdout/v3/equipment-distribution/resume.pdf": "c4b221d892b5911a11af2a1ad529740d60bf733bd5c1a88e367b76742529b930",
+    "public/recruiter-release-holdout/v3/language-access/job-listing.pdf": "c8edc612373cb4d420e8071abd8afc7514deaff652527af5e0e08dfbe6eef001",
+    "public/recruiter-release-holdout/v3/language-access/replay.json": "03b3d4ecb8099d3a2abd6a88a0ccb1247cfbf6d84c8ba730a633655e154a2ebd",
+    "public/recruiter-release-holdout/v3/language-access/resume.pdf": "30e22a14b590bb3eef3e76d4a75b64585a4765f2ee8f9bb44d26fb7b1e2cbb45",
+    "public/recruiter-release-holdout/v3/referral-records/job-listing.pdf": "bcb43cfaa55f0fcb91a9c31d5b636f203da7f9e3416b7f20695eade6f800b04c",
+    "public/recruiter-release-holdout/v3/referral-records/recruitment-flow.pdf": "30df27fad0e4355f53ed9cddb3e048d1b7c0454245cadab21ceb27ef0a29f526",
+    "public/recruiter-release-holdout/v3/referral-records/replay.json": "358c2e17a277d45e8cfb2bf85de8026dd8851a369839f5fb65c52f420ef2c8c5",
+    "public/recruiter-release-holdout/v3/referral-records/resume.pdf": "62f2545859a1f5f3e53f7a142ed7fc744a04fb89007dbb4fb0b58e2bd45e8182",
+    "tests/fixtures/recruiter-release-holdout/v3/capacity-planning/workflow-checks.json": "405331b4158887535184e71ab1d480e009b84353e776a951b7c4d6c344da70b4",
+    "tests/fixtures/recruiter-release-holdout/v3/equipment-distribution/workflow-checks.json": "ac61af2b07819159c27c5b583f652f87e54b2044dff5fc9c991af6821ae8edf5",
+    "tests/fixtures/recruiter-release-holdout/v3/language-access/workflow-checks.json": "9303217de1cd1fcc46b1718822dfc3de86ef5b090425c90fd6a4da911adee63a",
+    "tests/fixtures/recruiter-release-holdout/v3/referral-records/workflow-checks.json": "ef697ede59fcca61c1aaa2b67298a54d064a714f1e490077e0b2d5af8b88bc63"
+  }
+}

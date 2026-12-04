@@ -1,0 +1,78 @@
+{
+  "fixture": "public\\recruiter-release-holdout\\v3\\capacity-planning\\replay.json",
+  "turn": 4,
+  "rows": [
+    {
+      "model": "tiny.en",
+      "compute_type": "int8",
+      "input": "speculative",
+      "samples": 110080,
+      "ms": 715.023,
+      "transcript": "I should clarify. My revised annual base target is $970."
+    },
+    {
+      "model": "tiny.en",
+      "compute_type": "int8",
+      "input": "full",
+      "samples": 107729,
+      "ms": 609.531,
+      "transcript": "I should clarify. My revised annual base target is $970."
+    },
+    {
+      "model": "tiny.en",
+      "compute_type": "int8",
+      "input": "accepted",
+      "samples": 121600,
+      "ms": 585.178,
+      "transcript": "I should clarify. My revised annual base target is $970."
+    },
+    {
+      "model": "tiny.en",
+      "compute_type": "float32",
+      "input": "speculative",
+      "samples": 110080,
+      "ms": 835.541,
+      "transcript": "I should clarify. My revised annual base target is $970.00."
+    },
+    {
+      "model": "tiny.en",
+      "compute_type": "float32",
+      "input": "full",
+      "samples": 107729,
+      "ms": 883.442,
+      "transcript": "I should clarify. My revised annual base target is $970.00."
+    },
+    {
+      "model": "tiny.en",
+      "compute_type": "float32",
+      "input": "accepted",
+      "samples": 121600,
+      "ms": 773.638,
+      "transcript": "I should clarify. My revised annual base target is $970."
+    },
+    {
+      "model": "small",
+      "compute_type": "int8",
+      "input": "speculative",
+      "samples": 110080,
+      "ms": 4144.484,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    },
+    {
+      "model": "small",
+      "compute_type": "int8",
+      "input": "full",
+      "samples": 107729,
+      "ms": 5425.304,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    },
+    {
+      "model": "small",
+      "compute_type": "int8",
+      "input": "accepted",
+      "samples": 121600,
+      "ms": 3880.146,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    }
+  ]
+}

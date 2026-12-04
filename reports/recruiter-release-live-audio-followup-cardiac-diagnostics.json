@@ -1,0 +1,471 @@
+{
+  "state": "complete",
+  "case": "cardiac-diagnostics",
+  "replay_sha256": "c43d7f0212aaac3ab2b9c36d3384cd7081f947decca24ce20889b7229e0f6af5",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "main.py": "e30e177734b1211244482f32a1c2686d59f9e1875311a3d7dbd7ed30586a64c7",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "060d869fb9d0dc9797b926358f7234cea7cdf7c27b4fa09ad73567db4922a62e",
+    "recruiter_prompt.md": "6103613c6d46f2a81aa74dd323c71668043441c3b57ec350bb6bdc5fdea5e737",
+    "recruiter_prompt.py": "0b40063dc62bb2943a00c3b026a8a4b7ef1fc438404fcbcfee3458aa1a6b5dcf",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "silence_ms": 380,
+  "asr_speculation_ms": 80,
+  "model_load_ms": 1367.899,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 17146.228,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 527.169,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Thanks.",
+          "speech_end_to_trigger_ms": 481.6691,
+          "transcription_finalization_ms": 230.9152,
+          "vad_trigger_to_display_ready_ms": 758.142,
+          "speech_end_to_display_ready_ms": 1239.8111,
+          "dispatch_parse_delivery_ms": 0.05780000000004293,
+          "asr_started_before_trigger_ms": 294.176
+        },
+        {
+          "status": 200,
+          "latency_ms": 776.833,
+          "response": {
+            "reply": "You will meet the Diagnostics Manager for 35 mins on Zoom."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2,
+          "transcribed_candidate": "Who will talk with me next and how long is the meeting?",
+          "speech_end_to_trigger_ms": 445.4627,
+          "transcription_finalization_ms": 407.2048,
+          "vad_trigger_to_display_ready_ms": 1184.1877,
+          "speech_end_to_display_ready_ms": 1629.6504,
+          "dispatch_parse_delivery_ms": 0.14990000000000236,
+          "asr_started_before_trigger_ms": 300.3572
+        },
+        {
+          "status": 200,
+          "latency_ms": 709.031,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "My annual base target is $88,500.",
+          "speech_end_to_trigger_ms": 482.5107,
+          "transcription_finalization_ms": 822.0321,
+          "vad_trigger_to_display_ready_ms": 1531.118,
+          "speech_end_to_display_ready_ms": 2013.6287,
+          "dispatch_parse_delivery_ms": 0.05490000000008877,
+          "asr_started_before_trigger_ms": 303.7101
+        },
+        {
+          "status": 200,
+          "latency_ms": 610.235,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4,
+          "transcribed_candidate": "Let me revise my annual base target to $89,750.",
+          "speech_end_to_trigger_ms": 473.65,
+          "transcription_finalization_ms": 342.5551,
+          "vad_trigger_to_display_ready_ms": 952.8426,
+          "speech_end_to_display_ready_ms": 1426.4926,
+          "dispatch_parse_delivery_ms": 0.052500000000009095,
+          "asr_started_before_trigger_ms": 301.1017
+        },
+        {
+          "status": 200,
+          "latency_ms": 780.716,
+          "response": {
+            "reply": "Your revised annual base target is $89,750."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5,
+          "transcribed_candidate": "Could you repeat my revised annual target?",
+          "speech_end_to_trigger_ms": 452.7639,
+          "transcription_finalization_ms": 340.789,
+          "vad_trigger_to_display_ready_ms": 1121.5552,
+          "speech_end_to_display_ready_ms": 1574.3191,
+          "dispatch_parse_delivery_ms": 0.05020000000001801,
+          "asr_started_before_trigger_ms": 299.9062
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.158,
+          "response": {
+            "reply": "I've noted your final annual base target as $89,750."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6,
+          "transcribed_candidate": "Please record $89,750 as my final annual target.",
+          "speech_end_to_trigger_ms": 403.8805,
+          "transcription_finalization_ms": 311.5997,
+          "vad_trigger_to_display_ready_ms": 1141.7924,
+          "speech_end_to_display_ready_ms": 1545.6729,
+          "dispatch_parse_delivery_ms": 0.03469999999992979,
+          "asr_started_before_trigger_ms": 299.9614
+        },
+        {
+          "status": 200,
+          "latency_ms": 715.403,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7,
+          "transcribed_candidate": "Can the satellite site count toward my orientation?",
+          "speech_end_to_trigger_ms": 463.1706,
+          "transcription_finalization_ms": 273.3764,
+          "vad_trigger_to_display_ready_ms": 988.8308,
+          "speech_end_to_display_ready_ms": 1452.0014,
+          "dispatch_parse_delivery_ms": 0.05139999999994416,
+          "asr_started_before_trigger_ms": 300.1237
+        },
+        {
+          "status": 200,
+          "latency_ms": 526.923,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8,
+          "transcribed_candidate": "I haven't given written permission to contact my current employer.",
+          "speech_end_to_trigger_ms": 470.2931,
+          "transcription_finalization_ms": 268.6178,
+          "vad_trigger_to_display_ready_ms": 795.5755,
+          "speech_end_to_display_ready_ms": 1265.8686,
+          "dispatch_parse_delivery_ms": 0.034700000000043474,
+          "asr_started_before_trigger_ms": 299.9673
+        },
+        {
+          "status": 200,
+          "latency_ms": 827.105,
+          "response": {
+            "reply": "No, I need your separate written permission first."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9,
+          "transcribed_candidate": "Are you going to contact my current employer now?",
+          "speech_end_to_trigger_ms": 460.6778,
+          "transcription_finalization_ms": 405.6022,
+          "vad_trigger_to_display_ready_ms": 1232.7609,
+          "speech_end_to_display_ready_ms": 1693.4387,
+          "dispatch_parse_delivery_ms": 0.053699999999935244,
+          "asr_started_before_trigger_ms": 301.7124
+        },
+        {
+          "status": 200,
+          "latency_ms": 594.328,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10,
+          "transcribed_candidate": "Thank you.",
+          "speech_end_to_trigger_ms": 485.4072,
+          "transcription_finalization_ms": 246.3392,
+          "vad_trigger_to_display_ready_ms": 840.7235,
+          "speech_end_to_display_ready_ms": 1326.1307,
+          "dispatch_parse_delivery_ms": 0.0563000000000784,
+          "asr_started_before_trigger_ms": 301.1391
+        },
+        {
+          "status": 200,
+          "latency_ms": 718.782,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11,
+          "transcribed_candidate": "How many on-site orientation shifts should I budget for?",
+          "speech_end_to_trigger_ms": 483.2869,
+          "transcription_finalization_ms": 323.099,
+          "vad_trigger_to_display_ready_ms": 1041.9563,
+          "speech_end_to_display_ready_ms": 1525.2432,
+          "dispatch_parse_delivery_ms": 0.07529999999997017,
+          "asr_started_before_trigger_ms": 301.0717
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 519.73,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 532.498,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Thanks.",
+          "speech_end_to_trigger_ms": 480.8309,
+          "transcription_finalization_ms": 214.2372,
+          "vad_trigger_to_display_ready_ms": 746.7901,
+          "speech_end_to_display_ready_ms": 1227.621,
+          "dispatch_parse_delivery_ms": 0.05489999999997508,
+          "asr_started_before_trigger_ms": 299.7448
+        },
+        {
+          "status": 200,
+          "latency_ms": 846.784,
+          "response": {
+            "reply": "You'll meet the Diagnostics Manager for 35 mins on Zoom at Stage 2."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 2,
+          "transcribed_candidate": "Who will talk with me next and how long is the meeting?",
+          "speech_end_to_trigger_ms": 447.8266,
+          "transcription_finalization_ms": 716.3584,
+          "vad_trigger_to_display_ready_ms": 1563.199,
+          "speech_end_to_display_ready_ms": 2011.0256,
+          "dispatch_parse_delivery_ms": 0.05660000000000309,
+          "asr_started_before_trigger_ms": 300.881
+        },
+        {
+          "status": 200,
+          "latency_ms": 567.922,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "My annual base target is $88,500.",
+          "speech_end_to_trigger_ms": 478.7894,
+          "transcription_finalization_ms": 393.7295,
+          "vad_trigger_to_display_ready_ms": 961.7069,
+          "speech_end_to_display_ready_ms": 1440.4963,
+          "dispatch_parse_delivery_ms": 0.055399999999963256,
+          "asr_started_before_trigger_ms": 300.088
+        },
+        {
+          "status": 200,
+          "latency_ms": 738.28,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 4,
+          "transcribed_candidate": "Let me revise my annual base target to $89,750.",
+          "speech_end_to_trigger_ms": 475.3536,
+          "transcription_finalization_ms": 437.432,
+          "vad_trigger_to_display_ready_ms": 1175.8209,
+          "speech_end_to_display_ready_ms": 1651.1745,
+          "dispatch_parse_delivery_ms": 0.10890000000006239,
+          "asr_started_before_trigger_ms": 302.6654
+        },
+        {
+          "status": 200,
+          "latency_ms": 903.664,
+          "response": {
+            "reply": "Your revised annual base target is $89,750."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 5,
+          "transcribed_candidate": "Could you repeat my revised annual target?",
+          "speech_end_to_trigger_ms": 453.0027,
+          "transcription_finalization_ms": 311.7296,
+          "vad_trigger_to_display_ready_ms": 1215.4559,
+          "speech_end_to_display_ready_ms": 1668.4586,
+          "dispatch_parse_delivery_ms": 0.062300000000050204,
+          "asr_started_before_trigger_ms": 300.4577
+        },
+        {
+          "status": 200,
+          "latency_ms": 858.497,
+          "response": {
+            "reply": "I've noted your final annual base target is $89,750."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 6,
+          "transcribed_candidate": "Please record $89,750 as my final annual target.",
+          "speech_end_to_trigger_ms": 404.2723,
+          "transcription_finalization_ms": 287.6112,
+          "vad_trigger_to_display_ready_ms": 1146.1603,
+          "speech_end_to_display_ready_ms": 1550.4326,
+          "dispatch_parse_delivery_ms": 0.052099999999995816,
+          "asr_started_before_trigger_ms": 300.72
+        },
+        {
+          "status": 200,
+          "latency_ms": 734.837,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 7,
+          "transcribed_candidate": "Can the satellite site count toward my orientation?",
+          "speech_end_to_trigger_ms": 463.3083,
+          "transcription_finalization_ms": 292.9879,
+          "vad_trigger_to_display_ready_ms": 1027.8754,
+          "speech_end_to_display_ready_ms": 1491.1837,
+          "dispatch_parse_delivery_ms": 0.05050000000005639,
+          "asr_started_before_trigger_ms": 299.647
+        },
+        {
+          "status": 200,
+          "latency_ms": 570.611,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 8,
+          "transcribed_candidate": "I haven't given written permission to contact my current employer.",
+          "speech_end_to_trigger_ms": 470.5473,
+          "transcription_finalization_ms": 318.7214,
+          "vad_trigger_to_display_ready_ms": 889.3881,
+          "speech_end_to_display_ready_ms": 1359.9354,
+          "dispatch_parse_delivery_ms": 0.05570000000000164,
+          "asr_started_before_trigger_ms": 300.3915
+        },
+        {
+          "status": 200,
+          "latency_ms": 772.117,
+          "response": {
+            "reply": "No, I need separate written permission before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 9,
+          "transcribed_candidate": "Are you going to contact my current employer now?",
+          "speech_end_to_trigger_ms": 458.8724,
+          "transcription_finalization_ms": 315.3582,
+          "vad_trigger_to_display_ready_ms": 1087.524,
+          "speech_end_to_display_ready_ms": 1546.3964,
+          "dispatch_parse_delivery_ms": 0.048800000000028376,
+          "asr_started_before_trigger_ms": 300.2832
+        },
+        {
+          "status": 200,
+          "latency_ms": 592.178,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 10,
+          "transcribed_candidate": "Thank you.",
+          "speech_end_to_trigger_ms": 484.9131,
+          "transcription_finalization_ms": 338.2314,
+          "vad_trigger_to_display_ready_ms": 930.4821,
+          "speech_end_to_display_ready_ms": 1415.3952,
+          "dispatch_parse_delivery_ms": 0.07270000000005439,
+          "asr_started_before_trigger_ms": 300.9104
+        },
+        {
+          "status": 200,
+          "latency_ms": 719.949,
+          "response": {
+            "reply": "I'll check and get back to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 11,
+          "transcribed_candidate": "How many on-site orientation shifts should I budget for?",
+          "speech_end_to_trigger_ms": 482.297,
+          "transcription_finalization_ms": 260.684,
+          "vad_trigger_to_display_ready_ms": 980.6829,
+          "speech_end_to_display_ready_ms": 1462.9799,
+          "dispatch_parse_delivery_ms": 0.049900000000093314,
+          "asr_started_before_trigger_ms": 299.8789
+        }
+      ]
+    }
+  ]
+}

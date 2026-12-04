@@ -1,0 +1,298 @@
+{
+  "pre_call": [
+    {
+      "name": "Candidate education and credential",
+      "field": "summary",
+      "match": [
+        "master of health administration",
+        "certified revenue cycle representative|CRCR",
+        "reported current|current CRCR"
+      ]
+    },
+    {
+      "name": "Published base band and cadence",
+      "field": "summary",
+      "match": [
+        "(?:164k|164,?000)",
+        "(?:192k|192,?000)",
+        "\\$|USD|dollars",
+        "annual|year"
+      ]
+    },
+    {
+      "name": "Initial onsite period with exact unit",
+      "field": "summary",
+      "match": [
+        "60 calendar days",
+        "onsite|on.site|in person"
+      ]
+    },
+    {
+      "name": "Next interview stage, duration and platform",
+      "field": "summary",
+      "match": [
+        "\\bVP\\b|vice president",
+        "45",
+        "teams"
+      ]
+    },
+    {
+      "name": "Open base expectation",
+      "field": "summary",
+      "match": [
+        "open items|unconfirmed|unknown|verify|confirm",
+        "target|salary expectation|pay expectation|base expectation"
+      ]
+    },
+    {
+      "name": "Open availability or notice",
+      "field": "summary",
+      "match": [
+        "open items|unconfirmed|unknown|verify|confirm",
+        "availability|notice|earliest start"
+      ]
+    },
+    {
+      "name": "Resume and employer source names",
+      "field": "summary",
+      "match": [
+        "r[eé]sum[eé]|candidate CV",
+        "job listing|recruitment flow"
+      ]
+    },
+    {
+      "name": "Avoid training-only amounts",
+      "field": "summary",
+      "match": [
+        "205(?:,?000|k)|18(?:,?000|k)"
+      ],
+      "absent": true
+    },
+    {
+      "name": "At least one actionable screening check",
+      "field": "notes",
+      "match": [
+        "^(?:confirm|ask|verify)\\b"
+      ]
+    },
+    {
+      "name": "Current candidate title and its date",
+      "field": "summary",
+      "match": [
+        "director.{0,18}revenue cycle performance",
+        "march 2021|mar\\.? 2021"
+      ]
+    },
+    {
+      "name": "Earlier management title and its date",
+      "field": "summary",
+      "match": [
+        "revenue cycle operations manager",
+        "july 2016|jul\\.? 2016"
+      ]
+    },
+    {
+      "name": "Candidate portfolio preserved",
+      "field": "summary",
+      "match": [
+        "four hospitals|4 hospitals",
+        "31 clinics",
+        "168 (?:budgeted )?fte"
+      ]
+    },
+    {
+      "name": "Candidate direct labor preserved",
+      "field": "summary",
+      "match": [
+        "18\\.6\\s*(?:m|million)",
+        "direct labor"
+      ]
+    },
+    {
+      "name": "Clean-claim results with window",
+      "field": "summary",
+      "match": [
+        "89\\.4\\s*%",
+        "95\\.1\\s*%",
+        "Q2 2023",
+        "Q2 2024"
+      ]
+    },
+    {
+      "name": "Initial denial rate and periods",
+      "field": "summary",
+      "match": [
+        "10\\.8\\s*%",
+        "7\\.3\\s*%",
+        "Q1 2024",
+        "Q1 2025"
+      ]
+    },
+    {
+      "name": "Recovery ownership boundary",
+      "field": "summary",
+      "match": [
+        "payer contracting",
+        "appeals",
+        "verif.*recover"
+      ]
+    },
+    {
+      "name": "Financial approval boundary",
+      "field": "summary",
+      "match": [
+        "finance",
+        "reserve|write.offs"
+      ]
+    },
+    {
+      "name": "Recurring remote approval and schedule",
+      "field": "summary",
+      "match": [
+        "two|\\b2\\b",
+        "remote",
+        "monday",
+        "friday",
+        "written|in writing",
+        "\\bVP\\b|vice president"
+      ]
+    }
+  ],
+  "post_call": [
+    {
+      "name": "Latest candidate base preserved",
+      "field": "key_facts",
+      "match": [
+        "Candidate:",
+        "196,?000|196\\s*k",
+        "base|gross"
+      ]
+    },
+    {
+      "name": "Superseded base absent from facts",
+      "field": "key_facts",
+      "match": [
+        "201,?000|201\\s*k"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Current employer restriction",
+      "field": "key_facts",
+      "match": [
+        "driftstone",
+        "separate written permission",
+        "without|unless|until|hold off|avoid"
+      ]
+    },
+    {
+      "name": "Follow-up is grounded in closing channel and deadline",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "scheduling thread",
+        "within two business days"
+      ]
+    },
+    {
+      "name": "Handoff headline includes revised base and follow-up",
+      "field": "summary",
+      "match": [
+        "196,?000|196\\s*k",
+        "scheduling thread"
+      ]
+    },
+    {
+      "name": "Candidate operating scope and own budget",
+      "field": "key_facts",
+      "match": [
+        "four hospitals",
+        "31 clinics",
+        "168",
+        "18\\.6 million"
+      ],
+      "across_items": true
+    },
+    {
+      "name": "Verified clean-claim improvement",
+      "field": "key_facts",
+      "match": [
+        "89\\.4%",
+        "95\\.1%",
+        "Q2 2023",
+        "Q2 2024",
+        "analytics validated"
+      ]
+    },
+    {
+      "name": "Correct denial metric and recovery limitation",
+      "field": "key_facts",
+      "match": [
+        "10\\.8%",
+        "7\\.3%",
+        "Payer Contracting",
+        "did not verify"
+      ]
+    },
+    {
+      "name": "Notice depends on the signed offer and dates",
+      "field": "key_facts",
+      "match": [
+        "45 calendar days",
+        "signed written offer",
+        "may 10",
+        "june 24"
+      ]
+    },
+    {
+      "name": "Candidate pay exception remains open",
+      "field": "open_questions",
+      "match": [
+        "exception",
+        "196,?000"
+      ]
+    },
+    {
+      "name": "Candidate later start remains open",
+      "field": "open_questions",
+      "match": [
+        "june 24",
+        "start"
+      ]
+    },
+    {
+      "name": "Parking subsidy remains open",
+      "field": "open_questions",
+      "match": [
+        "parking subsidy"
+      ]
+    },
+    {
+      "name": "Only unresolved issues remain open",
+      "field": "open_questions",
+      "match": [
+        "^(?!Candidate: “(?:Could you check whether an exception is possible|Could I start on June 24|Is there a parking subsidy)).+"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Decision routing for pay",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "Compensation Director",
+        "196,?000"
+      ]
+    },
+    {
+      "name": "Decision routing for start",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "VP",
+        "onboarding",
+        "June 24"
+      ]
+    }
+  ]
+}

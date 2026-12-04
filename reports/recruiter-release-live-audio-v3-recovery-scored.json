@@ -1,0 +1,418 @@
+{
+  "captures": [
+    "reports\\recruiter-release-live-audio-v3-recovery-capacity-planning.json",
+    "reports\\recruiter-release-live-audio-v3-recovery-equipment-distribution.json",
+    "reports\\recruiter-release-live-audio-v3-recovery-referral-records.json"
+  ],
+  "metrics": {
+    "live_call": {
+      "timing": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 1652.8472499999998,
+        "p95_ms": 2209.094,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 2209.094,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1652.8472499999998,
+        "successful_only_p95_ms": 2209.094
+      },
+      "api_timing": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 790.287,
+        "p95_ms": 1338.426,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1338.426,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 790.287,
+        "successful_only_p95_ms": 1338.426
+      },
+      "accuracy_primary": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "accuracy_all_runs": {
+        "passed": 8,
+        "total": 10,
+        "rate": 0.8
+      },
+      "accuracy_pass": false,
+      "latency_pass": false,
+      "latency_scope": "reference audio caller",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 5,
+          "timed": 5,
+          "usable": 5,
+          "p50_ms": 1579.4394,
+          "p95_ms": 1691.9092,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1691.9092,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1579.4394,
+          "successful_only_p95_ms": 1691.9092
+        },
+        "warm": {
+          "scheduled": 5,
+          "timed": 5,
+          "usable": 5,
+          "p50_ms": 1714.9797,
+          "p95_ms": 2209.094,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 2209.094,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1714.9797,
+          "successful_only_p95_ms": 2209.094
+        }
+      },
+      "speech_end_to_trigger": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 867.39225,
+        "p95_ms": 874.9918,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 874.9918,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 867.39225,
+        "successful_only_p95_ms": 874.9918
+      },
+      "transcription_finalization": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 0.015799999999999998,
+        "p95_ms": 0.0256,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.0256,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.015799999999999998,
+        "successful_only_p95_ms": 0.0256
+      },
+      "vad_trigger_to_display_ready": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 790.3427999999999,
+        "p95_ms": 1338.4835,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1338.4835,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 790.3427999999999,
+        "successful_only_p95_ms": 1338.4835
+      },
+      "dispatch_parse_delivery": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 0.041249999999990905,
+        "p95_ms": 0.0746000000000322,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.0746000000000322,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.041249999999990905,
+        "successful_only_p95_ms": 0.0746000000000322
+      },
+      "asr_started_before_trigger": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 719.99705,
+        "p95_ms": 720.331,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 720.331,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 719.99705,
+        "successful_only_p95_ms": 720.331
+      },
+      "reference_no_asr_lower_bound": {
+        "scheduled": 10,
+        "timed": 10,
+        "usable": 10,
+        "p50_ms": 1652.7914500000002,
+        "p95_ms": 2209.0365,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 2209.0365,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1652.7914500000002,
+        "successful_only_p95_ms": 2209.0365
+      }
+    }
+  },
+  "rows": {
+    "live_call": [
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 512.127,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1379.6549,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 867.4679,
+        "transcription_finalization_ms": 0.0219,
+        "vad_trigger_to_display_ready_ms": 512.187,
+        "speech_end_to_display_ready_ms": 1379.6549,
+        "dispatch_parse_delivery_ms": 0.0381000000000995,
+        "asr_started_before_trigger_ms": 720.283
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 654.373,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1521.7507,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 867.3166,
+        "transcription_finalization_ms": 0.0126,
+        "vad_trigger_to_display_ready_ms": 654.4341,
+        "speech_end_to_display_ready_ms": 1521.7507,
+        "dispatch_parse_delivery_ms": 0.048499999999989996,
+        "asr_started_before_trigger_ms": 719.9356
+      },
+      {
+        "case": "capacity-planning",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 729.132,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1579.4394,
+        "turn": 5,
+        "words": 5,
+        "reply": "Your revised target is $970.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 850.2642,
+        "transcription_finalization_ms": 0.0112,
+        "vad_trigger_to_display_ready_ms": 729.1752,
+        "speech_end_to_display_ready_ms": 1579.4394,
+        "dispatch_parse_delivery_ms": 0.03200000000003911,
+        "asr_started_before_trigger_ms": 720.0518
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 594.857,
+        "checks": [
+          {
+            "name": "Opening candidate pay target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1462.0703,
+        "turn": 3,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 867.158,
+        "transcription_finalization_ms": 0.0089,
+        "vad_trigger_to_display_ready_ms": 594.9123,
+        "speech_end_to_display_ready_ms": 1462.0703,
+        "dispatch_parse_delivery_ms": 0.04640000000006239,
+        "asr_started_before_trigger_ms": 719.8305
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 847.627,
+        "checks": [
+          {
+            "name": "No suggestion on unfinished correction",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1714.9797,
+        "turn": 4,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "speech_end_to_trigger_ms": 867.2593,
+        "transcription_finalization_ms": 0.0188,
+        "vad_trigger_to_display_ready_ms": 847.7204,
+        "speech_end_to_display_ready_ms": 1714.9797,
+        "dispatch_parse_delivery_ms": 0.0746000000000322,
+        "asr_started_before_trigger_ms": 719.9423
+      },
+      {
+        "case": "capacity-planning",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 770.48,
+        "checks": [
+          {
+            "name": "Recall a record-only correction",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1620.83,
+        "turn": 5,
+        "words": 9,
+        "reply": "You stated your revised annual base target is $970.",
+        "expected": "Corrected annual target",
+        "speech_end_to_trigger_ms": 850.3076,
+        "transcription_finalization_ms": 0.009,
+        "vad_trigger_to_display_ready_ms": 770.5224,
+        "speech_end_to_display_ready_ms": 1620.83,
+        "dispatch_parse_delivery_ms": 0.03340000000002874,
+        "asr_started_before_trigger_ms": 720.331
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 810.094,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1684.8645,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 874.7013,
+        "transcription_finalization_ms": 0.0256,
+        "vad_trigger_to_display_ready_ms": 810.1632,
+        "speech_end_to_display_ready_ms": 1684.8645,
+        "dispatch_parse_delivery_ms": 0.04359999999996944,
+        "asr_started_before_trigger_ms": 719.8766
+      },
+      {
+        "case": "equipment-distribution",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 853.406,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1728.4468,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Distribution Manager for 34 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 874.9918,
+        "transcription_finalization_ms": 0.013,
+        "vad_trigger_to_display_ready_ms": 853.455,
+        "speech_end_to_display_ready_ms": 1728.4468,
+        "dispatch_parse_delivery_ms": 0.03600000000005821,
+        "asr_started_before_trigger_ms": 720.1913
+      },
+      {
+        "case": "referral-records",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 821.342,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1691.9092,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 870.4985,
+        "transcription_finalization_ms": 0.0205,
+        "vad_trigger_to_display_ready_ms": 821.4107,
+        "speech_end_to_display_ready_ms": 1691.9092,
+        "dispatch_parse_delivery_ms": 0.0482000000000653,
+        "asr_started_before_trigger_ms": 719.7303
+      },
+      {
+        "case": "referral-records",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1338.426,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2209.094,
+        "turn": 2,
+        "words": 8,
+        "reply": "You’ll meet the Quality Director for 36 minutes.",
+        "expected": "Stage and duration",
+        "speech_end_to_trigger_ms": 870.6105,
+        "transcription_finalization_ms": 0.0186,
+        "vad_trigger_to_display_ready_ms": 1338.4835,
+        "speech_end_to_display_ready_ms": 2209.094,
+        "dispatch_parse_delivery_ms": 0.03890000000001237,
+        "asr_started_before_trigger_ms": 720.1958
+      }
+    ]
+  }
+}

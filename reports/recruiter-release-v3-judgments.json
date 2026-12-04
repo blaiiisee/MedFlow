@@ -1,0 +1,9 @@
+{
+  "capture_sha256": "7802351da58d8691252a69d59f356b4d7de8f8c16822ac4bb6da0e25fcbe1f87",
+  "cases": {
+    "equipment-distribution": {
+      "2": {"live_call": {"7": {"checks": {"Unresolved request": {"passed": false, "reason": "The playbook assigns December start-date requests to Distribution Staffing. The Distribution Manager owns route changes."}}}}},
+      "3": {"live_call": {"7": {"checks": {"Unresolved request": {"passed": false, "reason": "The playbook assigns December start-date requests to Distribution Staffing. The Distribution Manager owns route changes."}}}}}
+    }
+  }
+}

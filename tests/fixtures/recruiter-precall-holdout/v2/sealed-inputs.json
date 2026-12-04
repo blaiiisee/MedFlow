@@ -1,0 +1,6 @@
+{
+  "sha256": {
+    "public/recruiter-precall-holdout/v2/packets.json": "b18413a59b89d096d0a932d32c87037c27d9a4a371b106d59c9cbea2871ab6a9",
+    "tests/fixtures/recruiter-precall-holdout/v2/answer-key.json": "43c6d0faf86dfe7a2a6c7c045add13053cdbbd1b44e3a79ab329977af6b3007d"
+  }
+}

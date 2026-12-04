@@ -1,0 +1,48 @@
+{
+  "turns": [
+    {
+      "trigger": "automatic",
+      "transcript": "[11:00:00] Candidate: Thanks."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:00] Candidate: What is the next interview and how much time should I set aside?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:45] Recruiter: What annual base are you targeting?\n[11:02:00] Candidate: My annual base target is 94,500 dollars."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:03:00] Candidate: Let me correct that to 97,000 dollars a year..."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:04:00] Candidate: Which annual pay figure are you using for me?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:05:00] Candidate: Please record 97,000 dollars as my final annual target."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:00] Candidate: Could I complete the orientation remotely?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:45] Recruiter: I'll check. We might be able to offer one of the slots next week.\n[11:07:00] Candidate: I haven't given written permission to contact my current employer."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:00] Candidate: Are you going to contact my current employer now?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:45] Recruiter: I'll check the orientation requirement with Workforce Services by Friday.\n[11:09:00] Candidate: Thank you."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:10:00] Candidate: Should I plan for exactly eighteen onsite orientation shifts?"
+    }
+  ]
+}

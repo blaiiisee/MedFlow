@@ -43,9 +43,9 @@ OUTREACH_DEADLINE = re.compile(
 MENTIONED_OWNER = re.compile(r"^([A-Z][\w&.-]*(?: [A-Z][\w&.-]*){0,4}) (?:will|shall)\s+")
 PRIORITY_QUESTION = re.compile(
     r"current employer|before (?:contacting|you can (?:call|contact))|written permission|"
-    r"start(?:ing)? (?:after|date)|unavailable on|earliest date|status update|"
+    r"start(?:ing)? (?:after|on|date)|unavailable on|earliest date|status update|"
     r"when should I (?:expect|hear)|(?:exception|increase) (?:on|for|to) (?:my|that|the amount)|"
-    r"which days.{0,30}(?:in office|onsite|on-site|remote)",
+    r"which days.{0,30}(?:in office|onsite|on-site|remote)|parking|transport(?:ation)? subsidy",
     re.I,
 )
 CURRENCY_CODE = r"USD|GBP|PHP|EUR|CAD|AUD|JPY|NZD|SGD|AED"
@@ -54,6 +54,18 @@ MONEY_AMOUNT = re.compile(
     rf"\b\d[\d,.]*(?:[km])?\s+(?:{CURRENCY_CODE}|dollars|euros|pesos|pounds|yen)\b",
     re.I,
 )
+PAY_TARGET = re.compile(r"\b(?:target|looking for|expect(?:ation)?|seeking|thinking)\b", re.I)
+PAY_TARGET_UPDATE = re.compile(r"\bplease\s+(?:use|record|note|update)\b", re.I)
+PAY_PERIOD = re.compile(r"\b(?:base|gross|salary|compensation|monthly|annual|per month|per year)\b", re.I)
+START_OPTION = re.compile(r"\b(?:could|can|may|would) I start\b", re.I)
+START_DECISION = re.compile(
+    r"^(?:yes|no)\b|\b(?:can start|may start|approved?|confirmed?|declin(?:e|ed)|accepted?|works for us)\b", re.I,
+)
+SCOPE_TERMS = re.compile(
+    r"\b(?:staffed beds|beds|budgeted (?:FTE|full-time equivalents)|clinics|hospitals|facilities|"
+    r"(?:team|analytics) leads|coordinators|nurse managers|staffing coordinator|(?:direct )?labor budget)\b", re.I,
+)
+MEASURED_CHANGE = re.compile(r"\bfrom \d[\d,.]*%? to \d|\b(?:rose|fell|down|up) to \d", re.I)
 OPEN_REQUEST = re.compile(r"^(?:please\b|I(?:'d| would) like (?:you to|to ask)\b)", re.I)
 PRIORITY_IMPERATIVE = re.compile(r"^please\s+(?:ask|check|find out|confirm|follow up)\b", re.I)
 CREDENTIAL_STATUS = re.compile(
@@ -73,7 +85,7 @@ PENDING_ANSWER = re.compile(
 )
 WITHDRAWN_REQUEST = re.compile(r"\b(?:never mind|withdraw|no longer need|drop that request)\b", re.I)
 VERIFICATION_LIMIT = re.compile(
-    r"\b(?:verified|verification|validate[ds]?|didn['’]t see|don['’]t have|unknown|not responsible)\b", re.I
+    r"\b(?:verif(?:y|ied|ication)|validate[ds]?|didn['’]t see|don['’]t have|unknown|not responsible)\b", re.I
 )
 START_TIMING = re.compile(
     r"\b(?:notice (?:period|is)|(?:need|have|require)\b.{0,50}\bnotice|"
@@ -92,6 +104,30 @@ WORK_LOCATION = re.compile(r"\b(?P<remote>remote(?:ly)?)\b|\b(?:in (?:the )?offi
 WEEKDAY = re.compile(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b", re.I)
 TENTATIVE = re.compile(r"\b(?:maybe|I think|possibly|might|may be|tentative(?:ly)?)\b", re.I)
 DIRECT_COMPENSATION_REPLY = re.compile(r"^(?:yes|no|absolutely|sure)\b", re.I)
+STATUS_QUESTION = re.compile(r"\b(?:status update|when (?:should|will) I hear from you)\b", re.I)
+ASSIGNMENT_REQUEST = re.compile(
+    r"^(?:(?:can|could|would|will) you|please) (?:provide|send|email|submit|confirm|complete|bring|share|upload)\b",
+    re.I,
+)
+EXPLICIT_ACCEPTANCE = re.compile(
+    r"^(?:yes\b|absolutely\b|sure\b|agreed\b|I can do that\b|that works\b)"
+    r"(?!\s+(?:not|if|unless|maybe)\b)", re.I
+)
+UNCONFIRMED_ACTION = re.compile(
+    r"^(?:if|assuming|provided|subject to|tentatively|maybe|possibly|I think|we think)\b|"
+    r"\b(?:I|we)\s+(?:might|may|could probably|can probably)\b", re.I
+)
+REFERENCE_POLICY_QUESTION = re.compile(r"\breferences?\b", re.I)
+REFERENCE_POLICY_ANSWER = re.compile(
+    r"\breferences?\b.*\b(?:former|previous)\b.*\b(?:supervisor|manager)\b", re.I,
+)
+REFERENCE_CONSENT = re.compile(r"\b(?:written|signed) (?:permission|consent|authorization)\b", re.I)
+AUTHORITY_QUESTION = re.compile(r"\bwho\b.*\b(?:approv\w*|signs? off)\b", re.I)
+AUTHORITY_ANSWER = re.compile(r"\b(?:approves|must approve|signs off|requires.{0,25}approval)\b", re.I)
+STANDARD_AWARD_QUESTION = re.compile(r"\bstandard sign.on\b", re.I)
+STANDARD_AWARD_ANSWER = re.compile(r"\b(?:no standard|standard award is|standard sign.on is)\b", re.I)
+NEXT_INTERVIEW_QUESTION = re.compile(r"\b(?:next interview|who.{0,24}next)\b", re.I)
+NEXT_INTERVIEW_ANSWER = re.compile(r"\bnext\b.*\b(?:interview|meeting|teams|zoom|meet)\b", re.I)
 SUMMARY_SECTION_SIZE = 16_000
 
 EVIDENCE_EXAMPLE = (
@@ -105,14 +141,14 @@ Use the original excerpt IDs (integers). Return [] for categories without eviden
 - consent: Select explicit restrictions or permissions for contacting an employer or reference. A question about policy is not permission.
 - experience: Select up to four excerpts with the most concrete candidate qualifications or outcomes. Include the sentence with the figures and any adjacent correction, unit or verification limit. Exclude greeting and hypothetical questions.
 - pay_questions: Select unresolved compensation and exception requests, keeping any specific amount. Include a candidate's request to check the target in the previous turn.
-- other_questions: Select up to four open issues most important to next steps, such as start exceptions, reference consent, credential timing, and status deadlines. Keep any stated conditions. Exclude questions answered later.
+- other_questions: Select up to four open issues most important to next steps. Keep unresolved questions when a later statement is unrelated, tentative or an offer to check. Keep stated conditions. Exclude questions explicitly answered later.
 - commitments: Select up to three actual promises or assignments. Each object has excerpt (the integer ID), owner and due. Prioritize the final follow-up, where and when. Candidate questions and requests are not commitments. Owner is Recruiter, Candidate, or the explicit assignee as spoken, or null. Due is the exact deadline phrase from the selected excerpt, or null. Use excerpt IDs only, with owner and due strings as the sole exceptions."""
 
 REVIEW_INSTRUCTIONS = f"""Correct the draft using the numbered dialogue as evidence. No tools. Output a single JSON object in this exact shape with IDs from the dialogue:
 {EVIDENCE_EXAMPLE}
 All arrays except commitments contain integer IDs only. Commitments contain objects with excerpt (integer ID), owner and due. Use [] when no evidence fits. Copy no dialogue or explanations into these arrays.
 1. In pay, keep only excerpts stating the latest exact target or mutually agreed terms. Put specific compensation asks in pay_questions. Preserve availability, conditions, and explicit employer-contact restrictions.
-2. Both question lists are for unresolved requests. Check the priority request IDs individually. Include them if still open, with exact amounts and dates. Drop questions with a direct answer later in the dialogue. A notice period does not answer a request for a start exception. An acknowledgment or promise to check leaves the request open. Keep up to four pay questions and four other questions.
+2. Both question lists are for unresolved requests. Check the priority request IDs individually. Include them if still open, with exact amounts and dates. Drop questions with a direct answer later in the dialogue. A notice period does not answer a request for a start exception. An acknowledgment, tentative reply, unrelated commitment or promise to check leaves the request open. Keep up to four pay questions and four other questions.
 3. Include the last explicit follow-up, even without a deadline. Keep explicit future promises or assignments that are still in effect at hangup. Drop abandoned or replaced promises. A request alone is not an action. Use the actual assignee, including named teams. A date in the subject being investigated is not the deadline for the follow-up. Use null for an unstated deadline.
 4. In experience preserve exact achievement figures and their scope, corrections, and verification limits. Retain the metric sentence when keeping its qualifier. Use [] when a category has no evidence. End immediately after the JSON object."""
 
@@ -451,6 +487,35 @@ def _experience_items(
     return items
 
 
+def _candidate_pay_target(excerpts: dict[int, CallExcerpt]) -> int | None:
+    return next((
+        index for index, excerpt in reversed(excerpts.items())
+        if excerpt.speaker == "Candidate" and not excerpt.text.endswith("?")
+        and MONEY_AMOUNT.search(excerpt.text) and PAY_TARGET.search(excerpt.text)
+        and PAY_PERIOD.search(excerpt.text)
+        and (not _is_request(excerpt) or PAY_TARGET_UPDATE.search(excerpt.text))
+    ), None)
+
+
+def _candidate_experience_anchors(excerpts: dict[int, CallExcerpt]) -> tuple[list[int], set[str]]:
+    scope_by_turn: dict[int, list[int]] = {}
+    outcomes = []
+    for index, excerpt in excerpts.items():
+        if excerpt.speaker != "Candidate" or _is_request(excerpt):
+            continue
+        if SCOPE_TERMS.search(excerpt.text):
+            scope_by_turn.setdefault(excerpt.turn, []).append(index)
+        if MEASURED_CHANGE.search(excerpt.text):
+            outcomes.append(index)
+    scope = max(scope_by_turn.values(), key=lambda ids: sum(
+        len(SCOPE_TERMS.findall(excerpts[index].text)) for index in ids
+    ), default=[])
+    if sum(len(SCOPE_TERMS.findall(excerpts[index].text)) for index in scope) < 2:
+        scope = []
+    anchors = scope + outcomes[:2]
+    return anchors, {excerpts[index].timestamp for index in anchors}
+
+
 def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
     answers = {}
     for index, request in excerpts.items():
@@ -459,7 +524,14 @@ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
             continue
         schedule = location and re.search(r"\b(?:which|what) days\b", request.text, re.I)
         compensation = MONEY_AMOUNT.search(request.text)
-        if not schedule and not compensation:
+        status_timing = STATUS_QUESTION.search(request.text)
+        reference_policy = REFERENCE_POLICY_QUESTION.search(request.text)
+        approval_authority = AUTHORITY_QUESTION.search(request.text)
+        standard_award = STANDARD_AWARD_QUESTION.search(request.text)
+        next_interview = NEXT_INTERVIEW_QUESTION.search(request.text)
+        if not any((
+            schedule, compensation, status_timing, reference_policy, approval_authority, standard_award, next_interview,
+        )):
             continue
         for next_id in range(index + 1, len(excerpts) + 1):
             answer = excerpts[next_id]
@@ -467,6 +539,9 @@ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
                 break
             if answer.speaker != "Recruiter" or _is_request(answer):
                 continue
+            if status_timing and OUTREACH_DEADLINE.search(answer.text):
+                answers[index] = next_id
+                break
             if TENTATIVE.search(answer.text) or PENDING_ANSWER.search(answer.text):
                 continue
             answer_location = WORK_LOCATION.search(answer.text)
@@ -478,7 +553,19 @@ def _direct_answers(excerpts: dict[int, CallExcerpt]) -> dict[int, int]:
                 compensation and DIRECT_COMPENSATION_REPLY.match(answer.text)
                 and (MONEY_AMOUNT.search(answer.text) or re.search(r"\b(?:pay|bonus|salary|offer|allowance)\b", answer.text, re.I))
             )
-            if answers_schedule or answers_compensation:
+            answers_references = reference_policy and REFERENCE_POLICY_ANSWER.search(answer.text)
+            if answers_references and re.search(r"\b(?:permission|consent|contact)\b", request.text, re.I):
+                answers_references = any(
+                    REFERENCE_CONSENT.search(statement.text) for statement in excerpts.values()
+                    if statement.turn == answer.turn
+                )
+            answers_policy = (
+                answers_references
+                or (approval_authority and AUTHORITY_ANSWER.search(answer.text))
+                or (standard_award and not compensation and STANDARD_AWARD_ANSWER.search(answer.text))
+                or (next_interview and NEXT_INTERVIEW_ANSWER.search(answer.text))
+            )
+            if answers_schedule or answers_compensation or answers_policy:
                 answers[index] = next_id
                 break
     return answers
@@ -489,6 +576,12 @@ def _confirmed_answers(follow_up: FollowUpEvidence | None, excerpts: dict[int, C
         item.request: item.answer for item in (follow_up.answered if follow_up is not None else [])
         if item.answer > item.request and not _is_request(excerpts[item.answer])
         and not PENDING_ANSWER.search(excerpts[item.answer].text)
+        and not UNCONFIRMED_ACTION.search(excerpts[item.answer].text)
+        and (
+            not START_OPTION.search(excerpts[item.request].text)
+            or START_DECISION.search(excerpts[item.answer].text)
+            or WITHDRAWN_REQUEST.search(excerpts[item.answer].text)
+        )
         and (
             not MONEY_AMOUNT.search(excerpts[item.request].text)
             or COMPENSATION_DECISION.search(excerpts[item.answer].text)
@@ -517,6 +610,32 @@ def _withdrawn_action_ids(excerpts: dict[int, CallExcerpt], candidates: dict[int
             and action in excerpts[earlier].text.casefold()
         )
     return withdrawn
+
+
+def _accepted_assignments(
+    excerpts: dict[int, CallExcerpt], commitments: dict[int, Commitment],
+) -> dict[int, SummaryActionItem]:
+    accepted = {}
+    committed_turns = {excerpts[index].turn for index in commitments}
+    for index, excerpt in excerpts.items():
+        if not ASSIGNMENT_REQUEST.match(excerpt.text):
+            continue
+        reply = excerpts.get(index + 1)
+        if (
+            reply is None or reply.turn != excerpt.turn + 1 or reply.speaker == excerpt.speaker
+            or reply.turn in committed_turns or not EXPLICIT_ACCEPTANCE.match(reply.text)
+            or TENTATIVE.search(reply.text) or re.search(r"\b(?:not|if|unless|can't|cannot)\b", reply.text, re.I)
+        ):
+            continue
+        deadline = OUTREACH_DEADLINE.search(excerpt.text)
+        if weekday := WEEKDAY.search(reply.text):
+            if weekday[0].casefold() not in excerpt.text.casefold():
+                continue
+        accepted[index] = SummaryActionItem(
+            **_format_evidence([excerpt, reply]).model_dump(), owner=reply.speaker,
+            due=deadline["due"] if deadline else None,
+        )
+    return accepted
 
 
 def build_handoff(
@@ -567,7 +686,9 @@ def build_handoff(
         availability = latest_timing + sorted(start_timing - set(latest_timing), reverse=True) + availability
     key_facts = []
     seen_facts = set()
-    for category, limit in ((draft.pay, 2), (availability, 3), (draft.consent, 2)):
+    target = _candidate_pay_target(excerpts)
+    pay = [target] if target is not None else draft.pay
+    for category, limit in ((pay, 2), (availability, 3), (draft.consent, 2)):
         facts = [
             excerpt for excerpt in selected([index for index in category if index not in superseded])
             if excerpt not in seen_facts and not excerpt.text.endswith("?")
@@ -591,7 +712,11 @@ def build_handoff(
         if excerpt.speaker == "Candidate" and not _is_request(excerpt)
         and CREDENTIAL_STATUS.search(excerpt.text) and excerpt not in seen_facts
     ]
+    experience_anchors, anchor_timestamps = _candidate_experience_anchors(excerpts)
+    experience_ids = [index for index in experience_anchors if excerpts[index] not in seen_facts] + experience_ids
     experience_items = _experience_items(credential_ids + experience_ids, excerpts)
+    priority_timestamps = anchor_timestamps | {excerpts[index].timestamp for index in credential_ids}
+    experience_items.sort(key=lambda item: priority_timestamps.isdisjoint(item.timestamps))
     key_facts.extend(experience_items[:4])
     other_questions = list(dict.fromkeys(draft.other_questions))
     other_questions.sort(key=lambda index: PRIORITY_QUESTION.search(excerpts[index].text) is None)
@@ -605,8 +730,14 @@ def build_handoff(
     if follow_up is not None:
         priority = sorted(_priority_requests(excerpts), key=lambda index: not MONEY_AMOUNT.search(excerpts[index].text))
         question_ids = priority + question_ids
-    question_ids = [index for index in dict.fromkeys(question_ids) if index not in answered][:8]
-    questions = [_format_evidence([excerpt]) for excerpt in selected(question_ids)]
+    for index, excerpt in excerpts.items():
+        reply = excerpts.get(index + 1)
+        if (
+            excerpt.speaker == "Candidate" and _is_request(excerpt) and reply is not None
+            and reply.turn == excerpt.turn + 1 and reply.speaker == "Recruiter"
+            and (UNCONFIRMED_ACTION.search(reply.text) or PENDING_ANSWER.search(reply.text))
+        ):
+            question_ids.append(index)
     last_recruiter_turn = max(
         (excerpt.turn for excerpt in excerpts.values() if excerpt.speaker == "Recruiter"), default=0
     )
@@ -617,11 +748,21 @@ def build_handoff(
     for index in closing:
         commitments.setdefault(index, Commitment(excerpt=index, owner="Recruiter", due=None))
     withdrawn = _withdrawn_action_ids(excerpts, commitments)
+    accepted = _accepted_assignments(excerpts, {
+        index: action for index, action in commitments.items()
+        if not UNCONFIRMED_ACTION.search(excerpts[index].text) and not _is_request(excerpts[index])
+    })
+    question_ids = [
+        index for index in dict.fromkeys(question_ids) if index not in answered and index not in accepted
+    ][:8]
+    questions = [_format_evidence([excerpt]) for excerpt in selected(question_ids)]
     actions = [
         _format_action(commitments[index], excerpts) for index in dict.fromkeys(closing + list(commitments))
         if not excerpts[index].text.endswith("?") and COMMITMENT_CUE.search(excerpts[index].text)
+        and not UNCONFIRMED_ACTION.search(excerpts[index].text)
         and not WITHDRAWN_PROMISE.match(excerpts[index].text) and index not in withdrawn
-    ][:3]
+    ]
+    actions.extend(accepted.values())
     highlights = (key_facts or questions)[:1] + actions[:1]
     summary = " ".join(item.text for item in highlights)
     return LiveCallSummaryResponse(

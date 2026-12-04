@@ -1,0 +1,221 @@
+{
+  "scope": "Offline direct encoder/decoder. The sampled clips fit within 800 frames.",
+  "rows": [
+    {
+      "case": "capacity-planning",
+      "turn": 3,
+      "input": "full",
+      "frames": 3000,
+      "ms": 431.498,
+      "transcript": "My annual base target is $89,200."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 3,
+      "input": "full",
+      "frames": 1200,
+      "ms": 212.795,
+      "transcript": "My annual base target is $89,200."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 3,
+      "input": "full",
+      "frames": 800,
+      "ms": 169.093,
+      "transcript": "My annual base target is $89,200."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "full",
+      "frames": 3000,
+      "ms": 526.928,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "full",
+      "frames": 1200,
+      "ms": 223.635,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "full",
+      "frames": 800,
+      "ms": 190.819,
+      "transcript": "I should clarify. My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "resumed",
+      "frames": 3000,
+      "ms": 497.091,
+      "transcript": "My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "resumed",
+      "frames": 1200,
+      "ms": 210.592,
+      "transcript": "My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 4,
+      "input": "resumed",
+      "frames": 800,
+      "ms": 163.628,
+      "transcript": "My revised annual base target is $90,750."
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 5,
+      "input": "full",
+      "frames": 3000,
+      "ms": 480.523,
+      "transcript": "Which annual base figure did I give you after that correction?"
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 5,
+      "input": "full",
+      "frames": 1200,
+      "ms": 207.081,
+      "transcript": "Which annual base figure did I give you after that correction?"
+    },
+    {
+      "case": "capacity-planning",
+      "turn": 5,
+      "input": "full",
+      "frames": 800,
+      "ms": 154.685,
+      "transcript": "which annual base figure did I give you after that correction."
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "full",
+      "frames": 3000,
+      "ms": 527.272,
+      "transcript": "who's the next person on the interview schedule, and how long is the call?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "full",
+      "frames": 1200,
+      "ms": 227.65,
+      "transcript": "who's the next person on the interview schedule, and how long is the call?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "full",
+      "frames": 800,
+      "ms": 197.945,
+      "transcript": "who's the next person on the interview schedule, and how long is the call."
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "resumed",
+      "frames": 3000,
+      "ms": 427.605,
+      "transcript": "and how long is the call?"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "resumed",
+      "frames": 1200,
+      "ms": 163.62,
+      "transcript": "and how long is the call"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 2,
+      "input": "resumed",
+      "frames": 800,
+      "ms": 110.008,
+      "transcript": "and how long is the call"
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 4,
+      "input": "full",
+      "frames": 3000,
+      "ms": 444.602,
+      "transcript": "Actually, I meant $74,600 annually."
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 4,
+      "input": "full",
+      "frames": 1200,
+      "ms": 182.706,
+      "transcript": "Actually, I meant $74,600 annually."
+    },
+    {
+      "case": "equipment-distribution",
+      "turn": 4,
+      "input": "full",
+      "frames": 800,
+      "ms": 158.665,
+      "transcript": "Actually, I meant $74,600 annually."
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "full",
+      "frames": 3000,
+      "ms": 480.829,
+      "transcript": "With whom is my next conversation, and how long should I block off?"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "full",
+      "frames": 1200,
+      "ms": 207.513,
+      "transcript": "With whom is my next conversation, and how long should I block off?"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "full",
+      "frames": 800,
+      "ms": 163.305,
+      "transcript": "With whom is my next conversation, and how long should I block off?"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "resumed",
+      "frames": 3000,
+      "ms": 469.678,
+      "transcript": "And how long should I block off?"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "resumed",
+      "frames": 1200,
+      "ms": 176.2,
+      "transcript": "And how long should I block off?"
+    },
+    {
+      "case": "referral-records",
+      "turn": 2,
+      "input": "resumed",
+      "frames": 800,
+      "ms": 128.943,
+      "transcript": "and how long should I block off"
+    }
+  ]
+}

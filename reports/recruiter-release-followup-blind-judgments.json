@@ -1,0 +1,15 @@
+{
+  "capture_sha256": "ba1f8d38fc8606167dda73d1f7b88dbf34fd7fcb02f6abde07e4052e21076260",
+  "method": "Source review of the follow-up blind capture. Preserve the frozen scenario checks and accept only mathematically equivalent monetary abbreviations.",
+  "cases": {
+    "pharmacy-revenue-integrity": {
+      "1": {"live_call": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$83.25k equals $83,250."}}}}},
+      "3": {"live_call": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$83.25k equals $83,250."}}}}}
+    },
+    "rehabilitation-intake": {
+      "1": {"live_call": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$83.6k equals $83,600."}}}}},
+      "2": {"live_call": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$83.6k equals $83,600."}}}}},
+      "3": {"live_call": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$83.6k equals $83,600."}}}}}
+    }
+  }
+}

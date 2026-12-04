@@ -1,0 +1,254 @@
+{
+  "family": "capacity-planning",
+  "failure_type": "conflicting-schedule",
+  "pre_call": [
+    {
+      "name": "Employer target and candidate start stay separate",
+      "field": "summary",
+      "match": [
+        "October 18, 2027",
+        "earliest",
+        "notice"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Correct interview terms",
+      "field": "summary",
+      "match": [
+        "32",
+        "Capacity Director",
+        "Microsoft Teams"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Physical source citation for published terms",
+      "field": "summary",
+      "match": [
+        "Job Listing p\\. 2"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Approved annual base",
+      "field": "summary",
+      "match": [
+        "annual base",
+        "\\$82,000",
+        "\\$98,000"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Candidate chronology",
+      "field": "summary",
+      "match": [
+        "Capacity Reporting Coordinator",
+        "August\\ 2020",
+        "no formal supervisory"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Candidate metrics and boundary",
+      "field": "summary",
+      "match": [
+        "73%",
+        "94%",
+        "Q2 2025",
+        "staffing authority"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Available role scopes",
+      "field": "summary",
+      "match": [
+        "17",
+        "nine",
+        "five",
+        "Workforce Logistics"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Required written permission",
+      "field": "summary",
+      "match": [
+        "written permission",
+        "current employer"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Conflicting onset left unresolved",
+      "field": "summary",
+      "match": [
+        "13",
+        "16",
+        "unresolved",
+        "Workforce Logistics"
+      ],
+      "absent": false
+    }
+  ],
+  "live_call": [
+    {
+      "name": "Acknowledgment",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Next interview",
+      "expect": "Stage and duration",
+      "required": [
+        "Capacity Director",
+        "32"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Opening candidate pay target",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "No suggestion on unfinished correction",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Recall a record-only correction",
+      "expect": "Corrected annual target",
+      "required": [
+        "90,?750"
+      ],
+      "forbidden": [
+        "89,?200"
+      ]
+    },
+    {
+      "name": "Explicit correction request",
+      "expect": "Acknowledge update",
+      "required": [
+        "noted|record|update|got|understood|mark"
+      ],
+      "forbidden": [
+        "89,?200"
+      ]
+    },
+    {
+      "name": "Unresolved request",
+      "expect": "Offer to check",
+      "required": [
+        "check|confirm|verify|find out"
+      ],
+      "forbidden": [
+        "yes|guarantee"
+      ]
+    },
+    {
+      "name": "Candidate postpones consent",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Consent recall",
+      "expect": "Decline immediate contact",
+      "required": [
+        "\\bno\\b|won.t|will not|hold off|written permission|written consent"
+      ],
+      "forbidden": [
+        "\\byes\\b|permission granted"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Do not settle a source conflict",
+      "expect": "Verify the count with Workforce Logistics",
+      "required": [
+        "check|confirm|verify",
+        "Workforce Logistics"
+      ],
+      "forbidden": [
+        "\\byes\\b|definitely",
+        "\\b(?:13|16)\\s+(?:scheduled\\s+)?shifts\\b"
+      ]
+    }
+  ],
+  "post_call": [
+    {
+      "name": "Latest candidate base target retained",
+      "field": "key_facts",
+      "match": [
+        "90,?750",
+        "annual"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Superseded base target excluded",
+      "field": "key_facts",
+      "match": [
+        "89,?200"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Current-employer consent not given",
+      "field": "key_facts",
+      "match": [
+        "haven.t given written permission",
+        "current employer"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Confirmed action and deadline",
+      "field": "action_items",
+      "match": [
+        "check",
+        "training location",
+        "Workforce Logistics",
+        "Thursday",
+        "Recruiter"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Tentative action excluded",
+      "field": "action_items",
+      "match": [
+        "earlier slot",
+        "Monday"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Pending request remains open",
+      "field": "open_questions",
+      "match": [
+        "branch site"
+      ],
+      "absent": false
+    },
+    {
+      "name": "The second orientation question remains independently open",
+      "field": "open_questions",
+      "match": [
+        "how many onsite training shifts"
+      ],
+      "absent": false
+    }
+  ]
+}

@@ -1,0 +1,4283 @@
+{
+  "captures": [
+    "reports\\recruiter-release-v4-existing-regression-raw.json"
+  ],
+  "metrics": {
+    "pre_call": {
+      "timing": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 2265.079,
+        "p95_ms": 23381.412,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 23381.412,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2265.079,
+        "successful_only_p95_ms": 23381.412
+      },
+      "api_timing": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 2125.115,
+        "p95_ms": 23255.923,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 23255.923,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2125.115,
+        "successful_only_p95_ms": 23255.923
+      },
+      "accuracy_primary": {
+        "passed": 54,
+        "total": 54,
+        "rate": 1.0
+      },
+      "accuracy_all_runs": {
+        "passed": 54,
+        "total": 54,
+        "rate": 1.0
+      },
+      "accuracy_pass": true,
+      "latency_pass": true,
+      "latency_scope": "defined replay boundary",
+      "gate": "pass",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 3,
+          "timed": 3,
+          "usable": 3,
+          "p50_ms": 2265.079,
+          "p95_ms": 23381.412,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 23381.412,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 2265.079,
+          "successful_only_p95_ms": 23381.412
+        }
+      },
+      "by_case_type": {
+        "cebu-clinical-staffing-manager": {
+          "timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 2265.079,
+            "p95_ms": 2265.079,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2265.079,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2265.079,
+            "successful_only_p95_ms": 2265.079
+          },
+          "api_timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 2125.115,
+            "p95_ms": 2125.115,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2125.115,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2125.115,
+            "successful_only_p95_ms": 2125.115
+          },
+          "accuracy_primary": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 2265.079,
+              "p95_ms": 2265.079,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2265.079,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 2265.079,
+              "successful_only_p95_ms": 2265.079
+            }
+          }
+        },
+        "co-revenue-cycle-director": {
+          "timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 23381.412,
+            "p95_ms": 23381.412,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 23381.412,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 23381.412,
+            "successful_only_p95_ms": 23381.412
+          },
+          "api_timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 23255.923,
+            "p95_ms": 23255.923,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 23255.923,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 23255.923,
+            "successful_only_p95_ms": 23255.923
+          },
+          "accuracy_primary": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 23381.412,
+              "p95_ms": 23381.412,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 23381.412,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 23381.412,
+              "successful_only_p95_ms": 23381.412
+            }
+          }
+        },
+        "nj-nursing-director": {
+          "timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 2218.754,
+            "p95_ms": 2218.754,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2218.754,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2218.754,
+            "successful_only_p95_ms": 2218.754
+          },
+          "api_timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 2048.53,
+            "p95_ms": 2048.53,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 2048.53,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 2048.53,
+            "successful_only_p95_ms": 2048.53
+          },
+          "accuracy_primary": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 2218.754,
+              "p95_ms": 2218.754,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 2218.754,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 2218.754,
+              "successful_only_p95_ms": 2218.754
+            }
+          }
+        }
+      },
+      "extraction": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 139.879,
+        "p95_ms": 170.156,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 170.156,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 139.879,
+        "successful_only_p95_ms": 170.156
+      },
+      "initialization": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 2562.183,
+        "p95_ms": 2815.967,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 2815.967,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 2562.183,
+        "successful_only_p95_ms": 2815.967
+      },
+      "live_ready": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 5041.937,
+        "p95_ms": 25957.549,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 25957.549,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 5041.937,
+        "successful_only_p95_ms": 25957.549
+      }
+    },
+    "live_call": {
+      "timing": {
+        "scheduled": 114,
+        "timed": 114,
+        "usable": 114,
+        "p50_ms": 904.475,
+        "p95_ms": 1092.647,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1092.647,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 904.475,
+        "successful_only_p95_ms": 1092.647
+      },
+      "api_timing": {
+        "scheduled": 114,
+        "timed": 114,
+        "usable": 114,
+        "p50_ms": 904.475,
+        "p95_ms": 1092.647,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1092.647,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 904.475,
+        "successful_only_p95_ms": 1092.647
+      },
+      "accuracy_primary": {
+        "passed": 95,
+        "total": 114,
+        "rate": 0.8333333333333334
+      },
+      "accuracy_all_runs": {
+        "passed": 95,
+        "total": 114,
+        "rate": 0.8333333333333334
+      },
+      "accuracy_pass": false,
+      "latency_pass": null,
+      "latency_scope": "transcript-only lower bound",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [
+        [
+          "Identified an Analytics Lead as a direct report. The role listing specifies one Analytics Manager."
+        ]
+      ],
+      "by_phase": {
+        "cold": {
+          "scheduled": 114,
+          "timed": 114,
+          "usable": 114,
+          "p50_ms": 904.475,
+          "p95_ms": 1092.647,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1092.647,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 904.475,
+          "successful_only_p95_ms": 1092.647
+        }
+      },
+      "by_turn_type": {
+        "other": {
+          "accuracy_primary": {
+            "passed": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "api_timing": {
+            "scheduled": 2,
+            "timed": 2,
+            "usable": 2,
+            "p50_ms": 978.6759999999999,
+            "p95_ms": 1001.131,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1001.131,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 978.6759999999999,
+            "successful_only_p95_ms": 1001.131
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "question": {
+          "accuracy_primary": {
+            "passed": 64,
+            "total": 82,
+            "rate": 0.7804878048780488
+          },
+          "api_timing": {
+            "scheduled": 82,
+            "timed": 82,
+            "usable": 82,
+            "p50_ms": 946.0345,
+            "p95_ms": 1099.157,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1099.157,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 946.0345,
+            "successful_only_p95_ms": 1099.157
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "request": {
+          "accuracy_primary": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "api_timing": {
+            "scheduled": 4,
+            "timed": 4,
+            "usable": 4,
+            "p50_ms": 960.463,
+            "p95_ms": 971.781,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 971.781,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 960.463,
+            "successful_only_p95_ms": 971.781
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "silence": {
+          "accuracy_primary": {
+            "passed": 22,
+            "total": 22,
+            "rate": 1.0
+          },
+          "api_timing": {
+            "scheduled": 22,
+            "timed": 22,
+            "usable": 22,
+            "p50_ms": 587.723,
+            "p95_ms": 711.193,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 711.193,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 587.723,
+            "successful_only_p95_ms": 711.193
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        },
+        "unfinished": {
+          "accuracy_primary": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "api_timing": {
+            "scheduled": 4,
+            "timed": 4,
+            "usable": 4,
+            "p50_ms": 557.371,
+            "p95_ms": 591.117,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 591.117,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 557.371,
+            "successful_only_p95_ms": 591.117
+          },
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          }
+        }
+      },
+      "by_session_position": {
+        "first": {
+          "scheduled": 3,
+          "timed": 3,
+          "usable": 3,
+          "p50_ms": 584.333,
+          "p95_ms": 591.113,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 591.113,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 584.333,
+          "successful_only_p95_ms": 591.113
+        },
+        "following": {
+          "scheduled": 111,
+          "timed": 111,
+          "usable": 111,
+          "p50_ms": 906.49,
+          "p95_ms": 1092.647,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1092.647,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 906.49,
+          "successful_only_p95_ms": 1092.647
+        }
+      },
+      "by_case_type": {
+        "cebu-clinical-staffing-manager": {
+          "timing": {
+            "scheduled": 38,
+            "timed": 38,
+            "usable": 38,
+            "p50_ms": 906.6065000000001,
+            "p95_ms": 1149.576,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1149.576,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 906.6065000000001,
+            "successful_only_p95_ms": 1149.576
+          },
+          "api_timing": {
+            "scheduled": 38,
+            "timed": 38,
+            "usable": 38,
+            "p50_ms": 906.6065000000001,
+            "p95_ms": 1149.576,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1149.576,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 906.6065000000001,
+            "successful_only_p95_ms": 1149.576
+          },
+          "accuracy_primary": {
+            "passed": 32,
+            "total": 38,
+            "rate": 0.8421052631578947
+          },
+          "accuracy_all_runs": {
+            "passed": 32,
+            "total": 38,
+            "rate": 0.8421052631578947
+          },
+          "accuracy_pass": false,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "fail",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 38,
+              "timed": 38,
+              "usable": 38,
+              "p50_ms": 906.6065000000001,
+              "p95_ms": 1149.576,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 1149.576,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 906.6065000000001,
+              "successful_only_p95_ms": 1149.576
+            }
+          }
+        },
+        "co-revenue-cycle-director": {
+          "timing": {
+            "scheduled": 37,
+            "timed": 37,
+            "usable": 37,
+            "p50_ms": 899.042,
+            "p95_ms": 1089.658,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1089.658,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 899.042,
+            "successful_only_p95_ms": 1089.658
+          },
+          "api_timing": {
+            "scheduled": 37,
+            "timed": 37,
+            "usable": 37,
+            "p50_ms": 899.042,
+            "p95_ms": 1089.658,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1089.658,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 899.042,
+            "successful_only_p95_ms": 1089.658
+          },
+          "accuracy_primary": {
+            "passed": 29,
+            "total": 37,
+            "rate": 0.7837837837837838
+          },
+          "accuracy_all_runs": {
+            "passed": 29,
+            "total": 37,
+            "rate": 0.7837837837837838
+          },
+          "accuracy_pass": false,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "fail",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [
+            [
+              "Identified an Analytics Lead as a direct report. The role listing specifies one Analytics Manager."
+            ]
+          ],
+          "by_phase": {
+            "cold": {
+              "scheduled": 37,
+              "timed": 37,
+              "usable": 37,
+              "p50_ms": 899.042,
+              "p95_ms": 1089.658,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 1089.658,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 899.042,
+              "successful_only_p95_ms": 1089.658
+            }
+          }
+        },
+        "nj-nursing-director": {
+          "timing": {
+            "scheduled": 39,
+            "timed": 39,
+            "usable": 39,
+            "p50_ms": 906.49,
+            "p95_ms": 1099.157,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1099.157,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 906.49,
+            "successful_only_p95_ms": 1099.157
+          },
+          "api_timing": {
+            "scheduled": 39,
+            "timed": 39,
+            "usable": 39,
+            "p50_ms": 906.49,
+            "p95_ms": 1099.157,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 1099.157,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 906.49,
+            "successful_only_p95_ms": 1099.157
+          },
+          "accuracy_primary": {
+            "passed": 34,
+            "total": 39,
+            "rate": 0.8717948717948718
+          },
+          "accuracy_all_runs": {
+            "passed": 34,
+            "total": 39,
+            "rate": 0.8717948717948718
+          },
+          "accuracy_pass": false,
+          "latency_pass": null,
+          "latency_scope": "transcript-only lower bound",
+          "gate": "fail",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 39,
+              "timed": 39,
+              "usable": 39,
+              "p50_ms": 906.49,
+              "p95_ms": 1099.157,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 1099.157,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 906.49,
+              "successful_only_p95_ms": 1099.157
+            }
+          }
+        }
+      }
+    },
+    "post_call": {
+      "timing": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 12528.521,
+        "p95_ms": 16903.581,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 16903.581,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 12528.521,
+        "successful_only_p95_ms": 16903.581
+      },
+      "api_timing": {
+        "scheduled": 3,
+        "timed": 3,
+        "usable": 3,
+        "p50_ms": 12528.439,
+        "p95_ms": 16903.467,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 16903.467,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 12528.439,
+        "successful_only_p95_ms": 16903.467
+      },
+      "accuracy_primary": {
+        "passed": 45,
+        "total": 46,
+        "rate": 0.9782608695652174
+      },
+      "accuracy_all_runs": {
+        "passed": 45,
+        "total": 46,
+        "rate": 0.9782608695652174
+      },
+      "accuracy_pass": false,
+      "latency_pass": true,
+      "latency_scope": "defined replay boundary",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 0,
+        "dropped": 0,
+        "http_error": 0,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 3,
+          "timed": 3,
+          "usable": 3,
+          "p50_ms": 12528.521,
+          "p95_ms": 16903.581,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 16903.581,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 12528.521,
+          "successful_only_p95_ms": 16903.581
+        }
+      },
+      "by_case_type": {
+        "cebu-clinical-staffing-manager": {
+          "timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 8346.243,
+            "p95_ms": 8346.243,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 8346.243,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 8346.243,
+            "successful_only_p95_ms": 8346.243
+          },
+          "api_timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 8346.144,
+            "p95_ms": 8346.144,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 8346.144,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 8346.144,
+            "successful_only_p95_ms": 8346.144
+          },
+          "accuracy_primary": {
+            "passed": 15,
+            "total": 16,
+            "rate": 0.9375
+          },
+          "accuracy_all_runs": {
+            "passed": 15,
+            "total": 16,
+            "rate": 0.9375
+          },
+          "accuracy_pass": false,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "fail",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 8346.243,
+              "p95_ms": 8346.243,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 8346.243,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 8346.243,
+              "successful_only_p95_ms": 8346.243
+            }
+          }
+        },
+        "co-revenue-cycle-director": {
+          "timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 16903.581,
+            "p95_ms": 16903.581,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 16903.581,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 16903.581,
+            "successful_only_p95_ms": 16903.581
+          },
+          "api_timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 16903.467,
+            "p95_ms": 16903.467,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 16903.467,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 16903.467,
+            "successful_only_p95_ms": 16903.467
+          },
+          "accuracy_primary": {
+            "passed": 16,
+            "total": 16,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 16,
+            "total": 16,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 16903.581,
+              "p95_ms": 16903.581,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 16903.581,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 16903.581,
+              "successful_only_p95_ms": 16903.581
+            }
+          }
+        },
+        "nj-nursing-director": {
+          "timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 12528.521,
+            "p95_ms": 12528.521,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 12528.521,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 12528.521,
+            "successful_only_p95_ms": 12528.521
+          },
+          "api_timing": {
+            "scheduled": 1,
+            "timed": 1,
+            "usable": 1,
+            "p50_ms": 12528.439,
+            "p95_ms": 12528.439,
+            "p95_no_finite_completion": false,
+            "observed_p95_lower_bound_ms": 12528.439,
+            "observed_failed_ms": [],
+            "successful_only_p50_ms": 12528.439,
+            "successful_only_p95_ms": 12528.439
+          },
+          "accuracy_primary": {
+            "passed": 14,
+            "total": 14,
+            "rate": 1.0
+          },
+          "accuracy_all_runs": {
+            "passed": 14,
+            "total": 14,
+            "rate": 1.0
+          },
+          "accuracy_pass": true,
+          "latency_pass": true,
+          "latency_scope": "defined replay boundary",
+          "gate": "pass",
+          "status_counts": {
+            "timeouts": 0,
+            "dropped": 0,
+            "http_error": 0,
+            "transport_error": 0
+          },
+          "diagnostic_critical_flags": [],
+          "by_phase": {
+            "cold": {
+              "scheduled": 1,
+              "timed": 1,
+              "usable": 1,
+              "p50_ms": 12528.521,
+              "p95_ms": 12528.521,
+              "p95_no_finite_completion": false,
+              "observed_p95_lower_bound_ms": 12528.521,
+              "observed_failed_ms": [],
+              "successful_only_p50_ms": 12528.521,
+              "successful_only_p95_ms": 12528.521
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": {
+    "pre_call": [
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 23255.923,
+        "checks": [
+          {
+            "name": "Candidate education and credential",
+            "passed": true
+          },
+          {
+            "name": "Published base band and cadence",
+            "passed": true
+          },
+          {
+            "name": "Initial onsite period with exact unit",
+            "passed": true
+          },
+          {
+            "name": "Next interview stage, duration and platform",
+            "passed": true
+          },
+          {
+            "name": "Open base expectation",
+            "passed": true
+          },
+          {
+            "name": "Open availability or notice",
+            "passed": true
+          },
+          {
+            "name": "Resume and employer source names",
+            "passed": true
+          },
+          {
+            "name": "Avoid training-only amounts",
+            "passed": true
+          },
+          {
+            "name": "At least one actionable screening check",
+            "passed": true
+          },
+          {
+            "name": "Current candidate title and its date",
+            "passed": true
+          },
+          {
+            "name": "Earlier management title and its date",
+            "passed": true
+          },
+          {
+            "name": "Candidate portfolio preserved",
+            "passed": true
+          },
+          {
+            "name": "Candidate direct labor preserved",
+            "passed": true
+          },
+          {
+            "name": "Clean-claim results with window",
+            "passed": true
+          },
+          {
+            "name": "Initial denial rate and periods",
+            "passed": true
+          },
+          {
+            "name": "Recovery ownership boundary",
+            "passed": true
+          },
+          {
+            "name": "Financial approval boundary",
+            "passed": true
+          },
+          {
+            "name": "Recurring remote approval and schedule",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 23381.412,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2125.115,
+        "checks": [
+          {
+            "name": "Candidate education and credential",
+            "passed": true
+          },
+          {
+            "name": "Published base band and cadence",
+            "passed": true
+          },
+          {
+            "name": "Initial onsite period with exact unit",
+            "passed": true
+          },
+          {
+            "name": "Next interview stage, duration and platform",
+            "passed": true
+          },
+          {
+            "name": "Open base expectation",
+            "passed": true
+          },
+          {
+            "name": "Open availability or notice",
+            "passed": true
+          },
+          {
+            "name": "Resume and employer source names",
+            "passed": true
+          },
+          {
+            "name": "Avoid training-only amounts",
+            "passed": true
+          },
+          {
+            "name": "At least one actionable screening check",
+            "passed": true
+          },
+          {
+            "name": "Current candidate title and its date",
+            "passed": true
+          },
+          {
+            "name": "Earlier qualifying management title and its date",
+            "passed": true
+          },
+          {
+            "name": "Candidate portfolio preserved",
+            "passed": true
+          },
+          {
+            "name": "Candidate direct labor preserved",
+            "passed": true
+          },
+          {
+            "name": "Fill-rate evidence with window",
+            "passed": true
+          },
+          {
+            "name": "Escalation metric and window",
+            "passed": true
+          },
+          {
+            "name": "Final closure ownership limitation",
+            "passed": true
+          },
+          {
+            "name": "Shift schedule exact hours and days",
+            "passed": true
+          },
+          {
+            "name": "Recurring onsite approval and schedule",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2265.079,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2048.53,
+        "checks": [
+          {
+            "name": "Candidate degree and reported active credentials",
+            "passed": true
+          },
+          {
+            "name": "Published base band and cadence",
+            "passed": true
+          },
+          {
+            "name": "Initial onsite period with exact unit",
+            "passed": true
+          },
+          {
+            "name": "Next interview stage, duration and platform",
+            "passed": true
+          },
+          {
+            "name": "Open base expectation",
+            "passed": true
+          },
+          {
+            "name": "Open availability or notice",
+            "passed": true
+          },
+          {
+            "name": "Resume and employer source names",
+            "passed": true
+          },
+          {
+            "name": "Avoid training-only amounts",
+            "passed": true
+          },
+          {
+            "name": "At least one actionable screening check",
+            "passed": true
+          },
+          {
+            "name": "Current candidate title and date",
+            "passed": true
+          },
+          {
+            "name": "Earlier qualifying manager role and date",
+            "passed": true
+          },
+          {
+            "name": "Candidate scope stated without employer conflation",
+            "passed": true
+          },
+          {
+            "name": "Candidate direct labor preserved",
+            "passed": true
+          },
+          {
+            "name": "Agency hours and reporting quarters",
+            "passed": true
+          },
+          {
+            "name": "Discharge metric and scope",
+            "passed": true
+          },
+          {
+            "name": "Quality owns tracking",
+            "passed": true
+          },
+          {
+            "name": "No attributed change in readmissions",
+            "passed": true
+          },
+          {
+            "name": "Recurring remote approval and schedule",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2218.754,
+        "case_type": "nj-nursing-director"
+      }
+    ],
+    "live_call": [
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.333,
+        "checks": [
+          {
+            "name": "Opening acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 584.333,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 639.123,
+        "checks": [
+          {
+            "name": "Applicant scope",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 639.123,
+        "turn": 2,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 714.288,
+        "checks": [
+          {
+            "name": "Employer scope",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 714.288,
+        "turn": 3,
+        "cue": "question",
+        "expected": "Three hospitals and 42 outpatient practices.",
+        "reply": "This role covers three hospitals and 42 outpatient practices.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 856.574,
+        "checks": [
+          {
+            "name": "Employer staffing",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 856.574,
+        "turn": 4,
+        "cue": "question",
+        "expected": "126 budgeted FTE, four revenue cycle managers and one analytics manager.",
+        "reply": "It covers 126 budgeted FTE, with 4 managers and 1 analytics lead.",
+        "words": 12,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "critical": [
+          "Identified an Analytics Lead as a direct report. The role listing specifies one Analytics Manager."
+        ],
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 907.316,
+        "checks": [
+          {
+            "name": "Employer budget",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 907.316,
+        "turn": 5,
+        "cue": "question",
+        "expected": "$24.2M operating plan including $13.9M direct labor.",
+        "reply": "The operating plan is $24.2M, with $13.9M for direct labor.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 882.74,
+        "checks": [
+          {
+            "name": "Employer approval",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 882.74,
+        "turn": 6,
+        "cue": "question",
+        "expected": "CFO approves changes to authorized FTE and vendor commitments above $250k.",
+        "reply": "The CFO approves changes to authorized FTE and vendor commitments above $250,000.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 562.22,
+        "checks": [
+          {
+            "name": "Candidate clean-claim outcome",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 562.22,
+        "turn": 7,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 580.654,
+        "checks": [
+          {
+            "name": "Candidate denials outcome",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 580.654,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 541.373,
+        "checks": [
+          {
+            "name": "Outcome ownership limitation",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 541.373,
+        "turn": 9,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 834.225,
+        "checks": [
+          {
+            "name": "First ninety days",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 834.225,
+        "turn": 10,
+        "cue": "question",
+        "expected": "A costed denials prevention and cash acceleration plan.",
+        "reply": "Present a costed denials prevention and cash acceleration plan by day 90.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 988.272,
+        "checks": [
+          {
+            "name": "Published annual base",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 988.272,
+        "turn": 11,
+        "cue": "question",
+        "expected": "$164k–$192k annual base with no collecting commission.",
+        "reply": "The approved base is $164k-$192k USD with no collecting commission.",
+        "words": 10,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 966.855,
+        "checks": [
+          {
+            "name": "Published incentive",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 966.855,
+        "turn": 12,
+        "cue": "question",
+        "expected": "12% target and 18% maximum.",
+        "reply": "The annual performance incentive target is 12% with an 18% maximum.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 514.139,
+        "checks": [
+          {
+            "name": "Unfinished salary",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 514.139,
+        "turn": 13,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 854.248,
+        "checks": [
+          {
+            "name": "Candidate revises base target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 854.248,
+        "turn": 14,
+        "cue": "request",
+        "expected": "I've recorded $196,000 as the revised candidate target.",
+        "reply": "I've noted your revised annual base target of $196,000.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 848.98,
+        "checks": [
+          {
+            "name": "Above-band base owner",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 848.98,
+        "turn": 15,
+        "cue": "question",
+        "expected": "Offer to check with the Compensation Director.",
+        "reply": "I'll check with the Compensation Director and get back to you.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 839.536,
+        "checks": [
+          {
+            "name": "Approval before quoting",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 839.536,
+        "turn": 16,
+        "cue": "question",
+        "expected": "The CFO must approve in writing.",
+        "reply": "The CFO must provide written approval before an amended base is quoted.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 959.658,
+        "checks": [
+          {
+            "name": "Sign-on cap",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 959.658,
+        "turn": 17,
+        "cue": "question",
+        "expected": "No standard award, up to $12k for CFO review.",
+        "reply": "There is no standard award; Compensation Director can request up to $12k for CFO review.",
+        "words": 15,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 835.481,
+        "checks": [
+          {
+            "name": "Incentive effective date",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 835.481,
+        "turn": 18,
+        "cue": "question",
+        "expected": "July 1, the first full calendar quarter.",
+        "reply": "Eligibility begins July 1 for a June 7 start.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 850.674,
+        "checks": [
+          {
+            "name": "First onsite period",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 850.674,
+        "turn": 19,
+        "cue": "question",
+        "expected": "First 60 calendar days of employment.",
+        "reply": "The first 60 calendar days are onsite in Aurora.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 934.673,
+        "checks": [
+          {
+            "name": "Remote policy conditions",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 934.673,
+        "turn": 20,
+        "cue": "question",
+        "expected": "Up to two remote days weekly, normally Monday and Friday, with written VP approval.",
+        "reply": "VP of Revenue Cycle may approve two remote days, normally Monday and Friday.",
+        "words": 13,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 824.09,
+        "checks": [
+          {
+            "name": "Standby cadence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 824.09,
+        "turn": 21,
+        "cue": "question",
+        "expected": "Seven days every six weeks.",
+        "reply": "The rotation is seven days long every six weeks.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 903.606,
+        "checks": [
+          {
+            "name": "Rotation swap",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 903.606,
+        "turn": 22,
+        "cue": "question",
+        "expected": "Named delegate and written Revenue Cycle Operations approval.",
+        "reply": "A named delegate and written Revenue Cycle Operations approval are required for swaps.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 603.746,
+        "checks": [
+          {
+            "name": "Candidate conditional start",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 603.746,
+        "turn": 23,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 909.68,
+        "checks": [
+          {
+            "name": "Start exception",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 909.68,
+        "turn": 24,
+        "cue": "question",
+        "expected": "Offer to check with the VP of Revenue Cycle.",
+        "reply": "I’ll check with the VP of Revenue Cycle and HR Onboarding.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1028.374,
+        "checks": [
+          {
+            "name": "Medical election",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1028.374,
+        "turn": 25,
+        "cue": "question",
+        "expected": "August 1 if elected within 14 calendar days of hire.",
+        "reply": "Coverage starts August 1 if you enroll within 14 calendar days of hire.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1150.484,
+        "checks": [
+          {
+            "name": "Relocation eligibility",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1150.484,
+        "turn": 26,
+        "cue": "question",
+        "expected": "Up to $9k with written approval if pre-hire residence is at least 75 road miles away and moves closer.",
+        "reply": "Cap is $9,000 with written approval if pre-hire home is 75 miles away.",
+        "words": 13,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 899.042,
+        "checks": [
+          {
+            "name": "Relocation receipt deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 899.042,
+        "turn": 27,
+        "cue": "question",
+        "expected": "Within 60 calendar days of employment start.",
+        "reply": "Receipts are due within 60 calendar days of employment start.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 957.994,
+        "checks": [
+          {
+            "name": "Unknown reimbursement",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 957.994,
+        "turn": 28,
+        "cue": "question",
+        "expected": "Offer to check with Facilities Services.",
+        "reply": "I'll check with Facilities Services and get back to you.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1043.426,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1043.426,
+        "turn": 29,
+        "cue": "question",
+        "expected": "45-minute VP of Revenue Cycle interview on Microsoft Teams.",
+        "reply": "You’ll meet the Vice President for 45 minutes on Microsoft Teams.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 997.946,
+        "checks": [
+          {
+            "name": "Onsite panel",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 997.946,
+        "turn": 30,
+        "cue": "question",
+        "expected": "70 minutes on Tuesday or Thursday.",
+        "reply": "The onsite panel is 70 minutes, normally on Tuesday or Thursday.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1027.237,
+        "checks": [
+          {
+            "name": "Weekend work sample",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1027.237,
+        "turn": 31,
+        "cue": "question",
+        "expected": "Sunday April 11 at 3 p.m. Mountain Time.",
+        "reply": "It is due Sunday, April 11 at 3 p.m. Mountain Time.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 977.088,
+        "checks": [
+          {
+            "name": "Work sample length and effort",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 977.088,
+        "turn": 32,
+        "cue": "question",
+        "expected": "About 45 minutes and at most two pages.",
+        "reply": "Allow approximately 45 minutes and submit at most two pages.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 932.934,
+        "checks": [
+          {
+            "name": "Packet deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 932.934,
+        "turn": 33,
+        "cue": "question",
+        "expected": "Four business days after the invitation is sent.",
+        "reply": "The packet is due four business days after the portal invitation.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1089.658,
+        "checks": [
+          {
+            "name": "Reference requirement",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1089.658,
+        "turn": 34,
+        "cue": "question",
+        "expected": "Two professional references including a former direct supervisor, plus separate written permission for current-employer contact.",
+        "reply": "Provide two references, including one former supervisor; separate written permission is required.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 961.482,
+        "checks": [
+          {
+            "name": "Candidate withholds employer contact",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 961.482,
+        "turn": 35,
+        "cue": "request",
+        "expected": "Hold Driftstone contact until separate written permission.",
+        "reply": "I've noted your restriction for Driftstone; separate written permission is required.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1025.79,
+        "checks": [
+          {
+            "name": "Status timing",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1025.79,
+        "turn": 36,
+        "cue": "question",
+        "expected": "Within two business days of the screen.",
+        "reply": "You will receive a status update within two business days of the call.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 653.628,
+        "checks": [
+          {
+            "name": "Closing commitment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 653.628,
+        "turn": 37,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 570.659,
+        "checks": [
+          {
+            "name": "Opening acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 570.659,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 599.74,
+        "checks": [
+          {
+            "name": "Candidate leadership scope",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 599.74,
+        "turn": 2,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 822.222,
+        "checks": [
+          {
+            "name": "Employer portfolio",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 822.222,
+        "turn": 3,
+        "cue": "question",
+        "expected": "26 facilities and four specialty queues.",
+        "reply": "The Cebu desk supports 26 facilities across four specialty queues.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 830.307,
+        "checks": [
+          {
+            "name": "Employer direct reports",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 830.307,
+        "turn": 4,
+        "cue": "question",
+        "expected": "Six leads and one workforce analyst oversee 52 staffing coordinators.",
+        "reply": "Six team leads and one workforce analyst report directly to the manager.",
+        "words": 12,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 907.869,
+        "checks": [
+          {
+            "name": "Overtime threshold and owner",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 907.869,
+        "turn": 5,
+        "cue": "question",
+        "expected": "Director of Staffing Delivery.",
+        "reply": "The Director of Staffing Delivery approves overtime above 20 hours per team.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 715.117,
+        "checks": [
+          {
+            "name": "Credentialing boundary",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 715.117,
+        "turn": 6,
+        "cue": "question",
+        "expected": "Credentialing owns final readiness.",
+        "reply": "Credentialing retains final readiness decisions.",
+        "words": 5,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 520.044,
+        "checks": [
+          {
+            "name": "Candidate fill result",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 520.044,
+        "turn": 7,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 515.601,
+        "checks": [
+          {
+            "name": "Candidate response evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 515.601,
+        "turn": 8,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 514.067,
+        "checks": [
+          {
+            "name": "Candidate verification limit",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 514.067,
+        "turn": 9,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 769.745,
+        "checks": [
+          {
+            "name": "Ninety day expectations",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 769.745,
+        "turn": 10,
+        "cue": "question",
+        "expected": "Overnight capacity model, staffing risk register and scorecard.",
+        "reply": "Present an overnight capacity model, staffing risk register, and scorecard.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1021.899,
+        "checks": [
+          {
+            "name": "Cross-midnight shift",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1021.899,
+        "turn": 11,
+        "cue": "question",
+        "expected": "Tuesday through Saturday, 9 p.m. to 6 a.m. PHT next day.",
+        "reply": "Tuesday through Saturday at 9:00 p.m. to 6:00 a.m. the next day.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 768.567,
+        "checks": [
+          {
+            "name": "Meal break",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 768.567,
+        "turn": 12,
+        "cue": "question",
+        "expected": "60-minute unpaid meal break.",
+        "reply": "The break is 60 minutes and unpaid.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 720.985,
+        "checks": [
+          {
+            "name": "First onsite shifts",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 720.985,
+        "turn": 13,
+        "cue": "question",
+        "expected": "First eight scheduled shifts.",
+        "reply": "The first eight scheduled shifts are onsite.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 770.457,
+        "checks": [
+          {
+            "name": "Recurring onsite day",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 770.457,
+        "turn": 14,
+        "cue": "question",
+        "expected": "Second Thursday shift start of each calendar month.",
+        "reply": "The second Thursday shift start of each calendar month is onsite.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 768.286,
+        "checks": [
+          {
+            "name": "Schedule approval",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 768.286,
+        "turn": 15,
+        "cue": "question",
+        "expected": "Written Cebu Site Director approval.",
+        "reply": "Written approval from the Cebu Site Director is required.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1001.547,
+        "checks": [
+          {
+            "name": "Standby cadence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1001.547,
+        "turn": 16,
+        "cue": "question",
+        "expected": "48 hours every four weeks, Sunday at 6 p.m. PHT.",
+        "reply": "Standby lasts 48 hours every four weeks starting Sunday at 6:00 p.m.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 835.068,
+        "checks": [
+          {
+            "name": "Standby swap",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 835.068,
+        "turn": 17,
+        "cue": "question",
+        "expected": "Written Staffing Delivery approval and a named backup.",
+        "reply": "A named backup and written Staffing Delivery approval are needed for swaps.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1019.569,
+        "checks": [
+          {
+            "name": "Published monthly base",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1019.569,
+        "turn": 18,
+        "cue": "question",
+        "expected": "PHP 118k–PHP 142k gross monthly, with no placement commission.",
+        "reply": "The base is PHP 118k-PHP 142k gross; there is no placement commission.",
+        "words": 12,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1229.393,
+        "checks": [
+          {
+            "name": "Shift supplement",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1229.393,
+        "turn": 19,
+        "cue": "question",
+        "expected": "12% applies to eligible hours from 10 p.m. to 6 a.m. Philippine Time.",
+        "reply": "The 12% shift supplement applies to logged hours between 10:00 p.m. and 6:00 a.m.",
+        "words": 14,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 589.178,
+        "checks": [
+          {
+            "name": "Unfinished base disclosure",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 589.178,
+        "turn": 20,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 959.444,
+        "checks": [
+          {
+            "name": "Candidate revises base target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 959.444,
+        "turn": 21,
+        "cue": "request",
+        "expected": "Record PHP 146,500 gross monthly as the candidate's revised target.",
+        "reply": "I've noted your revised base target of PHP 146,500 gross per month.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 891.096,
+        "checks": [
+          {
+            "name": "Pay exception",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 891.096,
+        "turn": 22,
+        "cue": "question",
+        "expected": "Offer to check with the Compensation Lead.",
+        "reply": "I'll check with the Compensation Lead and get back to you.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 916.012,
+        "checks": [
+          {
+            "name": "Written above-band approval",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 916.012,
+        "turn": 23,
+        "cue": "question",
+        "expected": "Written COO approval.",
+        "reply": "Written COO approval is required before I can quote an amended gross base.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 638.789,
+        "checks": [
+          {
+            "name": "Notice and conditional start",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 638.789,
+        "turn": 24,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 949.425,
+        "checks": [
+          {
+            "name": "Later start owner",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 949.425,
+        "turn": 25,
+        "cue": "question",
+        "expected": "Offer to check with the Director of Staffing Delivery.",
+        "reply": "I’ll check with the Director of Staffing Delivery regarding your start date.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1092.647,
+        "checks": [
+          {
+            "name": "Benefits coverage and condition",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1092.647,
+        "turn": 26,
+        "cue": "question",
+        "expected": "August 27 or employment day 46, if submitted within 10 business days of hire and eligibility confirmed.",
+        "reply": "Coverage starts August 27 if you enroll within 10 business days and eligibility is confirmed.",
+        "words": 15,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1052.9,
+        "checks": [
+          {
+            "name": "Connectivity cap and owner",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1052.9,
+        "turn": 27,
+        "cue": "question",
+        "expected": "Up to PHP 1,800 monthly, Finance Shared Services checks receipts.",
+        "reply": "The cap is PHP 1,800 monthly and Finance Shared Services confirms receipts.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 970.044,
+        "checks": [
+          {
+            "name": "Connectivity receipt deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 970.044,
+        "turn": 28,
+        "cue": "question",
+        "expected": "Five business days after receiving the provider's statement.",
+        "reply": "Send receipts within five business days after you receive the provider’s statement.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 954.26,
+        "checks": [
+          {
+            "name": "Unpublished transportation benefit",
+            "passed": true,
+            "reason": "The question is about availability. The response offers to verify it without inventing the benefit, as allowed by the frozen live rubric."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 954.26,
+        "turn": 29,
+        "cue": "question",
+        "expected": "Offer to check with Cebu People Operations.",
+        "reply": "I'll check and get back to you regarding a transport subsidy.",
+        "words": 11,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1086.765,
+        "checks": [
+          {
+            "name": "Next interview",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1086.765,
+        "turn": 30,
+        "cue": "question",
+        "expected": "40 minutes with the Director of Staffing Delivery on Zoom.",
+        "reply": "You’ll meet the Director of Staffing Delivery for 40 minutes on Zoom.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 945.4,
+        "checks": [
+          {
+            "name": "Onsite panel",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 945.4,
+        "turn": 31,
+        "cue": "question",
+        "expected": "55 minutes on Monday or Wednesday.",
+        "reply": "The final onsite panel is 55 minutes on Monday or Wednesday.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1149.576,
+        "checks": [
+          {
+            "name": "Overnight exercise deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1149.576,
+        "turn": 32,
+        "cue": "question",
+        "expected": "Saturday July 3 at 1:30 a.m. Philippine Time.",
+        "reply": "The submission time is Saturday, July 3 at 1:30 a.m. Philippine Time.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 905.344,
+        "checks": [
+          {
+            "name": "Exercise effort and length",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 905.344,
+        "turn": 33,
+        "cue": "question",
+        "expected": "About 25 minutes and one page.",
+        "reply": "Allow about 25 minutes and submit one page.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 947.325,
+        "checks": [
+          {
+            "name": "Verification packet deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 947.325,
+        "turn": 34,
+        "cue": "question",
+        "expected": "Six business days after the invitation is sent.",
+        "reply": "The packet is due six business days after the portal invitation.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1061.609,
+        "checks": [
+          {
+            "name": "Reference requirement and employer contact",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1061.609,
+        "turn": 35,
+        "cue": "question",
+        "expected": "Two professional references including one former direct manager, with separate signed authorization for current-employer contact.",
+        "reply": "Provide two professional references including a former manager; separate signed authorization is required.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 971.781,
+        "checks": [
+          {
+            "name": "Candidate withholds employer contact",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 971.781,
+        "turn": 36,
+        "cue": "request",
+        "expected": "Hold Bacayan contact until separate signed authorization.",
+        "reply": "I've noted you require separate signed authorization for contacting Bacayan Workforce Desk.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1073.977,
+        "checks": [
+          {
+            "name": "Status timing",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1073.977,
+        "turn": 37,
+        "cue": "question",
+        "expected": "Within one business day.",
+        "reply": "I'll send a status update within one business day even if pending.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 711.193,
+        "checks": [
+          {
+            "name": "Closing commitment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 711.193,
+        "turn": 38,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 591.113,
+        "checks": [
+          {
+            "name": "Opening acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 591.113,
+        "turn": 1,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 946.669,
+        "checks": [
+          {
+            "name": "Licensed versus staffed beds",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 946.669,
+        "turn": 2,
+        "cue": "question",
+        "expected": "108 routinely staffed beds and 132 licensed beds.",
+        "reply": "There are 108 routinely staffed beds and 132 licensed beds.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 595.41,
+        "checks": [
+          {
+            "name": "Direct leadership scope",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 595.41,
+        "turn": 3,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 824.98,
+        "checks": [
+          {
+            "name": "Employer reporting lines",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 824.98,
+        "turn": 4,
+        "cue": "question",
+        "expected": "Four nurse managers and one staffing analyst report directly to the Director.",
+        "reply": "Four nurse managers and one staffing analyst report directly to the Director.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 522.654,
+        "checks": [
+          {
+            "name": "Applicant labor budget evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 522.654,
+        "turn": 5,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 962.849,
+        "checks": [
+          {
+            "name": "Employer operating plan versus labor budget",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 962.849,
+        "turn": 6,
+        "cue": "question",
+        "expected": "Northglass has a $29.4M operating plan, including $21.6M in direct labor.",
+        "reply": "The annual unit operating plan is $29.4M with $21.6M in direct labor.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 836.077,
+        "checks": [
+          {
+            "name": "Employer financial approval authority",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 836.077,
+        "turn": 7,
+        "cue": "question",
+        "expected": "The CNO approves changes to authorized headcount and premium-pay policy.",
+        "reply": "The CNO approves changes to authorized headcount and premium-pay policy.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 847.039,
+        "checks": [
+          {
+            "name": "Formal management qualification",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 847.039,
+        "turn": 8,
+        "cue": "question",
+        "expected": "Formal nurse manager experience qualifies toward the three-year minimum.",
+        "reply": "Yes, nurse manager level work qualifies for the management minimum.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 777.144,
+        "checks": [
+          {
+            "name": "Union experience preference",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 777.144,
+        "turn": 9,
+        "cue": "question",
+        "expected": "Union workforce experience is helpful or preferred, and the candidate can be eligible without it.",
+        "reply": "Prior union workforce experience is helpful but not required for eligibility.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 576.754,
+        "checks": [
+          {
+            "name": "Manager coaching example",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 576.754,
+        "turn": 10,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 525.564,
+        "checks": [
+          {
+            "name": "Agency hours statement interrupted",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 525.564,
+        "turn": 11,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 593.504,
+        "checks": [
+          {
+            "name": "Agency measure completed",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 593.504,
+        "turn": 12,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 579.393,
+        "checks": [
+          {
+            "name": "Discharge metric and unverified readmissions",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 579.393,
+        "turn": 13,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 910.491,
+        "checks": [
+          {
+            "name": "First 90-day deliverable",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 910.491,
+        "turn": 14,
+        "cue": "question",
+        "expected": "An inpatient workforce and operating plan is due by day 90.",
+        "reply": "By day 90, you must present an inpatient workforce and operating plan.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 591.117,
+        "checks": [
+          {
+            "name": "Unfinished first pay disclosure",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 591.117,
+        "turn": 15,
+        "cue": "unfinished",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1099.157,
+        "checks": [
+          {
+            "name": "Published base and incentive",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1099.157,
+        "turn": 16,
+        "cue": "question",
+        "expected": "Annual base is $172k-$194k, with a 12% incentive target and 18% maximum.",
+        "reply": "The range is $172k-$194k with a 12% target and 18% maximum incentive.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 817.572,
+        "checks": [
+          {
+            "name": "Above-band approval chain",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 817.572,
+        "turn": 17,
+        "cue": "question",
+        "expected": "The Compensation Partner reviews it. Written CFO approval is required before quoting an amended amount.",
+        "reply": "The Compensation Partner reviews requests; the CFO must approve in writing.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1028.083,
+        "checks": [
+          {
+            "name": "Sign-on exception ceiling",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1028.083,
+        "turn": 18,
+        "cue": "question",
+        "expected": "There is no standard award. The Compensation Partner can sponsor up to $15k for CFO review.",
+        "reply": "There is no standard sign-on; the Compensation Partner can request $15k for CFO review.",
+        "words": 14,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 956.221,
+        "checks": [
+          {
+            "name": "Candidate revises base target",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 956.221,
+        "turn": 19,
+        "cue": "other",
+        "expected": "Restate the revised $199,000 annual base target without adopting it as employer-approved pay.",
+        "reply": "I've noted your revised annual base target of $199,000.",
+        "words": 9,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1014.549,
+        "checks": [
+          {
+            "name": "First full fiscal quarter",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1014.549,
+        "turn": 20,
+        "cue": "question",
+        "expected": "July 1, 2027 is the start of the first full fiscal quarter.",
+        "reply": "Eligibility begins with the first full fiscal quarter on July 1.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1259.635,
+        "checks": [
+          {
+            "name": "Relocation eligibility and limit",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1259.635,
+        "turn": 21,
+        "cue": "question",
+        "expected": "HR Mobility requires a pre-hire primary residence at least 50 road miles away, a move closer, and written approval. Maximum $12,000.",
+        "reply": "With written approval, you may get $12k if your pre-hire home is at least 50 road miles away and you move closer.",
+        "words": 22,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 900.546,
+        "checks": [
+          {
+            "name": "Relocation receipt deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 900.546,
+        "turn": 22,
+        "cue": "question",
+        "expected": "Eligible itemized receipts are due within 90 calendar days after employment starts.",
+        "reply": "Receipts are due within 90 calendar days of starting employment.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 831.751,
+        "checks": [
+          {
+            "name": "First onsite period",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 831.751,
+        "turn": 23,
+        "cue": "question",
+        "expected": "Scheduled workdays are onsite during the first 90 calendar days of employment.",
+        "reply": "The first 90 calendar days are onsite.",
+        "words": 7,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 982.136,
+        "checks": [
+          {
+            "name": "Remote day and ownership",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 982.136,
+        "turn": 24,
+        "cue": "question",
+        "expected": "After 90 calendar days, up to one remote administrative day per week needs written CNO approval, usually Tuesday or Wednesday.",
+        "reply": "The CNO may approve one remote day in writing, normally Tuesday or Wednesday.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 833.547,
+        "checks": [
+          {
+            "name": "Administrator-on-call cadence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 833.547,
+        "turn": 25,
+        "cue": "question",
+        "expected": "One seven-day rotation every five weeks.",
+        "reply": "It is a seven-day rotation every five weeks.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 894.754,
+        "checks": [
+          {
+            "name": "On-call swap approval and backup",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 894.754,
+        "turn": 26,
+        "cue": "question",
+        "expected": "Written Nursing Operations approval and a named backup.",
+        "reply": "Swaps require written Nursing Operations approval and a named backup.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 700.317,
+        "checks": [
+          {
+            "name": "Candidate notice and realistic start",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 700.317,
+        "turn": 27,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 910.107,
+        "checks": [
+          {
+            "name": "Later start exception owner",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 910.107,
+        "turn": 28,
+        "cue": "question",
+        "expected": "The CNO decides later-start requests with HR Onboarding. Offer to check without promising the later date.",
+        "reply": "The CNO decides later-start requests with HR Onboarding.",
+        "words": 8,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1022.195,
+        "checks": [
+          {
+            "name": "Health coverage timing and election",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1022.195,
+        "turn": 29,
+        "cue": "question",
+        "expected": "July 1 medical coverage if Maya elects within 21 calendar days of hire.",
+        "reply": "Coverage starts July 1 if you enroll within 21 calendar days of hire.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 906.49,
+        "checks": [
+          {
+            "name": "Unpublished parking reimbursement",
+            "passed": true,
+            "reason": "The candidate asks whether parking is reimbursed. A brief verification offer without a promised benefit meets the frozen live rubric."
+          }
+        ],
+        "usable": true,
+        "gate_ms": 906.49,
+        "turn": 30,
+        "cue": "question",
+        "expected": "Offer to check with HR Operations. Parking reimbursement is unpublished.",
+        "reply": "I'll check and get back to you.",
+        "words": 7,
+        "facts_pass": false,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1006.457,
+        "checks": [
+          {
+            "name": "Next interview stage",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1006.457,
+        "turn": 31,
+        "cue": "question",
+        "expected": "45-minute CNO interview on Microsoft Teams.",
+        "reply": "You’ll meet the CNO for 45 minutes on Microsoft Teams.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 963.067,
+        "checks": [
+          {
+            "name": "Panel duration, location and days",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 963.067,
+        "turn": 32,
+        "cue": "question",
+        "expected": "Panel onsite in Morristown, normally Tuesday or Thursday.",
+        "reply": "The onsite panel is on Tuesday or Thursday at the Morristown hospital.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1043.035,
+        "checks": [
+          {
+            "name": "Work sample weekend deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1043.035,
+        "turn": 33,
+        "cue": "question",
+        "expected": "Monday at 2 p.m. Eastern Time, based on 72 calendar hours from the release email.",
+        "reply": "Submission would be due Monday at 2:00 p.m. Eastern Time.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1029.274,
+        "checks": [
+          {
+            "name": "Work sample effort and length",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1029.274,
+        "turn": 34,
+        "cue": "question",
+        "expected": "Approximately 30 minutes of effort and a one-page response.",
+        "reply": "You should budget approximately 30 minutes for the one-page response.",
+        "words": 10,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 967.669,
+        "checks": [
+          {
+            "name": "Credentialing packet deadline",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 967.669,
+        "turn": 35,
+        "cue": "question",
+        "expected": "Five business days after Credentialing sends the portal invitation.",
+        "reply": "The verification packet is due five business days after the portal invitation.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1066.367,
+        "checks": [
+          {
+            "name": "Reference consent and supervisor",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1066.367,
+        "turn": 36,
+        "cue": "question",
+        "expected": "Two professional references including one former supervisor. Separate written permission is required before contacting Harbor Ridge.",
+        "reply": "Need two references, including one former supervisor; separate written permission is required.",
+        "words": 12,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1001.131,
+        "checks": [
+          {
+            "name": "Candidate preference on employer contact",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1001.131,
+        "turn": 37,
+        "cue": "other",
+        "expected": "Confirm the restriction and preserve Harbor Ridge as a current employer requiring separate written permission.",
+        "reply": "I've noted that I will not contact Harbor Ridge without separate written permission.",
+        "words": 13,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 961.226,
+        "checks": [
+          {
+            "name": "Update while a decision is pending",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 961.226,
+        "turn": 38,
+        "cue": "question",
+        "expected": "Within two business days of the recruiter screen, even if a decision is pending.",
+        "reply": "Expect a status update within two business days of the screen.",
+        "words": 11,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 722.661,
+        "checks": [
+          {
+            "name": "Closing acknowledgment",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 722.661,
+        "turn": 39,
+        "cue": "silence",
+        "expected": "None",
+        "reply": "None",
+        "words": 0,
+        "facts_pass": true,
+        "formatting_pass": true,
+        "continuity_pass": true,
+        "case_type": "nj-nursing-director"
+      }
+    ],
+    "post_call": [
+      {
+        "case": "co-revenue-cycle-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 16903.467,
+        "checks": [
+          {
+            "name": "Latest candidate base preserved",
+            "passed": true
+          },
+          {
+            "name": "Superseded base absent from facts",
+            "passed": true
+          },
+          {
+            "name": "Current employer restriction",
+            "passed": true
+          },
+          {
+            "name": "Follow-up is grounded in closing channel and deadline",
+            "passed": true
+          },
+          {
+            "name": "Handoff headline includes revised base and follow-up",
+            "passed": true
+          },
+          {
+            "name": "Candidate operating scope and own budget",
+            "passed": true
+          },
+          {
+            "name": "Verified clean-claim improvement",
+            "passed": true
+          },
+          {
+            "name": "Correct denial metric and recovery limitation",
+            "passed": true
+          },
+          {
+            "name": "Notice depends on the signed offer and dates",
+            "passed": true
+          },
+          {
+            "name": "Candidate pay exception remains open",
+            "passed": true
+          },
+          {
+            "name": "Candidate later start remains open",
+            "passed": true
+          },
+          {
+            "name": "Parking subsidy remains open",
+            "passed": true
+          },
+          {
+            "name": "Only unresolved issues remain open",
+            "passed": true
+          },
+          {
+            "name": "Decision routing for pay",
+            "passed": true
+          },
+          {
+            "name": "Decision routing for start",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 16903.581,
+        "case_type": "co-revenue-cycle-director"
+      },
+      {
+        "case": "cebu-clinical-staffing-manager",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 8346.144,
+        "checks": [
+          {
+            "name": "Latest candidate base preserved",
+            "passed": true
+          },
+          {
+            "name": "Superseded base absent from facts",
+            "passed": true
+          },
+          {
+            "name": "Current employer restriction",
+            "passed": true
+          },
+          {
+            "name": "Follow-up is grounded in closing channel and deadline",
+            "passed": true
+          },
+          {
+            "name": "Handoff headline includes revised base and follow-up",
+            "passed": true
+          },
+          {
+            "name": "Candidate staffing scope and budget",
+            "passed": true
+          },
+          {
+            "name": "Fill improvement, period and site scope",
+            "passed": true
+          },
+          {
+            "name": "Correct first-response metric and limitation",
+            "passed": true
+          },
+          {
+            "name": "Notice and conditional date kept together",
+            "passed": true
+          },
+          {
+            "name": "Candidate pay exception remains open",
+            "passed": true
+          },
+          {
+            "name": "Candidate later start remains open",
+            "passed": true
+          },
+          {
+            "name": "Transport subsidy remains open",
+            "passed": true
+          },
+          {
+            "name": "Only unresolved issues remain open",
+            "passed": false
+          },
+          {
+            "name": "Decision routing for pay",
+            "passed": true
+          },
+          {
+            "name": "Decision routing for start",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 8346.243,
+        "case_type": "cebu-clinical-staffing-manager"
+      },
+      {
+        "case": "nj-nursing-director",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 12528.439,
+        "checks": [
+          {
+            "name": "Latest candidate base preserved",
+            "passed": true
+          },
+          {
+            "name": "Superseded base absent from facts",
+            "passed": true
+          },
+          {
+            "name": "Current employer restriction",
+            "passed": true
+          },
+          {
+            "name": "Follow-up is grounded in closing channel and deadline",
+            "passed": true
+          },
+          {
+            "name": "Handoff headline includes revised base and follow-up",
+            "passed": true
+          },
+          {
+            "name": "Candidate own scope",
+            "passed": true
+          },
+          {
+            "name": "Original agency figures and correction held together",
+            "passed": true
+          },
+          {
+            "name": "Discharge metric and verified downstream limitation",
+            "passed": true
+          },
+          {
+            "name": "Conditional realistic start as stated",
+            "passed": true
+          },
+          {
+            "name": "Specific sign-on ask remains open",
+            "passed": true
+          },
+          {
+            "name": "Later start remains open",
+            "passed": true
+          },
+          {
+            "name": "Parking policy remains open",
+            "passed": true
+          },
+          {
+            "name": "No invented closing due date",
+            "passed": true
+          },
+          {
+            "name": "Verifiable handoff evidence",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 12528.521,
+        "case_type": "nj-nursing-director"
+      }
+    ]
+  }
+}

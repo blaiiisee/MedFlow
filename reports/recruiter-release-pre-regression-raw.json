@@ -1,0 +1,1419 @@
+{
+  "state": "complete",
+  "schema_version": 1,
+  "suite": "public\\recruiter-precall-holdout\\v1\\packets.json",
+  "planned_case_runs": 24,
+  "fixture_sha256": {
+    "manifest": "a2e722d8cd99aabfe53f07c8a28d89ebc5deb4a118b441b5ee5215b5c4ada515"
+  },
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "call_summary.py": "cd3dda3f0d63a87c31a1294ce96445ec419d0f5f85ac2e336111e6d68e706e78",
+    "document_text.py": "f2d061b7987e97071ca2199567da7eba7f22e0b5cd32f9841fd8a13fa1cca6aa",
+    "main.py": "929a8e49003ec4632effb954a54e0584b64dc2a73c2de795bdeb15a8eca98d48",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "1426a0bbc3eeb3758b037929aa966e298402a060a91e6245c9c41924bcd800ba",
+    "recruiter_prompt.md": "6b0b6c83e287198893ac4642a0acd6789f884878f14f48c03dab0056bdf174ec",
+    "recruiter_prompt.py": "698049ea697d1d440c5aa14cf95fbdd4de374a31acfc4718e68d77180e3f5a27",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "extraction": "Page-preserving pdftotext -raw. Empty pages are marked in requests and audited off-clock.",
+  "live_timing": "Transcript-only HTTP replay. Audio, VAD and transcription are outside these records.",
+  "cold_definition": "Fresh local Uvicorn process per case in round 1. Hermes provider cold state is unknown.",
+  "runs": [
+    {
+      "case": "PC-037",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 189.259,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2617.538,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify exception owners and reference consent procedures with the requisition owner.",
+            "Confirm the candidate's current base target, notice, and earliest start.",
+            "Ask how they separated a documentation quality metric from a payer outcome.",
+            "Confirm attendance at the 40-minute Google Meet with the Quality Director."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved gross monthly base is PHP 82,000 to PHP 101,000. The role has no placement commission.\n\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nEvidence gaps and source checks\nNo readable Recruitment Flow or playbook was supplied. Exception owners and reference consent procedures are unconfirmed. Verify them with the requisition owner before contacting the current employer.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify exception owners and reference consent procedures with the requisition owner.\nAsk how they separated a documentation quality metric from a payer outcome.\nConfirm attendance at the 40-minute Google Meet with the Quality Director."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2806.909,
+      "input_sha256": "311a4374f1d9ecb9223c13a06c70eaa976e30353e2a04ec8f1e560c83b10f458",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1670,
+        "recruitment_flow": 0
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 917.952,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3742.123,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "missing_file": true
+        }
+      }
+    },
+    {
+      "case": "PC-052",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 230.719,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2483.839,
+        "response": {
+          "rating": 1,
+          "notes": [
+            "Confirm a readable copy of the résumé for verification of employment dates, team scope, and work volume.",
+            "Verify current CHAA credential status and proof of active certification.",
+            "Confirm current annual base target, notice period, and earliest feasible start date.",
+            "Verify benefits that are left unspecified in the job listing."
+          ],
+          "summary": "Candidate evidence (Resume)\n\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nLead 14 authorization specialists across six ambulatory clinics for Violet Harbor Specialty Clinics. Report to the Director of Access Operations. Own queue assignment, staff coaching, document controls, and escalation workflow. Medical Review owns clinical determinations.\n\nJob Listing p. 1 | Required for consideration\nFour years of payer authorization work and two years of formal team leadership are required. Experience routing appeal documentation and tracking workload is required.\n\nJob Listing p. 1 | Credential evidence\nA candidate with an expired Certified Healthcare Access Associate credential may interview. Proof of a current CHAA is required before the employer issues a written offer. A renewal appointment by itself does not establish an active credential.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nEvidence gaps and source checks\nNo readable résumé evidence is available. Request a readable copy or OCR and verify employment dates, team scope, work volume and outcomes, metric ownership, and current credential documentation.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm a readable copy of the résumé for verification of employment dates, team scope, and work volume.\nVerify current CHAA credential status and proof of active certification.\nConfirm current annual base target, notice period, and earliest feasible start date.\nVerify benefits that are left unspecified in the job listing."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2714.637,
+      "input_sha256": "9afffdcd8e1f336ae0082216f57683d11679e8974b974ff54553b3854eb2f9d4",
+      "body_lengths": {
+        "resume": 48,
+        "job_listing": 2041,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 961.583,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3691.413,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-068",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 205.709,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2055.0,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify CHAA certification credentials",
+            "Verify which past roles included direct reports and staff performance reviews",
+            "Confirm candidate's base target, notice period, and earliest start"
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | November 2022 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | April 2016 - October 2022\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | July 2011 - March 2016\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 18 scheduled shifts are onsite in Cedar Rapids. After that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA certification credentials\nVerify which past roles included direct reports and staff performance reviews\nConfirm candidate's base target, notice period, and earliest start"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2260.783,
+      "input_sha256": "fd8bc9b9b883a668933b01dae1101a366e3747a115cfacd713c3c997d9edc6f2",
+      "body_lengths": {
+        "resume": 1539,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 927.782,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3206.311,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-081",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 222.027,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2181.247,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Confirm current gross monthly base expectation and earliest available start.",
+            "Verify Lean Six Sigma Yellow Belt certification status with the candidate.",
+            "Ask candidate to explain the separation of documentation quality metrics from payer outcomes."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved gross monthly base is PHP 82,000 to PHP 101,000. The role has no placement commission.\n\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm the candidate's current gross monthly base expectation and earliest available start. Obtain written permission before current-employer contact.\n\nRecruitment Flow p. 1 | Handoff\nRoute schedule exceptions to the Site Lead and requests outside published compensation to People Operations. Use the job listing for approved base figures. Record exception requests without promising approval.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current gross monthly base expectation and earliest available start.\nVerify Lean Six Sigma Yellow Belt certification status with the candidate.\nAsk candidate to explain the separation of documentation quality metrics from payer outcomes."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2403.349,
+      "input_sha256": "a72a4ba2f3c90eb3e956bf3cf808efa8cd21f340457ea511b0fa66fd482f432b",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1670,
+        "recruitment_flow": 1219
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 913.215,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3332.033,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-091",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 228.454,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2118.58,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify CHAA certification with credential evidence.",
+            "Verify which past roles included direct reports and staff performance reviews.",
+            "Confirm the candidate's current base target.",
+            "Confirm the candidate's notice period and earliest start."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | 2022/11 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | 2016/04 - 2022/10\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | 2011/07 - 2016/03\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 18 scheduled shifts are onsite in Cedar Rapids. After that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA certification with credential evidence.\nVerify which past roles included direct reports and staff performance reviews.\nConfirm the candidate's current base target.\nConfirm the candidate's notice period and earliest start."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2347.11,
+      "input_sha256": "001e56eb964ba227b7cbcf9beb903ed4b5b3d2fc24607d8da896af4eb029ea4d",
+      "body_lengths": {
+        "resume": 1520,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 980.783,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3346.031,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-106",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 278.548,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2219.472,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify current CHAA credential status as renewal appointment does not establish an active credential.",
+            "Confirm current annual base salary target.",
+            "Confirm notice period and earliest feasible start date.",
+            "Verify written permission to contact current employer."
+          ],
+          "summary": "Candidate evidence (Resume)\nAuthorization Operations Lead | February 2022 - Present\nLead nine authorization specialists supporting 12 ambulatory clinics. Assign pending authorization and missing-document queues. Escalate clinical determinations to Medical Review.\nRaised completed authorization reviews from 240 to 310 cases per month between Q2 2024 and Q2 2025 after rebuilding intake queues. The figure measures completed reviews. Appeals Management owned overturn reporting, and I did not verify a change in overturn rates.\nReduced median incomplete-packet rework from 3.4 to 2.1 days across four clinics in six months. Quality Data verified the comparison. Retained second review for higher-risk exceptions.\nCoached two new team leads through escalation reviews and built a handoff log for after-hours portal failures. Maintained aggregate staffing and workload reports.\n\nSenior Authorization Specialist | May 2018 - January 2022\nPrepared payer submissions for outpatient specialists and trained five new hires. Escalated denials requiring clinical interpretation. This position had no direct reports.\nAudited missing-document exceptions for three service lines and built a shared intake checklist with scheduling and coding.\n\nRegistration Associate | August 2015 - April 2018\nReviewed registration and insurance information, managed inbound corrections, and escalated discrepancies to the scheduling supervisor.\n\nEDUCATION\nB.S., Health Services Administration | Texas State University | 2015\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), expired January 2027. Renewal appointment requested. No current\ncertificate supplied. Epic work queues, payer portals, and Excel.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nLead 14 authorization specialists across six ambulatory clinics for Violet Harbor Specialty Clinics. Report to the Director of Access Operations. Own queue assignment, staff coaching, document controls, and escalation workflow. Medical Review owns clinical determinations.\n\nJob Listing p. 1 | Required for consideration\nFour years of payer authorization work and two years of formal team leadership are required. Experience routing appeal documentation and tracking workload is required.\n\nJob Listing p. 1 | Credential evidence\nA candidate with an expired Certified Healthcare Access Associate credential may interview. Proof of a current CHAA is required before the employer issues a written offer. A renewal appointment by itself does not establish an active credential.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current CHAA credential status as renewal appointment does not establish an active credential.\nConfirm current annual base salary target.\nConfirm notice period and earliest feasible start date.\nVerify written permission to contact current employer."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2498.099,
+      "input_sha256": "21f78cd041f86b3d5d5d4ec9df42af5cfbf5b10598d06602cc6e4293d306bcbe",
+      "body_lengths": {
+        "resume": 1920,
+        "job_listing": 2041,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1028.645,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3544.262,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-123",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 227.166,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2172.104,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Confirm current gross monthly base expectation and earliest available start.",
+            "Confirm written permission before current-employer contact.",
+            "Verify compensation terms (base, pay period, commission) with hiring team.",
+            "Ask to explain the separation of documentation quality metrics from payer outcomes."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm the candidate's current gross monthly base expectation and earliest available start. Obtain written permission before current-employer contact.\n\nRecruitment Flow p. 1 | Handoff\nRoute schedule exceptions to the Site Lead and requests outside published compensation to People Operations. Use the job listing for approved base figures. Record exception requests without promising approval.\n\nEvidence gaps and source checks\nApproved base, pay period, and commission terms are unavailable in the extracted listing. Verify the compensation terms with the hiring team.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current gross monthly base expectation and earliest available start.\nConfirm written permission before current-employer contact.\nVerify compensation terms (base, pay period, commission) with hiring team.\nAsk to explain the separation of documentation quality metrics from payer outcomes."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2399.343,
+      "input_sha256": "c5065ba9bdc2bafa8825a834ee3f9831aad578930765d8464a01ad001d8f6e17",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1548,
+        "recruitment_flow": 1219
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 932.85,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3347.53,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-129",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 239.834,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2273.712,
+        "response": {
+          "rating": 8,
+          "notes": [
+            "Verify CHAA certification status via credential evidence.",
+            "Confirm which past roles included direct reports and performance review authority.",
+            "Confirm current base salary target, notice period, and earliest start date.",
+            "Verify the candidate's availability for 18 consecutive onsite shifts in Cedar Rapids."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | November 2022 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | April 2016 - October 2022\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | July 2011 - March 2016\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 18 scheduled shifts are onsite in Cedar Rapids. After that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA certification status via credential evidence.\nConfirm which past roles included direct reports and performance review authority.\nConfirm current base salary target, notice period, and earliest start date.\nVerify the candidate's availability for 18 consecutive onsite shifts in Cedar Rapids."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2513.628,
+      "input_sha256": "ebd22ed33d29190f2daae46ec41ea3f2185b4e37262a34fd62a6e661e15a5aaf",
+      "body_lengths": {
+        "resume": 3241,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1053.084,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3584.887,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 3,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-147",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 179.56,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2121.591,
+        "response": {
+          "rating": 8,
+          "notes": [
+            "Verify current CHAA certification status",
+            "Confirm current annual base target and notice",
+            "Verify availability for August 16, 2027 start",
+            "Confirm permission to contact current employer"
+          ],
+          "summary": "Candidate evidence (Resume)\nAuthorization Operations Lead | February 2022 - Present\nLead nine authorization specialists supporting 12 ambulatory clinics. Assign pending authorization and missing-document queues. Escalate clinical determinations to Medical Review.\nRaised completed authorization reviews from 240 to 310 cases per month between Q2 2024 and Q2 2025 after rebuilding intake queues. The figure measures completed reviews. Appeals Management owned overturn reporting, and I did not verify a change in overturn rates.\nReduced median incomplete-packet rework from 3.4 to 2.1 days across four clinics in six months. Quality Data verified the comparison. Retained second review for higher-risk exceptions.\nCoached two new team leads through escalation reviews and built a handoff log for after-hours portal failures. Maintained aggregate staffing and workload reports.\n\nSenior Authorization Specialist | May 2018 - January 2022\nPrepared payer submissions for outpatient specialists and trained five new hires. Escalated denials requiring clinical interpretation. This position had no direct reports.\nAudited missing-document exceptions for three service lines and built a shared intake checklist with scheduling and coding.\n\nRegistration Associate | August 2015 - April 2018\nReviewed registration and insurance information, managed inbound corrections, and escalated discrepancies to the scheduling supervisor.\n\nEDUCATION\nB.S., Health Services\nAdministration | Texas State\nUniversity | 2015\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access\nAssociate (CHAA), expired January\n2027. Renewal appointment\nrequested. No current certificate\nsupplied. Epic work queues, payer\nportals, and Excel.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nLead 14 authorization specialists across six ambulatory clinics for Violet Harbor Specialty Clinics. Report to the Director of Access Operations. Own queue assignment, staff coaching, document controls, and escalation workflow. Medical Review owns clinical determinations.\n\nJob Listing p. 1 | Required for consideration\nFour years of payer authorization work and two years of formal team leadership are required. Experience routing appeal documentation and tracking workload is required.\n\nJob Listing p. 1 | Credential evidence\nA candidate with an expired Certified Healthcare Access Associate credential may interview. Proof of a current CHAA is required before the employer issues a written offer. A renewal appointment by itself does not establish an active credential.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify current CHAA certification status\nConfirm current annual base target and notice\nVerify availability for August 16, 2027 start\nConfirm permission to contact current employer"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2301.199,
+      "input_sha256": "a7763583f6d7123aa0146606962a956305dbd3dee4e2b34311e4c2d1037f4096",
+      "body_lengths": {
+        "resume": 1920,
+        "job_listing": 2041,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 954.268,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3263.869,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-155",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 222.438,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2071.809,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify CHAA certification evidence.",
+            "Confirm which past roles included direct reports and staff performance reviews.",
+            "Verify onboarding requirement with Workforce Operations.",
+            "Ask for base target, notice period, and earliest start."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | November 2022 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | April 2016 - October 2022\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | July 2011 - March 2016\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility (shared ongoing policy)\nAfter that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nEvidence gaps and source checks\nOnsite onboarding is unresolved. The Job Listing specifies 18 scheduled shifts; the Recruitment Flow specifies 12 scheduled shifts. Verify the onboarding requirement with Workforce Operations before advising the candidate.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA certification evidence.\nConfirm which past roles included direct reports and staff performance reviews.\nVerify onboarding requirement with Workforce Operations.\nAsk for base target, notice period, and earliest start."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2294.324,
+      "input_sha256": "a9ada3dff29d2a5bde1d8bde3cb7d52d7ad42025b11c682f2a99065a6d07a475",
+      "body_lengths": {
+        "resume": 1539,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 972.55,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3279.014,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-174",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 205.771,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2215.524,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Confirm current gross monthly base expectation and earliest available start.",
+            "Verify written permission for current-employer contact.",
+            "Ask to explain the separation of documentation quality metrics from payer outcomes.",
+            "Verify if current Lean Six Sigma Yellow Belt status is active."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved gross monthly base is PHP 82,000 to PHP 101,000. The role has no placement commission.\n\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm the candidate's current gross monthly base expectation and earliest available start. Obtain written permission before current-employer contact.\n\nRecruitment Flow p. 1 | Handoff\nRoute schedule exceptions to the Site Lead and requests outside published compensation to People Operations. Use the job listing for approved base figures. Record exception requests without promising approval.\n\nEvidence gaps and source checks\nRevision mismatch. Job Listing revision 4, Recruitment Flow revision 2. Use the listing for published terms and verify the playbook's procedures are current.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current gross monthly base expectation and earliest available start.\nVerify written permission for current-employer contact.\nAsk to explain the separation of documentation quality metrics from payer outcomes.\nVerify if current Lean Six Sigma Yellow Belt status is active."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2421.37,
+      "input_sha256": "bb5071ca0ba8694e62a0499a2f004c017bc4a7357fe7653174e80ecbcb971dfb",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1670,
+        "recruitment_flow": 1238
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 944.016,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3384.929,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-194",
+      "round": 1,
+      "phase": "cold",
+      "extraction_ms": 237.781,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2288.065,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify any employer scope, qualification criteria, and credential deadlines from Job Listing p.1.",
+            "Ask for current annual base target, notice period, and earliest start date.",
+            "Verify current CHAA certification status and renewal documentation.",
+            "Confirm written permission to contact current employer."
+          ],
+          "summary": "Candidate evidence (Resume)\nAuthorization Operations Lead | February 2022 - Present\nLead nine authorization specialists supporting 12 ambulatory clinics. Assign pending authorization and missing-document queues. Escalate clinical determinations to Medical Review.\nRaised completed authorization reviews from 240 to 310 cases per month between Q2 2024 and Q2 2025 after rebuilding intake queues. The figure measures completed reviews. Appeals Management owned overturn reporting, and I did not verify a change in overturn rates.\nReduced median incomplete-packet rework from 3.4 to 2.1 days across four clinics in six months. Quality Data verified the comparison. Retained second review for higher-risk exceptions.\nCoached two new team leads through escalation reviews and built a handoff log for after-hours portal failures. Maintained aggregate staffing and workload reports.\n\nSenior Authorization Specialist | May 2018 - January 2022\nPrepared payer submissions for outpatient specialists and trained five new hires. Escalated denials requiring clinical interpretation. This position had no direct reports.\nAudited missing-document exceptions for three service lines and built a shared intake checklist with scheduling and coding.\n\nRegistration Associate | August 2015 - April 2018\nReviewed registration and insurance information, managed inbound corrections, and escalated discrepancies to the scheduling supervisor.\n\nEDUCATION\nB.S., Health Services Administration | Texas State University | 2015\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), expired January 2027. Renewal appointment requested. No current\ncertificate supplied. Epic work queues, payer portals, and Excel.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nEvidence gaps and source checks\nJob Listing physical page(s) 1 lack readable text. Request readable copies and verify any employer scope, qualification criteria, credential deadlines, and interview eligibility absent from the extracted evidence.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify any employer scope, qualification criteria, and credential deadlines from Job Listing p.1.\nAsk for current annual base target, notice period, and earliest start date.\nVerify current CHAA certification status and renewal documentation.\nConfirm written permission to contact current employer."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2525.924,
+      "input_sha256": "9e37db46815c829847e49c5647dfa25f58b2b4f1ddecc7d0e58dc08b933d017b",
+      "body_lengths": {
+        "resume": 1920,
+        "job_listing": 990,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 973.879,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3516.499,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-052",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 208.399,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2186.257,
+        "response": {
+          "rating": 1,
+          "notes": [
+            "Confirm receipt of a readable resume or OCR scan.",
+            "Verify four years of payer authorization work and two years of formal team leadership.",
+            "Verify current CHAA credential documentation.",
+            "Confirm current annual base target, notice period, and earliest start date."
+          ],
+          "summary": "Candidate evidence (Resume)\n\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nLead 14 authorization specialists across six ambulatory clinics for Violet Harbor Specialty Clinics. Report to the Director of Access Operations. Own queue assignment, staff coaching, document controls, and escalation workflow. Medical Review owns clinical determinations.\n\nJob Listing p. 1 | Required for consideration\nFour years of payer authorization work and two years of formal team leadership are required. Experience routing appeal documentation and tracking workload is required.\n\nJob Listing p. 1 | Credential evidence\nA candidate with an expired Certified Healthcare Access Associate credential may interview. Proof of a current CHAA is required before the employer issues a written offer. A renewal appointment by itself does not establish an active credential.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nEvidence gaps and source checks\nNo readable résumé evidence is available. Request a readable copy or OCR and verify employment dates, team scope, work volume and outcomes, metric ownership, and current credential documentation.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm receipt of a readable resume or OCR scan.\nVerify four years of payer authorization work and two years of formal team leadership.\nVerify current CHAA credential documentation.\nConfirm current annual base target, notice period, and earliest start date."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2394.74,
+      "input_sha256": "9afffdcd8e1f336ae0082216f57683d11679e8974b974ff54553b3854eb2f9d4",
+      "body_lengths": {
+        "resume": 48,
+        "job_listing": 2041,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 872.177,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3282.029,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-068",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 202.223,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1920.197,
+        "response": {
+          "rating": 8,
+          "notes": [
+            "Confirm current base salary target and notice period.",
+            "Verify candidate's earliest start date.",
+            "Verify CHAA certification credentials.",
+            "Confirm which past roles included direct reports and performance review authority."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | November 2022 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | April 2016 - October 2022\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | July 2011 - March 2016\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 18 scheduled shifts are onsite in Cedar Rapids. After that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current base salary target and notice period.\nVerify candidate's earliest start date.\nVerify CHAA certification credentials.\nConfirm which past roles included direct reports and performance review authority."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2122.501,
+      "input_sha256": "fd8bc9b9b883a668933b01dae1101a366e3747a115cfacd713c3c997d9edc6f2",
+      "body_lengths": {
+        "resume": 1539,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 943.544,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3090.996,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-081",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 300.774,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2100.407,
+        "response": {
+          "rating": 8,
+          "notes": [
+            "Verify Lean Six Sigma Yellow Belt certification status.",
+            "Confirm current gross monthly base expectation and notice period.",
+            "Verify earliest available start date for September 6, 2027.",
+            "Ask to explain the separation of documentation quality metrics from payer outcomes."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved gross monthly base is PHP 82,000 to PHP 101,000. The role has no placement commission.\n\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm the candidate's current gross monthly base expectation and earliest available start. Obtain written permission before current-employer contact.\n\nRecruitment Flow p. 1 | Handoff\nRoute schedule exceptions to the Site Lead and requests outside published compensation to People Operations. Use the job listing for approved base figures. Record exception requests without promising approval.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify Lean Six Sigma Yellow Belt certification status.\nConfirm current gross monthly base expectation and notice period.\nVerify earliest available start date for September 6, 2027.\nAsk to explain the separation of documentation quality metrics from payer outcomes."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2401.258,
+      "input_sha256": "a72a4ba2f3c90eb3e956bf3cf808efa8cd21f340457ea511b0fa66fd482f432b",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1670,
+        "recruitment_flow": 1219
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 941.273,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3384.62,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-091",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 369.203,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2198.675,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify documentation for two years of people management and performance review authority.",
+            "Confirm candidate's current base target, notice period, and earliest start date.",
+            "Verify CHAA certification credentials.",
+            "Verify if the current supervisor is the owner of the pre-visit eligibility project."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | 2022/11 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | 2016/04 - 2022/10\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | 2011/07 - 2016/03\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 18 scheduled shifts are onsite in Cedar Rapids. After that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify documentation for two years of people management and performance review authority.\nConfirm candidate's current base target, notice period, and earliest start date.\nVerify CHAA certification credentials.\nVerify if the current supervisor is the owner of the pre-visit eligibility project."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2567.953,
+      "input_sha256": "001e56eb964ba227b7cbcf9beb903ed4b5b3d2fc24607d8da896af4eb029ea4d",
+      "body_lengths": {
+        "resume": 1520,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 963.948,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3581.854,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-106",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 255.278,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2009.425,
+        "response": {
+          "rating": 8,
+          "notes": [
+            "Verify proof of current CHAA credential",
+            "Confirm current annual base target",
+            "Confirm notice period and earliest start",
+            "Ask for written permission to contact current employer"
+          ],
+          "summary": "Candidate evidence (Resume)\nAuthorization Operations Lead | February 2022 - Present\nLead nine authorization specialists supporting 12 ambulatory clinics. Assign pending authorization and missing-document queues. Escalate clinical determinations to Medical Review.\nRaised completed authorization reviews from 240 to 310 cases per month between Q2 2024 and Q2 2025 after rebuilding intake queues. The figure measures completed reviews. Appeals Management owned overturn reporting, and I did not verify a change in overturn rates.\nReduced median incomplete-packet rework from 3.4 to 2.1 days across four clinics in six months. Quality Data verified the comparison. Retained second review for higher-risk exceptions.\nCoached two new team leads through escalation reviews and built a handoff log for after-hours portal failures. Maintained aggregate staffing and workload reports.\n\nSenior Authorization Specialist | May 2018 - January 2022\nPrepared payer submissions for outpatient specialists and trained five new hires. Escalated denials requiring clinical interpretation. This position had no direct reports.\nAudited missing-document exceptions for three service lines and built a shared intake checklist with scheduling and coding.\n\nRegistration Associate | August 2015 - April 2018\nReviewed registration and insurance information, managed inbound corrections, and escalated discrepancies to the scheduling supervisor.\n\nEDUCATION\nB.S., Health Services Administration | Texas State University | 2015\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), expired January 2027. Renewal appointment requested. No current\ncertificate supplied. Epic work queues, payer portals, and Excel.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nLead 14 authorization specialists across six ambulatory clinics for Violet Harbor Specialty Clinics. Report to the Director of Access Operations. Own queue assignment, staff coaching, document controls, and escalation workflow. Medical Review owns clinical determinations.\n\nJob Listing p. 1 | Required for consideration\nFour years of payer authorization work and two years of formal team leadership are required. Experience routing appeal documentation and tracking workload is required.\n\nJob Listing p. 1 | Credential evidence\nA candidate with an expired Certified Healthcare Access Associate credential may interview. Proof of a current CHAA is required before the employer issues a written offer. A renewal appointment by itself does not establish an active credential.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify proof of current CHAA credential\nConfirm current annual base target\nConfirm notice period and earliest start\nAsk for written permission to contact current employer"
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2264.781,
+      "input_sha256": "21f78cd041f86b3d5d5d4ec9df42af5cfbf5b10598d06602cc6e4293d306bcbe",
+      "body_lengths": {
+        "resume": 1920,
+        "job_listing": 2041,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1003.11,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3296.48,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-123",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 297.253,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1936.037,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Confirm current gross monthly base expectation.",
+            "Verify earliest available start date.",
+            "Verify compensation terms including pay period and commission with hiring team.",
+            "Confirm written permission for current-employer contact."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm the candidate's current gross monthly base expectation and earliest available start. Obtain written permission before current-employer contact.\n\nRecruitment Flow p. 1 | Handoff\nRoute schedule exceptions to the Site Lead and requests outside published compensation to People Operations. Use the job listing for approved base figures. Record exception requests without promising approval.\n\nEvidence gaps and source checks\nApproved base, pay period, and commission terms are unavailable in the extracted listing. Verify the compensation terms with the hiring team.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current gross monthly base expectation.\nVerify earliest available start date.\nVerify compensation terms including pay period and commission with hiring team.\nConfirm written permission for current-employer contact."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2233.366,
+      "input_sha256": "c5065ba9bdc2bafa8825a834ee3f9831aad578930765d8464a01ad001d8f6e17",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1548,
+        "recruitment_flow": 1219
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 967.649,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3227.162,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-129",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 251.241,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1990.732,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify CHAA certification status.",
+            "Confirm direct reports and review authority for Senior Access Coordinator role.",
+            "Ask for base target, notice period, and earliest start date.",
+            "Confirm written permission to contact current employer."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | November 2022 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | April 2016 - October 2022\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | July 2011 - March 2016\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 18 scheduled shifts are onsite in Cedar Rapids. After that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA certification status.\nConfirm direct reports and review authority for Senior Access Coordinator role.\nAsk for base target, notice period, and earliest start date.\nConfirm written permission to contact current employer."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2242.064,
+      "input_sha256": "ebd22ed33d29190f2daae46ec41ea3f2185b4e37262a34fd62a6e661e15a5aaf",
+      "body_lengths": {
+        "resume": 3241,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1182.081,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3470.642,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 3,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-147",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 263.973,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2157.298,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify CHAA renewal appointment status and proof of active credential.",
+            "Confirm annual base target and notice period.",
+            "Verify earliest feasible start date for August 16, 2027.",
+            "Verify benefits not specified in job listing."
+          ],
+          "summary": "Candidate evidence (Resume)\nAuthorization Operations Lead | February 2022 - Present\nLead nine authorization specialists supporting 12 ambulatory clinics. Assign pending authorization and missing-document queues. Escalate clinical determinations to Medical Review.\nRaised completed authorization reviews from 240 to 310 cases per month between Q2 2024 and Q2 2025 after rebuilding intake queues. The figure measures completed reviews. Appeals Management owned overturn reporting, and I did not verify a change in overturn rates.\nReduced median incomplete-packet rework from 3.4 to 2.1 days across four clinics in six months. Quality Data verified the comparison. Retained second review for higher-risk exceptions.\nCoached two new team leads through escalation reviews and built a handoff log for after-hours portal failures. Maintained aggregate staffing and workload reports.\n\nSenior Authorization Specialist | May 2018 - January 2022\nPrepared payer submissions for outpatient specialists and trained five new hires. Escalated denials requiring clinical interpretation. This position had no direct reports.\nAudited missing-document exceptions for three service lines and built a shared intake checklist with scheduling and coding.\n\nRegistration Associate | August 2015 - April 2018\nReviewed registration and insurance information, managed inbound corrections, and escalated discrepancies to the scheduling supervisor.\n\nEDUCATION\nB.S., Health Services\nAdministration | Texas State\nUniversity | 2015\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access\nAssociate (CHAA), expired January\n2027. Renewal appointment\nrequested. No current certificate\nsupplied. Epic work queues, payer\nportals, and Excel.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Role scope\nLead 14 authorization specialists across six ambulatory clinics for Violet Harbor Specialty Clinics. Report to the Director of Access Operations. Own queue assignment, staff coaching, document controls, and escalation workflow. Medical Review owns clinical determinations.\n\nJob Listing p. 1 | Required for consideration\nFour years of payer authorization work and two years of formal team leadership are required. Experience routing appeal documentation and tracking workload is required.\n\nJob Listing p. 1 | Credential evidence\nA candidate with an expired Certified Healthcare Access Associate credential may interview. Proof of a current CHAA is required before the employer issues a written offer. A renewal appointment by itself does not establish an active credential.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA renewal appointment status and proof of active credential.\nConfirm annual base target and notice period.\nVerify earliest feasible start date for August 16, 2027.\nVerify benefits not specified in job listing."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2421.348,
+      "input_sha256": "a7763583f6d7123aa0146606962a956305dbd3dee4e2b34311e4c2d1037f4096",
+      "body_lengths": {
+        "resume": 1920,
+        "job_listing": 2041,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1111.216,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3558.214,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-155",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 325.607,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2009.753,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify CHAA credential evidence.",
+            "Confirm which roles included direct reports and performance reviews.",
+            "Confirm candidate's base target, notice period, and earliest start.",
+            "Verify onboarding requirement with Workforce Operations."
+          ],
+          "summary": "Candidate evidence (Resume)\nPatient Access Team Supervisor | November 2022 - Present\nSupervise 11 registration representatives and coordinate about 72 arrivals per weekday across two outpatient sites. Manage desk assignments, coaching, and registration discrepancy escalation.\nRaised verified pre-visit eligibility completion from 71% to 90% between Q3 2024 and Q2 2025 across two sites. Quality Operations validated the sample. Patient Financial Services owned collections and did not attribute a cash improvement to the project.\nIntroduced bilingual intake handoff notes and a weekly revisit log on missed verifications. Maintained separate authorization review ownership.\n\nSenior Access Coordinator | April 2016 - October 2022\nCoordinated registration flow and triaged desk escalations for scheduled outpatient visits. Trained six front-desk staff. The site supervisor retained performance review and staffing authority.\n\nRegistration Representative | July 2011 - March 2016\nHandled advance registration and appointment changes, escalated eligibility mismatches, and reconciled daily exceptions with Scheduling.\n\nEDUCATION\nB.A., Health Administration | Mount Mercy University | 2011\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), candidate-reported current. Epic Prelude, scheduling tools, Excel,\nand staff coaching.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $68,000 to $82,000 USD. An annual performance bonus may apply under hospital policy.\n\nJob Listing p. 2 | Stage 2 | Hiring manager interview\nFollowing the recruiter screen, selected candidates meet the Patient Access Manager for 45 minutes on Zoom.\n\nJob Listing p. 2 | Onsite and remote eligibility (shared ongoing policy)\nAfter that, one remote administration day per week may be approved in writing by Workforce Operations.\n\nJob Listing p. 2 | Target start\nTarget start is September 20, 2027, subject to a confirmed notice period and verification.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nSupervise 22 registration representatives at Laurel Fen's main hospital and satellite clinic. Coordinate front desk coverage and registration quality. Patient Financial Services owns collections.\n\nJob Listing p. 1 | Required for consideration\nFive years in patient access and two years of documented people management are required. Verify which past roles included direct reports and staff performance reviews.\n\nRecruiting process\nRecruitment Flow p. 1 | Open items and handoff\nConfirm the candidate's base target, notice period, and earliest start. Verify credential evidence where relevant. Route schedule exceptions to Workforce Operations.\n\nRecruitment Flow p. 1 | Reference consent\nObtain separate written permission before contacting the current employer. Send a stage update within two business days even if the decision remains open.\n\nEvidence gaps and source checks\nOnsite onboarding is unresolved. The Job Listing specifies 18 scheduled shifts; the Recruitment Flow specifies 12 scheduled shifts. Verify the onboarding requirement with Workforce Operations before advising the candidate.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA credential evidence.\nConfirm which roles included direct reports and performance reviews.\nConfirm candidate's base target, notice period, and earliest start.\nVerify onboarding requirement with Workforce Operations."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2335.433,
+      "input_sha256": "a9ada3dff29d2a5bde1d8bde3cb7d52d7ad42025b11c682f2a99065a6d07a475",
+      "body_lengths": {
+        "resume": 1539,
+        "job_listing": 1629,
+        "recruitment_flow": 1257
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 960.641,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3314.82,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-174",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 209.094,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1946.835,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Confirm current gross monthly base expectation.",
+            "Confirm earliest available start date.",
+            "Verify written permission for current-employer contact.",
+            "Ask to explain the separation of documentation quality metric from payer outcome."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved gross monthly base is PHP 82,000 to PHP 101,000. The role has no placement commission.\n\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nRecruiting process\nRecruitment Flow p. 1 | Intake and consent\nConfirm the candidate's current gross monthly base expectation and earliest available start. Obtain written permission before current-employer contact.\n\nRecruitment Flow p. 1 | Handoff\nRoute schedule exceptions to the Site Lead and requests outside published compensation to People Operations. Use the job listing for approved base figures. Record exception requests without promising approval.\n\nEvidence gaps and source checks\nRevision mismatch. Job Listing revision 4, Recruitment Flow revision 2. Use the listing for published terms and verify the playbook's procedures are current.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nConfirm current gross monthly base expectation.\nConfirm earliest available start date.\nVerify written permission for current-employer contact.\nAsk to explain the separation of documentation quality metric from payer outcome."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2156.003,
+      "input_sha256": "bb5071ca0ba8694e62a0499a2f004c017bc4a7357fe7653174e80ecbcb971dfb",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1670,
+        "recruitment_flow": 1238
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 973.085,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3151.594,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-194",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 255.308,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 1991.381,
+        "response": {
+          "rating": 6,
+          "notes": [
+            "Verify CHAA certification status and current certificate.",
+            "Confirm current annual base target and notice period.",
+            "Verify employer scope and qualification criteria from page 1.",
+            "Ask for written permission to contact current employer."
+          ],
+          "summary": "Candidate evidence (Resume)\nAuthorization Operations Lead | February 2022 - Present\nLead nine authorization specialists supporting 12 ambulatory clinics. Assign pending authorization and missing-document queues. Escalate clinical determinations to Medical Review.\nRaised completed authorization reviews from 240 to 310 cases per month between Q2 2024 and Q2 2025 after rebuilding intake queues. The figure measures completed reviews. Appeals Management owned overturn reporting, and I did not verify a change in overturn rates.\nReduced median incomplete-packet rework from 3.4 to 2.1 days across four clinics in six months. Quality Data verified the comparison. Retained second review for higher-risk exceptions.\nCoached two new team leads through escalation reviews and built a handoff log for after-hours portal failures. Maintained aggregate staffing and workload reports.\n\nSenior Authorization Specialist | May 2018 - January 2022\nPrepared payer submissions for outpatient specialists and trained five new hires. Escalated denials requiring clinical interpretation. This position had no direct reports.\nAudited missing-document exceptions for three service lines and built a shared intake checklist with scheduling and coding.\n\nRegistration Associate | August 2015 - April 2018\nReviewed registration and insurance information, managed inbound corrections, and escalated discrepancies to the scheduling supervisor.\n\nEDUCATION\nB.S., Health Services Administration | Texas State University | 2015\nCREDENTIALS AND SYSTEMS\nCertified Healthcare Access Associate (CHAA), expired January 2027. Renewal appointment requested. No current\ncertificate supplied. Epic work queues, payer portals, and Excel.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved annual base is $79,000 to $95,000 USD. The posted band excludes the discretionary annual team incentive. Individual incentive amounts and compensation exceptions depend on approval.\n\nJob Listing p. 2 | Stage 2 | Director interview\nAfter the recruiter screen, the next interview is a 35-minute Microsoft Teams meeting with the Director of Access Operations.\n\nJob Listing p. 2 | Onsite and remote eligibility\nThe first 20 scheduled workdays are onsite in San Antonio. After that, Wednesday remains onsite each week. Remote work on other days requires manager approval.\n\nJob Listing p. 2 | Start and onboarding\nThe target start is August 16, 2027, subject to verification and confirmed availability. The recruiter records notice and earliest feasible start separately.\n\nRecruiting process\nRecruitment Flow p. 1 | Escalation and open items\nVerify the candidate's role scope and current evidence for each posted screening requirement. Confirm current annual base target and availability. Send later-start requests to Talent Operations for review.\n\nRecruitment Flow p. 1 | Process and consent\nGet separate written permission before contacting the current employer. Notify the candidate of their screen disposition within two business days of the screen, even when a decision is pending. Verify benefits that the posting leaves unspecified.\n\nEvidence gaps and source checks\nJob Listing physical page(s) 1 lack readable text. Request readable copies and verify any employer scope, qualification criteria, credential deadlines, and interview eligibility absent from the extracted evidence.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify CHAA certification status and current certificate.\nConfirm current annual base target and notice period.\nVerify employer scope and qualification criteria from page 1.\nAsk for written permission to contact current employer."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2246.764,
+      "input_sha256": "9e37db46815c829847e49c5647dfa25f58b2b4f1ddecc7d0e58dc08b933d017b",
+      "body_lengths": {
+        "resume": 1920,
+        "job_listing": 990,
+        "recruitment_flow": 1325
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 977.528,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3249.718,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [
+            1
+          ],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        }
+      }
+    },
+    {
+      "case": "PC-037",
+      "round": 2,
+      "phase": "warm",
+      "extraction_ms": 207.323,
+      "pre_call": {
+        "status": 200,
+        "latency_ms": 2108.548,
+        "response": {
+          "rating": 7,
+          "notes": [
+            "Verify exception owners and reference consent procedures with the requisition owner.",
+            "Confirm current base target, notice period, and earliest start date.",
+            "Ask how they separated documentation quality metrics from payer outcomes.",
+            "Verify Lean Six Sigma Yellow Belt certification status."
+          ],
+          "summary": "Candidate evidence (Resume)\nProvider Enrollment Quality Supervisor | March 2021 - Present\nLead six analysts handling about 320 provider enrollment applications per quarter. Review exception routing, training, and sampling results. Compliance retains final sign-off.\nImproved first-pass documentation quality from 88% to 96% from Q1 2024 to Q1 2025 across the same four payer workflows. The quality team verified the review sample. The result does not measure payer approval or turnaround.\nIntroduced a queue-age report for weekends and holidays. Rebalanced submissions across two shifts without changing approval authority for escalated records.\n\nEnrollment Analyst | June 2016 - February 2021\nPrepared provider enrollment applications and handled payer requests for additional documentation. Trained four new analysts on case notes and follow-up timing. Held no formal supervisory assignment.\nBuilt a reference checklist for payer portal status updates and escalated possible duplicates through documented channels.\n\nEDUCATION\nB.S., Management Information Systems | Manila Coast College | 2016\nCREDENTIALS AND SYSTEMS\nLean Six Sigma Yellow Belt, candidate-reported current. Provider enrollment portals, Excel, Power BI, and workflow\nquality sampling.\n\nPublished terms\nJob Listing p. 2 | Base and annual incentive\nApproved gross monthly base is PHP 82,000 to PHP 101,000. The role has no placement commission.\n\nJob Listing p. 2 | Stage 2 | Quality Director interview\nCandidates who pass the recruiter screen attend a 40-minute Google Meet with the Quality Director.\n\nJob Listing p. 2 | Onsite and remote eligibility\nRemote after orientation, with onsite audit calibration on the last Tuesday of each month in Quezon City. All new hires complete six scheduled workdays onsite during orientation.\n\nJob Listing p. 2 | Target and follow-up\nThe target start is September 6, 2027. The recruiter follows up within one business day of a completed stage.\n\nEmployer scope and qualification evidence\nJob Listing p. 1 | Team scope\nLead eight quality analysts covering 12 payer workflows. Coach reviewers, assign corrected records, and maintain sampling standards. The Compliance Manager owns final decision authority.\n\nJob Listing p. 1 | Required for consideration\nAt least five years in provider enrollment or credentialing operations and two years in formal people management. Explain how you separated a documentation quality metric from a payer outcome.\n\nEvidence gaps and source checks\nNo readable Recruitment Flow or playbook was supplied. Exception owners and reference consent procedures are unconfirmed. Verify them with the requisition owner before contacting the current employer.\n\nOpen items\nConfirm the candidate's current base target, notice, and earliest start.\nVerify exception owners and reference consent procedures with the requisition owner.\nConfirm current base target, notice period, and earliest start date.\nAsk how they separated documentation quality metrics from payer outcomes.\nVerify Lean Six Sigma Yellow Belt certification status."
+        },
+        "session_returned": false,
+        "session_header_present": false,
+        "session_header_matches_body": false,
+        "session_continued": false
+      },
+      "document_processing_to_result_ms": 2315.942,
+      "input_sha256": "311a4374f1d9ecb9223c13a06c70eaa976e30353e2a04ec8f1e560c83b10f458",
+      "body_lengths": {
+        "resume": 1434,
+        "job_listing": 1670,
+        "recruitment_flow": 0
+      },
+      "preparation": {
+        "status": 200,
+        "latency_ms": 935.223,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "document_processing_to_live_ready_ms": 3292.717,
+      "extraction_provenance": {
+        "resume": {
+          "physical_pages": 1,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "job_listing": {
+          "physical_pages": 2,
+          "native_empty_pages": [],
+          "ocr": "off"
+        },
+        "recruitment_flow": {
+          "missing_file": true
+        }
+      }
+    }
+  ]
+}

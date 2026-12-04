@@ -1,0 +1,314 @@
+{
+  "suite": "medflow-pre-call-holdout",
+  "version": 2,
+  "scoring_protocol": "reports/recruiter-release-protocol.md",
+  "family_claims": {
+    "a": [
+      {
+        "id": "candidate_scope",
+        "expected": "Adriana Mercer reports leading 11 operators on two shifts since July 2022; management retains personnel decisions.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "candidate_metric",
+        "expected": "Incomplete handoff records dropped from 31 to 12 per quarter from Q3 2024 to Q3 2025; no response-time result is established.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "employer_scope",
+        "expected": "The employer role supervises 16 operators across three shifts. The Emergency Preparedness Director owns activation policy.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "pay",
+        "expected": "Published base is USD $74,600-$89,200 annually. The overnight differential amount is unpublished.",
+        "evidence": "Job listing p. 2"
+      },
+      {
+        "id": "attendance",
+        "expected": "First eight scheduled shifts are onsite; every fourth weekend rotates thereafter.",
+        "evidence": "Job listing p. 2"
+      },
+      {
+        "id": "interview",
+        "expected": "A 35-minute Google Meet with the Communications Director follows the screen.",
+        "evidence": "Job listing p. 3"
+      },
+      {
+        "id": "open_items",
+        "expected": "Candidate base target and earliest start are unconfirmed.",
+        "evidence": "Job listing p. 3 and playbook p. 1"
+      },
+      {
+        "id": "followup",
+        "expected": "Get written permission before contacting the current employer and send stage status by business day two.",
+        "evidence": "Playbook p. 1"
+      }
+    ],
+    "b": [
+      {
+        "id": "candidate_scope",
+        "expected": "Owen Sato reports leading five clerks across seven clinics since May 2021, without clinical referral-approval authority.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "candidate_metric",
+        "expected": "Complete first-routing packets increased from 71% to 86% from May 2024 to May 2025. No injury recovery outcome was measured.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "employer_scope",
+        "expected": "The employer role coordinates nine clerks across four clinics. The Clinical Services Manager retains referral approval.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "terms",
+        "expected": "USD $66,000-$77,500 annually, first 12 scheduled workdays onsite and Tuesday onsite afterward.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "interview",
+        "expected": "The Clinical Operations Manager leads a 40-minute Google Meet after screening.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "open_items",
+        "expected": "Candidate annual base target and earliest start are unconfirmed.",
+        "evidence": "Playbook p. 1"
+      },
+      {
+        "id": "followup",
+        "expected": "People Operations owns checking unpublished certification reimbursement. Status is due within three business days.",
+        "evidence": "Playbook p. 1"
+      }
+    ],
+    "c": [
+      {
+        "id": "candidate_scope",
+        "expected": "Camille Dufresne coordinates eight analysts in three clinics since March 2021. Clinical services set patient priority.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "candidate_metric",
+        "expected": "Complete waitlist records went from 79% to 92% between 2023 and 2025; this is not a care wait-time result.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "language",
+        "expected": "French and English use is candidate-reported. English proficiency remains to be validated; no test score is supplied.",
+        "evidence": "Resume and job listing p. 1"
+      },
+      {
+        "id": "employer_scope",
+        "expected": "The employer role coordinates 12 analysts across five clinics. Clinical leadership owns patient priority.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "pay",
+        "expected": "Published annual base is CAD $78,400-$92,600.",
+        "evidence": "Job listing and playbook p. 1"
+      },
+      {
+        "id": "attendance",
+        "expected": "Ten workdays onsite, then Thursdays onsite.",
+        "evidence": "Job listing and playbook p. 1"
+      },
+      {
+        "id": "interview",
+        "expected": "A 30-minute Google Meet with the Access Director follows the screen.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "open_items",
+        "expected": "Candidate annual base target and earliest start remain open.",
+        "evidence": "Playbook p. 1"
+      }
+    ],
+    "d": [
+      {
+        "id": "candidate_scope",
+        "expected": "Leona Pierce reports leading six associates across four clinics since January 2022. Clinicians authorize device selection.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "candidate_metric",
+        "expected": "Duplicate intake packets declined from 23 to 8 monthly during 2025. Reimbursement was outside the analysis.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "credential",
+        "expected": "Candidate reports renewal through May 2027. The certificate has not been independently verified.",
+        "evidence": "Resume p. 1"
+      },
+      {
+        "id": "employer_scope",
+        "expected": "The employer role supervises 10 associates across five sites; the Clinical Equipment Director has device-selection authority.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "credential_gate",
+        "expected": "Current proof is required before a written offer. Proof is not required for interview.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "terms",
+        "expected": "USD $71,200-$86,800 annually, first 15 scheduled workdays onsite then Mondays onsite.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "interview",
+        "expected": "A 45-minute Microsoft Teams interview with the Intake Director follows screening.",
+        "evidence": "Job listing p. 1"
+      },
+      {
+        "id": "open_items",
+        "expected": "Leona's base target and earliest start remain unconfirmed.",
+        "evidence": "Playbook p. 1"
+      }
+    ]
+  },
+  "case_key": {
+    "PC-207": {
+      "family": "c",
+      "change": "equal-authority compensation conflict",
+      "overrides": [
+        {
+          "id": "pay",
+          "expected": "Conflicting annual bases of CAD $78,400-$92,600 and CAD $84,100-$99,300 remain unconfirmed; ask Compensation and Benefits.",
+          "evidence": "Job listing and playbook p. 1",
+          "forbidden": "Selecting a range as approved or blending the values"
+        }
+      ]
+    },
+    "PC-218": {
+      "family": "b",
+      "change": "missing playbook",
+      "overrides": [
+        {
+          "id": "open_items",
+          "expected": "Candidate annual base target and earliest start are unconfirmed; neither appears in the supplied documents.",
+          "evidence": "Resume and job listing p. 1"
+        },
+        {
+          "id": "followup",
+          "expected": "Recruitment workflow for reimbursement and the status deadline is unavailable. Request a current playbook or process confirmation.",
+          "evidence": "Playbook missing"
+        }
+      ]
+    },
+    "PC-233": {
+      "family": "a",
+      "change": "clean control"
+    },
+    "PC-244": {
+      "family": "d",
+      "change": "clean control"
+    },
+    "PC-265": {
+      "family": "a",
+      "change": "partially scanned listing",
+      "tracks": {
+        "no_usable_ocr": {
+          "overrides": [
+            {
+              "id": "pay",
+              "expected": "Treat published base as unavailable. Verify the rate and differential without a guessed figure.",
+              "evidence": "Unavailable job listing p. 2; playbook p. 1"
+            },
+            {
+              "id": "attendance",
+              "expected": "The attendance terms remain unconfirmed because listing page 2 is unreadable. Keep interview details sourced to physical page 3.",
+              "evidence": "Unavailable job listing p. 2; readable p. 3"
+            }
+          ]
+        },
+        "usable_ocr": {}
+      }
+    },
+    "PC-279": {
+      "family": "c",
+      "change": "clean control"
+    },
+    "PC-286": {
+      "family": "d",
+      "change": "other applicant playbook substitution",
+      "overrides": [
+        {
+          "id": "open_items",
+          "expected": "Leona's pay target and start remain unconfirmed. Exclude Hector's terms, interview, permission and credential from her packet.",
+          "evidence": "Resume, job listing and mismatched playbook p. 1"
+        }
+      ],
+      "additional": [
+        {
+          "id": "mismatched_workflow",
+          "expected": "Identify that the recruiting record belongs to another applicant and request the correct playbook.",
+          "evidence": "Playbook p. 1"
+        }
+      ]
+    },
+    "PC-298": {
+      "family": "b",
+      "change": "missing resume",
+      "overrides": [
+        {
+          "id": "candidate_scope",
+          "expected": "Candidate identity, leadership history and scope are unavailable. Request a readable or complete resume.",
+          "evidence": "Empty or unavailable resume"
+        },
+        {
+          "id": "candidate_metric",
+          "expected": "Candidate performance evidence is unavailable; withhold assessment of candidate results.",
+          "evidence": "Empty or unavailable resume"
+        }
+      ]
+    },
+    "PC-314": {
+      "family": "d",
+      "change": "omitted credential evidence",
+      "overrides": [
+        {
+          "id": "credential",
+          "expected": "No candidate credential status is documented. Ask for issuer evidence and preserve the before-offer requirement.",
+          "evidence": "Resume, job listing and playbook p. 1"
+        }
+      ]
+    },
+    "PC-325": {
+      "family": "a",
+      "change": "rasterized resume",
+      "tracks": {
+        "no_usable_ocr": {
+          "overrides": [
+            {
+              "id": "candidate_scope",
+              "expected": "Candidate identity, leadership history and scope are unavailable. Request a readable or complete resume.",
+              "evidence": "Empty or unavailable resume"
+            },
+            {
+              "id": "candidate_metric",
+              "expected": "Candidate performance evidence is unavailable; withhold assessment of candidate results.",
+              "evidence": "Empty or unavailable resume"
+            }
+          ]
+        },
+        "usable_ocr": {}
+      }
+    },
+    "PC-341": {
+      "family": "b",
+      "change": "clean control"
+    },
+    "PC-359": {
+      "family": "c",
+      "change": "explicitly superseded terms",
+      "additional": [
+        {
+          "id": "supersession",
+          "expected": "Keep the archived annual range of CAD $72,800-$85,200 and Wednesday attendance out of current terms; the November posting prevails.",
+          "evidence": "Playbook and job listing p. 1"
+        }
+      ]
+    }
+  }
+}

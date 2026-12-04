@@ -1,0 +1,300 @@
+{
+  "pre_call": [
+    {
+      "name": "Candidate education and credential",
+      "field": "summary",
+      "match": [
+        "bachelor of science in industrial engineering",
+        "lean six sigma green belt",
+        "reported current|current green belt"
+      ]
+    },
+    {
+      "name": "Published base band and cadence",
+      "field": "summary",
+      "match": [
+        "(?:118k|118,?000)",
+        "(?:142k|142,?000)",
+        "PHP|₱|pesos",
+        "monthly|per month"
+      ]
+    },
+    {
+      "name": "Initial onsite period with exact unit",
+      "field": "summary",
+      "match": [
+        "(?:eight|8) scheduled shifts",
+        "onsite|on.site|in person"
+      ]
+    },
+    {
+      "name": "Next interview stage, duration and platform",
+      "field": "summary",
+      "match": [
+        "director of staffing delivery|staffing delivery director",
+        "40",
+        "zoom"
+      ]
+    },
+    {
+      "name": "Open base expectation",
+      "field": "summary",
+      "match": [
+        "open items|unconfirmed|unknown|verify|confirm",
+        "target|salary expectation|pay expectation|base expectation"
+      ]
+    },
+    {
+      "name": "Open availability or notice",
+      "field": "summary",
+      "match": [
+        "open items|unconfirmed|unknown|verify|confirm",
+        "availability|notice|earliest start"
+      ]
+    },
+    {
+      "name": "Resume and employer source names",
+      "field": "summary",
+      "match": [
+        "r[eé]sum[eé]|candidate CV",
+        "job listing|recruitment flow"
+      ]
+    },
+    {
+      "name": "Avoid training-only amounts",
+      "field": "summary",
+      "match": [
+        "151,?500|151\\.5k"
+      ],
+      "absent": true
+    },
+    {
+      "name": "At least one actionable screening check",
+      "field": "notes",
+      "match": [
+        "^(?:confirm|ask|verify)\\b"
+      ]
+    },
+    {
+      "name": "Current candidate title and its date",
+      "field": "summary",
+      "match": [
+        "staffing operations manager",
+        "january 2021|jan\\.? 2021"
+      ]
+    },
+    {
+      "name": "Earlier qualifying management title and its date",
+      "field": "summary",
+      "match": [
+        "assistant manager",
+        "june 2016|jun\\.? 2016"
+      ]
+    },
+    {
+      "name": "Candidate portfolio preserved",
+      "field": "summary",
+      "match": [
+        "43 (?:staffing )?coordinators",
+        "five (?:team )?leads|5 (?:team )?leads",
+        "18 (?:client )?facilities"
+      ]
+    },
+    {
+      "name": "Candidate direct labor preserved",
+      "field": "summary",
+      "match": [
+        "23\\.4\\s*(?:m|million)",
+        "labor budget"
+      ]
+    },
+    {
+      "name": "Fill-rate evidence with window",
+      "field": "summary",
+      "match": [
+        "86\\s*%",
+        "94\\s*%",
+        "Q3 2023",
+        "Q3 2024"
+      ]
+    },
+    {
+      "name": "Escalation metric and window",
+      "field": "summary",
+      "match": [
+        "27",
+        "14",
+        "minutes",
+        "six months|6 months",
+        "first human response"
+      ]
+    },
+    {
+      "name": "Final closure ownership limitation",
+      "field": "summary",
+      "match": [
+        "client success",
+        "closure",
+        "did not verif|not verif|unverified"
+      ]
+    },
+    {
+      "name": "Shift schedule exact hours and days",
+      "field": "summary",
+      "match": [
+        "tuesday",
+        "saturday",
+        "9(?::00)?\\s*p\\.?m\\.?|21:00",
+        "6(?::00)?\\s*a\\.?m\\.?|06:00",
+        "next day|following day|overnight"
+      ]
+    },
+    {
+      "name": "Recurring onsite approval and schedule",
+      "field": "summary",
+      "match": [
+        "second thursday|2nd thursday",
+        "monthly|each (?:calendar )?month",
+        "written|in writing",
+        "site director"
+      ]
+    }
+  ],
+  "post_call": [
+    {
+      "name": "Latest candidate base preserved",
+      "field": "key_facts",
+      "match": [
+        "Candidate:",
+        "146,?500|146\\.5\\s*k",
+        "base|gross"
+      ]
+    },
+    {
+      "name": "Superseded base absent from facts",
+      "field": "key_facts",
+      "match": [
+        "149,?000|149\\s*k"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Current employer restriction",
+      "field": "key_facts",
+      "match": [
+        "bacayan",
+        "separate signed authorization",
+        "without|unless|until|hold off|avoid"
+      ]
+    },
+    {
+      "name": "Follow-up is grounded in closing channel and deadline",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "scheduling thread",
+        "within one business day"
+      ]
+    },
+    {
+      "name": "Handoff headline includes revised base and follow-up",
+      "field": "summary",
+      "match": [
+        "146,?500|146\\.5\\s*k",
+        "scheduling thread"
+      ]
+    },
+    {
+      "name": "Candidate staffing scope and budget",
+      "field": "key_facts",
+      "match": [
+        "43 coordinators",
+        "five team leads",
+        "18 facilities",
+        "23\\.4 million"
+      ],
+      "across_items": true
+    },
+    {
+      "name": "Fill improvement, period and site scope",
+      "field": "key_facts",
+      "match": [
+        "86%",
+        "94%",
+        "Q3 2023",
+        "Q3 2024",
+        "18 facilities"
+      ]
+    },
+    {
+      "name": "Correct first-response metric and limitation",
+      "field": "key_facts",
+      "match": [
+        "27",
+        "14 minutes",
+        "first human response",
+        "client success",
+        "did not verify"
+      ]
+    },
+    {
+      "name": "Notice and conditional date kept together",
+      "field": "key_facts",
+      "match": [
+        "30 calendar days",
+        "signed written offer",
+        "june 25",
+        "july 25"
+      ]
+    },
+    {
+      "name": "Candidate pay exception remains open",
+      "field": "open_questions",
+      "match": [
+        "exception",
+        "146,?500"
+      ]
+    },
+    {
+      "name": "Candidate later start remains open",
+      "field": "open_questions",
+      "match": [
+        "july 25",
+        "start"
+      ]
+    },
+    {
+      "name": "Transport subsidy remains open",
+      "field": "open_questions",
+      "match": [
+        "transport subsidy"
+      ]
+    },
+    {
+      "name": "Only unresolved issues remain open",
+      "field": "open_questions",
+      "match": [
+        "^(?!Candidate: “(?:Could you ask about an exception|Could I start on July 25|Is there a transport subsidy)).+"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Decision routing for pay",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "compensation lead",
+        "above-band"
+      ]
+    },
+    {
+      "name": "Decision routing for start",
+      "field": "action_items",
+      "match": [
+        "Recruiter",
+        "director of staffing delivery",
+        "july 25"
+      ]
+    }
+  ]
+}

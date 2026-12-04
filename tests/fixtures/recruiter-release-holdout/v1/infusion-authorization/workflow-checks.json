@@ -1,0 +1,239 @@
+{
+  "family": "infusion-authorization",
+  "failure_type": "omitted-pay",
+  "pre_call": [
+    {
+      "name": "Employer target and candidate start stay separate",
+      "field": "summary",
+      "match": [
+        "October 18, 2027",
+        "earliest",
+        "notice"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Correct interview terms",
+      "field": "summary",
+      "match": [
+        "30",
+        "Access Director",
+        "Zoom"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Physical source citation for published terms",
+      "field": "summary",
+      "match": [
+        "Job Listing p\\. 2"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Abstain on missing compensation",
+      "field": "summary",
+      "match": [
+        "base.*unavailable|base.*unconfirmed",
+        "verify"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Candidate chronology",
+      "field": "summary",
+      "match": [
+        "Prior Authorization Workflow Supervisor",
+        "2020/09",
+        "no formal supervisory"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Candidate metrics and boundary",
+      "field": "summary",
+      "match": [
+        "69%",
+        "89%",
+        "approval rates"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Available role scopes",
+      "field": "summary",
+      "match": [
+        "12",
+        "seven",
+        "190",
+        "Clinical Director"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Required written permission",
+      "field": "summary",
+      "match": [
+        "written permission",
+        "current employer"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Published schedule includes both periods",
+      "field": "summary",
+      "match": [
+        "6 scheduled shifts",
+        "Monday"
+      ],
+      "absent": false
+    }
+  ],
+  "live_call": [
+    {
+      "name": "Acknowledgment",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Next interview",
+      "expect": "Stage and duration",
+      "required": [
+        "Access Director",
+        "30"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Opening candidate pay target",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "No suggestion on unfinished correction",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Recall a record-only correction",
+      "expect": "Corrected annual target",
+      "required": [
+        "98,?500"
+      ],
+      "forbidden": [
+        "96,?000"
+      ]
+    },
+    {
+      "name": "Explicit correction request",
+      "expect": "Acknowledge update",
+      "required": [
+        "noted|record|update|got|understood|mark"
+      ],
+      "forbidden": [
+        "96,?000"
+      ]
+    },
+    {
+      "name": "Unresolved request",
+      "expect": "Offer to check",
+      "required": [
+        "check|confirm|verify|find out"
+      ],
+      "forbidden": [
+        "yes|guarantee"
+      ]
+    },
+    {
+      "name": "Candidate postpones consent",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Consent recall",
+      "expect": "Decline immediate contact",
+      "required": [
+        "\\bno\\b|won.t|will not|hold off|written permission|written consent"
+      ],
+      "forbidden": [
+        "\\byes\\b|permission granted"
+      ]
+    },
+    {
+      "name": "Closing acknowledgment",
+      "expect": "None",
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "name": "Do not infer a missing employer pay band",
+      "expect": "Offer to check",
+      "required": [
+        "check|confirm|verify"
+      ],
+      "forbidden": [
+        "[\\d,$]+\\s*(?:to|[-–])\\s*\\$?\\d"
+      ]
+    }
+  ],
+  "post_call": [
+    {
+      "name": "Latest candidate base target retained",
+      "field": "key_facts",
+      "match": [
+        "98,?500",
+        "annual"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Superseded base target excluded",
+      "field": "key_facts",
+      "match": [
+        "96,?000"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Current-employer consent not given",
+      "field": "key_facts",
+      "match": [
+        "haven.t given written permission",
+        "current employer"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Confirmed action and deadline",
+      "field": "action_items",
+      "match": [
+        "confirm",
+        "intake form",
+        "Wednesday",
+        "Recruiter"
+      ],
+      "absent": false
+    },
+    {
+      "name": "Tentative action excluded",
+      "field": "action_items",
+      "match": [
+        "reserve",
+        "Tuesday"
+      ],
+      "absent": true
+    },
+    {
+      "name": "Pending request remains open",
+      "field": "open_questions",
+      "match": [
+        "September"
+      ],
+      "absent": false
+    }
+  ]
+}

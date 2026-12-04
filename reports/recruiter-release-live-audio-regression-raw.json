@@ -1,0 +1,433 @@
+{
+  "state": "complete",
+  "case": "co-revenue-cycle-director",
+  "replay_sha256": "41c8f6831a2ad7467a9e6494f2a2730d314e33e7c8a7621b7867db0d71391e72",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "call_summary.py": "24c162137c947793d3dae096bac21e04999d384d92fc34602aede688c18f5d25",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "main.py": "1efc81be31aab2a85e59c25a2ed7521b913367099475a507a693c43786636a0c",
+    "models.py": "cbb62b638544b4b62c112bbae13f85f78f11c2b5d2f810cace22e11165322524",
+    "preparedness.py": "cad8e4039a2eb129c5d637094f027512784d57b11dab821291d0746f704bb117",
+    "recruiter_prompt.md": "a0c9415c6743d713502e1580fadbcf69751d6c93803764bfac9beadf7de620ef",
+    "recruiter_prompt.py": "a9d6778145a5410196f5350cf4a2809e64cb8d0d8c557e7ad67f48c55f9f6fca",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "silence_ms": 360,
+  "asr_speculation_ms": 80,
+  "model_load_ms": 756.677,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 17325.085,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 687.036,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Yes, absolutely.",
+          "speech_end_to_trigger_ms": 462.5092,
+          "transcription_finalization_ms": 0.037,
+          "vad_trigger_to_display_ready_ms": 687.111,
+          "speech_end_to_display_ready_ms": 1149.6202,
+          "dispatch_parse_delivery_ms": 0.038000000000010914,
+          "asr_started_before_trigger_ms": 279.4503
+        },
+        {
+          "status": 200,
+          "latency_ms": 813.989,
+          "response": {
+            "reply": "This role covers 3 hospitals and 42 outpatient practices."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "How many hospitals and outpatient practices would this roll cover?",
+          "speech_end_to_trigger_ms": 455.4888,
+          "transcription_finalization_ms": 6.0192,
+          "vad_trigger_to_display_ready_ms": 820.0799,
+          "speech_end_to_display_ready_ms": 1275.5687,
+          "dispatch_parse_delivery_ms": 0.07169999999996435,
+          "asr_started_before_trigger_ms": 280.1226
+        },
+        {
+          "status": 200,
+          "latency_ms": 542.578,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13,
+          "transcribed_candidate": "My opening target is $201,000 annual base, though I'm still working through.",
+          "speech_end_to_trigger_ms": 456.6,
+          "transcription_finalization_ms": 59.5757,
+          "vad_trigger_to_display_ready_ms": 602.1883,
+          "speech_end_to_display_ready_ms": 1058.7883,
+          "dispatch_parse_delivery_ms": 0.034600000000068576,
+          "asr_started_before_trigger_ms": 280.3981
+        },
+        {
+          "status": 200,
+          "latency_ms": 904.573,
+          "response": {
+            "reply": "I've noted your revised target of $196k annual base."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14,
+          "transcribed_candidate": "Please use $196,000 as my revised annual base target.",
+          "speech_end_to_trigger_ms": 430.1803,
+          "transcription_finalization_ms": 19.9181,
+          "vad_trigger_to_display_ready_ms": 924.5214,
+          "speech_end_to_display_ready_ms": 1354.7017,
+          "dispatch_parse_delivery_ms": 0.030300000000011096,
+          "asr_started_before_trigger_ms": 280.2454
+        },
+        {
+          "status": 200,
+          "latency_ms": 861.024,
+          "response": {
+            "reply": "I'll check with the Compensation Director regarding your $196k target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15,
+          "transcribed_candidate": "Could you check whether an exception is possible for my $196,000 target?",
+          "speech_end_to_trigger_ms": 406.4369,
+          "transcription_finalization_ms": 0.008,
+          "vad_trigger_to_display_ready_ms": 861.0626,
+          "speech_end_to_display_ready_ms": 1267.4995,
+          "dispatch_parse_delivery_ms": 0.030600000000049477,
+          "asr_started_before_trigger_ms": 280.558
+        },
+        {
+          "status": 200,
+          "latency_ms": 821.087,
+          "response": {
+            "reply": "Incentive eligibility begins July 1."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18,
+          "transcribed_candidate": "If I start June 7, when does incentive eligibility begin?",
+          "speech_end_to_trigger_ms": 459.911,
+          "transcription_finalization_ms": 0.0059,
+          "vad_trigger_to_display_ready_ms": 821.1254,
+          "speech_end_to_display_ready_ms": 1281.0364,
+          "dispatch_parse_delivery_ms": 0.032500000000027285,
+          "asr_started_before_trigger_ms": 279.699
+        },
+        {
+          "status": 200,
+          "latency_ms": 734.416,
+          "response": {
+            "reply": "I'll check with Facilities Services regarding a parking subsidy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28,
+          "transcribed_candidate": "Is there a parking subsidy at the Aurora site?",
+          "speech_end_to_trigger_ms": 441.6948,
+          "transcription_finalization_ms": 0.0131,
+          "vad_trigger_to_display_ready_ms": 734.4683,
+          "speech_end_to_display_ready_ms": 1176.1631,
+          "dispatch_parse_delivery_ms": 0.03919999999993706,
+          "asr_started_before_trigger_ms": 279.5702
+        },
+        {
+          "status": 200,
+          "latency_ms": 796.65,
+          "response": {
+            "reply": "Next is a 45-minute VP interview on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29,
+          "transcribed_candidate": "If I advance, who is next, for how long and on what platform?",
+          "speech_end_to_trigger_ms": 452.1168,
+          "transcription_finalization_ms": 17.2222,
+          "vad_trigger_to_display_ready_ms": 813.9034,
+          "speech_end_to_display_ready_ms": 1266.0202,
+          "dispatch_parse_delivery_ms": 0.03120000000001255,
+          "asr_started_before_trigger_ms": 280.0027
+        },
+        {
+          "status": 200,
+          "latency_ms": 799.478,
+          "response": {
+            "reply": "I'll provide a status update within two business days."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36,
+          "transcribed_candidate": "When should I get a status update if the decision is pending?",
+          "speech_end_to_trigger_ms": 416.1135,
+          "transcription_finalization_ms": 5.3696,
+          "vad_trigger_to_display_ready_ms": 804.8813,
+          "speech_end_to_display_ready_ms": 1220.9948,
+          "dispatch_parse_delivery_ms": 0.03370000000006712,
+          "asr_started_before_trigger_ms": 279.8967
+        },
+        {
+          "status": 200,
+          "latency_ms": 564.598,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37,
+          "transcribed_candidate": "Thanks, that answers everything.",
+          "speech_end_to_trigger_ms": 462.7002,
+          "transcription_finalization_ms": 0.0112,
+          "vad_trigger_to_display_ready_ms": 564.6413,
+          "speech_end_to_display_ready_ms": 1027.3415,
+          "dispatch_parse_delivery_ms": 0.032100000000014006,
+          "asr_started_before_trigger_ms": 280.1996
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 475.3,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 588.809,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 1,
+          "transcribed_candidate": "Yes, absolutely.",
+          "speech_end_to_trigger_ms": 462.7322,
+          "transcription_finalization_ms": 1.1025,
+          "vad_trigger_to_display_ready_ms": 589.9465,
+          "speech_end_to_display_ready_ms": 1052.6787,
+          "dispatch_parse_delivery_ms": 0.035000000000081855,
+          "asr_started_before_trigger_ms": 279.6399
+        },
+        {
+          "status": 200,
+          "latency_ms": 749.982,
+          "response": {
+            "reply": "This role covers 3 hospitals and 42 outpatient practices."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 3,
+          "transcribed_candidate": "How many hospitals and outpatient practices would this roll cover?",
+          "speech_end_to_trigger_ms": 455.3726,
+          "transcription_finalization_ms": 17.7569,
+          "vad_trigger_to_display_ready_ms": 767.7902,
+          "speech_end_to_display_ready_ms": 1223.1628,
+          "dispatch_parse_delivery_ms": 0.051300000000082946,
+          "asr_started_before_trigger_ms": 279.9047
+        },
+        {
+          "status": 200,
+          "latency_ms": 649.355,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 13,
+          "transcribed_candidate": "My opening target is $201,000 annual base, though I'm still working through.",
+          "speech_end_to_trigger_ms": 456.4083,
+          "transcription_finalization_ms": 0.0321,
+          "vad_trigger_to_display_ready_ms": 649.4596,
+          "speech_end_to_display_ready_ms": 1105.8679,
+          "dispatch_parse_delivery_ms": 0.0724999999999909,
+          "asr_started_before_trigger_ms": 279.9011
+        },
+        {
+          "status": 200,
+          "latency_ms": 957.302,
+          "response": {
+            "reply": "I've noted your revised annual base target of $196k."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 14,
+          "transcribed_candidate": "Please use $196,000 as my revised annual base target.",
+          "speech_end_to_trigger_ms": 429.996,
+          "transcription_finalization_ms": 20.7405,
+          "vad_trigger_to_display_ready_ms": 978.0754,
+          "speech_end_to_display_ready_ms": 1408.0714,
+          "dispatch_parse_delivery_ms": 0.03289999999992688,
+          "asr_started_before_trigger_ms": 280.147
+        },
+        {
+          "status": 200,
+          "latency_ms": 1008.097,
+          "response": {
+            "reply": "I'll check with the Compensation Director regarding your $196k target."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 15,
+          "transcribed_candidate": "Could you check whether an exception is possible for my $196,000 target?",
+          "speech_end_to_trigger_ms": 406.0658,
+          "transcription_finalization_ms": 10.6339,
+          "vad_trigger_to_display_ready_ms": 1018.7622,
+          "speech_end_to_display_ready_ms": 1424.828,
+          "dispatch_parse_delivery_ms": 0.03129999999998745,
+          "asr_started_before_trigger_ms": 279.8507
+        },
+        {
+          "status": 200,
+          "latency_ms": 779.414,
+          "response": {
+            "reply": "Incentive eligibility begins July 1."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 18,
+          "transcribed_candidate": "If I start June 7, when does incentive eligibility begin?",
+          "speech_end_to_trigger_ms": 459.8595,
+          "transcription_finalization_ms": 0.0104,
+          "vad_trigger_to_display_ready_ms": 779.4627,
+          "speech_end_to_display_ready_ms": 1239.3222,
+          "dispatch_parse_delivery_ms": 0.038300000000049295,
+          "asr_started_before_trigger_ms": 279.7184
+        },
+        {
+          "status": 200,
+          "latency_ms": 752.075,
+          "response": {
+            "reply": "I'll check with Facilities Services regarding a parking subsidy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 28,
+          "transcribed_candidate": "Is there a parking subsidy at the Aurora site?",
+          "speech_end_to_trigger_ms": 441.9578,
+          "transcription_finalization_ms": 0.0097,
+          "vad_trigger_to_display_ready_ms": 752.1162,
+          "speech_end_to_display_ready_ms": 1194.074,
+          "dispatch_parse_delivery_ms": 0.031499999999937245,
+          "asr_started_before_trigger_ms": 279.9169
+        },
+        {
+          "status": 200,
+          "latency_ms": 868.245,
+          "response": {
+            "reply": "You'll meet the VP for 45 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 29,
+          "transcribed_candidate": "If I advance, who is next, for how long and on what platform?",
+          "speech_end_to_trigger_ms": 451.6438,
+          "transcription_finalization_ms": 2.2936,
+          "vad_trigger_to_display_ready_ms": 870.5716,
+          "speech_end_to_display_ready_ms": 1322.2154,
+          "dispatch_parse_delivery_ms": 0.03300000000001546,
+          "asr_started_before_trigger_ms": 279.8564
+        },
+        {
+          "status": 200,
+          "latency_ms": 889.081,
+          "response": {
+            "reply": "I'll provide a status update within two business days."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 36,
+          "transcribed_candidate": "When should I get a status update if the decision is pending?",
+          "speech_end_to_trigger_ms": 415.9128,
+          "transcription_finalization_ms": 12.2842,
+          "vad_trigger_to_display_ready_ms": 901.3973,
+          "speech_end_to_display_ready_ms": 1317.3101,
+          "dispatch_parse_delivery_ms": 0.032100000000014006,
+          "asr_started_before_trigger_ms": 279.9529
+        },
+        {
+          "status": 200,
+          "latency_ms": 607.315,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "turn": 37,
+          "transcribed_candidate": "Thanks, that answers everything.",
+          "speech_end_to_trigger_ms": 462.5994,
+          "transcription_finalization_ms": 0.0135,
+          "vad_trigger_to_display_ready_ms": 607.3646,
+          "speech_end_to_display_ready_ms": 1069.964,
+          "dispatch_parse_delivery_ms": 0.03609999999991942,
+          "asr_started_before_trigger_ms": 280.135
+        }
+      ]
+    }
+  ]
+}

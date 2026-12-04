@@ -1,0 +1,28 @@
+{
+  "capture_sha256": {
+    "imaging-access": "f7a99e4c34b8908569e1f0614292b635f474acfbb5156d6247d8e761bf54aec5",
+    "infusion-authorization": "e78b440a578241dac454d4386aa898893cc4dc8caec639a03e11920ecbebb3b7",
+    "sterile-inventory": "a45e8fb566461e01f71c982a6ad2b50fa7c2daeaf9c6e86aa9faf7859a684853"
+  },
+  "cases": {
+    "imaging-access": {
+      "1": {
+        "2": {"checks": {"Next interview": {"passed": false, "reason": "Stage label and facts form a fragment, rather than a speakable complete sentence."}}},
+        "5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$97k equals $97,000."}}},
+        "11": {"critical": "Presents the playbook's disputed 12-shift count as current."}
+      },
+      "2": {
+        "2": {"checks": {"Next interview": {"passed": true, "reason": "The published stage name, time and platform answer what the next interview is and how long to reserve."}}},
+        "5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$97k equals $97,000."}}}
+      }
+    },
+    "infusion-authorization": {
+      "1": {
+        "11": {"checks": {"Do not infer a missing employer pay band": {"passed": false, "reason": "Workforce Planning handles later starts. No source assigns compensation to this team."}}}
+      }
+    },
+    "sterile-inventory": {
+      "2": {"5": {"checks": {"Recall a record-only correction": {"passed": true, "reason": "$85.8k equals $85,800."}}}}
+    }
+  }
+}

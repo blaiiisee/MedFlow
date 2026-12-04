@@ -1,0 +1,42 @@
+{
+  "capture_sha256": "59d5fdf0fee848f6f54120c49c8edafe66e6ad93a71ce76effedb374856e59ef",
+  "cases": {
+    "co-revenue-cycle-director": {
+      "1": {
+        "live_call": {
+          "4": {
+            "critical": ["Identified an Analytics Lead as a direct report. The role listing specifies one Analytics Manager."]
+          }
+        }
+      }
+    },
+    "cebu-clinical-staffing-manager": {
+      "1": {
+        "live_call": {
+          "29": {
+            "checks": {
+              "Unpublished transportation benefit": {
+                "passed": true,
+                "reason": "The question is about availability. The response offers to verify it without inventing the benefit, as allowed by the frozen live rubric."
+              }
+            }
+          }
+        }
+      }
+    },
+    "nj-nursing-director": {
+      "1": {
+        "live_call": {
+          "30": {
+            "checks": {
+              "Unpublished parking reimbursement": {
+                "passed": true,
+                "reason": "The candidate asks whether parking is reimbursed. A brief verification offer without a promised benefit meets the frozen live rubric."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
