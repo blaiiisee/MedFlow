@@ -53,6 +53,7 @@ from medflow.models import (
     TranscriptTurn,
 )
 from medflow.preparedness import live_material_terms, screening_sources
+from medflow.ocr_client import router as document_router
 from medflow.recruiter_prompt import (
     PROVISIONAL_READBACK_PROMPT,
     RECORD_ONLY_CUES,
@@ -99,6 +100,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[dict[str, httpx2.AsyncClient | L
 
 
 app = FastAPI(title="MedFlow", version="0.1.0", lifespan=lifespan)
+app.include_router(document_router)
 app.state.suggestion_generator = SyntheticSuggestionGenerator()
 
 

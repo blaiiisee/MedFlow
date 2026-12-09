@@ -1,5 +1,7 @@
 # MedFlow backend
 
+The [GPU document extraction runbook](ocr/README.md) covers the inference workstation, the browser upload tester, benchmarks, and the office backend's `POST /documents/context` integration.
+
 A local FastAPI backend for testing recruiting preparedness and live-call
 suggestions with synthetic documents and transcripts. The WebSocket also has
 an offline demo mode.

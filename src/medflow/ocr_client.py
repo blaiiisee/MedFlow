@@ -1,0 +1,86 @@
+"""Prepare the existing CallContext from files uploaded to the office backend."""
+
+import os
+import re
+from ipaddress import ip_address, ip_network
+from urllib.parse import urlsplit
+
+import httpx2
+from dotenv import dotenv_values
+from fastapi import APIRouter, HTTPException, Request
+from starlette.datastructures import UploadFile
+
+from medflow.document_text import UNREADABLE_PAGE
+from medflow.models import CallContext
+
+router = APIRouter()
+LABELS = {"job_listing": "Job Listing", "recruitment_flow": "Recruitment Flow", "resume": "Resume"}
+LAN = tuple(map(ip_network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
+
+
+def connection_settings():
+    settings = {**dotenv_values(".env"), **os.environ}
+    try:
+        url = urlsplit(settings.get("PADDLEOCR_BASE_URL") or "")
+        addr = ip_address(url.hostname or "")
+        if (url.scheme not in {"http", "https"} or url.username or url.password or url.query
+                or url.fragment or url.path.strip("/") or not (addr.is_loopback or any(addr in net for net in LAN))):
+            raise ValueError
+        key = settings.get("PADDLEOCR_API_KEY")
+        seconds = int(settings.get("PADDLEOCR_TIMEOUT_MS") or "180000") / 1000
+        if not key or seconds <= 0:
+            raise ValueError
+        return url.geturl().rstrip("/"), key, seconds
+    except ValueError:
+        raise HTTPException(503, "Configure the private OCR endpoint, key and timeout on MedFlow.") from None
+
+
+async def extract_source(client, url, upload, label):
+    try:
+        response = await client.post(f"{url}/extract", files={
+            "file": (upload.filename, upload.file, upload.content_type or "application/octet-stream")
+        })
+        response.raise_for_status()
+    except httpx2.TimeoutException:
+        raise HTTPException(504, "Document extraction timed out.") from None
+    except httpx2.HTTPStatusError as error:
+        status = error.response.status_code
+        raise HTTPException(status if status in {413, 415, 422, 429, 503} else 502,
+                            f"OCR returned HTTP {status} for {label}.") from None
+    except httpx2.RequestError:
+        raise HTTPException(502, "Could not reach the document extraction service.") from None
+    try:
+        data = response.json()
+        pages = data["pages"]
+        if data["status"] != "ok" or not pages or len(pages) != data["page_count"]:
+            raise ValueError
+        sections = []
+        for number, page in enumerate(pages, 1):
+            if page["page"] != number or not isinstance(page["markdown"], str):
+                raise ValueError
+            # Existing preparedness rules look for plain headings and adjacent evidence lines.
+            lines = [re.sub(r"^#{1,6}\s+", "", line.strip())
+                     for line in page["markdown"].splitlines() if line.strip()]
+            content = "\n".join(lines) or UNREADABLE_PAGE
+            sections.append(f"[{label}, page {number}]\n{content}")
+        return "\n\n".join(sections)
+    except (KeyError, TypeError, ValueError):
+        raise HTTPException(502, "OCR returned an invalid page result.") from None
+
+
+@router.post("/documents/context", response_model=CallContext)
+async def document_context(request: Request) -> CallContext:
+    url, key, seconds = connection_settings()
+    length = request.headers.get("content-length", "")
+    if not length.isdecimal() or "transfer-encoding" in request.headers:
+        raise HTTPException(411, "A fixed Content-Length is required.")
+    if int(length) > 3 * 16 * 1024**2 + 65536:
+        raise HTTPException(413, "Document packet exceeds the 48 MiB limit.")
+    async with request.form(max_files=3, max_fields=0) as form:
+        if set(form) != set(LABELS) or not all(isinstance(f, UploadFile) for f in form.values()):
+            raise HTTPException(422, "Upload job_listing, recruitment_flow and resume as files.")
+        async with httpx2.AsyncClient(headers={"Authorization": f"Bearer {key}"}, timeout=seconds,
+                                      trust_env=False, follow_redirects=False) as client:
+            sources = {name: await extract_source(client, url, form[name], label)
+                       for name, label in LABELS.items()}
+        return CallContext(**sources)

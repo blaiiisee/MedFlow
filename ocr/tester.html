@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedFlow document extraction</title>
+<style>
+  :root { font: 16px/1.5 system-ui, sans-serif; color: #162b34; background: #f4f7f7; }
+  main { max-width: 54rem; margin: 3rem auto; padding: 0 1rem; }
+  form, pre { background: white; padding: 1.5rem; border: 1px solid #ccd7d9; border-radius: .5rem; }
+  label { display: block; font-weight: 600; margin-bottom: 1rem; }
+  input { display: block; box-sizing: border-box; width: 100%; max-width: 32rem; padding: .5rem; }
+  button { background: #16575b; color: white; border: 0; padding: .65rem 1.2rem; border-radius: .3rem; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>Document extraction</h1>
+  <p><a href="/health">Service health</a></p>
+  <form id="upload" method="post" enctype="multipart/form-data" autocomplete="off">
+    <label>API key<input id="token" type="password" required autocomplete="off"></label>
+    <label>PDF, PNG or JPEG<input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required></label>
+    <button type="submit">Extract document</button>
+  </form>
+  <p role="status" id="status"></p>
+  <pre id="result" hidden></pre>
+</main>
+<script>
+const form = document.querySelector('form');
+const statusLine = document.querySelector('#status');
+const result = document.querySelector('#result');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  form.querySelector('button').disabled = true;
+  result.hidden = true;
+  result.textContent = '';
+  statusLine.textContent = 'Extracting…';
+  try {
+    const response = await fetch('/extract', {
+      method: 'POST', redirect: 'error', cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + document.querySelector('#token').value },
+      body: new FormData(form)
+    });
+    const data = await response.json();
+    statusLine.textContent = response.ok
+      ? data.page_count + ' page(s) processed in ' + data.processing_ms + ' ms.'
+      : 'HTTP ' + response.status;
+    result.textContent = JSON.stringify(data, null, 2);
+    result.hidden = false;
+  } catch {
+    statusLine.textContent = 'Could not read the response from the extraction service.';
+  } finally {
+    form.querySelector('button').disabled = false;
+  }
+});
+</script>
+</html>
