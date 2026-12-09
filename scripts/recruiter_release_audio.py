@@ -162,7 +162,7 @@ def run_turn(client, model, turn, lines, clips, session, silence_ms, *, worker, 
     if not transcript:
         return {"turn": turn, "status": None, "error": "dropped_empty_asr"}, session
     timestamp = lines[-1][0]
-    result, returned = request(client, "/live-call/inference", {
+    result, returned = request(client, "/recruitment/live-call/inference", {
         "session_id": session, "transcript": "\n".join([*prior, f"{timestamp} Candidate: {transcript}"]),
         "reasoning_effort": "none",
     })
@@ -284,7 +284,7 @@ def main():
         else:
             replay_turn = partial(run_turn, client, model, worker=worker, beam_size=options.beam_size, **common)
         for repeat in range(1, options.rounds + 1):
-            prepared, session = request(client, "/prepare-ai-tool", documents)
+            prepared, session = request(client, "/recruitment/prepare-ai-tool", documents)
             run = {"round": repeat, "preparation": prepared, "live_call": []}
             report["runs"].append(run)
             accepted_turns = [] if options.recover_session else None
@@ -295,7 +295,7 @@ def main():
             recover = False
             for index, lines, clips in batches:
                 if recover:
-                    prepared, session = request(client, "/prepare-ai-tool", {**documents, "accepted_turns": accepted_turns})
+                    prepared, session = request(client, "/recruitment/prepare-ai-tool", {**documents, "accepted_turns": accepted_turns})
                     run.setdefault("session_recoveries", []).append({
                         "before_turn": index, "accepted_turns": len(accepted_turns), **prepared,
                     })

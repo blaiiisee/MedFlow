@@ -63,7 +63,7 @@ def run_continuing_turn(client, decode, turn, lines, clips, session, silence_ms,
         if numbered_turns is not None:
             payload["turn_id"] = next(numbered_turns)
         dispatched = perf_counter_ns()
-        response, returned_session = request(client, "/live-call/inference", payload)
+        response, returned_session = request(client, "/recruitment/live-call/inference", payload)
         # The single request worker writes the returned ID before the next
         # scheduled request starts. Every segment uses the prepared session chain.
         if accepted_turns is not None and response.get("status") == 200 and response.get("session_continued"):

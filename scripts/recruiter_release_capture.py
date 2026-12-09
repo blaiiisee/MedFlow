@@ -98,7 +98,7 @@ def run_case(client, case, record, save, *, initialize, extractor, numbered_turn
         save()
         return
     record["extraction_ms"] = elapsed_ms(start)
-    result, _ = request(client, "/evaluate-preparedness", documents)
+    result, _ = request(client, "/recruitment/evaluate-preparedness", documents)
     record.update(
         pre_call=result, document_processing_to_result_ms=elapsed_ms(start),
         input_sha256=hashlib.sha256(json.dumps(documents, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
@@ -109,7 +109,7 @@ def run_case(client, case, record, save, *, initialize, extractor, numbered_turn
 
     if initialize:
         # The public workflow initializes from the same documents independently.
-        prepared, session = request(client, "/prepare-ai-tool", documents)
+        prepared, session = request(client, "/recruitment/prepare-ai-tool", documents)
         record.update(preparation=prepared, document_processing_to_live_ready_ms=elapsed_ms(start))
         save()
     if case["type"] == "pre":
@@ -130,7 +130,7 @@ def run_case(client, case, record, save, *, initialize, extractor, numbered_turn
             }
             if numbered_turns:
                 payload["turn_id"] = number
-            live, next_session = request(client, "/live-call/inference", payload)
+            live, next_session = request(client, "/recruitment/live-call/inference", payload)
             if next_session:
                 session = next_session
         else:
@@ -142,7 +142,7 @@ def run_case(client, case, record, save, *, initialize, extractor, numbered_turn
     if fixture.get("post_call_tail"):
         transcript += "\n" + fixture["post_call_tail"]
     trigger = perf_counter_ns()
-    result, _ = request(client, "/live-call/summary", {"transcript": transcript})
+    result, _ = request(client, "/recruitment/live-call/summary", {"transcript": transcript})
     record.update(post_call=result, end_of_call_to_result_ms=elapsed_ms(trigger))
     save()
     record["extraction_provenance"] = {

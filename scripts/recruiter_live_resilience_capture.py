@@ -11,7 +11,7 @@ from recruiter_benchmark import ROOT, serve_medflow
 from recruiter_release_capture import document_payload, elapsed_ms, read_json, request, sha256
 
 
-LIVE_ENDPOINT = "/live-call/inference"
+LIVE_ENDPOINT = "/recruitment/live-call/inference"
 
 
 def write_capture(path, result):
@@ -29,7 +29,7 @@ def write_capture(path, result):
 
 def run_variant(client, manifest_dir, family, variant, run, *, legacy, recover_session, save):
     documents = document_payload(manifest_dir, family["documents"], extractor=extract_pdf_pages)
-    preparation, session = request(client, "/prepare-ai-tool", documents)
+    preparation, session = request(client, "/recruitment/prepare-ai-tool", documents)
     run["preparation"] = preparation
     save()
     next_turn = 1
@@ -72,7 +72,7 @@ def run_variant(client, manifest_dir, family, variant, run, *, legacy, recover_s
         save()
         if recover_session and index < len(variant["turns"]) and result.get("status") in {502, 504}:
             # The failed turn remains in the score. Recover the session for the following turn, never replay the failed request.
-            recovered, session = request(client, "/prepare-ai-tool", {**documents, "accepted_turns": accepted_turns})
+            recovered, session = request(client, "/recruitment/prepare-ai-tool", {**documents, "accepted_turns": accepted_turns})
             run.setdefault("session_recoveries", []).append({
                 "after_turn": index, "acknowledged_turns": len(accepted_turns), **recovered,
             })

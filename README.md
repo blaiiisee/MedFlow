@@ -1,10 +1,14 @@
 # MedFlow backend
 
-The [GPU document extraction runbook](ocr/README.md) covers the inference workstation, the browser upload tester, benchmarks, and the office backend's `POST /documents/context` integration.
+The [GPU document extraction runbook](ocr/README.md) covers the inference workstation, the browser upload tester, benchmarks, and the office backend's `POST /recruitment/documents/context` integration.
 
 A local FastAPI backend for testing recruiting preparedness and live-call
 suggestions with synthetic documents and transcripts. The WebSocket also has
 an offline demo mode.
+
+Use the `/recruitment` routes for new recruitment integrations. The previous
+unprefixed recruitment URLs still work for existing clients and are hidden
+from Swagger. `POST /hermes` and `GET /healthz` are shared endpoints.
 
 ## Setup on Windows
 
@@ -81,16 +85,16 @@ uv run python -c "from pathlib import Path; from medflow.document_text import ex
 Use `Resume` or `Recruitment Flow` as the label for those PDFs. Send an empty
 string for a missing document.
 
-- `POST /prepare-ai-tool` initializes a fresh Hermes session directly from
+- `POST /recruitment/prepare-ai-tool` initializes a fresh Hermes session directly from
   the three documents. It returns `session_id` in the body and
   `X-Hermes-Session-Id` in the response headers. Live inference can begin as
   soon as this request completes.
-- `POST /evaluate-preparedness` independently returns `rating`, `notes`, and
+- `POST /recruitment/evaluate-preparedness` independently returns `rating`, `notes`, and
   a source-attributed `summary`. The recruiter can request it before or after
   session initialization.
 
 After the caller's VAD detects a candidate pause, send the new timestamped
-transcript to `POST /live-call/inference` once using the prepared session ID.
+transcript to `POST /recruitment/live-call/inference` once using the prepared session ID.
 Include at least one candidate line. The backend accepts finalized text and
 builds the prompt from the [standard recruiter template](src/medflow/recruiter_prompt.md).
 
@@ -114,12 +118,12 @@ numbered turn. Such a detail stays provisional until confirmed or corrected.
 
 A timeout can leave MedFlow unsure whether Hermes recorded a turn. The API
 keeps that result separate from `"None"` and can return `409` on a later turn.
-To recover, call `/prepare-ai-tool` with the original documents and
+To recover, call `/recruitment/prepare-ai-tool` with the original documents and
 `accepted_turns` in order. Each entry contains `transcript` and, when applicable,
 `transcript_uncertain`. Include only turns that received a successful reply.
 Start again at turn 1 on the replacement session.
 
-Connect to `/ws/live?session_id=<live-session-id>` using that header value.
+Connect to `/recruitment/ws/live?session_id=<live-session-id>` using that header value.
 Send a `remote` turn after the caller's VAD detects a candidate pause. Local
 turns are buffered and included with the next remote turn. The WebSocket uses
 `reasoning_effort: "none"` and emits `type`, `text`, and `source` when Hermes
@@ -132,7 +136,7 @@ receives. [Hermes session storage](https://github.com/NousResearch/hermes-agent/
 ## Summarize a completed call
 
 After hangup, send the complete finalized transcript, including closing remarks,
-to `POST /live-call/summary` in [Swagger UI](http://127.0.0.1:8000/docs).
+to `POST /recruitment/live-call/summary` in [Swagger UI](http://127.0.0.1:8000/docs).
 The request takes only `transcript`, using timestamped `Recruiter` and
 `Candidate` lines, up to 100,000 characters. Swagger includes a synthetic
 example under **Try it out**.
@@ -167,7 +171,7 @@ import json
 import websockets
 
 async def main():
-    async with websockets.connect("ws://127.0.0.1:8000/ws/live") as websocket:
+    async with websockets.connect("ws://127.0.0.1:8000/recruitment/ws/live") as websocket:
         await websocket.send(json.dumps({
             "speaker": "remote",
             "text": "Can you confirm the next steps?",

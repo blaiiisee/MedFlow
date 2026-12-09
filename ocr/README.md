@@ -94,7 +94,7 @@ PADDLEOCR_API_KEY=
 PADDLEOCR_TIMEOUT_MS=180000
 ```
 
-In the checked-out FastAPI backend, `POST /documents/context` accepts the multipart fields `job_listing`, `recruitment_flow` and `resume`. It extracts them sequentially and returns the existing `CallContext` JSON. Submit that response to `POST /evaluate-preparedness` and/or `POST /prepare-ai-tool`. Keep the returned session ID for live calls. The configured checkout was tested with real OCR output and the local Hermes service.
+In the checked-out FastAPI backend, `POST /recruitment/documents/context` accepts the multipart fields `job_listing`, `recruitment_flow` and `resume`. It extracts them sequentially and returns the existing `CallContext` JSON. Submit that response to `POST /recruitment/evaluate-preparedness` and/or `POST /recruitment/prepare-ai-tool`. Keep the returned session ID for live calls. The configured checkout was tested with real OCR output and the local Hermes service.
 
 For NestJS, register the [example provider](examples/paddle-ocr.service.ts) in the existing module's `providers` array and inject `PaddleOcrService` into the preparation service. The example uses Node's built-in fetch, Blob and FormData and was compiled and exercised under Node 24. Use the application's existing upload guards, size limits and secret configuration. Build the context once for both downstream endpoints.
 

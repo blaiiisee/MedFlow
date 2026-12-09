@@ -21,7 +21,7 @@ def main():
     with serve_medflow(args.source.resolve()) as client:
         for case, probe in probes.items():
             transcript = probe["transcript"]
-            response, _ = request(client, "/live-call/summary", {"transcript": transcript})
+            response, _ = request(client, "/recruitment/live-call/summary", {"transcript": transcript})
             results[case] = {"transcript": transcript, "result": response}
             print(f"{case}: {response['status']} at {response['latency_ms']} ms", flush=True)
     args.output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

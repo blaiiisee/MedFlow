@@ -11,7 +11,7 @@ from recruiter_benchmark import FIXTURES, ROOT, SESSION_HEADER, load_scenario, p
 
 
 SCENARIOS = ("co-revenue-cycle-director", "cebu-clinical-staffing-manager", "nj-nursing-director")
-LIVE_PATH = "/live-call/inference"
+LIVE_PATH = "/recruitment/live-call/inference"
 TARGETS = {"pre_call": (30_000, 0.99), "live_call": (1200, 0.98), "post_call": (30_000, 0.99)}
 
 
@@ -88,13 +88,13 @@ def run(client, slug, save, result):
         },
         live_call=[],
     )
-    _, evaluation = timed_request(client, "/evaluate-preparedness", documents)
+    _, evaluation = timed_request(client, "/recruitment/evaluate-preparedness", documents)
     evaluation["checks"] = grade_checks(rubric["pre_call"], evaluation)
     result["pre_call"] = evaluation
     save()
     print(f"{slug} pre-call {evaluation['latency_ms']:.0f} ms HTTP {evaluation['status']}", flush=True)
 
-    response, prepared = timed_request(client, "/prepare-ai-tool", documents)
+    response, prepared = timed_request(client, "/recruitment/prepare-ai-tool", documents)
     session_id = response.headers.get(SESSION_HEADER)
     prepared["session_established"] = bool(session_id and prepared["response"].get("session_id") == session_id)
     prepared["response"].pop("session_id", None)
@@ -122,7 +122,7 @@ def run(client, slug, save, result):
         if not live["passed"]:
             print(f"{slug} live miss {turn['name']}: {live['reply'] or live.get('error')}", flush=True)
         save()
-    _, handoff = timed_request(client, "/live-call/summary", {"transcript": transcript})
+    _, handoff = timed_request(client, "/recruitment/live-call/summary", {"transcript": transcript})
     handoff["checks"] = grade_checks(rubric["post_call"], handoff)
     handoff["checks"].append({
         "name": "Quoted evidence, timestamps and action fields are transcript-grounded",

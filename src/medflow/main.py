@@ -10,7 +10,7 @@ from uuid import uuid4
 
 import httpx2
 from dotenv import dotenv_values
-from fastapi import FastAPI, HTTPException, Request, Response, WebSocket
+from fastapi import APIRouter, FastAPI, HTTPException, Request, Response, WebSocket
 from fastapi.responses import PlainTextResponse
 from google import genai
 from google.genai._interactions import APIError as InteractionsAPIError
@@ -87,7 +87,7 @@ RETRYABLE_REVIEW_ERRORS = SUMMARY_FORMAT_ERRORS | {
 }
 LIVE_SESSION_HEADERS = {
     HERMES_SESSION_HEADER: {
-        "description": "Pass this session ID to /live-call/inference or /ws/live.",
+        "description": "Pass this session ID to /recruitment/live-call/inference or /recruitment/ws/live.",
         "schema": {"type": "string"},
     }
 }
@@ -100,7 +100,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[dict[str, httpx2.AsyncClient | L
 
 
 app = FastAPI(title="MedFlow", version="0.1.0", lifespan=lifespan)
-app.include_router(document_router)
+recruitment_router = APIRouter()
+recruitment_router.include_router(document_router)
 app.state.suggestion_generator = SyntheticSuggestionGenerator()
 
 
@@ -123,7 +124,7 @@ async def ask_hermes(request: HermesRequest, http_request: Request) -> HermesRes
     )
 
 
-@app.post(
+@recruitment_router.post(
     "/live-call/inference",
     response_model=HermesResponse,
     summary="Request a live-call suggestion",
@@ -334,7 +335,7 @@ async def _select_summary_evidence[Evidence: CallSummaryEvidence | FollowUpEvide
     raise AssertionError("Evidence selection must end with a result or error.")
 
 
-@app.post(
+@recruitment_router.post(
     "/live-call/summary",
     response_model=LiveCallSummaryResponse,
     summary="Summarize a completed recruiting call",
@@ -411,7 +412,7 @@ async def _review_screening_readiness(client: httpx2.AsyncClient, prompt: str) -
     raise AssertionError("Readiness review must end with a result or error.")
 
 
-@app.post("/evaluate-preparedness", response_model=PreparednessResponse)
+@recruitment_router.post("/evaluate-preparedness", response_model=PreparednessResponse)
 async def evaluate_preparedness(
     request: CallContext, http_request: Request
 ) -> PreparednessResponse:
@@ -482,7 +483,7 @@ async def evaluate_preparedness(
     return PreparednessResponse(rating=draft.rating, notes=draft.notes, summary=summary)
 
 
-@app.post(
+@recruitment_router.post(
     "/prepare-ai-tool",
     response_model=PreparedCallResponse,
     responses={200: {"headers": LIVE_SESSION_HEADERS}},
@@ -593,7 +594,7 @@ async def _send_live_error(
     )
 
 
-@app.websocket("/ws/live")
+@recruitment_router.websocket("/ws/live")
 async def live_assistance(
     websocket: WebSocket, session_id: HermesSessionId | None = None
 ) -> None:
@@ -660,3 +661,8 @@ async def live_assistance(
                 await websocket.send_json(suggestion.model_dump())
         except WebSocketDisconnect:
             return
+
+
+app.include_router(recruitment_router, prefix="/recruitment", tags=["Recruitment"])
+# Keep existing clients and historical benchmark fixtures working during migration.
+app.include_router(recruitment_router, include_in_schema=False)

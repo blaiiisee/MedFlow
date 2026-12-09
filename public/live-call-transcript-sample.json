@@ -6,7 +6,7 @@
     "local": "Recruiter",
     "remote": "Candidate"
   },
-  "replay_instructions": "Replay turns in order at timestamp_ms offsets. Send only each turn's message object to /ws/live; timestamp_ms is replay metadata and is not accepted by TranscriptTurn. Only remote messages produce suggestions. The current backend uses deterministic mock suggestions.",
+  "replay_instructions": "Replay turns in order at timestamp_ms offsets. Send only each turn's message object to /recruitment/ws/live; timestamp_ms is replay metadata and is not accepted by TranscriptTurn. Only remote messages produce suggestions. The current backend uses deterministic mock suggestions.",
   "context_note": "This is a standalone fictional conversation. Candidate statements and questions are test inputs, not verified facts from the accompanying PDFs. Confirm job details against uploaded documents before answering.",
   "turns": [
     {

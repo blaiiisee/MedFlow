@@ -142,19 +142,20 @@ def stats(turns):
 
 
 def run_scenario(
-    client, slug, template, combined, result, save, *, live_endpoint, server_prompt
+    client, slug, template, combined, result, save, *, live_endpoint, server_prompt, recruitment_prefix
 ):
     fixture, documents = load_scenario(slug)
     result.update(
         role=fixture["role"], candidate=fixture["candidate"], documents=documents, turns=[],
         manual_turns_excluded=sum(turn["trigger"] == "manual" for turn in fixture["turns"]),
     )
+    evaluation_endpoint = f"{recruitment_prefix}/evaluate-preparedness"
     if not combined:
         result["evaluation_attempts"] = []
         for attempt in range(1, 4):
-            evaluation, elapsed = post(client, "/evaluate-preparedness", documents)
+            evaluation, elapsed = post(client, evaluation_endpoint, documents)
             result["evaluation"] = {
-                "path": "/evaluate-preparedness", "status": evaluation.status_code, "latency_ms": elapsed,
+                "path": evaluation_endpoint, "status": evaluation.status_code, "latency_ms": elapsed,
                 "live_header_present": SESSION_HEADER in evaluation.headers, "response": evaluation.json(),
             }
             result["evaluation_attempts"].append(result["evaluation"])
@@ -169,7 +170,7 @@ def run_scenario(
         evaluation.raise_for_status()
         assert SESSION_HEADER not in evaluation.headers
 
-    endpoint = "/evaluate-preparedness" if combined else "/prepare-ai-tool"
+    endpoint = evaluation_endpoint if combined else f"{recruitment_prefix}/prepare-ai-tool"
     print(f"{slug}: {endpoint}", flush=True)
     prepared, elapsed = post(client, endpoint, documents)
     live_id = prepared.headers.get(SESSION_HEADER)
@@ -246,17 +247,19 @@ def main():
         options.output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     with serve_medflow(source) as client:
-        live_endpoint = "/live-call/inference"
         paths = client.get("/openapi.json").raise_for_status().json()["paths"]
+        recruitment_prefix = "/recruitment" if "/recruitment/evaluate-preparedness" in paths else ""
+        live_endpoint = f"{recruitment_prefix}/live-call/inference"
         if live_endpoint not in paths:
             if server_prompt:
-                raise RuntimeError("This app does not expose POST /live-call/inference.")
+                raise RuntimeError(f"This app does not expose POST {live_endpoint}.")
             live_endpoint = "/hermes"
         for slug in options.scenario or SCENARIOS:
             result = results["scenarios"].setdefault(slug, {})
             run_scenario(
                 client, slug, template, options.combined, result, save,
                 live_endpoint=live_endpoint, server_prompt=server_prompt,
+                recruitment_prefix=recruitment_prefix,
             )
     results["live_stats"] = stats([
         turn for scenario in results["scenarios"].values() for turn in scenario["turns"]

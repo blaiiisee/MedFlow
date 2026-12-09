@@ -97,7 +97,7 @@ def main():
     with serve_medflow(ROOT) as app_client, httpx2.Client(timeout=20, trust_env=False) as client:
         sessions = {}
         for stream in (False, True):
-            _, sessions[stream] = request(app_client, "/prepare-ai-tool", docs)
+            _, sessions[stream] = request(app_client, "/recruitment/prepare-ai-tool", docs)
         if not all(sessions.values()) or sessions[False] == sessions[True]:
             raise RuntimeError("Could not prepare distinct sessions.")
         for turn_id, transcript in enumerate(transcripts, 1):

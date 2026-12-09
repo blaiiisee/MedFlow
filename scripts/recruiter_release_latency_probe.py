@@ -59,14 +59,14 @@ def main():
     if not 1 <= args.samples <= 3600 or args.output.exists():
         parser.error("Use a fresh output file and a sample count from 1 to 3,600.")
     with immediate_upstream(), serve_medflow(ROOT) as client:
-        _, session = request(client, "/prepare-ai-tool", {
+        _, session = request(client, "/recruitment/prepare-ai-tool", {
             "resume": "Synthetic resume.", "job_listing": "Synthetic listing.", "recruitment_flow": "",
         })
         if not session:
             raise RuntimeError("Local upstream probe did not initialize a session.")
         rows = []
         for index in range(args.samples):
-            result, session = request(client, "/live-call/inference", {
+            result, session = request(client, "/recruitment/live-call/inference", {
                 "session_id": session, "reasoning_effort": "none",
                 "transcript": f"[11:{index // 60:02}:{index % 60:02}] Candidate: Is parking covered?",
             })

@@ -1,10 +1,12 @@
 from fastapi.testclient import TestClient
+from pytest import mark
 
 from medflow.main import app
 from medflow.ocr_client import LABELS
 
 
-def test_uploaded_context_has_physical_pages_and_empty_marker(monkeypatch):
+@mark.parametrize("path", ["/recruitment/documents/context", "/documents/context"])
+def test_uploaded_context_has_physical_pages_and_empty_marker(monkeypatch, path):
     import httpx2
 
     monkeypatch.setenv("PADDLEOCR_BASE_URL", "http://127.0.0.1:8001")
@@ -19,7 +21,7 @@ def test_uploaded_context_has_physical_pages_and_empty_marker(monkeypatch):
                 {"page": 2, "markdown": ""}]})
     monkeypatch.setattr(httpx2.AsyncClient, "post", post)
     with TestClient(app) as client:
-        res = client.post("/documents/context", files={key: ("sample.pdf", b"synthetic") for key in LABELS})
+        res = client.post(path, files={key: ("sample.pdf", b"synthetic") for key in LABELS})
     assert res.status_code == 200
     for key, label in LABELS.items():
         assert res.json()[key] == (f"[{label}, page 1]\nScope of role\nSchedule interviews.\n\n"
@@ -29,4 +31,4 @@ def test_uploaded_context_has_physical_pages_and_empty_marker(monkeypatch):
 def test_context_rejects_public_destination(monkeypatch):
     monkeypatch.setenv("PADDLEOCR_BASE_URL", "https://example.org")
     with TestClient(app) as client:
-        assert client.post("/documents/context").status_code == 503
+        assert client.post("/recruitment/documents/context").status_code == 503

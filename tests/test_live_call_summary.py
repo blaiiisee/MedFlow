@@ -9,7 +9,7 @@ from pytest import MonkeyPatch, mark
 from medflow.main import app
 
 
-SUMMARY_PATH = "/live-call/summary"
+SUMMARY_PATH = "/recruitment/live-call/summary"
 TRANSCRIPT = (
     "[10:14:06] Candidate: My target is PHP 71,000 gross per month.\r\n"
     "[10:14:18] Candidate: Can the company make a pay exception?\r\n"

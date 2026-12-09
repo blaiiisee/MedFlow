@@ -39,13 +39,13 @@ def reply_to(request, reply):
 
 
 def prepare(client):
-    response = client.post("/prepare-ai-tool", json=DOCUMENTS)
+    response = client.post("/recruitment/prepare-ai-tool", json=DOCUMENTS)
     assert response.status_code == 200
     return response.json()["session_id"]
 
 
 def turn(client, session, number, transcript=QUESTION, **extra):
-    return client.post("/live-call/inference", json={
+    return client.post("/recruitment/live-call/inference", json={
         "session_id": session, "turn_id": number, "transcript": transcript, "reasoning_effort": "none", **extra,
     })
 
@@ -209,7 +209,7 @@ def test_recovery_seeds_only_acknowledged_history_and_restores_pending_state(mon
     with TestClient(app) as client:
         previous = prepare(client)
         assert turn(client, previous, 1, HEARD, transcript_uncertain=True).json()["reply"] == "None"
-        recovered = client.post("/prepare-ai-tool", json={
+        recovered = client.post("/recruitment/prepare-ai-tool", json={
             **DOCUMENTS, "accepted_turns": [{"transcript": HEARD, "transcript_uncertain": True}],
         })
         assert recovered.status_code == 200
@@ -234,7 +234,7 @@ def test_prepared_source_reply_records_the_turn_once(monkeypatch):
     listing = ("[Job Listing, page 2]\nBase and annual incentive\n"
                "Approved annual base is $82,000 to $103,000 USD. There is no placement commission.\n")
     with TestClient(app) as client:
-        seed = client.post("/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
+        seed = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
         session = seed.json()["session_id"]
         question = "[10:14:30] Candidate: What is the approved base range and is there a placement commission?"
         reply = turn(client, session, 1, question)
@@ -254,7 +254,7 @@ def test_preparation_session_collision_is_quarantined(monkeypatch):
     listen(monkeypatch, respond)
     with TestClient(app) as client:
         session = prepare(client)
-        assert client.post("/prepare-ai-tool", json=DOCUMENTS).status_code == 502
+        assert client.post("/recruitment/prepare-ai-tool", json=DOCUMENTS).status_code == 502
         assert turn(client, session, 1).status_code == 409
 
 
@@ -274,7 +274,7 @@ def test_prepared_resolver_leaves_conflicting_or_incomplete_answers_to_hermes(mo
     listing = ("[Job Listing, page 2]\nBase and annual incentive\n"
                "Approved annual base is $82,000 to $103,000 USD." + second_range)
     with TestClient(app) as client:
-        seed = client.post("/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
+        seed = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
         reply = turn(client, seed.json()["session_id"], 1, f"[10:14:30] Candidate: {question}")
     assert reply.json()["reply"] == "I’ll verify those terms."
     assert "Verified recruiter reply" not in prompts[1]
@@ -344,7 +344,7 @@ def test_large_revision_after_a_split_requires_a_value_free_confirmation(monkeyp
             if number > 1:
                 assert result.json()["reply"] == "None"
         assert turn(client, first, 4).json()["reply"] == "Could you repeat that last detail so I can confirm?"
-        recovered = client.post("/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": [
+        recovered = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": [
             {"transcript": text} for text in history
         ]})
         second = recovered.json()["session_id"]
@@ -380,7 +380,7 @@ def test_split_base_figures_stay_provisional_until_a_correction_is_accepted(monk
         assert turn(client, session, 1, split).json()["reply"] == "None"
         assert turn(client, session, 2).json()["reply"] == clarification
 
-        recovered = client.post("/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": [{"transcript": split}]})
+        recovered = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": [{"transcript": split}]})
         assert recovered.status_code == 200
         session = recovered.json()["session_id"]
         assert turn(client, session, 1).json()["reply"] == clarification
@@ -411,7 +411,7 @@ def test_publish_band_protects_readback_when_recovery_has_no_acknowledged_target
     listen(monkeypatch, respond)
     listing = "[Job Listing, page 2]\nBase and annual incentive\nApproved annual base is $82,000 to $103,000 USD."
     with TestClient(app) as client:
-        seed = client.post("/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
+        seed = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
         session = seed.json()["session_id"]
         low = turn(client, session, 1, "[10:14:12] Candidate: My revised annual base target is $6,400.")
         assert low.json()["reply"] == "None"

@@ -71,6 +71,21 @@ def test_healthcheck() -> None:
     assert response.json() == {"status": "ok"}
 
 
+def test_openapi_advertises_the_prefixed_recruitment_routes() -> None:
+    paths = client.get("/openapi.json").json()["paths"]
+    for suffix in (
+        "/documents/context",
+        "/evaluate-preparedness",
+        "/prepare-ai-tool",
+        "/live-call/inference",
+        "/live-call/summary",
+    ):
+        assert "post" in paths[f"/recruitment{suffix}"]
+        assert suffix not in paths
+    assert "post" in paths["/hermes"]
+    assert "get" in paths["/healthz"]
+
+
 @mark.parametrize("api_url", ["https://hermes.example", "https://hermes.example/v1/"])
 def test_hermes_starts_and_continues_a_session(
     monkeypatch: MonkeyPatch, api_url: str
@@ -168,7 +183,7 @@ def test_hermes_rejects_invalid_session_id() -> None:
 @mark.parametrize("field", ["prompt", "recruiter_request"])
 def test_live_inference_rejects_manual_request_fields(field: str) -> None:
     response = client.post(
-        "/live-call/inference",
+        "/recruitment/live-call/inference",
         json={
             "transcript": "[09:00:00] Candidate: When does the role start?",
             "session_id": "prepared-session",
@@ -192,12 +207,13 @@ def test_live_inference_rejects_manual_request_fields(field: str) -> None:
     ],
 )
 def test_live_inference_requires_candidate_speech(body: dict[str, str]) -> None:
-    response = client.post("/live-call/inference", json={"session_id": "prepared-session", **body})
+    response = client.post("/recruitment/live-call/inference", json={"session_id": "prepared-session", **body})
     assert response.status_code == 422
 
 
-def test_remote_turn_returns_synthetic_answer_and_local_turn_is_silent() -> None:
-    with client.websocket_connect("/ws/live") as websocket:
+@mark.parametrize("path", ["/recruitment/ws/live", "/ws/live"])
+def test_remote_turn_returns_synthetic_answer_and_local_turn_is_silent(path: str) -> None:
+    with client.websocket_connect(path) as websocket:
         websocket.send_json(
             {"speaker": "local", "text": "Tell me how I can help today."}
         )
@@ -216,7 +232,7 @@ def test_remote_turn_returns_synthetic_answer_and_local_turn_is_silent() -> None
 
 
 def test_connection_recovers_after_invalid_message() -> None:
-    with client.websocket_connect("/ws/live") as websocket:
+    with client.websocket_connect("/recruitment/ws/live") as websocket:
         websocket.send_text("{not valid JSON")
 
         error = websocket.receive_json()
@@ -300,13 +316,13 @@ def test_live_session_can_be_used_before_evaluation(
     )
 
     with TestClient(app) as running_app:
-        response = running_app.post("/prepare-ai-tool", json=documents)
+        response = running_app.post("/recruitment/prepare-ai-tool", json=documents)
         assert response.status_code == 200
         assert response.json() == {"session_id": live_session}
         assert response.headers["X-Hermes-Session-Id"] == live_session
         assert len(sessions) == 1
 
-        with running_app.websocket_connect(f"/ws/live?session_id={live_session}") as websocket:
+        with running_app.websocket_connect(f"/recruitment/ws/live?session_id={live_session}") as websocket:
             websocket.send_json(local_turn)
             websocket.send_json(remote_acknowledgment)
             websocket.send_json({"type": "request_suggestion", "prompt": "What is the shift?"})
@@ -315,7 +331,7 @@ def test_live_session_can_be_used_before_evaluation(
             websocket.send_json(remote_turn)
             assert websocket.receive_json() == suggestion
 
-        review = running_app.post("/evaluate-preparedness", json=documents)
+        review = running_app.post("/recruitment/evaluate-preparedness", json=documents)
         assert review.status_code == 200
         assert review.json() == evaluation | {
             "summary": evaluation["summary"] + "\n\nCandidate outcomes (Resume)\nCompleted 11 verified checks."
@@ -347,7 +363,7 @@ def test_invalid_summary_does_not_seed_a_live_session(monkeypatch: MonkeyPatch) 
 
     with TestClient(app) as running_app:
         response = running_app.post(
-            "/evaluate-preparedness",
+            "/recruitment/evaluate-preparedness",
             json={"job_listing": "Mock job", "recruitment_flow": "Mock flow", "resume": "Mock resume"},
         )
 
@@ -398,7 +414,7 @@ def test_structured_preparedness_keeps_source_qualifiers(
         transport=httpx2.MockTransport(respond), **settings,
     ))
     with TestClient(app) as app_client:
-        response = app_client.post("/evaluate-preparedness", json=documents)
+        response = app_client.post("/recruitment/evaluate-preparedness", json=documents)
 
     assert response.status_code == 200
     assert len(set(sessions)) == 1 + (review_behavior == "cancel-once")
@@ -464,26 +480,26 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
     )
 
     with TestClient(app) as running_app, ThreadPoolExecutor(max_workers=1) as executor:
-        pending = executor.submit(running_app.post, "/evaluate-preparedness", json=documents)
+        pending = executor.submit(running_app.post, "/recruitment/evaluate-preparedness", json=documents)
         try:
             assert evaluation_started.wait(5)
-            prepared = running_app.post("/prepare-ai-tool", json=documents)
+            prepared = running_app.post("/recruitment/prepare-ai-tool", json=documents)
             assert prepared.status_code == 200
             session_id = prepared.headers["X-Hermes-Session-Id"]
             live = running_app.post(
-                "/live-call/inference",
+                "/recruitment/live-call/inference",
                 json={"session_id": session_id, "transcript": acknowledgment},
             )
             assert live.status_code == 200
             assert live.json() == {"session_id": session_id, "reply": "None"}
             recorded = running_app.post(
-                "/live-call/inference",
+                "/recruitment/live-call/inference",
                 json={"session_id": live.json()["session_id"], "transcript": unfinished},
             )
             assert recorded.status_code == 200
             assert recorded.json() == {"session_id": session_id, "reply": "None"}
             followup = running_app.post(
-                "/live-call/inference",
+                "/recruitment/live-call/inference",
                 json={
                     "session_id": recorded.json()["session_id"],
                     "transcript": question,
@@ -493,7 +509,7 @@ def test_live_session_initializes_while_evaluation_is_pending(monkeypatch: Monke
             assert followup.status_code == 200
             assert followup.json() == {"session_id": session_id, "reply": answer}
             check = running_app.post(
-                "/live-call/inference",
+                "/recruitment/live-call/inference",
                 json={"session_id": followup.json()["session_id"], "transcript": unknown},
             )
             assert check.status_code == 200

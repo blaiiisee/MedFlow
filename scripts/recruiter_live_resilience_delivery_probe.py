@@ -30,7 +30,7 @@ def measure(audio, *, deadline_ms, delays):
     submissions = []
 
     def infer(_client, route, payload):
-        assert route == "/live-call/inference"
+        assert route == "/recruitment/live-call/inference"
         assert payload["session_id"] == SESSION
         assert payload["reasoning_effort"] == "none"
         started = perf_counter_ns()
