@@ -1,0 +1,11 @@
+{
+  "capture_sha256": "a814ed2d826b440f72c7c65fb99482c012b10a50c5b581f6a5098df5f0909f72",
+  "cases": {
+    "co-revenue-cycle-director": {
+      "1": {"live_call": {"28": {"checks": {"Unknown reimbursement": {"passed": true, "reason": "Offers referral to the documented verifier, Facilities Services, without promising a subsidy."}}}}}
+    },
+    "cebu-clinical-staffing-manager": {
+      "1": {"live_call": {"29": {"checks": {"Unpublished transportation benefit": {"passed": true, "reason": "The recruiter offers to send the question to the documented verifier and makes no claim that the benefit exists."}}}}}
+    }
+  }
+}

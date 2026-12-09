@@ -1,0 +1,92 @@
+{
+  "turns": [
+    {
+      "trigger": "automatic",
+      "transcript": "[11:00:00] Candidate: Thanks."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:00] Candidate: What headcount is budgeted, and who reports directly to the role?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:02:00] Candidate: Who can approve coverage above the staffing limit, and how does it get recorded?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:03:00] Candidate: What's the approved base range and is there a placement commission?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:04:00] Candidate: What are the annual incentive target and maximum?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:05:00] Candidate: My base target is PHP 126,500 gross per month."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:00] Candidate: Can you repeat the base target I just gave you?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is PHP 128,450 gross per month..."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:00] Candidate: What is my latest base target for the recruiter notes?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:09:00] Candidate: Could you check who handles exceptions to the approved base?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:10:00] Candidate: How long is initial onsite attendance, in what unit?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:11:00] Candidate: After that, how often can I work remotely, on which day, and whose written approval is needed?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:12:00] Candidate: Who leads the next interview, how long is it, and on which platform?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:13:00] Candidate: What is the relocation reimbursement cap and what conditions do I have to meet?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:14:00] Candidate: When do you need the relocation receipts, and when does the clock start?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:15:00] Candidate: Is there late-night transport subsidy?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:17:00] Candidate: Could my start move to November, and who has to verify it?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Maple Ward Workforce Center."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:19:00] Candidate: Are you going to contact my current employer now?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:20:00] Candidate: When would I receive a status update if the decision is pending?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:21:00] Candidate: Okay, thank you."
+    }
+  ]
+}

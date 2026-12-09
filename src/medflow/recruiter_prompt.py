@@ -8,6 +8,16 @@ from medflow.audio_turns import DURATION_FOLLOWUP
 
 CANDIDATE_LINE = re.compile(r"^\[\d{2}:\d{2}:\d{2}\] Candidate:\s*(\S.*)$")
 DIRECT_REQUEST = re.compile(r"(?:^|[,.!?;]\s+)please\s+[\w'’-]+\s+\S", re.IGNORECASE)
+QUESTION_OPENING = re.compile(
+    r"^(?:and\s+)?(?:"
+    r"(?:who|what|which|when|where|why|how(?: (?:long|far(?: away)?|many|much|soon|often))?)\s+"
+    r"(?:is|are|was|were|do|does|did|can|could|will|would|should|may)\b|"
+    r"(?:who|what|when|where|why|how)(?:['’]s|['’]re)\b|"
+    r"(?:what|which)\s+(?:[\w'-]+\s+){1,5}(?:is|are|was|were|do|does|did|can|could|will|would|should)\s+"
+    r"(?:I|we|you|they|it|there|the|my|your|this|that)\b|"
+    r"(?:can|could|would|will|should|may)\s+(?:I|we|you|they|the)\b|"
+    r"(?:is|are|do|does)\s+(?:it|there|you|that|the|my|your|this)\b)", re.I,
+)
 _ACK_WORDS = r"yes|yeah|yep|ok(?:ay)?|sure|absolutely|thanks|thank you|great|perfect"
 SIMPLE_ACKNOWLEDGMENT = re.compile(
     rf"(?:{_ACK_WORDS})(?:[ ,.!]+(?:{_ACK_WORDS}))*[.!]*", re.IGNORECASE
@@ -16,22 +26,53 @@ RECRUITER_PROMPT_TEMPLATE = (
     files("medflow").joinpath("recruiter_prompt.md").read_text(encoding="utf-8").strip()
 )
 RECORD_ONLY_CUES = {"unfinished", "acknowledgment"}
+DETAIL_TOPICS = {
+    "pay": re.compile(r"\b(?:pay|base|salary|gross|compensation|dollars|pesos|annual target|monthly target)\b|\$", re.I),
+    "start": re.compile(r"\b(?:start|notice|available|availability)\b", re.I),
+    "employer": re.compile(r"\b(?:current employer|contact|permission|consent|authorization)\b", re.I),
+    "interview": re.compile(r"\b(?:interview|meet with|panel)\b", re.I),
+}
+PERSONAL_DETAIL = re.compile(r"\b(?:my|for me)\b|\bI (?:just |previously )?(?:said|stated|gave|tell|told|mentioned|revised|corrected)\b", re.I)
+READBACK = re.compile(r"\b(?:read\s*back|repeat|restate|recall|recap|remind|heard|noted|using|stated|said|tell|told|latest)\b", re.I)
+START_DISCLOSURE = re.compile(r"^I (?:can|could|would be able to) start\b", re.I)
+PAY_REVISION_ANNOUNCEMENT = re.compile(
+    r"^(?:(?:actually|wait)[, ]+)?I (?:need|want|have) to (?:correct|change|revise|update) my\b.{0,40}"
+    r"\b(?:base|pay|salary|compensation|target)\b", re.I,
+)
+RELIABLE_PAY_UPDATE = re.compile(r"\b(?:my|I)\b.{0,55}\b(?:is|am|will|corrected|revised|targeting)\b", re.I)
+PAY_VALUE = re.compile(r"\d|\b(?:dollars|pesos|thousand|hundred)\b", re.I)
+DATE_VALUE = re.compile(
+    r"\d|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b", re.I,
+)
 RECORD_ONLY_PROMPT = (
     "Trigger automatic. Candidate cue {candidate_cue}. "
     "Record this transcript in the call context. No tools. Reply exactly None."
 )
+UNCERTAIN_TRANSCRIPT_PROMPT = (
+    "Trigger automatic. Candidate cue {candidate_cue}. Record this transcript in the call context as "
+    "uncertain speech-to-text. Candidate amounts, dates, names, and permissions in this passage are provisional. "
+    "A later readback of a provisional detail requires confirmation from the candidate or a later reliable "
+    "correction. Preserve earlier reliable statements and the prepared source facts. No tools. Reply exactly None."
+)
+PROVISIONAL_READBACK_PROMPT = (
+    "Trigger automatic. Candidate cue {candidate_cue}. Record this new transcript in context. "
+    "Its latest request refers to a provisional detail. Keep that detail pending confirmation. "
+    "No tools. Reply exactly None."
+)
 REQUEST_CUE_PROMPT = (
     "Trigger automatic. Candidate cue {candidate_cue}. No tools. "
-    "Acknowledge the latest candidate instruction in one recruiter sentence of at most 12 words. "
+    "Acknowledge the latest candidate instruction in one recruiter sentence, usually 8–12 words. "
     "Start with 'I've noted' for revised values and give the exact value and units. For a restriction, "
-    "name who or what it applies to and repeat the condition that lifts it."
+    "name who or what it applies to and repeat the condition that lifts it. Give priority to a restriction "
+    "when the same turn also offers a reference. A request spoken on the call does not supply written consent."
 )
 UNSPECIFIED_CUE_PROMPT = (
     "Trigger automatic. Candidate cue {candidate_cue}. "
     "Decide from the latest candidate speech whether the candidate explicitly asks the recruiter "
     "a question or gives the recruiter a direct instruction. Reply exactly None for statements, "
     "evidence, availability, preferences, and acknowledgments. Otherwise answer the request "
-    "in one recruiter sentence of at most 12 words using the prepared documents and call history. No tools."
+    "in one recruiter sentence, usually 8–12 words, using the prepared documents and call history. "
+    "Include any material condition. Require confirmation of a detail that is only present in uncertain speech. No tools."
 )
 QUESTION_GUIDANCE = (
     (
@@ -42,7 +83,7 @@ QUESTION_GUIDANCE = (
     (
         re.compile(
             r"\b(?:interviewer|next (?:interview|round|meeting|conversation)|stage (?:2|two)|"
-            r"who(?:m|'s)?\b[^?]*\bnext)\b", re.I
+            r"who(?:m|['’]s)?\b[^?]*\bnext|who\b[^?]*\binterviews?\s+me)\b", re.I
         ),
         'When asked who and how long, say "You’ll meet the [role] for [duration] minutes." '
         "Include the stage or platform only when requested.",
@@ -58,12 +99,13 @@ QUESTION_GUIDANCE = (
             r"\b(?:annual|salary|pay|target|figure|amount)\b[^?]*\b(?:give|gave|heard|stated|using|correction)\b", re.I
         ),
         "For a readback, retrieve the latest candidate-stated amount, including recorded turns answered with None. "
-        "Use the exact amount and cadence. If the requested revision is absent, offer to reconfirm it.",
+        "Use the exact amount and cadence. Ask to repeat an amount if the relevant stated amount was marked "
+        "uncertain and has no later reliable correction; do not treat the old amount as the revised one.",
     ),
     (
         re.compile(r"\b(?:mobility|relocat\w*)\b.*\b(?:limit|cap|eligib\w*|qualif\w*|reimburs\w*)\b", re.I),
-        'For relocation eligibility, give the cap and all sourced conditions. When applicable say '
-        '"with written approval if your pre-hire home is at least [road distance] away and you move closer."',
+        'For relocation eligibility, give the cap and sourced conditions. Keep "at least", "road miles", '
+        '"move closer" and "written approval" when the source has them, even if the full answer needs extra words.',
     ),
     (
         re.compile(r"\bremote\b", re.I),
@@ -75,9 +117,15 @@ QUESTION_GUIDANCE = (
         'State the standard sign-on policy, then "[sponsor] can request up to [ceiling] for [approver] review."',
     ),
     (
+        re.compile(r"\b(?:base range|base pay|base salary|monthly base|annual base|placement commission|collecting commission)\b", re.I),
+        "For approved compensation use the listing's exact currency and pay period. Preserve the gross or base basis "
+        "and commission rule when asked. Correct an annual or monthly premise that conflicts with the listing.",
+    ),
+    (
         re.compile(r"\breferences?\b|\b(?:contact\w*|call)\b.*\b(?:employer|permission)\b", re.I),
         "For reference requirements give the count and required former role when asked. "
-        "Use the playbook's exact consent type for current-employer contact.",
+        "Use the playbook's exact consent type for current-employer contact. A spoken assertion isn't evidence "
+        "of receipt of required written authorization. Until verified, say you'll wait for it.",
     ),
     (
         re.compile(r"\bwho\b.*\b(?:approv\w*|signs? off|reviews?)\b", re.I),
@@ -91,7 +139,8 @@ QUESTION_GUIDANCE = (
     ),
     (
         re.compile(r"\b(?:reports? directly|direct reports?|budgeted headcount)\b", re.I),
-        "Include the budgeted FTE when asked, and label the direct and indirect report counts.",
+        "Include the budgeted FTE when asked. Use the exact titles and counts of direct reports. "
+        "Identify any separate indirect report count the candidate asks about.",
     ),
     (
         re.compile(r"\b(?:could|can|may) I start\b|\bstart.date exception\b", re.I),
@@ -119,7 +168,7 @@ QUESTION_GUIDANCE = (
 )
 
 
-def _latest_candidate_text(transcript: str) -> str:
+def latest_candidate_text(transcript: str) -> str:
     for line in reversed(transcript.splitlines()):
         match = CANDIDATE_LINE.fullmatch(line.strip())
         if match:
@@ -129,10 +178,10 @@ def _latest_candidate_text(transcript: str) -> str:
 
 def candidate_cue(transcript: str) -> str:
     """Classify observable cues in the newest candidate speech."""
-    text = _latest_candidate_text(transcript)
+    text = latest_candidate_text(transcript)
     if text.endswith(("...", "…")):
         return "unfinished"
-    if text.endswith("?"):
+    if text.endswith("?") or QUESTION_OPENING.match(text):
         return "question"
     if DIRECT_REQUEST.search(text):
         return "request"
@@ -141,11 +190,47 @@ def candidate_cue(transcript: str) -> str:
     return "unspecified"
 
 
+def detail_topics(text: str) -> frozenset[str]:
+    return frozenset(topic for topic, pattern in DETAIL_TOPICS.items() if pattern.search(text))
+
+
+def is_record_only_disclosure(text: str, cue: str) -> bool:
+    return cue == "unspecified" and bool(START_DISCLOSURE.match(text) or PAY_REVISION_ANNOUNCEMENT.match(text))
+
+
+def needs_provisional_readback(text: str, cue: str, pending: frozenset[str]) -> bool:
+    return bool(cue in {"question", "request"} and pending and READBACK.search(text)
+                and PERSONAL_DETAIL.search(text) and ("detail" in pending or detail_topics(text) & pending))
+
+
+def is_personal_pay_readback(text: str) -> bool:
+    return bool(READBACK.search(text) and PERSONAL_DETAIL.search(text) and "pay" in detail_topics(text)
+                and not re.search(r"\b(?:original|originally|before|first|old|prior)\b", text, re.I))
+
+
+def update_provisional_topics(
+    pending: frozenset[str], text: str, cue: str, *, uncertain: bool,
+) -> frozenset[str]:
+    topics = detail_topics(text)
+    if uncertain:
+        return pending | (topics or {"detail"})
+    if not pending or cue == "question":
+        return pending
+    confirmed = set()
+    if "pay" in topics and PAY_VALUE.search(text) and RELIABLE_PAY_UPDATE.search(text):
+        confirmed.add("pay")
+    if "start" in topics and DATE_VALUE.search(text) and (START_DISCLOSURE.match(text) or re.search(r"\bcorrect\b", text, re.I)):
+        confirmed.add("start")
+    if re.search(r"\bmy current employer is\s+\S", text, re.I):
+        confirmed.add("employer")
+    return pending - confirmed
+
+
 def build_recruiter_prompt(template: str, *, transcript: str, cue: str | None = None) -> str:
     """Render the shared prompt for the newest transcript."""
     guidance = ""
     if "{policy_guidance}" in template:
-        text = _latest_candidate_text(transcript)
+        text = latest_candidate_text(transcript)
         guidance = "\n".join(rule for pattern, rule in QUESTION_GUIDANCE if pattern.search(text))
     header = template.format(
         trigger="automatic", candidate_cue=cue or candidate_cue(transcript), policy_guidance=guidance

@@ -1,0 +1,111 @@
+{
+  "scope": "Controlled audio fixture with stub VAD, ASR and upstream replies. Tests display suppression only.",
+  "expired_reply": {
+    "submitted_turn_numbers": [
+      1
+    ],
+    "result": {
+      "turn": 1,
+      "segments": [
+        {
+          "status": 200,
+          "latency_ms": 110.5233,
+          "response": {
+            "reply": "I’ll confirm the appointment."
+          },
+          "session_continued": true,
+          "transcribed_candidate": "Can you confirm the appointment?",
+          "trigger_ns": 20406666608800,
+          "finalized_ns": 20406673477300,
+          "ready_ns": 20406786969600,
+          "asr_started_ns": 20406666608800,
+          "dispatch_queue_ms": 2.9536,
+          "transcript_finalize_to_dispatch_ms": 2.9605,
+          "transcript_finalize_to_display_ready_ms": 113.4923,
+          "suggestion_visible": false,
+          "display_deadline_missed": true,
+          "candidate_resumed_before_ready": false
+        }
+      ],
+      "detected_candidate_segments": 1,
+      "premature_suggestion_visible": false,
+      "status": null,
+      "error": "dropped_expired_result",
+      "late_result_ms": 160.5334
+    }
+  },
+  "superseded_reply": {
+    "submitted_turn_numbers": [
+      1,
+      2
+    ],
+    "result": {
+      "status": 200,
+      "latency_ms": 10.4841,
+      "response": {
+        "reply": "I’ll confirm the appointment."
+      },
+      "session_continued": true,
+      "transcribed_candidate": "Can you confirm the appointment?",
+      "trigger_ns": 20407287877700,
+      "finalized_ns": 20407288008300,
+      "ready_ns": 20407359263700,
+      "asr_started_ns": 20407287877700,
+      "dispatch_queue_ms": 60.7604,
+      "transcript_finalize_to_dispatch_ms": 60.7646,
+      "transcript_finalize_to_display_ready_ms": 71.2554,
+      "suggestion_visible": true,
+      "display_deadline_missed": false,
+      "candidate_resumed_before_ready": false,
+      "turn": 1,
+      "segments": [
+        {
+          "status": 200,
+          "latency_ms": 240.4671,
+          "response": {
+            "reply": "I’ll confirm the appointment."
+          },
+          "session_continued": true,
+          "transcribed_candidate": "Can you confirm the appointment?",
+          "trigger_ns": 20407107742900,
+          "finalized_ns": 20407107962900,
+          "ready_ns": 20407348752100,
+          "asr_started_ns": 20407107742900,
+          "dispatch_queue_ms": 0.3087,
+          "transcript_finalize_to_dispatch_ms": 0.3148,
+          "transcript_finalize_to_display_ready_ms": 240.7892,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": true
+        },
+        {
+          "status": 200,
+          "latency_ms": 10.4841,
+          "response": {
+            "reply": "I’ll confirm the appointment."
+          },
+          "session_continued": true,
+          "transcribed_candidate": "Can you confirm the appointment?",
+          "trigger_ns": 20407287877700,
+          "finalized_ns": 20407288008300,
+          "ready_ns": 20407359263700,
+          "asr_started_ns": 20407287877700,
+          "dispatch_queue_ms": 60.7604,
+          "transcript_finalize_to_dispatch_ms": 60.7646,
+          "transcript_finalize_to_display_ready_ms": 71.2554,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false
+        }
+      ],
+      "detected_candidate_segments": 2,
+      "premature_suggestion_visible": false,
+      "speech_end_to_trigger_ms": 40.6641,
+      "transcription_finalization_ms": 0.1306,
+      "vad_trigger_to_display_ready_ms": 71.386,
+      "speech_end_to_display_ready_ms": 112.0501,
+      "dispatch_parse_delivery_ms": 60.7713,
+      "asr_started_before_trigger_ms": 0.0
+    }
+  }
+}

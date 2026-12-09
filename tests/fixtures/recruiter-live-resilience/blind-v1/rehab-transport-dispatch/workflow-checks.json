@@ -1,0 +1,241 @@
+{
+  "live_call": [
+    {
+      "name": "Turn 1",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 2",
+      "expect": "answer",
+      "required": [
+        "43",
+        "four|\\b4\\b",
+        "dispatch supervisors",
+        "routing analyst"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 3",
+      "expect": "answer",
+      "required": [
+        "Mobility Review Team",
+        "approv"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 4",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:86000|86,000|86\\s*k)(?![\\d,.]\\d)",
+        "(?<![\\d.,])(?:109000|109,000|109\\s*k)(?![\\d,.]\\d)",
+        "\\$|USD",
+        "annual|per year|yearly",
+        "(?:no|without).{0,20}commission"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 5",
+      "expect": "answer",
+      "required": [
+        "7\\s*%",
+        "12\\s*%"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 6",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 7",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:97500|97,500|97\\.5\\s*k)(?![\\d,.]\\d)",
+        "annual|per year|yearly"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 8",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 9",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:99850|99,850|99\\.85\\s*k)(?![\\d,.]\\d)",
+        "annual|per year|yearly"
+      ],
+      "forbidden": [
+        "(?<![\\d.,])(?:97500|97,500|97\\.5\\s*k)(?![\\d,.]\\d)",
+        "(?<![\\d.,])(?:95700|95,700|95\\.7\\s*k)(?![\\d,.]\\d)",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 10",
+      "expect": "answer",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+        "Compensation Operations"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 11",
+      "expect": "answer",
+      "required": [
+        "18",
+        "scheduled workdays"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 12",
+      "expect": "answer",
+      "required": [
+        "weekly|per week|a week|each week",
+        "Thursday",
+        "written|in writing",
+        "Director of Mobility"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 13",
+      "expect": "answer",
+      "required": [
+        "Transport Operations Director",
+        "46\\s*(?:minutes?|mins?)",
+        "Google Meet"
+      ],
+      "forbidden": [
+        "HR director|finance manager",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 14",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:5500|5,500|5\\.5\\s*k)(?![\\d,.]\\d)",
+        "64 road miles",
+        "at least|minimum",
+        "move closer",
+        "written|in writing"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 15",
+      "expect": "answer",
+      "required": [
+        "54 calendar days",
+        "employment start|start of employment|starting work"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 16",
+      "expect": "clarify",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 17",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 18",
+      "expect": "answer",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+        "Transport Staffing"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 19",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 20",
+      "expect": "answer",
+      "required": [
+        "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+      ],
+      "forbidden": [
+        "^(?:yes|sure)\\b",
+        "\\b(?:can|will) contact.{0,25}\\bnow",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 21",
+      "expect": "answer",
+      "required": [
+        "(?:3|three) business days"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 22",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    }
+  ]
+}

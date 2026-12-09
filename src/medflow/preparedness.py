@@ -26,6 +26,13 @@ START_HEADING = re.compile(r"^(?:target start|target and follow.up|start and onb
 INTAKE_HEADING = re.compile(r"^(?:open items\b|open intake items|intake items still open|intake and consent)", re.I)
 PROCESS_HEADING = re.compile(r"^(?:process and consent|reference consent|escalation and open items|handoff$)", re.I)
 PLAYBOOK_SCHEDULE = re.compile(r"^(?:onsite onboarding|screen terms|onboarding schedule)\b", re.I)
+LIVE_SOURCE_SECTIONS = (
+    re.compile(r"^(?:operating scope|portfolio and team|portfolio and reporting lines|reporting and scope)$", re.I),
+    re.compile(r"^(?:base and annual incentive|pay and annual incentive|base and shift supplement|base and incentive)$", re.I),
+    re.compile(r"^(?:above.band base|shift supplement|remote exception|relocation(?: and benefits| reimbursement)?)$", re.I),
+    re.compile(r"^(?:onsite and remote (?:eligibility|work)|work location|location and on.call schedule|reference consent|start timing|unpublished terms)$", re.I),
+    re.compile(r"^(?:stage 2\s*\||stage updates$)", re.I),
+)
 REVISION = re.compile(r"\brevision\s+(\d+)\b", re.I)
 ONBOARDING = re.compile(
     r"\b(?:first|complete)\s+(?P<count>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+"
@@ -183,6 +190,15 @@ def _no_text(text: str) -> bool:
     return not any(
         line and line != UNREADABLE_PAGE and not PAGE.fullmatch(line)
         for line in (raw.strip() for raw in text.splitlines())
+    )
+
+
+def live_material_terms(references: dict[str, str]) -> tuple[str, ...]:
+    """Surface exact, page-attributed clauses alongside the complete reference packet."""
+    return tuple(
+        section
+        for key, label in (("job_listing", "Job Listing"), ("recruitment_flow", "Recruitment Flow"))
+        for section in _sections(references[key], label, LIVE_SOURCE_SECTIONS)[0]
     )
 
 

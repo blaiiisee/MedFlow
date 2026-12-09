@@ -1,0 +1,4936 @@
+{
+  "scope": "Offline synthetic PCM and reference VAD only. No measured transcription, inference or delivery.",
+  "fixture_hashes": {
+    "interpreter-operations": "2193dc3a5fe999b9920a98d50e698b4f101a008897e6eaf3ce805ceb5d62c415",
+    "virtual-care-roster": "a6f38a87cd80a51187028485a0cf73aabeb58f6dc90dfb1a70a900f548964d2f"
+  },
+  "turns": 44,
+  "profiles": [
+    {
+      "silence_ms": 220,
+      "floor_dbfs": null,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 288.25,
+        "p95_ms": 312.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 312.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 288.25,
+        "successful_only_p95_ms": 312.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            310.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1921.438,
+            288.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            284.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            276.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            248.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            271.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            288.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5561.625,
+            268.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            308.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            312.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -825.438,
+            314.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5038.688,
+            -2838.688,
+            291.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2565.75,
+            -1305.75,
+            284.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            251.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1625.5,
+            284.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            299.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            289.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1560.438,
+            209.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            287.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            288.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            277.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -632.312,
+            307.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            310.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1921.438,
+            288.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1508.625,
+            291.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            276.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            248.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            243.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            288.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6905.625,
+            214.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            308.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            312.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -825.438,
+            314.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5038.688,
+            -2838.688,
+            291.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2565.75,
+            -1305.75,
+            284.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            251.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1625.5,
+            284.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            305.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            289.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1560.438,
+            209.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            289.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            288.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            277.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -632.312,
+            307.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 200,
+      "floor_dbfs": null,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 268.25,
+        "p95_ms": 292.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 292.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 268.25,
+        "successful_only_p95_ms": 292.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            290.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1941.438,
+            268.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            264.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            256.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            228.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            251.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            268.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5581.625,
+            248.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            288.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            292.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -845.438,
+            294.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5058.688,
+            -2858.688,
+            -1758.688,
+            271.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2585.75,
+            -1325.75,
+            264.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            231.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1645.5,
+            264.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            279.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            269.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1580.438,
+            189.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            267.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            268.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            257.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -652.312,
+            287.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            290.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1941.438,
+            268.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1528.625,
+            271.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            256.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            228.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            223.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            268.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6925.625,
+            194.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            288.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            292.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -845.438,
+            294.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5058.688,
+            -2858.688,
+            -1758.688,
+            271.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2585.75,
+            -1325.75,
+            264.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            231.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1645.5,
+            264.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            285.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            269.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1580.438,
+            189.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            269.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            268.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            257.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -652.312,
+            287.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 180,
+      "floor_dbfs": null,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 248.25,
+        "p95_ms": 272.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 272.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 248.25,
+        "successful_only_p95_ms": 272.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            270.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1961.438,
+            248.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            244.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            236.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            208.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            231.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            248.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5601.625,
+            228.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            268.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            272.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -865.438,
+            274.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5078.688,
+            -2878.688,
+            -1778.688,
+            251.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2605.75,
+            -1345.75,
+            244.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1665.5,
+            244.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            259.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            249.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1600.438,
+            169.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            247.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            248.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            237.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -672.312,
+            267.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            270.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1961.438,
+            248.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1548.625,
+            251.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            236.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            208.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            203.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            248.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6945.625,
+            174.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            268.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            272.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -865.438,
+            274.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5078.688,
+            -2878.688,
+            -1778.688,
+            251.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2605.75,
+            -1345.75,
+            244.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1665.5,
+            244.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            265.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            249.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1600.438,
+            169.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            249.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            248.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            237.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -672.312,
+            267.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 160,
+      "floor_dbfs": null,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 228.25,
+        "p95_ms": 252.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 252.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 228.25,
+        "successful_only_p95_ms": 252.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            250.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1981.438,
+            228.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            224.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            216.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            188.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            228.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5621.625,
+            208.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            248.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            252.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -885.438,
+            254.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5098.688,
+            -2898.688,
+            -1798.688,
+            231.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2625.75,
+            -1365.75,
+            224.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1685.5,
+            224.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            239.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            229.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1620.438,
+            149.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            227.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            228.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            217.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -692.312,
+            247.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            250.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -1981.438,
+            228.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1568.625,
+            231.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            216.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            188.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            183.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            228.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6965.625,
+            154.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            248.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            252.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -885.438,
+            254.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5098.688,
+            -2898.688,
+            -1798.688,
+            231.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2625.75,
+            -1365.75,
+            224.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1685.5,
+            224.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            245.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            229.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1620.438,
+            149.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            229.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            228.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            217.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -692.312,
+            247.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 140,
+      "floor_dbfs": -64,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 134.531,
+        "p95_ms": 142.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 142.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 134.531,
+        "successful_only_p95_ms": 142.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            140.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2091.438,
+            128.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            134.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            126.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            128.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            141.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            138.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5711.625,
+            128.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            138.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            142.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -905.438,
+            134.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5198.688,
+            -2968.688,
+            -1918.688,
+            131.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2675.75,
+            -1475.75,
+            134.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            131.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1705.5,
+            134.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            139.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            129.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1650.438,
+            129.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            137.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            138.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            137.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -772.312,
+            137.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            140.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2091.438,
+            128.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1638.625,
+            131.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            126.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            128.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            133.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            138.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7055.625,
+            134.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            138.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            142.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -905.438,
+            134.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5198.688,
+            -2968.688,
+            -1918.688,
+            131.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2675.75,
+            -1475.75,
+            134.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            131.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1705.5,
+            134.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            145.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            129.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1650.438,
+            129.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            139.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            138.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            137.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -772.312,
+            137.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 160,
+      "floor_dbfs": -64,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 154.531,
+        "p95_ms": 162.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 162.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 154.531,
+        "successful_only_p95_ms": 162.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            160.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2071.438,
+            148.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            154.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            146.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            148.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            161.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            158.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5691.625,
+            148.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            158.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            162.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -885.438,
+            154.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5178.688,
+            -2948.688,
+            -1898.688,
+            151.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2655.75,
+            -1455.75,
+            154.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            151.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1685.5,
+            154.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            159.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            149.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1630.438,
+            149.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            157.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            158.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            157.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -752.312,
+            157.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            160.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2071.438,
+            148.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1618.625,
+            151.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            146.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            148.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            153.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            158.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7035.625,
+            154.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            158.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            162.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -885.438,
+            154.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5178.688,
+            -2948.688,
+            -1898.688,
+            151.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2655.75,
+            -1455.75,
+            154.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            151.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1685.5,
+            154.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            165.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            149.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1630.438,
+            149.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            159.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            158.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            157.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -752.312,
+            157.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 180,
+      "floor_dbfs": -64,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 174.531,
+        "p95_ms": 182.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 182.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 174.531,
+        "successful_only_p95_ms": 182.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            180.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2051.438,
+            168.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            174.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            166.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            168.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            181.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            178.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5671.625,
+            168.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            178.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            182.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -865.438,
+            174.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5158.688,
+            -2928.688,
+            -1878.688,
+            171.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2635.75,
+            -1435.75,
+            174.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            171.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1665.5,
+            174.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            179.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            169.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1610.438,
+            169.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            177.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            178.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            177.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -732.312,
+            177.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            180.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2051.438,
+            168.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1598.625,
+            171.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            166.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            168.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            173.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            178.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7015.625,
+            174.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            178.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            182.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -865.438,
+            174.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5158.688,
+            -2928.688,
+            -1878.688,
+            171.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2635.75,
+            -1435.75,
+            174.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            171.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1665.5,
+            174.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            185.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            169.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1610.438,
+            169.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            179.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            178.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            177.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -732.312,
+            177.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 200,
+      "floor_dbfs": -64,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 194.531,
+        "p95_ms": 202.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 202.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 194.531,
+        "successful_only_p95_ms": 202.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            200.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2031.438,
+            188.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            194.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            186.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            188.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            201.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            198.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5651.625,
+            188.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            198.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            202.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -845.438,
+            194.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5138.688,
+            -2908.688,
+            -1858.688,
+            191.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2615.75,
+            -1415.75,
+            194.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1645.5,
+            194.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            199.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            189.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1590.438,
+            189.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            197.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            198.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            197.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -712.312,
+            197.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            200.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2031.438,
+            188.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1578.625,
+            191.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            186.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            188.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            193.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            198.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6995.625,
+            194.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            198.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            202.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -845.438,
+            194.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5138.688,
+            -2908.688,
+            -1858.688,
+            191.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2615.75,
+            -1415.75,
+            194.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1645.5,
+            194.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            205.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            189.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1590.438,
+            189.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            199.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            198.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            197.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -712.312,
+            197.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 220,
+      "floor_dbfs": -64,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 214.531,
+        "p95_ms": 222.062,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 222.062,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 214.531,
+        "successful_only_p95_ms": 222.062
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            220.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2011.438,
+            208.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            214.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            206.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            208.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            221.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            218.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5631.625,
+            208.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            218.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            222.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -825.438,
+            214.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5118.688,
+            -2888.688,
+            -1838.688,
+            211.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2595.75,
+            -1395.75,
+            214.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1625.5,
+            214.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            219.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            209.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1570.438,
+            209.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            217.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            218.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            217.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -692.312,
+            217.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            220.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2011.438,
+            208.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1558.625,
+            211.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            206.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            208.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            213.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            218.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6975.625,
+            214.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            218.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            222.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -825.438,
+            214.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5118.688,
+            -2888.688,
+            -1838.688,
+            211.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2595.75,
+            -1395.75,
+            214.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1625.5,
+            214.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            225.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            209.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1570.438,
+            209.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            219.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            218.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            217.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -692.312,
+            217.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 140,
+      "floor_dbfs": -58,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 128.0,
+        "p95_ms": 138.688,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 138.688,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 128.0,
+        "successful_only_p95_ms": 138.688
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            130.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2111.438,
+            128.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            124.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            126.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            118.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            131.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            128.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5731.625,
+            118.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            138.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            132.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -935.438,
+            124.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5218.688,
+            -2978.688,
+            -1928.688,
+            121.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2725.75,
+            -1485.75,
+            114.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            131.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1705.5,
+            124.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            139.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            119.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1660.438,
+            129.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            127.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            128.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            117.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -792.312,
+            137.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            130.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2111.438,
+            128.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1638.625,
+            121.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            126.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            118.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            113.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            128.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7075.625,
+            124.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            138.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            132.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -935.438,
+            124.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5218.688,
+            -2978.688,
+            -1928.688,
+            121.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2725.75,
+            -1485.75,
+            114.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            131.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1705.5,
+            124.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            135.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            119.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1660.438,
+            129.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            129.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            128.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            117.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -792.312,
+            137.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 160,
+      "floor_dbfs": -58,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 148.0,
+        "p95_ms": 158.688,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 158.688,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 148.0,
+        "successful_only_p95_ms": 158.688
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            150.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2091.438,
+            148.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            144.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            146.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            138.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            151.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            148.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5711.625,
+            138.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            158.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            152.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -915.438,
+            144.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5198.688,
+            -2958.688,
+            -1908.688,
+            141.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2705.75,
+            -1465.75,
+            134.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            151.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1685.5,
+            144.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            159.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            139.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1640.438,
+            149.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            147.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            148.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            137.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -772.312,
+            157.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            150.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2091.438,
+            148.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1618.625,
+            141.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            146.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            138.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            133.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            148.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7055.625,
+            144.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            158.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            152.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -915.438,
+            144.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5198.688,
+            -2958.688,
+            -1908.688,
+            141.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2705.75,
+            -1465.75,
+            134.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            151.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1685.5,
+            144.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            155.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            139.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1640.438,
+            149.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            149.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            148.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            137.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -772.312,
+            157.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 180,
+      "floor_dbfs": -58,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 168.0,
+        "p95_ms": 178.688,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 178.688,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 168.0,
+        "successful_only_p95_ms": 178.688
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            170.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2071.438,
+            168.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            164.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            166.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            158.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            171.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            168.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5691.625,
+            158.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            178.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            172.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -895.438,
+            164.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5178.688,
+            -2938.688,
+            -1888.688,
+            161.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2685.75,
+            -1445.75,
+            154.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            171.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1665.5,
+            164.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            179.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            159.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1620.438,
+            169.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            167.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            168.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            157.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -752.312,
+            177.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            170.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2071.438,
+            168.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1598.625,
+            161.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            166.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            158.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            153.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            168.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7035.625,
+            164.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            178.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            172.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -895.438,
+            164.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5178.688,
+            -2938.688,
+            -1888.688,
+            161.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2685.75,
+            -1445.75,
+            154.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            171.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1665.5,
+            164.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            175.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            159.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1620.438,
+            169.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            169.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            168.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            157.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -752.312,
+            177.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 200,
+      "floor_dbfs": -58,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 188.0,
+        "p95_ms": 198.688,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 198.688,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 188.0,
+        "successful_only_p95_ms": 198.688
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            190.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2051.438,
+            188.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            184.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            186.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            178.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            188.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5671.625,
+            178.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            198.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            192.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -875.438,
+            184.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5158.688,
+            -2918.688,
+            -1868.688,
+            181.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2665.75,
+            -1425.75,
+            174.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1645.5,
+            184.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            199.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            179.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1600.438,
+            189.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            187.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            188.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            177.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -732.312,
+            197.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            190.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2051.438,
+            188.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1578.625,
+            181.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            186.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            178.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            173.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            188.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -7015.625,
+            184.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            198.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            192.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -875.438,
+            184.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5158.688,
+            -2918.688,
+            -1868.688,
+            181.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2665.75,
+            -1425.75,
+            174.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            191.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1645.5,
+            184.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            195.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            179.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1600.438,
+            189.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            189.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            188.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            177.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -732.312,
+            197.688
+          ]
+        }
+      ]
+    },
+    {
+      "silence_ms": 220,
+      "floor_dbfs": -58,
+      "early_segments": 17,
+      "no_committed_final_segment": 0,
+      "multiple_segments": 17,
+      "speech_end_to_last_trigger": {
+        "scheduled": 44,
+        "timed": 44,
+        "usable": 44,
+        "p50_ms": 208.0,
+        "p95_ms": 218.688,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 218.688,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 208.0,
+        "successful_only_p95_ms": 218.688
+      },
+      "rows": [
+        {
+          "case": "interpreter-operations",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            210.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2031.438,
+            208.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            204.812
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            206.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            198.625
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            208.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -5651.625,
+            198.375
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            218.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            212.062
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -855.438,
+            204.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5138.688,
+            -2898.688,
+            -1848.688,
+            201.312
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2645.75,
+            -1405.75,
+            194.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1625.5,
+            204.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            219.688
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            199.5
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1580.438,
+            209.562
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            207.75
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            208.25
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            197.938
+          ]
+        },
+        {
+          "case": "interpreter-operations",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -712.312,
+            217.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 1,
+          "commits_relative_to_speech_end_ms": [
+            210.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 2,
+          "commits_relative_to_speech_end_ms": [
+            -2031.438,
+            208.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 3,
+          "commits_relative_to_speech_end_ms": [
+            -1558.625,
+            201.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 4,
+          "commits_relative_to_speech_end_ms": [
+            206.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 5,
+          "commits_relative_to_speech_end_ms": [
+            198.625
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 6,
+          "commits_relative_to_speech_end_ms": [
+            193.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 7,
+          "commits_relative_to_speech_end_ms": [
+            208.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 8,
+          "commits_relative_to_speech_end_ms": [
+            -6995.625,
+            204.375
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 9,
+          "commits_relative_to_speech_end_ms": [
+            218.688
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 10,
+          "commits_relative_to_speech_end_ms": [
+            212.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 11,
+          "commits_relative_to_speech_end_ms": [
+            -855.438,
+            204.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 12,
+          "commits_relative_to_speech_end_ms": [
+            -5138.688,
+            -2898.688,
+            -1848.688,
+            201.312
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 13,
+          "commits_relative_to_speech_end_ms": [
+            -2645.75,
+            -1405.75,
+            194.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 14,
+          "commits_relative_to_speech_end_ms": [
+            211.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 15,
+          "commits_relative_to_speech_end_ms": [
+            -1625.5,
+            204.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 16,
+          "commits_relative_to_speech_end_ms": [
+            215.875
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 17,
+          "commits_relative_to_speech_end_ms": [
+            199.5
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 18,
+          "commits_relative_to_speech_end_ms": [
+            -1580.438,
+            209.562
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 19,
+          "commits_relative_to_speech_end_ms": [
+            209.062
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 20,
+          "commits_relative_to_speech_end_ms": [
+            208.25
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 21,
+          "commits_relative_to_speech_end_ms": [
+            197.938
+          ]
+        },
+        {
+          "case": "virtual-care-roster",
+          "turn": 22,
+          "commits_relative_to_speech_end_ms": [
+            -712.312,
+            217.688
+          ]
+        }
+      ]
+    }
+  ]
+}

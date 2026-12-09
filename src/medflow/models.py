@@ -64,6 +64,16 @@ class LiveCallInferenceRequest(BaseModel):
     reasoning_effort: ReasoningEffort = Field(
         default="none", description="Reasoning effort for this live turn."
     )
+    transcript_uncertain: bool = Field(
+        default=False,
+        description="Mark the latest candidate speech as provisional when the caller detects a material transcription ambiguity.",
+    )
+    turn_id: int | None = Field(
+        default=None,
+        ge=1,
+        strict=True,
+        description="Sequential turn number for a prepared call, starting at 1. Reuse the number for an identical retry.",
+    )
 
 
 class LiveCallSummaryRequest(BaseModel):
@@ -124,6 +134,21 @@ class CallContext(BaseModel):
     job_listing: str
     recruitment_flow: str
     resume: str
+
+
+class AcceptedLiveTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    transcript: str = Field(min_length=1, max_length=10_000)
+    transcript_uncertain: bool = False
+
+
+class LiveCallPreparationRequest(CallContext):
+    accepted_turns: list[AcceptedLiveTurn] = Field(
+        default_factory=list,
+        max_length=200,
+        description="On recovery only, send previously acknowledged caller turns in order. Omit ambiguous or failed turns.",
+    )
 
 
 class PreparednessReview(BaseModel):

@@ -96,13 +96,27 @@ builds the prompt from the [standard recruiter template](src/medflow/recruiter_p
 {
   "transcript": "[10:14:12] Recruiter: I have your target noted.\n[10:14:18] Candidate: Can the company make a pay exception?",
   "session_id": "PASTE_LIVE_SESSION_ID",
-  "reasoning_effort": "none"
+  "reasoning_effort": "none",
+  "turn_id": 1
 }
 ```
 
 `reasoning_effort` defaults to `"none"`. The response contains `reply` and
 `session_id`. Use the returned session ID for the next turn. A `reply` of
 `"None"` means the turn added context and there is no suggestion to display.
+
+Use consecutive `turn_id` values starting at 1 for ordered delivery. To retry a
+turn, send the same number and unchanged content. When the caller detects a
+material transcription ambiguity, set `transcript_uncertain` to `true` on the
+numbered turn. Such a detail stays provisional until confirmed or corrected.
+
+A timeout can leave MedFlow unsure whether Hermes recorded a turn. The API
+keeps that result separate from `"None"` and can return `409` on a later turn.
+To recover, call `/prepare-ai-tool` with the original documents and
+`accepted_turns` in order. Each entry contains `transcript` and, when applicable,
+`transcript_uncertain`. Include only turns that received a successful reply.
+Start again at turn 1 on the replacement session.
+
 Connect to `/ws/live?session_id=<live-session-id>` using that header value.
 Send a `remote` turn after the caller's VAD detects a candidate pause. Local
 turns are buffered and included with the next remote turn. The WebSocket uses

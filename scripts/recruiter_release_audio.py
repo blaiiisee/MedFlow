@@ -7,6 +7,7 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
+from itertools import count
 from math import ceil
 from pathlib import Path
 from time import perf_counter_ns, sleep
@@ -22,7 +23,7 @@ from medflow.audio_turns import restore_duration_question
 from medflow.document_text import extract_pdf_pages
 from recruiter_benchmark import FIXTURES, ROOT, serve_medflow
 from recruiter_audio_continuations import run_continuing_turn
-from recruiter_release_capture import document_payload, elapsed_ms, extract_pdf, read_json, request, sha256
+from recruiter_release_capture import document_payload, elapsed_ms, extract_pdf, read_json, request, sha256, workflow_document_files
 
 
 RATE = 16_000
@@ -196,6 +197,10 @@ def main():
     parser.add_argument("--speculation-ms", type=int)
     parser.add_argument("--beam-size", type=int, default=1)
     parser.add_argument("--continue-after-pause", action="store_true")
+    parser.add_argument("--numbered-turns", action="store_true")
+    parser.add_argument("--recover-session", action="store_true")
+    parser.add_argument("--display-deadline-ms", type=int)
+    parser.add_argument("--minimum-speech-dbfs", type=int, choices=range(-80, -20), metavar="DBFS")
     parser.add_argument("--short-window-seconds", choices=range(2, 30), type=int)
     parser.add_argument("--preserve-physical-pages", action="store_true")
     options = parser.parse_args()
@@ -207,6 +212,14 @@ def main():
         parser.error("Speculation must be a multiple of the frame duration and shorter than the silence interval.")
     if options.short_window_seconds and (not options.continue_after_pause or not options.model.endswith(".en")):
         parser.error("The short encoder window requires the continuing caller and an English-only Whisper model.")
+    if not options.continue_after_pause and (
+        options.numbered_turns or options.display_deadline_ms is not None or options.minimum_speech_dbfs is not None
+    ):
+        parser.error("Numbered turns, a display deadline and the energy floor require the continuing caller.")
+    if options.display_deadline_ms is not None and options.display_deadline_ms < 1:
+        parser.error("The display deadline must be positive.")
+    if options.recover_session and not options.numbered_turns:
+        parser.error("Session recovery requires numbered turns.")
     folder = options.fixture_root / options.scenario
     fixture_path = folder / "replay.json"
     fixture = read_json(fixture_path)
@@ -220,9 +233,7 @@ def main():
         if not lines or lines[-1][1] != "Candidate" or any(line[1] == "Candidate" for line in lines[:-1]):
             raise ValueError(f"Audio replay expects exactly one candidate segment ending turn {index}.")
         batches.append((index, lines, synthesize(lines)))
-    files = {"resume": "resume.pdf", "job_listing": "job-listing.pdf", "recruitment_flow": "recruitment-flow.pdf"}
-    if not (folder / files["recruitment_flow"]).exists():
-        files["recruitment_flow"] = "recruitment-flow.txt" if (folder / "recruitment-flow.txt").exists() else None
+    files = workflow_document_files(folder)
     extractor = extract_pdf_pages if options.preserve_physical_pages else extract_pdf
     documents = document_payload(folder, files, extractor=extractor)
     model_start = perf_counter_ns()
@@ -233,6 +244,10 @@ def main():
             path.name: sha256(path) for path in sorted((options.source / "src" / "medflow").iterdir())
             if path.suffix in {".py", ".md"}
         },
+        "reference_runner_sha256": {
+            name: sha256(Path(__file__).with_name(name))
+            for name in ("recruiter_release_audio.py", "recruiter_audio_continuations.py")
+        },
         "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
         "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
         "asr_model": options.model, "asr_device": options.device, "asr_cpu_threads": options.cpu_threads,
@@ -241,6 +256,9 @@ def main():
         "asr_beam_size": options.beam_size,
         "asr_short_window_seconds": options.short_window_seconds,
         "continue_after_pause": options.continue_after_pause,
+        "numbered_turns": options.numbered_turns, "display_deadline_ms": options.display_deadline_ms,
+        "recover_session": options.recover_session,
+        "minimum_speech_dbfs": options.minimum_speech_dbfs,
         "model_load_ms": elapsed_ms(model_start), "runs": [],
     }
 
@@ -258,9 +276,10 @@ def main():
             decoding = short_window_decoder(model, options.beam_size, options.short_window_seconds)
         common = {"speculation_ms": options.speculation_ms, "vad_mode": options.vad_mode, "frame_ms": options.frame_ms}
         if options.continue_after_pause:
+            energy_floor = 32768 * 10 ** (options.minimum_speech_dbfs / 20) if options.minimum_speech_dbfs is not None else None
             replay_turn = partial(
                 run_continuing_turn, client, decoding, asr_worker=worker, request_worker=request_worker,
-                rate=RATE, **common,
+                rate=RATE, energy_floor=energy_floor, **common,
             )
         else:
             replay_turn = partial(run_turn, client, model, worker=worker, beam_size=options.beam_size, **common)
@@ -268,9 +287,24 @@ def main():
             prepared, session = request(client, "/prepare-ai-tool", documents)
             run = {"round": repeat, "preparation": prepared, "live_call": []}
             report["runs"].append(run)
+            accepted_turns = [] if options.recover_session else None
+            turn_numbers = count(1) if options.numbered_turns else None
+            caller = replay_turn
+            if options.continue_after_pause:
+                caller = partial(replay_turn, display_deadline_ms=options.display_deadline_ms, accepted_turns=accepted_turns)
+            recover = False
             for index, lines, clips in batches:
+                if recover:
+                    prepared, session = request(client, "/prepare-ai-tool", {**documents, "accepted_turns": accepted_turns})
+                    run.setdefault("session_recoveries", []).append({
+                        "before_turn": index, "accepted_turns": len(accepted_turns), **prepared,
+                    })
+                    turn_numbers = count(1)
+                    recover = not (session and prepared["session_header_matches_body"])
                 if session and prepared["session_header_matches_body"]:
-                    result, session = replay_turn(index, lines, clips, session, options.silence_ms)
+                    params = {"numbered_turns": turn_numbers} if options.continue_after_pause else {}
+                    result, session = caller(index, lines, clips, session, options.silence_ms, **params)
+                    recover = options.recover_session and result.get("status") in {409, 502, 504}
                 else:
                     result = {"turn": index, "status": None, "error": "dropped_without_prepared_session"}
                 run["live_call"].append(result)

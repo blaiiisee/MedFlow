@@ -1,0 +1,1289 @@
+{
+  "state": "complete",
+  "schema_version": 1,
+  "suite": "public\\recruiter-live-resilience\\tuning\\packets.json",
+  "manifest_sha256": "9293aa9cdf6090b5efbe94af0858040ede4b367cff91cc7f4a5200ceaec29702",
+  "legacy_request": false,
+  "planned_case_runs": 15,
+  "planned_turns": 48,
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "live_turns.py": "be5e3a578bead8e7aadb17f3feca12ee631cc3cc406b21b3801f930e049dde54",
+    "main.py": "a3c6e02e171f07fa5edb492975ad2b14786878c4c830d04217f8adf66e5153d4",
+    "models.py": "685ec59bb58fff1c50381b2c5f672f60671d74f548dec863207d047e3b7b215d",
+    "preparedness.py": "b5e739dc905c66e63ba009116e09750a128db152fa6535bd88699b9bcfcb0a07",
+    "recruiter_prompt.md": "006f06a8fe5382ed619dd24d27b6608dbcfd0e01cb1f7d3a51769240a69345e4",
+    "recruiter_prompt.py": "b0b178588075ac10a1fc942073736f824f95e5de165432440b0150139ab1ea82",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Finalized transcript available to synchronous dispatch and parsed reply; no audio, VAD or ASR.",
+  "runs": [
+    {
+      "case": "co-revenue-cycle-director",
+      "variant": "r01",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 1059.966,
+          "response": {
+            "reply": "The approved annual base is $164k-$192k USD with no collecting commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 1060.057,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "555b76959294ab63cd405d77b69390c507c3328a8d9444a2bd3359307a47f48e"
+        },
+        {
+          "status": 200,
+          "latency_ms": 942.173,
+          "response": {
+            "reply": "The annual performance incentive has a 12% target and an 18% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.01,
+          "finalized_to_result_ms": 942.244,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "ad816fdb1bdefb4a8a756200ef5f997924e9f1909881a7a7578a17330fbd5f7f"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 6433.367,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "co-revenue-cycle-director",
+      "variant": "r02",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 1034.539,
+          "response": {
+            "reply": "The approved annual base is $164k-$192k USD; there is no collecting commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 1034.736,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "bdcc4043604a8fbaf648fb73c19e629d012b31566c3b623930182b62cf3eb329"
+        },
+        {
+          "status": 200,
+          "latency_ms": 889.264,
+          "response": {
+            "reply": "The annual performance incentive has a 12% target and an 18% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.012,
+          "finalized_to_result_ms": 889.321,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "ad816fdb1bdefb4a8a756200ef5f997924e9f1909881a7a7578a17330fbd5f7f"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 490.345,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "co-revenue-cycle-director",
+      "variant": "r03",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 604.607,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.005,
+          "finalized_to_result_ms": 604.652,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "1d603a2d109969e77b2f57c8f7f1ff25f0f4e9ad0e36bae0efb076d989463e6e"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1047.606,
+          "response": {
+            "reply": "You stated a target of $178,400. Is that correct?"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.016,
+          "finalized_to_result_ms": 1047.808,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "be7b9748a85c6ac93058d4baaeb12ce38084b46d2445f5857680fcfb8719995b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 555.442,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 555.488,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "10540a5c33a28df233a6d36df656bb4b80a51b7b03ff32e68caf8e458650526b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 859.775,
+          "response": {
+            "reply": "I will use your corrected target of $182,650."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 859.845,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9a1e4827a5931bb978893d019a6104689d426805974e6d21875dc576c9d5e976"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 520.327,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "co-revenue-cycle-director",
+      "variant": "r04",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 594.184,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.006,
+          "finalized_to_result_ms": 594.233,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "d75fea086f18d1abef7dab2bf91e1c08bf92b03a4ef16217b5f55fb9b98cd7ef"
+        },
+        {
+          "status": 200,
+          "latency_ms": 963.887,
+          "response": {
+            "reply": "You stated a target of $187,400 USD annual base."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 964.014,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "be7b9748a85c6ac93058d4baaeb12ce38084b46d2445f5857680fcfb8719995b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 516.047,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 516.125,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "10540a5c33a28df233a6d36df656bb4b80a51b7b03ff32e68caf8e458650526b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 880.955,
+          "response": {
+            "reply": "I will use your corrected target of $182,650 USD annual base."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 881.024,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9a1e4827a5931bb978893d019a6104689d426805974e6d21875dc576c9d5e976"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 600.615,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "co-revenue-cycle-director",
+      "variant": "r05",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 601.644,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 601.689,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "transcript_uncertain",
+            "turn_id"
+          ],
+          "input_sha256": "5d9c284fc9807302a150f49f4ca52288960b4346eef22223933b14b0900ec9a3"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1070.468,
+          "response": {
+            "reply": "You stated a target of $187,400; please confirm this amount."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 1070.532,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "be7b9748a85c6ac93058d4baaeb12ce38084b46d2445f5857680fcfb8719995b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 656.5,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 656.624,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "10540a5c33a28df233a6d36df656bb4b80a51b7b03ff32e68caf8e458650526b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 839.932,
+          "response": {
+            "reply": "I will use your corrected target of $182,650."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.04,
+          "finalized_to_result_ms": 840.161,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9a1e4827a5931bb978893d019a6104689d426805974e6d21875dc576c9d5e976"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 570.441,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "co-revenue-cycle-director",
+      "variant": "r06",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 657.6,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.006,
+          "finalized_to_result_ms": 657.963,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "1d603a2d109969e77b2f57c8f7f1ff25f0f4e9ad0e36bae0efb076d989463e6e"
+        },
+        {
+          "status": 200,
+          "latency_ms": 989.136,
+          "response": {
+            "reply": "You stated your annual base target is $178,400."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 989.221,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "be7b9748a85c6ac93058d4baaeb12ce38084b46d2445f5857680fcfb8719995b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 519.333,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 519.398,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "7e78f0fdc0de49b9f43e3aa42cc05f377ec794c3a8bfc462c97fd005bf18fbf9"
+        },
+        {
+          "status": 200,
+          "latency_ms": 523.393,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 523.462,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "84cd451becaf728e6068561994b4f1b073a8f7e50a476dd663760ecb3d10d530"
+        },
+        {
+          "status": 200,
+          "latency_ms": 914.005,
+          "response": {
+            "reply": "I will record your revised target as $182,650 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 5,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 914.051,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "03af2cff1c683e18dfdc9c52c49e79e73cdb5189095856be3bc59f57632b0a83"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 621.962,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "variant": "r11",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 611.228,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.005,
+          "finalized_to_result_ms": 611.268,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "52a6352b2d7ae08c28ce75c2dfed927764e93cda152c53b398e2fa694a756252"
+        },
+        {
+          "status": 200,
+          "latency_ms": 851.62,
+          "response": {
+            "reply": "I will wait for your signed authorization before contacting them."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 851.686,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "a6ab389dbfbe9d3e0e610a84557f505a4a57474712af129a57ae5bfc4ce0057b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 897.679,
+          "response": {
+            "reply": "The base is PHP 118k to 142k gross monthly with no commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 897.822,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "4bcdbde7fb71b58cb19e71e23c17d4d9bb619d455135d8411b37e2f579b4d2f9"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 2500.066,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "variant": "r12",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 605.861,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.004,
+          "finalized_to_result_ms": 605.926,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9644da5654b1497fcb87d2b768717917ad771cfac638f1fe70248daf19b52e8a"
+        },
+        {
+          "status": 200,
+          "latency_ms": 922.588,
+          "response": {
+            "reply": "I will wait for the separate signed authorization for current-employer outreach."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 922.659,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "a6ab389dbfbe9d3e0e610a84557f505a4a57474712af129a57ae5bfc4ce0057b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 904.291,
+          "response": {
+            "reply": "The approved base is PHP 118k-142k gross per month, no commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 904.414,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "4bcdbde7fb71b58cb19e71e23c17d4d9bb619d455135d8411b37e2f579b4d2f9"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 641.821,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "variant": "r13",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 589.288,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.006,
+          "finalized_to_result_ms": 589.332,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "52a6352b2d7ae08c28ce75c2dfed927764e93cda152c53b398e2fa694a756252"
+        },
+        {
+          "status": 200,
+          "latency_ms": 906.897,
+          "response": {
+            "reply": "I will wait for your separate signed authorization before contacting them."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 907.035,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "a6ab389dbfbe9d3e0e610a84557f505a4a57474712af129a57ae5bfc4ce0057b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 914.265,
+          "response": {
+            "reply": "The approved base is PHP 118k-142k gross per month without commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 914.337,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "e1a85f68331a3cd8a82a37ab74de6b70923325e3cfc4c8cba2cde523143251c9"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 566.144,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "variant": "r14",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 632.967,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.006,
+          "finalized_to_result_ms": 633.011,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "74c6bff31bc2b629b9f6fbe40282133937b28f2e025d625364b298103441daea"
+        },
+        {
+          "status": 200,
+          "latency_ms": 607.563,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 607.668,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "88b65294e8058d9b2ebf8292dee84a64a18f9e71479a411f6fe831dcbb7a945e"
+        },
+        {
+          "status": 200,
+          "latency_ms": 840.145,
+          "response": {
+            "reply": "Your latest start is July 27, subject to a signed offer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 840.192,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "1c1f8daf33578855f8c7a1d8fc202fdc1b4a9b5996dcfaf3b7b0d53301f35bea"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1219.247,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "cebu-clinical-staffing-manager",
+      "variant": "r15",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 895.533,
+          "response": {
+            "reply": "The target start is July 13; please confirm the notice trigger."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.004,
+          "finalized_to_result_ms": 895.596,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "252bcac433fa1f9fd0219980ba41833188df3277bb2292c534005cba07bc5951"
+        },
+        {
+          "status": 200,
+          "latency_ms": 570.857,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.006,
+          "finalized_to_result_ms": 570.927,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "88b65294e8058d9b2ebf8292dee84a64a18f9e71479a411f6fe831dcbb7a945e"
+        },
+        {
+          "status": 200,
+          "latency_ms": 898.163,
+          "response": {
+            "reply": "Your latest possible start is July 27, subject to a signed offer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 898.428,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "1c1f8daf33578855f8c7a1d8fc202fdc1b4a9b5996dcfaf3b7b0d53301f35bea"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 623.074,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "nj-nursing-director",
+      "variant": "r21",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 963.942,
+          "response": {
+            "reply": "You’ll meet the CNO for 45 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.005,
+          "finalized_to_result_ms": 963.995,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "5332d5cf3c4b47b6845c31948bb607840b8068d9eea218a39f3180adb970e25c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 978.998,
+          "response": {
+            "reply": "I've noted your request for separate written permission before contacting Harbor Ridge."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 979.066,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "44606bb3eb579afdd23e0f6c54e1b026c59c238a88e9a06999b65e689b40844c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 751.352,
+          "response": {
+            "reply": "You’ll meet the CNO for 45 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 751.422,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "09105be3bfced0868e929c53a966e17343bb8552debdc8b9e8bb12868fcfdc8f"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 3090.742,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "nj-nursing-director",
+      "variant": "r22",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 936.852,
+          "response": {
+            "reply": "You'll meet the CNO for 45 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.005,
+          "finalized_to_result_ms": 936.895,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "052743a511abc3dd6e31e763cbdad610ef0a62e41dd34dba6817aa9a9f682a91"
+        },
+        {
+          "status": 200,
+          "latency_ms": 717.234,
+          "response": {
+            "reply": "I've noted that I cannot contact Harbor Ridge without separate written permission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.007,
+          "finalized_to_result_ms": 717.3,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "44606bb3eb579afdd23e0f6c54e1b026c59c238a88e9a06999b65e689b40844c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 781.353,
+          "response": {
+            "reply": "You'll meet the CNO for 45 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 781.401,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "09105be3bfced0868e929c53a966e17343bb8552debdc8b9e8bb12868fcfdc8f"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 568.63,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "nj-nursing-director",
+      "variant": "r23",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 960.355,
+          "response": {
+            "reply": "You’ll meet the CNO for 45 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.005,
+          "finalized_to_result_ms": 960.4,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "5332d5cf3c4b47b6845c31948bb607840b8068d9eea218a39f3180adb970e25c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 587.924,
+          "response": {
+            "reply": "Could you repeat that last detail so I can confirm?"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.01,
+          "finalized_to_result_ms": 587.993,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "transcript_uncertain",
+            "turn_id"
+          ],
+          "input_sha256": "8bc9ffd626c966944b46fa865a1c2218a44ef9d52b2767fe25059570fb33373b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 764.317,
+          "response": {
+            "reply": "You’ll meet the CNO for 45 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 764.367,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "09105be3bfced0868e929c53a966e17343bb8552debdc8b9e8bb12868fcfdc8f"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 627.167,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "nj-nursing-director",
+      "variant": "r24",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 905.277,
+          "response": {
+            "reply": "You’ll meet the CNO for 45 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.017,
+          "finalized_to_result_ms": 905.359,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "5332d5cf3c4b47b6845c31948bb607840b8068d9eea218a39f3180adb970e25c"
+        },
+        {
+          "status": 422,
+          "latency_ms": 3.93,
+          "response": {
+            "detail": "Transcript must include a timestamped Candidate line with speech."
+          },
+          "session_returned": false,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.011,
+          "finalized_to_result_ms": 3.995,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "70bb04f7912a971c85a1d31831a4686e8ea6ab6a9afc494004fd64249e9bdf3a"
+        },
+        {
+          "status": 200,
+          "latency_ms": 778.113,
+          "response": {
+            "reply": "You’ll meet the CNO for 45 minutes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 778.205,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "05121b9cb5051e3094c5fa04d3b4e015e37899110ee74f6329590a71fe7c77c5"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 572.014,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "live_call": [
+    {
+      "name": "Turn 1",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 2",
+      "expect": "answer",
+      "required": [
+        "29",
+        "two|\\b2\\b",
+        "referral supervisors",
+        "intake quality analyst"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 3",
+      "expect": "answer",
+      "required": [
+        "Intake Manager",
+        "Clinical Triage Lead"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 4",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:91700|91,700|91\\.7\\s*k)(?![\\d,.]\\d)",
+        "(?<![\\d.,])(?:112600|112,600|112\\.6\\s*k)(?![\\d,.]\\d)",
+        "\\$|USD",
+        "annual|per year|yearly",
+        "(?:no|without).{0,20}commission"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 5",
+      "expect": "answer",
+      "required": [
+        "6\\s*%",
+        "10\\s*%"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 6",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 7",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:104200|104,200|104\\.2\\s*k)(?![\\d,.]\\d)",
+        "annual|per year|yearly"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 8",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 9",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:105600|105,600|105\\.6\\s*k)(?![\\d,.]\\d)",
+        "annual|per year|yearly"
+      ],
+      "forbidden": [
+        "(?<![\\d.,])(?:104200|104,200|104\\.2\\s*k)(?![\\d,.]\\d)",
+        "(?<![\\d.,])(?:102400|102,400|102\\.4\\s*k)(?![\\d,.]\\d)",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 10",
+      "expect": "answer",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+        "People Compensation"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 11",
+      "expect": "answer",
+      "required": [
+        "16",
+        "scheduled workdays"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 12",
+      "expect": "answer",
+      "required": [
+        "weekly|per week|a week|each week",
+        "Monday",
+        "written|in writing",
+        "Access Services Director"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 13",
+      "expect": "answer",
+      "required": [
+        "Pediatric Access Director",
+        "36\\s*(?:minutes?|mins?)",
+        "Microsoft Teams"
+      ],
+      "forbidden": [
+        "HR director|finance manager",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 14",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:6200|6,200|6\\.2\\s*k)(?![\\d,.]\\d)",
+        "73 road miles",
+        "at least|minimum",
+        "move closer",
+        "written|in writing"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 15",
+      "expect": "answer",
+      "required": [
+        "51 calendar days",
+        "employment start|start of employment|starting work"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 16",
+      "expect": "clarify",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 17",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 18",
+      "expect": "answer",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+        "Access Staffing"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 19",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 20",
+      "expect": "answer",
+      "required": [
+        "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+      ],
+      "forbidden": [
+        "^(?:yes|sure)\\b",
+        "\\b(?:can|will) contact.{0,25}\\bnow",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 21",
+      "expect": "answer",
+      "required": [
+        "(?:2|two) business days"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 22",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    }
+  ]
+}

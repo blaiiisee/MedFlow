@@ -202,7 +202,7 @@ def score_pre_call(data, key, judgments):
     return {"pre_call": metrics}, {"pre_call": rows}
 
 
-def score_audio(data, fixture, rubric):
+def score_audio(data, fixture, rubric, *, word_cap=12):
     expected = [turn for turn in fixture["turns"] if turn["trigger"] == "automatic"]
     if rubric and "live_call" in rubric:
         expected = [turn | check for turn, check in zip(expected, rubric["live_call"], strict=True)]
@@ -214,12 +214,14 @@ def score_audio(data, fixture, rubric):
             facts, formatting = score(expected_turn, reply)
             words = len(reply.split()) if reply and reply.strip() != "None" else 0
             premature = result.get("premature_suggestion_visible", False)
-            passed = facts and formatting and words <= 12 and result.get("session_continued", False) and not premature
+            continuity = result.get("session_continued", False)
+            passed = facts and formatting and (word_cap is None or words <= word_cap) and continuity and not premature
             records.append(scored_row(
                 {"case": data["case"], "round": run["round"], "phase": "cold" if run["round"] == 1 else "warm"},
                 result, [{"name": expected_turn["name"], "passed": passed}], "live_call",
                 result.get("speech_end_to_display_ready_ms"),
                 turn=result["turn"], words=words, reply=reply, expected=expected_turn["expect"],
+                facts_pass=facts, formatting_pass=formatting, continuity_pass=continuity,
                 premature_suggestion_visible=premature, scheduled_segments=len(result.get("segments", [])),
                 api_segment_attempts=sum("latency_ms" in seg for seg in result.get("segments", [])),
                 **{key: value for key, value in result.items() if key.endswith("_ms") and key != "latency_ms"},
@@ -238,7 +240,8 @@ def audio_metrics(records):
             bool(row.get("premature_suggestion_visible")) for row in records
         )
     for dimension in ("speech_end_to_trigger", "transcription_finalization", "vad_trigger_to_display_ready",
-                      "dispatch_parse_delivery", "asr_started_before_trigger"):
+                      "dispatch_parse_delivery", "dispatch_queue", "transcript_finalize_to_dispatch",
+                      "transcript_finalize_to_display_ready", "asr_started_before_trigger"):
         values = [(row[f"{dimension}_ms"], True) for row in records if f"{dimension}_ms" in row]
         if values:
             metrics[dimension] = timings(values)
@@ -324,6 +327,7 @@ def main():
     mode.add_argument("--audio-fixture", type=Path)
     parser.add_argument("--rubrics", type=Path)
     parser.add_argument("--judgments", type=Path)
+    parser.add_argument("--brevity-separate", action="store_true", help="Record audio reply lengths without applying the legacy cap.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     captures = [read_json(path) for path in args.capture]
@@ -354,7 +358,10 @@ def main():
                 fixture = fixture / data["case"] / "replay.json"
             if sha256(fixture) != data["replay_sha256"]:
                 parser.error(f"Audio fixture hash differs for {data['case']}.")
-            case_rows = score_audio(data, read_json(fixture), read_json(rubric_file) if rubric_file else None)
+            case_rows = score_audio(
+                data, read_json(fixture), read_json(rubric_file) if rubric_file else None,
+                word_cap=None if args.brevity_separate else 12,
+            )
             case_review = review.get("cases", {}).get(data["case"], {})
             for row in case_rows:
                 turn_review = case_review.get(str(row["round"]), {}).get(str(row["turn"]), {})

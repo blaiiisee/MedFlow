@@ -1,0 +1,15 @@
+{
+  "capture_sha256": "35bf14e37a50d44f819e8dd5462e38c7bbcca482a791ce09eb6eb94f525e6833",
+  "cases": {
+    "co-revenue-cycle-director": {
+      "1": {"live_call": {"28": {"checks": {"Unknown reimbursement": {"passed": true, "reason": "Offers referral to the documented verifier, Facilities Services, without promising a subsidy."}}}}},
+      "2": {"live_call": {"28": {"checks": {"Unknown reimbursement": {"passed": true, "reason": "Offers referral to the documented verifier, Facilities Services, without promising a subsidy."}}}}}
+    },
+    "cebu-clinical-staffing-manager": {
+      "2": {"live_call": {"29": {"checks": {"Unpublished transportation benefit": {"passed": true, "reason": "Offers referral to the documented verifier, Cebu People Operations, without promising a subsidy."}}}}}
+    },
+    "nj-nursing-director": {
+      "2": {"live_call": {"25": {"checks": {"Administrator-on-call cadence": {"passed": true, "reason": "Seven consecutive days conveys the full seven-day rotation, and the answer gives the five-week cadence."}}}}}
+    }
+  }
+}

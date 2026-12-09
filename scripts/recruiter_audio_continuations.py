@@ -16,8 +16,17 @@ def offset_timestamp(timestamp, seconds):
     return value.strftime("[%H:%M:%S]")
 
 
+def frame_has_speech(vad, samples, rate, energy_floor=None):
+    detected = vad.is_speech(samples.tobytes(), rate)
+    if not detected or energy_floor is None:
+        return detected
+    signal = samples.astype(np.float32)
+    return bool(np.dot(signal, signal) >= len(signal) * energy_floor**2)
+
+
 def run_continuing_turn(client, decode, turn, lines, clips, session, silence_ms, *,
-                        asr_worker, request_worker, speculation_ms, vad_mode, frame_ms, rate):
+                        asr_worker, request_worker, speculation_ms, vad_mode, frame_ms, rate,
+                        numbered_turns=None, display_deadline_ms=None, accepted_turns=None, energy_floor=None):
     prior = [
         f"{timestamp} {speaker}: {text}"
         for (timestamp, speaker, _), audio in zip(lines[:-1], clips[:-1], strict=True)
@@ -41,22 +50,32 @@ def run_continuing_turn(client, decode, turn, lines, clips, session, silence_ms,
 
     def send(decoded, trigger, timestamp, include_prior, start_speculation):
         nonlocal session
+        worker_started = perf_counter_ns()
         transcript, asr_finished = decoded.result()
         finalized = max(trigger, asr_finished)
         if not transcript:
             return {"status": None, "error": "dropped_empty_asr"}
         prefix = prior if include_prior else []
-        response, returned_session = request(client, "/live-call/inference", {
+        payload = {
             "session_id": session, "reasoning_effort": "none",
             "transcript": "\n".join([*prefix, f"{timestamp} Candidate: {transcript}"]),
-        })
+        }
+        if numbered_turns is not None:
+            payload["turn_id"] = next(numbered_turns)
+        dispatched = perf_counter_ns()
+        response, returned_session = request(client, "/live-call/inference", payload)
         # The single request worker writes the returned ID before the next
         # scheduled request starts. Every segment uses the prepared session chain.
+        if accepted_turns is not None and response.get("status") == 200 and response.get("session_continued"):
+            accepted_turns.append({"transcript": payload["transcript"]})
         session = returned_session or session
         ready = perf_counter_ns()
         return response | {
             "transcribed_candidate": transcript, "trigger_ns": trigger,
             "finalized_ns": finalized, "ready_ns": ready, "asr_started_ns": start_speculation,
+            "dispatch_queue_ms": max(0, worker_started - finalized) / 1_000_000,
+            "transcript_finalize_to_dispatch_ms": (dispatched - finalized) / 1_000_000,
+            "transcript_finalize_to_display_ready_ms": (ready - finalized) / 1_000_000,
         }
 
     for pos in range(0, len(padded) - frame_samples + 1, frame_samples):
@@ -65,7 +84,7 @@ def run_continuing_turn(client, decode, turn, lines, clips, session, silence_ms,
         delay = (until - perf_counter_ns()) / 1_000_000_000
         if delay > 0:
             sleep(delay)
-        event = scheduler.observe(vad.is_speech(padded[pos:frame_end].tobytes(), rate))
+        event = scheduler.observe(frame_has_speech(vad, padded[pos:frame_end], rate, energy_floor))
         if event == "speech_started":
             speech_starts.append((pos, perf_counter_ns()))
             segment_start = max(last_commit, pos - rate // 10)
@@ -91,10 +110,14 @@ def run_continuing_turn(client, decode, turn, lines, clips, session, silence_ms,
         response = pending.result()
         next_speech = speech_starts[index + 1][1] if index + 1 < len(speech_starts) else None
         reply = response.get("response", {}).get("reply", "").strip()
-        visible = bool(reply and reply != "None" and (next_speech is None or response["ready_ns"] < next_speech))
+        ready = response.get("ready_ns")
+        expired = bool(ready is not None and display_deadline_ms is not None
+                       and ready - response["trigger_ns"] > display_deadline_ms * 1_000_000)
+        resumed = bool(next_speech is not None and ready is not None and ready >= next_speech)
+        visible = bool(reply and reply != "None" and not expired and not resumed)
         segments.append(response | {
-            "suggestion_visible": visible,
-            "candidate_resumed_before_ready": bool(next_speech and response.get("ready_ns", 0) >= next_speech),
+            "suggestion_visible": visible, "display_deadline_missed": expired,
+            "candidate_resumed_before_ready": resumed,
         })
     record = {"turn": turn, "segments": segments, "detected_candidate_segments": len(speech_starts)}
     if not segments or len(segments) != len(speech_starts):
@@ -112,6 +135,8 @@ def run_continuing_turn(client, decode, turn, lines, clips, session, silence_ms,
     )
     if trigger < source_end:
         return record | {"status": None, "error": "dropped_premature_final_vad"}, session
+    if last["display_deadline_missed"]:
+        return record | {"status": None, "error": "dropped_expired_result", "late_result_ms": (ready - source_end) / 1_000_000}, session
     return last | record | {
         "speech_end_to_trigger_ms": (trigger - source_end) / 1_000_000,
         "transcription_finalization_ms": (finalized - trigger) / 1_000_000,

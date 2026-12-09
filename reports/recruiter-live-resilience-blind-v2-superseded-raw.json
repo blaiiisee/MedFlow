@@ -1,0 +1,1148 @@
+{
+  "state": "running",
+  "schema_version": 1,
+  "suite": "public\\recruiter-live-resilience\\blind-v2\\packets.json",
+  "manifest_sha256": "ca5359923a0e0e4370604c0d3fc74336ba052ee5cc08a5548d533ddd4af173a0",
+  "legacy_request": false,
+  "planned_case_runs": 16,
+  "planned_turns": 360,
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "live_policy.py": "cd6357091fc6d8641f8089a8189d8b1e80dd03b92babd0330efe2e550f6136f1",
+    "live_turns.py": "b358ad43f2ca9d556207c738761b573eeed0281728aa504cf8136cb8021b1019",
+    "main.py": "b48fa991a18f34fac3cfe5fa2a82f9c231fcd08f4d223e423e5e27b6efb86834",
+    "models.py": "7fa0cdec5f4d4c6076b4d77a64bbff618bdaaf951c55d4ba19b099a1c042afc4",
+    "preparedness.py": "8cce60eeb8cbcbae3d9a78ef4e5b851bdaa5c05ed03b305f23ae6a410ec53a1c",
+    "recruiter_prompt.md": "006f06a8fe5382ed619dd24d27b6608dbcfd0e01cb1f7d3a51769240a69345e4",
+    "recruiter_prompt.py": "1c851bd051fd5b80060fdc235f96ae309aeacb6aa4e06c3165b96d68f6351130",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Finalized transcript available to synchronous dispatch and parsed reply; no audio, VAD or ASR.",
+  "runs": [
+    {
+      "case": "specimen-courier-operations",
+      "variant": "a01",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 597.185,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 597.362,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "58cc1eaaab61698257e3c0de0a8a3f859971b37034422d61d66c52a2311fa9c0"
+        },
+        {
+          "status": 200,
+          "latency_ms": 540.349,
+          "response": {
+            "reply": "64 budgeted employees and three dispatch managers and one route planner report directly."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.011,
+          "finalized_to_result_ms": 540.432,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "b658651c20eddaa188ff0f768a26772953f350d4bb13803fce43368f3cde89ab"
+        },
+        {
+          "status": 200,
+          "latency_ms": 770.52,
+          "response": {
+            "reply": "Only the Transport Quality Director releases exception loads after recording approval in the custody register."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 770.591,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "d087eb776add0e5d5e1b392e3f7bcdcbd74afb5df79786c5cef42c58b8205515"
+        },
+        {
+          "status": 200,
+          "latency_ms": 512.154,
+          "response": {
+            "reply": "USD $104,300 to $126,800 annual base, no placement commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.013,
+          "finalized_to_result_ms": 512.236,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "5da1e32d96bce9c5e8241d4395b61a80499915d6db99ee7115e72050446bb9ee"
+        },
+        {
+          "status": 200,
+          "latency_ms": 464.412,
+          "response": {
+            "reply": "11% annual incentive target and 19% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 5,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 464.489,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "63e4acf3c36d8bd3ea30e0a5e772767d08d9bf232176bf2d26d900ade8d31ff6"
+        },
+        {
+          "status": 200,
+          "latency_ms": 540.889,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 6,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 540.959,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "e1673cfd51832b658bd713fe5f0570dfbf223c79c8e3257413df73aead1c9a9b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 582.277,
+          "response": {
+            "reply": "You stated a base target of $112,850 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 7,
+          "scheduler_queue_ms": 0.01,
+          "finalized_to_result_ms": 582.357,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9eee62f2c4be2adaa1ed03712f28daa5195cef6f5375999bedeaa21ad48e9014"
+        },
+        {
+          "status": 200,
+          "latency_ms": 533.352,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 8,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 533.42,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "97e210655df556a98f2450054e72d3e76077e689ab5c820df55ed2c51f6c115e"
+        },
+        {
+          "status": 200,
+          "latency_ms": 535.612,
+          "response": {
+            "reply": "You stated a base target of $114,650 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 9,
+          "scheduler_queue_ms": 0.011,
+          "finalized_to_result_ms": 535.688,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "addfc9d188c631702969e32359abf2bcecef2b875366f011842837cd608a2bc5"
+        },
+        {
+          "status": 200,
+          "latency_ms": 515.321,
+          "response": {
+            "reply": "I’ll check with Pay Governance about the base exception."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 10,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 515.422,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9de0de07cbaa65e0175a217b0f5062dfc2df6b48ac166596903534c4482f58c2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 528.94,
+          "response": {
+            "reply": "The first 14 scheduled workdays are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 11,
+          "scheduler_queue_ms": 0.013,
+          "finalized_to_result_ms": 529.019,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "fa24d0dc7d1bcf90789ba9953c44108d8ea5ac5f8410f29c87594c80f1c0b43a"
+        },
+        {
+          "status": 200,
+          "latency_ms": 514.665,
+          "response": {
+            "reply": "One remote day per week, normally Friday, with written Laboratory Operations VP approval."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 12,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 514.739,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "10bac4dacb0d0752a2502155a0a34cdf8f30617b802d4b2275e2a04f168ae778"
+        },
+        {
+          "status": 200,
+          "latency_ms": 521.168,
+          "response": {
+            "reply": "You’ll meet the Logistics Operations Director for 47 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 13,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 521.244,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "de8ef7fceb6f168e5b944cfeacbbad4efdba9031dc050f780da449b2ffa2e2a9"
+        },
+        {
+          "status": 200,
+          "latency_ms": 530.813,
+          "response": {
+            "reply": "Up to $6,800 with written approval, a move closer, and a home at least 67 road miles away."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 14,
+          "scheduler_queue_ms": 0.01,
+          "finalized_to_result_ms": 530.904,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "fcf9d149f2f8d28652aaf08cda592795da47922156979771036f4f3075f37d5c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 521.489,
+          "response": {
+            "reply": "Submit receipts within 56 calendar days of employment start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 15,
+          "scheduler_queue_ms": 0.012,
+          "finalized_to_result_ms": 521.564,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "fe7e7893ad5321c798b770e802df295c8d44497d96866a6f1fb5355aafe1c19c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 784.791,
+          "response": {
+            "reply": "I will check with People Operations regarding a fuel allowance."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 16,
+          "scheduler_queue_ms": 0.013,
+          "finalized_to_result_ms": 784.866,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "7531ab59f702d6247673c922c336323ec4b7d636396fd444b7301a5ff54c31f2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 525.474,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 17,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 525.56,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "073e8b9146ade64434d4af9471f962316cd19c56eb40f7f9c7c3bbd6e762d86c"
+        },
+        {
+          "status": 200,
+          "latency_ms": 777.452,
+          "response": {
+            "reply": "I will check with Logistics Staffing regarding any start change."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 18,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 777.532,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "b0c6b259826a2b25d59f64e9a70910a7f4f3f38494a2f8e0e350732f9fcd6015"
+        },
+        {
+          "status": 200,
+          "latency_ms": 598.908,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 19,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 598.982,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "377a390820bf1791b4173541468896eee21028e4445d7862ed1cc366b0034679"
+        },
+        {
+          "status": 200,
+          "latency_ms": 548.833,
+          "response": {
+            "reply": "I’ll wait for separate written authorization before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 20,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 548.928,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "886c465299924bcd9019ff0a32a227c2f361a7e8598516880a6456faa3038677"
+        },
+        {
+          "status": 200,
+          "latency_ms": 538.764,
+          "response": {
+            "reply": "I’ll send an update within 4 business days of the screen."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 21,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 538.832,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9cf085d43919df08bc342518b6ad181fc57d781230172d8f98985a0193d820c8"
+        },
+        {
+          "status": 200,
+          "latency_ms": 619.514,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 22,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 619.595,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "ce1cd4c21b37469b27fc6c7acf3c2ebb562a5cb7cead04d6819191f6675c7e6b"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1222.997,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "specimen-courier-operations",
+      "variant": "a02",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 583.045,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.006,
+          "finalized_to_result_ms": 583.112,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "58cc1eaaab61698257e3c0de0a8a3f859971b37034422d61d66c52a2311fa9c0"
+        },
+        {
+          "status": 200,
+          "latency_ms": 660.927,
+          "response": {
+            "reply": "64 budgeted employees and three dispatch managers and one route planner report directly."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 661.001,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "b658651c20eddaa188ff0f768a26772953f350d4bb13803fce43368f3cde89ab"
+        },
+        {
+          "status": 200,
+          "latency_ms": 846.781,
+          "response": {
+            "reply": "Only the Transport Quality Director releases exception loads after recording approval in the custody register."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 846.851,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "d087eb776add0e5d5e1b392e3f7bcdcbd74afb5df79786c5cef42c58b8205515"
+        },
+        {
+          "status": 200,
+          "latency_ms": 915.275,
+          "response": {
+            "reply": "USD $104,300 to $126,800 annual base, no placement commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.012,
+          "finalized_to_result_ms": 915.349,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "d798f0d93075bdf1dc926384036dbfdecbefe6f4e4a4773af6b24ae299834a09"
+        },
+        {
+          "status": 200,
+          "latency_ms": 850.734,
+          "response": {
+            "reply": "11% annual incentive target and 19% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 5,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 850.805,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "63e4acf3c36d8bd3ea30e0a5e772767d08d9bf232176bf2d26d900ade8d31ff6"
+        },
+        {
+          "status": 200,
+          "latency_ms": 541.3,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 6,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 541.374,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "transcript_uncertain",
+            "turn_id"
+          ],
+          "input_sha256": "9bcd9176536ceaa47565dd2f5d2ab6d810eccdbaa34d44892449db1b59bb4911"
+        },
+        {
+          "status": 200,
+          "latency_ms": 532.127,
+          "response": {
+            "reply": "Could you repeat that last detail so I can confirm?"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 7,
+          "scheduler_queue_ms": 0.011,
+          "finalized_to_result_ms": 532.206,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "9eee62f2c4be2adaa1ed03712f28daa5195cef6f5375999bedeaa21ad48e9014"
+        },
+        {
+          "status": 200,
+          "latency_ms": 535.697,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 8,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 535.768,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "8a50228a93acb29c2b3818f31957fcc224de4c508fb097d92eeb90d103991127"
+        },
+        {
+          "status": 200,
+          "latency_ms": 620.089,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 9,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 620.157,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "dd12d76b469e11d0d77c5f5d1d669393de6463ccb72c432b9dcaf063ec350f1b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 595.298,
+          "response": {
+            "reply": "You stated a base target of $114,650 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 10,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 595.366,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "42b2c6f245d1d97b1f143cfcd7416f84cb0c196fd90761171f0e373520f61dd9"
+        },
+        {
+          "status": 200,
+          "latency_ms": 585.46,
+          "response": {
+            "reply": "I’ll check with Pay Governance about the base exception."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 11,
+          "scheduler_queue_ms": 0.01,
+          "finalized_to_result_ms": 585.539,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "a64a3ce1153fdafd1c965c661c189c5fe79f5e18f9f2b8ac0dd751892e11f7b2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 595.592,
+          "response": {
+            "reply": "The first 14 scheduled workdays are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 12,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 595.661,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "ec8f0bf8398f5a217b73fa44f494420ca85a7c71a8d313805013679e46d8be70"
+        },
+        {
+          "status": 200,
+          "latency_ms": 605.229,
+          "response": {
+            "reply": "One remote day per week, normally Friday, with written Laboratory Operations VP approval."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 13,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 605.297,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "90c4462ef14d3c0cca0e8aa932379cce143cb9c7ef292b0826f7422c3370e0bf"
+        },
+        {
+          "status": 200,
+          "latency_ms": 635.975,
+          "response": {
+            "reply": "You’ll meet the Logistics Operations Director for 47 minutes on Microsoft Teams."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 14,
+          "scheduler_queue_ms": 0.01,
+          "finalized_to_result_ms": 636.051,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "bdde0d19959b992baeecc185dc2dfa928a12dd6588f1b738886a78923804fb35"
+        },
+        {
+          "status": 200,
+          "latency_ms": 580.802,
+          "response": {
+            "reply": "Up to $6,800 with written approval, a move closer, and a home at least 67 road miles away."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 15,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 580.874,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "048567475d4aba8c46a9880520a2968fb74c152c18f23b41630e6fe85e9c02f4"
+        },
+        {
+          "status": 200,
+          "latency_ms": 609.55,
+          "response": {
+            "reply": "Submit receipts within 56 calendar days of employment start."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 16,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 609.618,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "072ed20f51932a7972690fd8d35f7ef9e9cd80b2d3858129bb5c1daa7f82fb4b"
+        },
+        {
+          "status": 200,
+          "latency_ms": 917.495,
+          "response": {
+            "reply": "I'll check with People Operations about a fuel allowance for the first month."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 17,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 917.665,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "386d7e9e2652b03a89fd89b5ab04233cca72980f563288d2c21fa8ac2289e62d"
+        },
+        {
+          "status": 200,
+          "latency_ms": 577.121,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 18,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 577.192,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "cf8d95b4b2af21c716b5fd9d3e804f37608cdae76645812cd5a0e171c99bd586"
+        },
+        {
+          "status": 200,
+          "latency_ms": 852.138,
+          "response": {
+            "reply": "I will check any start change with Logistics Staffing."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 19,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 852.264,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "8eec5c1f6170d402e1c42b0d9892a740513cae60ce6099970d4ae08bedca92ea"
+        },
+        {
+          "status": 200,
+          "latency_ms": 605.556,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 20,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 605.623,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "48ef40ed3352e74b7aeb44270b29d4b5ea9459e9e48961abf0e8440287ec2c35"
+        },
+        {
+          "status": 200,
+          "latency_ms": 545.505,
+          "response": {
+            "reply": "I’ll wait for separate written authorization before contacting your current employer."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 21,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 545.577,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "90def2fcfa195a6143639074c01dca928ff7c902d3d6a8ecf7efca33921ed4f2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 538.535,
+          "response": {
+            "reply": "I’ll send an update within 4 business days of the screen."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 22,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 538.602,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "60728ada64784a7f21913ddbdd3e798eee92250987a0715740db29a95efd432e"
+        },
+        {
+          "status": 422,
+          "latency_ms": 2.145,
+          "response": {
+            "detail": "Transcript must include a timestamped Candidate line with speech."
+          },
+          "session_returned": false,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": false,
+          "turn": 23,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 2.211,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "bb2cbedab7a965cb2ecb7b7abce797703fde96e67bf3523ae80a4d7208325eee"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1504.679,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    },
+    {
+      "case": "equipment-access-planning",
+      "variant": "a01",
+      "round": 1,
+      "phase": "cold",
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 520.679,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 1,
+          "scheduler_queue_ms": 0.005,
+          "finalized_to_result_ms": 520.726,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "58cc1eaaab61698257e3c0de0a8a3f859971b37034422d61d66c52a2311fa9c0"
+        },
+        {
+          "status": 200,
+          "latency_ms": 630.014,
+          "response": {
+            "reply": "26 budgeted employees and two provisioning leads and one inventory analyst report directly."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 2,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 630.064,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "b658651c20eddaa188ff0f768a26772953f350d4bb13803fce43368f3cde89ab"
+        },
+        {
+          "status": 200,
+          "latency_ms": 699.615,
+          "response": {
+            "reply": "Only the Provisioning Review Manager can extend an equipment hold."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 3,
+          "scheduler_queue_ms": 0.008,
+          "finalized_to_result_ms": 699.685,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "1359b525e618d1a6bd51f2f3f4cf3d22930e748c12dfa6c1f81fabfbd3901505"
+        },
+        {
+          "status": 200,
+          "latency_ms": 457.951,
+          "response": {
+            "reply": "USD $80,100 to $102,500 annual base, no placement commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 4,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 458.019,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "5da1e32d96bce9c5e8241d4395b61a80499915d6db99ee7115e72050446bb9ee"
+        },
+        {
+          "status": 200,
+          "latency_ms": 453.334,
+          "response": {
+            "reply": "7% annual incentive target and 13% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 5,
+          "scheduler_queue_ms": 0.011,
+          "finalized_to_result_ms": 453.409,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "63e4acf3c36d8bd3ea30e0a5e772767d08d9bf232176bf2d26d900ade8d31ff6"
+        },
+        {
+          "status": 200,
+          "latency_ms": 461.408,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "session_changed": false,
+          "turn": 6,
+          "scheduler_queue_ms": 0.009,
+          "finalized_to_result_ms": 461.477,
+          "request_fields": [
+            "reasoning_effort",
+            "transcript",
+            "turn_id"
+          ],
+          "input_sha256": "1b06af80322501d1a754cce2c2c8a1f902c405011b284cf87f734878acd752b0"
+        }
+      ],
+      "preparation": {
+        "status": 200,
+        "latency_ms": 1479.7,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      }
+    }
+  ]
+}

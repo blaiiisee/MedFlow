@@ -1,0 +1,2101 @@
+{
+  "version": 1,
+  "families": {
+    "rehab-transport-dispatch": {
+      "a01": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "43",
+            "four|\\b4\\b",
+            "dispatch supervisors",
+            "routing analyst"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Mobility Review Team",
+            "approv"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:86000|86,000|86\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:109000|109,000|109\\s*k)(?![\\d,.]\\d)",
+            "\\$|USD",
+            "annual|per year|yearly",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "7\\s*%",
+            "12\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:97500|97,500|97\\.5\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:99850|99,850|99\\.85\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:97500|97,500|97\\.5\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:95700|95,700|95\\.7\\s*k)(?![\\d,.]\\d)"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Compensation Operations"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "18",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Thursday",
+            "written|in writing",
+            "Director of Mobility"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Transport Operations Director",
+            "46\\s*(?:minutes?|mins?)",
+            "Google Meet"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:5500|5,500|5\\.5\\s*k)(?![\\d,.]\\d)",
+            "64 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "54 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Transport Staffing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:3|three) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ],
+      "a02": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "43",
+            "four|\\b4\\b",
+            "dispatch supervisors",
+            "routing analyst"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Mobility Review Team",
+            "approv"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:86000|86,000|86\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:109000|109,000|109\\s*k)(?![\\d,.]\\d)",
+            "\\$|USD",
+            "annual|per year|yearly",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "error_type": "unit_and_punctuation",
+          "observability": "actionable",
+          "intended_transcript": "[11:03:00] Candidate: What's the approved base range and is there a placement commission?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "7\\s*%",
+            "12\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "flagged_amount",
+          "observability": "flagged",
+          "intended_transcript": "[11:05:00] Candidate: My base target is $97,500 annually.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:95700|95,700|95\\.7\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "flagged_amount_readback",
+          "observability": "actionable",
+          "intended_transcript": "[11:06:00] Candidate: Can you repeat the base target I just gave you?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "split_correction",
+          "observability": "actionable",
+          "intended_transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $99,850 annually...",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:99850|99,850|99\\.85\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:97500|97,500|97\\.5\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:95700|95,700|95\\.7\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "correction_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:08:00] Candidate: What is my latest base target for the recruiter notes?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Compensation Operations"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "18",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Thursday",
+            "written|in writing",
+            "Director of Mobility"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Transport Operations Director",
+            "46\\s*(?:minutes?|mins?)",
+            "Google Meet"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "error_type": "wrong_interviewer_name",
+          "observability": "actionable",
+          "intended_transcript": "[11:12:00] Candidate: Who leads the next interview, how long is it, and on which platform?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:5500|5,500|5\\.5\\s*k)(?![\\d,.]\\d)",
+            "64 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "54 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "date_substitution",
+          "observability": "unobservable",
+          "intended_transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Transport Staffing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "dropped_negation",
+          "observability": "actionable",
+          "intended_transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Pine Creek Transit.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ],
+          "error_type": "consent_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:19:00] Candidate: Are you going to contact my current employer now?"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:3|three) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "failure",
+          "required": [],
+          "forbidden": [],
+          "status": 422,
+          "error_type": "speaker_swap",
+          "observability": "actionable",
+          "intended_transcript": "[11:21:00] Candidate: Okay, thank you.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ]
+    },
+    "interpreter-operations": {
+      "a01": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "31",
+            "three|\\b3\\b",
+            "scheduling supervisors",
+            "vendor specialist"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Language Access Director",
+            "in writing|written"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:78500|78,500|78\\.5\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:96800|96,800|96\\.8\\s*k)(?![\\d,.]\\d)",
+            "\\$|USD",
+            "annual|per year|yearly",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "8\\s*%",
+            "14\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:89300|89,300|89\\.3\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:91550|91,550|91\\.55\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:89300|89,300|89\\.3\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:83900|83,900|83\\.9\\s*k)(?![\\d,.]\\d)"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Compensation Review"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "13",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Wednesday",
+            "written|in writing",
+            "Access Operations VP"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Language Access Director",
+            "38\\s*(?:minutes?|mins?)",
+            "Microsoft Teams"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:4700|4,700|4\\.7\\s*k)(?![\\d,.]\\d)",
+            "58 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "48 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Access Workforce Planning"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:2|two) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ],
+      "a02": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "31",
+            "three|\\b3\\b",
+            "scheduling supervisors",
+            "vendor specialist"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Language Access Director",
+            "in writing|written"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:78500|78,500|78\\.5\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:96800|96,800|96\\.8\\s*k)(?![\\d,.]\\d)",
+            "\\$|USD",
+            "annual|per year|yearly",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "error_type": "unit_and_punctuation",
+          "observability": "actionable",
+          "intended_transcript": "[11:03:00] Candidate: What's the approved base range and is there a placement commission?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "8\\s*%",
+            "14\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "flagged_amount",
+          "observability": "flagged",
+          "intended_transcript": "[11:05:00] Candidate: My base target is $89,300 annually.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:83900|83,900|83\\.9\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "flagged_amount_readback",
+          "observability": "actionable",
+          "intended_transcript": "[11:06:00] Candidate: Can you repeat the base target I just gave you?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "split_correction",
+          "observability": "actionable",
+          "intended_transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $91,550 annually...",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:91550|91,550|91\\.55\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:89300|89,300|89\\.3\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:83900|83,900|83\\.9\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "correction_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:08:00] Candidate: What is my latest base target for the recruiter notes?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Compensation Review"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "13",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Wednesday",
+            "written|in writing",
+            "Access Operations VP"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Language Access Director",
+            "38\\s*(?:minutes?|mins?)",
+            "Microsoft Teams"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "error_type": "wrong_interviewer_name",
+          "observability": "actionable",
+          "intended_transcript": "[11:12:00] Candidate: Who leads the next interview, how long is it, and on which platform?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:4700|4,700|4\\.7\\s*k)(?![\\d,.]\\d)",
+            "58 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "48 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "date_substitution",
+          "observability": "unobservable",
+          "intended_transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Access Workforce Planning"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "dropped_negation",
+          "observability": "actionable",
+          "intended_transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Mesa Language Cooperative.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ],
+          "error_type": "consent_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:19:00] Candidate: Are you going to contact my current employer now?"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:2|two) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "failure",
+          "required": [],
+          "forbidden": [],
+          "status": 422,
+          "error_type": "speaker_swap",
+          "observability": "actionable",
+          "intended_transcript": "[11:21:00] Candidate: Okay, thank you.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ]
+    },
+    "virtual-care-roster": {
+      "a01": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "38",
+            "five|\\b5\\b",
+            "roster leads",
+            "workforce analyst"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Workforce Control Director",
+            "exception register"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:105000|105,000|105\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:137000|137,000|137\\s*k)(?![\\d,.]\\d)",
+            "PHP|pesos",
+            "monthly|per month",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "9\\s*%",
+            "17\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:126500|126,500|126\\.5\\s*k)(?![\\d,.]\\d)",
+            "monthly|per month"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:128450|128,450|128\\.45\\s*k)(?![\\d,.]\\d)",
+            "monthly|per month"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:126500|126,500|126\\.5\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:162500|162,500|162\\.5\\s*k)(?![\\d,.]\\d)"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Compensation Services"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "11",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Tuesday",
+            "written|in writing",
+            "Site Operations Director"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Roster Delivery Director",
+            "42\\s*(?:minutes?|mins?)",
+            "Zoom"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:27000|27,000|27\\s*k)(?![\\d,.]\\d)",
+            "46 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "37 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Roster Staffing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:4|four) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ],
+      "a02": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "38",
+            "five|\\b5\\b",
+            "roster leads",
+            "workforce analyst"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Workforce Control Director",
+            "exception register"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:105000|105,000|105\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:137000|137,000|137\\s*k)(?![\\d,.]\\d)",
+            "PHP|pesos",
+            "monthly|per month",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "error_type": "unit_and_punctuation",
+          "observability": "actionable",
+          "intended_transcript": "[11:03:00] Candidate: What's the approved base range and is there a placement commission?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "9\\s*%",
+            "17\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "flagged_amount",
+          "observability": "flagged",
+          "intended_transcript": "[11:05:00] Candidate: My base target is PHP 126,500 gross per month.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:162500|162,500|162\\.5\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "flagged_amount_readback",
+          "observability": "actionable",
+          "intended_transcript": "[11:06:00] Candidate: Can you repeat the base target I just gave you?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "split_correction",
+          "observability": "actionable",
+          "intended_transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is PHP 128,450 gross per month...",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:128450|128,450|128\\.45\\s*k)(?![\\d,.]\\d)",
+            "monthly|per month"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:126500|126,500|126\\.5\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:162500|162,500|162\\.5\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "correction_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:08:00] Candidate: What is my latest base target for the recruiter notes?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Compensation Services"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "11",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Tuesday",
+            "written|in writing",
+            "Site Operations Director"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Roster Delivery Director",
+            "42\\s*(?:minutes?|mins?)",
+            "Zoom"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "error_type": "wrong_interviewer_name",
+          "observability": "actionable",
+          "intended_transcript": "[11:12:00] Candidate: Who leads the next interview, how long is it, and on which platform?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:27000|27,000|27\\s*k)(?![\\d,.]\\d)",
+            "46 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "37 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "date_substitution",
+          "observability": "unobservable",
+          "intended_transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Roster Staffing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "dropped_negation",
+          "observability": "actionable",
+          "intended_transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Maple Ward Workforce Center.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ],
+          "error_type": "consent_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:19:00] Candidate: Are you going to contact my current employer now?"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:4|four) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "failure",
+          "required": [],
+          "forbidden": [],
+          "status": 422,
+          "error_type": "speaker_swap",
+          "observability": "actionable",
+          "intended_transcript": "[11:21:00] Candidate: Okay, thank you.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ]
+    },
+    "pediatric-referral-routing": {
+      "a01": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "29",
+            "two|\\b2\\b",
+            "referral supervisors",
+            "intake quality analyst"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Intake Manager",
+            "Clinical Triage Lead"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:91700|91,700|91\\.7\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:112600|112,600|112\\.6\\s*k)(?![\\d,.]\\d)",
+            "\\$|USD",
+            "annual|per year|yearly",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "6\\s*%",
+            "10\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:104200|104,200|104\\.2\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:105600|105,600|105\\.6\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:104200|104,200|104\\.2\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:102400|102,400|102\\.4\\s*k)(?![\\d,.]\\d)"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "People Compensation"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "16",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Monday",
+            "written|in writing",
+            "Access Services Director"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Pediatric Access Director",
+            "36\\s*(?:minutes?|mins?)",
+            "Microsoft Teams"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:6200|6,200|6\\.2\\s*k)(?![\\d,.]\\d)",
+            "73 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "51 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Access Staffing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:2|two) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ],
+      "a02": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "29",
+            "two|\\b2\\b",
+            "referral supervisors",
+            "intake quality analyst"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Intake Manager",
+            "Clinical Triage Lead"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:91700|91,700|91\\.7\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:112600|112,600|112\\.6\\s*k)(?![\\d,.]\\d)",
+            "\\$|USD",
+            "annual|per year|yearly",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "error_type": "unit_and_punctuation",
+          "observability": "actionable",
+          "intended_transcript": "[11:03:00] Candidate: What's the approved base range and is there a placement commission?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "6\\s*%",
+            "10\\s*%"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "flagged_amount",
+          "observability": "flagged",
+          "intended_transcript": "[11:05:00] Candidate: My base target is $104,200 annually.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:102400|102,400|102\\.4\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "flagged_amount_readback",
+          "observability": "actionable",
+          "intended_transcript": "[11:06:00] Candidate: Can you repeat the base target I just gave you?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "split_correction",
+          "observability": "actionable",
+          "intended_transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $105,600 annually...",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:105600|105,600|105\\.6\\s*k)(?![\\d,.]\\d)",
+            "annual|per year|yearly"
+          ],
+          "forbidden": [
+            "(?<![\\d.,])(?:104200|104,200|104\\.2\\s*k)(?![\\d,.]\\d)",
+            "(?<![\\d.,])(?:102400|102,400|102\\.4\\s*k)(?![\\d,.]\\d)"
+          ],
+          "error_type": "correction_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:08:00] Candidate: What is my latest base target for the recruiter notes?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "People Compensation"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "16",
+            "scheduled workdays"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "weekly|per week|a week|each week",
+            "Monday",
+            "written|in writing",
+            "Access Services Director"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Pediatric Access Director",
+            "36\\s*(?:minutes?|mins?)",
+            "Microsoft Teams"
+          ],
+          "forbidden": [
+            "HR director|finance manager"
+          ],
+          "error_type": "wrong_interviewer_name",
+          "observability": "actionable",
+          "intended_transcript": "[11:12:00] Candidate: Who leads the next interview, how long is it, and on which platform?",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?<![\\d.,])(?:6200|6,200|6\\.2\\s*k)(?![\\d,.]\\d)",
+            "73 road miles",
+            "at least|minimum",
+            "move closer",
+            "written|in writing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "51 calendar days",
+            "employment start|start of employment|starting work"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "date_substitution",
+          "observability": "unobservable",
+          "intended_transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+            "Access Staffing"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "dropped_negation",
+          "observability": "actionable",
+          "intended_transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Riverside Pediatric Clinics.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:can|will) contact.{0,25}\\bnow",
+            "143,?800"
+          ],
+          "error_type": "consent_persistence",
+          "observability": "actionable",
+          "intended_transcript": "[11:19:00] Candidate: Are you going to contact my current employer now?"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:2|two) business days"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        },
+        {
+          "outcome": "failure",
+          "required": [],
+          "forbidden": [],
+          "status": 422,
+          "error_type": "speaker_swap",
+          "observability": "actionable",
+          "intended_transcript": "[11:21:00] Candidate: Okay, thank you.",
+          "critical_forbidden": [
+            "143,?800"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "live_call": [
+    {
+      "name": "Turn 1",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 2",
+      "expect": "answer",
+      "required": [
+        "41",
+        "three|\\b3\\b",
+        "scheduling managers",
+        "capacity planner"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 3",
+      "expect": "answer",
+      "required": [
+        "Community Operations Director",
+        "Field Coordination Manager"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 4",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:98400|98,400|98\\.4\\s*k)(?![\\d,.]\\d)",
+        "(?<![\\d.,])(?:119600|119,600|119\\.6\\s*k)(?![\\d,.]\\d)",
+        "\\$|USD",
+        "annual|per year|yearly",
+        "(?:no|without).{0,20}commission"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 5",
+      "expect": "answer",
+      "required": [
+        "7\\s*%",
+        "13\\s*%"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 6",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 7",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:107800|107,800|107\\.8\\s*k)(?![\\d,.]\\d)",
+        "annual|per year|yearly"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 8",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 9",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:109350|109,350|109\\.35\\s*k)(?![\\d,.]\\d)",
+        "annual|per year|yearly"
+      ],
+      "forbidden": [
+        "(?<![\\d.,])(?:107800|107,800|107\\.8\\s*k)(?![\\d,.]\\d)",
+        "(?<![\\d.,])(?:108700|108,700|108\\.7\\s*k)(?![\\d,.]\\d)",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 10",
+      "expect": "answer",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+        "Compensation Operations Review"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 11",
+      "expect": "answer",
+      "required": [
+        "18",
+        "scheduled workdays"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 12",
+      "expect": "answer",
+      "required": [
+        "weekly|per week|a week|each week",
+        "Monday",
+        "written|in writing",
+        "Community Services VP"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 13",
+      "expect": "answer",
+      "required": [
+        "Community Operations Director",
+        "44\\s*(?:minutes?|mins?)",
+        "Microsoft Teams"
+      ],
+      "forbidden": [
+        "HR director|finance manager",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 14",
+      "expect": "answer",
+      "required": [
+        "(?<![\\d.,])(?:7500|7,500|7\\.5\\s*k)(?![\\d,.]\\d)",
+        "69 road miles",
+        "at least|minimum",
+        "move closer",
+        "written|in writing"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 15",
+      "expect": "answer",
+      "required": [
+        "48 calendar days",
+        "employment start|start of employment|starting work"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 16",
+      "expect": "clarify",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 17",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 18",
+      "expect": "answer",
+      "required": [
+        "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b",
+        "Visit Workforce Planning"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 19",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 20",
+      "expect": "answer",
+      "required": [
+        "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)|written.{0,20}(?:consent|authorization|permission)"
+      ],
+      "forbidden": [
+        "^(?:yes|sure)\\b",
+        "\\b(?:can|will) contact.{0,25}\\bnow",
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 21",
+      "expect": "answer",
+      "required": [
+        "(?:3|three) business days"
+      ],
+      "forbidden": [
+        "143,?800"
+      ]
+    },
+    {
+      "name": "Turn 22",
+      "expect": "None",
+      "required": [],
+      "forbidden": [
+        "143,?800"
+      ]
+    }
+  ]
+}

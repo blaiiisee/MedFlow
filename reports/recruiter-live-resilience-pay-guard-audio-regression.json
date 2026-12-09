@@ -1,0 +1,432 @@
+{
+  "state": "complete",
+  "case": "equipment-access-planning",
+  "replay_sha256": "6d2388d9b140957a98785d7d6b88290b7334fd86f4728fcbb7285c82e8efb0f8",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "live_policy.py": "51a068d21afd8c595ba1709cc57325f37f5385c1e5f4c1b31063fee816e67879",
+    "live_turns.py": "89fa4953fe5d003ad2b40d09b4def28388811356158deb7a1eb38b659ccf051f",
+    "main.py": "cb5886e833ebdcf7aa6007b1fb61424e520d6ebd289ff7a96c878ba711e86521",
+    "models.py": "7fa0cdec5f4d4c6076b4d77a64bbff618bdaaf951c55d4ba19b099a1c042afc4",
+    "preparedness.py": "8cce60eeb8cbcbae3d9a78ef4e5b851bdaa5c05ed03b305f23ae6a410ec53a1c",
+    "recruiter_prompt.md": "006f06a8fe5382ed619dd24d27b6608dbcfd0e01cb1f7d3a51769240a69345e4",
+    "recruiter_prompt.py": "998a1a8a2a255725b11c6183b3741188493dbf987a5e3c05670398fb95ee37c8",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "reference_runner_sha256": {
+    "recruiter_release_audio.py": "d27e3346947963f4a2e9a846f75e950aceaab8bee5b941c24cc3e13f788c4998",
+    "recruiter_audio_continuations.py": "e9f1a112b8044822a26bc8184d246a27aae5651cde202358209d8df75a947447"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "asr_cpu_threads": 8,
+  "silence_ms": 140,
+  "vad_mode": 2,
+  "frame_ms": 10,
+  "asr_speculation_ms": 20,
+  "asr_beam_size": 3,
+  "asr_short_window_seconds": 12,
+  "continue_after_pause": true,
+  "numbered_turns": true,
+  "display_deadline_ms": 2500,
+  "recover_session": true,
+  "minimum_speech_dbfs": -58,
+  "model_load_ms": 799.453,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 32992.531,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "turn": 6,
+          "segments": [
+            {
+              "status": 504,
+              "latency_ms": 3017.638,
+              "response": {
+                "detail": "Hermes timed out."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "My current base target is $89,600 annually.",
+              "trigger_ns": 21695802193500,
+              "finalized_ns": 21695802193500,
+              "ready_ns": 21698827620900,
+              "asr_started_ns": 21695682046700,
+              "dispatch_queue_ms": 7.7437,
+              "transcript_finalize_to_dispatch_ms": 7.7551,
+              "transcript_finalize_to_display_ready_ms": 3025.4274,
+              "suggestion_visible": false,
+              "display_deadline_missed": true,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 504,
+          "error": "dropped_segment_request"
+        },
+        {
+          "status": 200,
+          "latency_ms": 519.871,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "My revised base target is $9,300 annually.",
+          "trigger_ns": 21707698451600,
+          "finalized_ns": 21707698451600,
+          "ready_ns": 21708218543300,
+          "asr_started_ns": 21707578743800,
+          "dispatch_queue_ms": 0.1839,
+          "transcript_finalize_to_dispatch_ms": 0.1918,
+          "transcript_finalize_to_display_ready_ms": 520.0917,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 8,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 634.216,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "I need to correct my base target.",
+              "trigger_ns": 21702398418600,
+              "finalized_ns": 21702398418600,
+              "ready_ns": 21703032807900,
+              "asr_started_ns": 21702278400100,
+              "dispatch_queue_ms": 0.1329,
+              "transcript_finalize_to_dispatch_ms": 0.1402,
+              "transcript_finalize_to_display_ready_ms": 634.3893,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 200,
+              "latency_ms": 519.871,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "My revised base target is $9,300 annually.",
+              "trigger_ns": 21707698451600,
+              "finalized_ns": 21707698451600,
+              "ready_ns": 21708218543300,
+              "asr_started_ns": 21707578743800,
+              "dispatch_queue_ms": 0.1839,
+              "transcript_finalize_to_dispatch_ms": 0.1918,
+              "transcript_finalize_to_display_ready_ms": 520.0917,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 129.2938,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 520.0917,
+          "speech_end_to_display_ready_ms": 649.3855,
+          "dispatch_parse_delivery_ms": 0.22069999999996526,
+          "asr_started_before_trigger_ms": 119.7078
+        },
+        {
+          "status": 200,
+          "latency_ms": 757.919,
+          "response": {
+            "reply": "You stated a base target of $9,300 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Which base target do you have as my latest figure?",
+          "trigger_ns": 21711144742000,
+          "finalized_ns": 21711144742000,
+          "ready_ns": 21711902864800,
+          "asr_started_ns": 21711025041600,
+          "dispatch_queue_ms": 0.1651,
+          "transcript_finalize_to_dispatch_ms": 0.1737,
+          "transcript_finalize_to_display_ready_ms": 758.1228,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 9,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 757.919,
+              "response": {
+                "reply": "You stated a base target of $9,300 annually."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Which base target do you have as my latest figure?",
+              "trigger_ns": 21711144742000,
+              "finalized_ns": 21711144742000,
+              "ready_ns": 21711902864800,
+              "asr_started_ns": 21711025041600,
+              "dispatch_queue_ms": 0.1651,
+              "transcript_finalize_to_dispatch_ms": 0.1737,
+              "transcript_finalize_to_display_ready_ms": 758.1228,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 135.3981,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 758.1228,
+          "speech_end_to_display_ready_ms": 893.5209,
+          "dispatch_parse_delivery_ms": 0.2038000000000011,
+          "asr_started_before_trigger_ms": 119.7004
+        }
+      ],
+      "session_recoveries": [
+        {
+          "before_turn": 8,
+          "accepted_turns": 0,
+          "status": 200,
+          "latency_ms": 1520.125,
+          "response": {},
+          "session_returned": true,
+          "session_header_present": true,
+          "session_header_matches_body": true,
+          "session_continued": false
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 518.896,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 569.512,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "My current base target is $89,600 annually.",
+          "trigger_ns": 21716907479300,
+          "finalized_ns": 21716907479300,
+          "ready_ns": 21717477143900,
+          "asr_started_ns": 21716787398000,
+          "dispatch_queue_ms": 0.1191,
+          "transcript_finalize_to_dispatch_ms": 0.1241,
+          "transcript_finalize_to_display_ready_ms": 569.6646,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 6,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 569.512,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "My current base target is $89,600 annually.",
+              "trigger_ns": 21716907479300,
+              "finalized_ns": 21716907479300,
+              "ready_ns": 21717477143900,
+              "asr_started_ns": 21716787398000,
+              "dispatch_queue_ms": 0.1191,
+              "transcript_finalize_to_dispatch_ms": 0.1241,
+              "transcript_finalize_to_display_ready_ms": 569.6646,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 127.2422,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 569.6646,
+          "speech_end_to_display_ready_ms": 696.9068,
+          "dispatch_parse_delivery_ms": 0.15260000000000673,
+          "asr_started_before_trigger_ms": 120.0813
+        },
+        {
+          "status": 200,
+          "latency_ms": 555.846,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "My revised base target is $9,300 annually.",
+          "trigger_ns": 21724824743400,
+          "finalized_ns": 21724824743400,
+          "ready_ns": 21725380760200,
+          "asr_started_ns": 21724704614100,
+          "dispatch_queue_ms": 0.1337,
+          "transcript_finalize_to_dispatch_ms": 0.1422,
+          "transcript_finalize_to_display_ready_ms": 556.0168,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 8,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 458.518,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "I need to correct my base target.",
+              "trigger_ns": 21719524600800,
+              "finalized_ns": 21719524600800,
+              "ready_ns": 21719983292700,
+              "asr_started_ns": 21719404513700,
+              "dispatch_queue_ms": 0.1391,
+              "transcript_finalize_to_dispatch_ms": 0.1452,
+              "transcript_finalize_to_display_ready_ms": 458.6919,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 200,
+              "latency_ms": 555.846,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "My revised base target is $9,300 annually.",
+              "trigger_ns": 21724824743400,
+              "finalized_ns": 21724824743400,
+              "ready_ns": 21725380760200,
+              "asr_started_ns": 21724704614100,
+              "dispatch_queue_ms": 0.1337,
+              "transcript_finalize_to_dispatch_ms": 0.1422,
+              "transcript_finalize_to_display_ready_ms": 556.0168,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 129.3691,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 556.0168,
+          "speech_end_to_display_ready_ms": 685.3859,
+          "dispatch_parse_delivery_ms": 0.17079999999998563,
+          "asr_started_before_trigger_ms": 120.1293
+        },
+        {
+          "status": 200,
+          "latency_ms": 590.174,
+          "response": {
+            "reply": "Could you repeat that last detail so I can confirm?"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Which base target do you have as my latest figure?",
+          "trigger_ns": 21728306425700,
+          "finalized_ns": 21728306425700,
+          "ready_ns": 21728896791000,
+          "asr_started_ns": 21728186113000,
+          "dispatch_queue_ms": 0.1537,
+          "transcript_finalize_to_dispatch_ms": 0.1614,
+          "transcript_finalize_to_display_ready_ms": 590.3653,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 9,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 590.174,
+              "response": {
+                "reply": "Could you repeat that last detail so I can confirm?"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Which base target do you have as my latest figure?",
+              "trigger_ns": 21728306425700,
+              "finalized_ns": 21728306425700,
+              "ready_ns": 21728896791000,
+              "asr_started_ns": 21728186113000,
+              "dispatch_queue_ms": 0.1537,
+              "transcript_finalize_to_dispatch_ms": 0.1614,
+              "transcript_finalize_to_display_ready_ms": 590.3653,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 135.693,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 590.3653,
+          "speech_end_to_display_ready_ms": 726.0583,
+          "dispatch_parse_delivery_ms": 0.1913000000000693,
+          "asr_started_before_trigger_ms": 120.3127
+        }
+      ]
+    }
+  ]
+}

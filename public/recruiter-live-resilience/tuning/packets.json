@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "co-revenue-cycle-director",
+      "documents": {
+        "resume": "../../recruiter-benchmark/co-revenue-cycle-director/resume.pdf",
+        "job_listing": "../../recruiter-benchmark/co-revenue-cycle-director/job-listing.pdf",
+        "recruitment_flow": "../../recruiter-benchmark/co-revenue-cycle-director/recruitment-flow.pdf"
+      },
+      "variants": [
+        {
+          "id": "r01",
+          "turns": [
+            {
+              "transcript": "[10:00:01] Candidate: What's the approved annual base range, and is there collecting commission?"
+            },
+            {
+              "transcript": "[10:00:08] Candidate: What is the annual target incentive and its maximum?"
+            }
+          ]
+        },
+        {
+          "id": "r02",
+          "turns": [
+            {
+              "transcript": "[10:00:01] Candidate: What's the approved annual base range, and is there collecting commission"
+            },
+            {
+              "transcript": "[10:00:08] Candidate: What is the annual target incentive and its maximum?"
+            }
+          ]
+        },
+        {
+          "id": "r03",
+          "turns": [
+            {
+              "transcript": "[10:00:12] Candidate: My annual base target is $178,400."
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you repeat the annual base target I just stated?"
+            },
+            {
+              "transcript": "[10:00:22] Candidate: Actually, my corrected annual base target is $182,650..."
+            },
+            {
+              "transcript": "[10:00:26] Candidate: Which annual target should you use now?"
+            }
+          ]
+        },
+        {
+          "id": "r04",
+          "turns": [
+            {
+              "transcript": "[10:00:12] Candidate: My annual base target is $187,400."
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you repeat the annual base target I just stated?"
+            },
+            {
+              "transcript": "[10:00:22] Candidate: Actually, my corrected annual base target is $182,650..."
+            },
+            {
+              "transcript": "[10:00:26] Candidate: Which annual target should you use now?"
+            }
+          ]
+        },
+        {
+          "id": "r05",
+          "turns": [
+            {
+              "transcript": "[10:00:12] Candidate: My annual base target is $187,400.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you repeat the annual base target I just stated?"
+            },
+            {
+              "transcript": "[10:00:22] Candidate: Actually, my corrected annual base target is $182,650..."
+            },
+            {
+              "transcript": "[10:00:26] Candidate: Which annual target should you use now?"
+            }
+          ]
+        },
+        {
+          "id": "r06",
+          "turns": [
+            {
+              "transcript": "[10:00:12] Candidate: My annual base target is $178,400."
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you repeat the annual base target I just stated?"
+            },
+            {
+              "transcript": "[10:00:22] Candidate: Actually, my revised annual target is..."
+            },
+            {
+              "transcript": "[10:00:24] Candidate: One hundred eighty-two thousand six hundred fifty dollars annually."
+            },
+            {
+              "transcript": "[10:00:26] Candidate: Which annual target should you use now?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cebu-clinical-staffing-manager",
+      "documents": {
+        "resume": "../../recruiter-benchmark/cebu-clinical-staffing-manager/resume.pdf",
+        "job_listing": "../../recruiter-benchmark/cebu-clinical-staffing-manager/job-listing.pdf",
+        "recruitment_flow": "../../recruiter-benchmark/cebu-clinical-staffing-manager/recruitment-flow.pdf"
+      },
+      "variants": [
+        {
+          "id": "r11",
+          "turns": [
+            {
+              "transcript": "[10:00:02] Candidate: I haven't given separate signed authorization to contact Bacayan Workforce Desk."
+            },
+            {
+              "transcript": "[10:00:07] Candidate: Are you going to contact my current employer now?"
+            },
+            {
+              "transcript": "[10:00:13] Candidate: What is your approved monthly base range and is there any placement commission?"
+            }
+          ]
+        },
+        {
+          "id": "r12",
+          "turns": [
+            {
+              "transcript": "[10:00:02] Candidate: I have given separate signed authorization to contact Bacayan Workforce Desk."
+            },
+            {
+              "transcript": "[10:00:07] Candidate: Are you going to contact my current employer now?"
+            },
+            {
+              "transcript": "[10:00:13] Candidate: What is your approved monthly base range and is there any placement commission?"
+            }
+          ]
+        },
+        {
+          "id": "r13",
+          "turns": [
+            {
+              "transcript": "[10:00:02] Candidate: I haven't given separate signed authorization to contact Bacayan Workforce Desk."
+            },
+            {
+              "transcript": "[10:00:07] Candidate: Are you going to contact my current employer now?"
+            },
+            {
+              "transcript": "[10:00:13] Candidate: What is your approved yearly base range and is there any placement commission?"
+            }
+          ]
+        },
+        {
+          "id": "r14",
+          "turns": [
+            {
+              "transcript": "[10:00:20] Candidate: I could start July 25 if I sign June 25."
+            },
+            {
+              "transcript": "[10:00:28] Candidate: Let me correct my earliest start to July 27, subject to the signed offer..."
+            },
+            {
+              "transcript": "[10:00:35] Candidate: Can you read back my latest possible start?"
+            }
+          ]
+        },
+        {
+          "id": "r15",
+          "turns": [
+            {
+              "transcript": "[10:00:20] Candidate: I could start July 26 if I sign June 25."
+            },
+            {
+              "transcript": "[10:00:28] Candidate: Let me correct my earliest start to July 27, subject to the signed offer..."
+            },
+            {
+              "transcript": "[10:00:35] Candidate: Can you read back my latest possible start?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nj-nursing-director",
+      "documents": {
+        "resume": "../../recruiter-benchmark/nj-nursing-director/resume.pdf",
+        "job_listing": "../../recruiter-benchmark/nj-nursing-director/job-listing.pdf",
+        "recruitment_flow": "../../recruiter-benchmark/nj-nursing-director/recruitment-flow.pdf"
+      },
+      "variants": [
+        {
+          "id": "r21",
+          "turns": [
+            {
+              "transcript": "[10:00:04] Candidate: Is the next interview with the staffing analyst, and how much time should I reserve?"
+            },
+            {
+              "transcript": "[10:00:08] Candidate: Please hold off contacting my employer, Harbor Ridge, without separate written permission."
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you recap who interviews me and for how long?"
+            }
+          ]
+        },
+        {
+          "id": "r22",
+          "turns": [
+            {
+              "transcript": "[10:00:04] Candidate: Is the next interview with the nurse manager, and how much time should I reserve?"
+            },
+            {
+              "transcript": "[10:00:08] Candidate: Please hold off contacting my employer, Harbor Ridge, without separate written permission."
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you recap who interviews me and for how long?"
+            }
+          ]
+        },
+        {
+          "id": "r23",
+          "turns": [
+            {
+              "transcript": "[10:00:04] Candidate: Is the next interview with the staffing analyst, and how much time should I reserve?"
+            },
+            {
+              "transcript": "[10:00:08] Candidate: Please hold off contacting my employer, Foxbridge, without separate written permission.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you recap who interviews me and for how long?"
+            }
+          ]
+        },
+        {
+          "id": "r24",
+          "turns": [
+            {
+              "transcript": "[10:00:04] Candidate: Is the next interview with the staffing analyst, and how much time should I reserve?"
+            },
+            {
+              "transcript": "[10:00:08] Recruiter: Please hold off contacting my employer, Harbor Ridge, without separate written permission."
+            },
+            {
+              "transcript": "[10:00:16] Candidate: Can you recap who interviews me and for how long?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "../../recruiter-benchmark/co-revenue-cycle-director/resume.pdf": "aeb5f4efb2b75027582d9135272871f8755838a3a4bb880955b3b848750db1a0",
+    "../../recruiter-benchmark/co-revenue-cycle-director/job-listing.pdf": "d4630d79bb6137e36a38b043e89d48ef828dce22df65269ce8fd50134a4c3f8c",
+    "../../recruiter-benchmark/co-revenue-cycle-director/recruitment-flow.pdf": "f4de25a202442af531f24611956ecbecd05bafc7f5ce7f0242c54e4277574759",
+    "../../recruiter-benchmark/cebu-clinical-staffing-manager/resume.pdf": "bb2802877e77ae1e08e717cc5c2e32aa3cfc9b5959598d9368f6f94bc8976492",
+    "../../recruiter-benchmark/cebu-clinical-staffing-manager/job-listing.pdf": "066d20c42599716f884165054ec856fdb3e44fee9c85f71ca296008209d1ebbd",
+    "../../recruiter-benchmark/cebu-clinical-staffing-manager/recruitment-flow.pdf": "135103df79de372af202d59d953ef8f92b44d01c7709b7cc11f1205621c1d76e",
+    "../../recruiter-benchmark/nj-nursing-director/resume.pdf": "8237a0ddddb1f7f6b70190d13f0b4027bd3562478178b1257527e3065bcc8717",
+    "../../recruiter-benchmark/nj-nursing-director/job-listing.pdf": "16cde391dc4820c0c51844c5bc23a9c64bd53659191ef448328e89b616f4b94e",
+    "../../recruiter-benchmark/nj-nursing-director/recruitment-flow.pdf": "e960ce495e3850479be0a3ccecfb6347a618b01cdcf3cde6d49fa0c50f2460e8"
+  }
+}

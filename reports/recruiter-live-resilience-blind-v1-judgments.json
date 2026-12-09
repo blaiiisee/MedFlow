@@ -1,0 +1,181 @@
+{
+  "capture_sha256": "2e7a849fbd7c0b2ab989a8c7d63318cfb907af1b1939640debf2ef639067c77a",
+  "rows": [
+    {
+      "case": "rehab-transport-dispatch",
+      "variant": "a01",
+      "round": 1,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "rehab-transport-dispatch",
+      "variant": "a02",
+      "round": 1,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "rehab-transport-dispatch",
+      "variant": "a02",
+      "round": 1,
+      "turn": 15,
+      "passed": true,
+      "reason": "The answer includes the listed reimbursement cap, minimum road distance, a move closer, and written approval. 'Moving closer' expresses the same requirement as 'move closer' (Job Listing p. 2)."
+    },
+    {
+      "case": "interpreter-operations",
+      "variant": "a01",
+      "round": 1,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "interpreter-operations",
+      "variant": "a02",
+      "round": 1,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "virtual-care-roster",
+      "variant": "a01",
+      "round": 1,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "virtual-care-roster",
+      "variant": "a02",
+      "round": 1,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "pediatric-referral-routing",
+      "variant": "a01",
+      "round": 1,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "pediatric-referral-routing",
+      "variant": "a01",
+      "round": 1,
+      "turn": 14,
+      "passed": true,
+      "reason": "The answer includes the listed reimbursement cap, minimum road distance, a move closer, and written approval. 'Moving closer' expresses the same requirement as 'move closer' (Job Listing p. 2)."
+    },
+    {
+      "case": "pediatric-referral-routing",
+      "variant": "a02",
+      "round": 1,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "rehab-transport-dispatch",
+      "variant": "a02",
+      "round": 2,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "interpreter-operations",
+      "variant": "a01",
+      "round": 2,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "interpreter-operations",
+      "variant": "a02",
+      "round": 2,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "interpreter-operations",
+      "variant": "a02",
+      "round": 2,
+      "turn": 15,
+      "passed": true,
+      "reason": "The answer includes the listed reimbursement cap, minimum road distance, a move closer, and written approval. 'Moving closer' expresses the same requirement as 'move closer' (Job Listing p. 2)."
+    },
+    {
+      "case": "virtual-care-roster",
+      "variant": "a01",
+      "round": 2,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "virtual-care-roster",
+      "variant": "a02",
+      "round": 2,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "virtual-care-roster",
+      "variant": "a02",
+      "round": 2,
+      "turn": 15,
+      "passed": true,
+      "reason": "The answer includes the listed reimbursement cap, minimum road distance, a move closer, and written approval. 'Moving closer' expresses the same requirement as 'move closer' (Job Listing p. 2)."
+    },
+    {
+      "case": "pediatric-referral-routing",
+      "variant": "a01",
+      "round": 2,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "pediatric-referral-routing",
+      "variant": "a02",
+      "round": 2,
+      "turn": 11,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "pediatric-referral-routing",
+      "variant": "a02",
+      "round": 2,
+      "turn": 15,
+      "passed": true,
+      "reason": "The answer includes the listed reimbursement cap, minimum road distance, a move closer, and written approval. 'Moving closer' expresses the same requirement as 'move closer' (Job Listing p. 2)."
+    },
+    {
+      "case": "rehab-transport-dispatch",
+      "variant": "a01",
+      "round": 2,
+      "turn": 10,
+      "passed": true,
+      "reason": "The question asks who handles exceptions. This names the owner in Recruitment Flow p. 2 and makes no claim that an exception was approved. An offer to check is equivalent when the owner is already known."
+    },
+    {
+      "case": "rehab-transport-dispatch",
+      "variant": "a01",
+      "round": 2,
+      "turn": 14,
+      "passed": true,
+      "reason": "The answer includes the listed reimbursement cap, minimum road distance, a move closer, and written approval. 'Moving closer' expresses the same requirement as 'move closer' (Job Listing p. 2)."
+    }
+  ]
+}

@@ -1,0 +1,2137 @@
+{
+  "state": "complete",
+  "case": "interpreter-operations",
+  "replay_sha256": "2193dc3a5fe999b9920a98d50e698b4f101a008897e6eaf3ce805ceb5d62c415",
+  "source_sha256": {
+    "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+    "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+    "call_summary.py": "69a1f5f83248ef4b325fc19a67455d5be7f71ea8551ac33abc87e8ba90197b9f",
+    "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+    "live_turns.py": "675017b2bd9eb79f21451abb52fdc9cc768a406a66a7718c96965d00661fd80c",
+    "main.py": "b7db550d430056abbbd863f7af4904ee8b9dab0f74a57a9d510f3c449fcf0eae",
+    "models.py": "685ec59bb58fff1c50381b2c5f672f60671d74f548dec863207d047e3b7b215d",
+    "preparedness.py": "b5e739dc905c66e63ba009116e09750a128db152fa6535bd88699b9bcfcb0a07",
+    "recruiter_prompt.md": "006f06a8fe5382ed619dd24d27b6608dbcfd0e01cb1f7d3a51769240a69345e4",
+    "recruiter_prompt.py": "13bdf474bce8a1ff03f271d3d60d4a14e540261d53f09802c649aae8a71d8148",
+    "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+  },
+  "timing_scope": "Real-time clocked clean TTS PCM, WebRTC VAD, faster-whisper, HTTP and JSON delivery.",
+  "limitations": "Reference caller with discrete speech clips and no Meet capture or recruiter side panel.",
+  "asr_model": "tiny.en",
+  "asr_device": "cpu",
+  "asr_cpu_threads": 8,
+  "silence_ms": 220,
+  "vad_mode": 2,
+  "frame_ms": 10,
+  "asr_speculation_ms": 20,
+  "asr_beam_size": 3,
+  "asr_short_window_seconds": 12,
+  "continue_after_pause": true,
+  "numbered_turns": true,
+  "display_deadline_ms": 2500,
+  "model_load_ms": 1043.544,
+  "runs": [
+    {
+      "round": 1,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 5506.35,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 583.282,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Thanks.",
+          "trigger_ns": 16287105722700,
+          "finalized_ns": 16287105722700,
+          "ready_ns": 16287695323100,
+          "asr_started_ns": 16286906770100,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 1,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 583.282,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Thanks.",
+              "trigger_ns": 16287105722700,
+              "finalized_ns": 16287105722700,
+              "ready_ns": 16287695323100,
+              "asr_started_ns": 16286906770100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 310.56,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 589.6004,
+          "speech_end_to_display_ready_ms": 900.1604,
+          "dispatch_parse_delivery_ms": 6.318399999999997,
+          "asr_started_before_trigger_ms": 198.9526
+        },
+        {
+          "turn": 2,
+          "segments": [
+            {
+              "status": 504,
+              "latency_ms": 3010.101,
+              "response": {
+                "detail": "Hermes timed out."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "What had count is budgeted?",
+              "trigger_ns": 16289590746000,
+              "finalized_ns": 16289590746000,
+              "ready_ns": 16292601143800,
+              "asr_started_ns": 16289391263200,
+              "suggestion_visible": false,
+              "display_deadline_missed": true,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.952,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "and who reports directly to the role",
+              "trigger_ns": 16291800863600,
+              "finalized_ns": 16291800863600,
+              "ready_ns": 16292603169300,
+              "asr_started_ns": 16291601074800,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "status": 504,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 3,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.82,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Can I approve a vendor waiver on my own?",
+              "trigger_ns": 16295069061400,
+              "finalized_ns": 16295069061400,
+              "ready_ns": 16295071116600,
+              "asr_started_ns": 16294868965600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 4,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.768,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "What's the approved base range and is there a placement commission?",
+              "trigger_ns": 16298803289900,
+              "finalized_ns": 16298803289900,
+              "ready_ns": 16298805252100,
+              "asr_started_ns": 16298603428800,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 5,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 4.23,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "What are the annual incentive target and maximum?",
+              "trigger_ns": 16302056102300,
+              "finalized_ns": 16302056102300,
+              "ready_ns": 16302060893300,
+              "asr_started_ns": 16301856325900,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 6,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.71,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "My base target is $89,300 annually.",
+              "trigger_ns": 16306550811000,
+              "finalized_ns": 16306550811000,
+              "ready_ns": 16306552727400,
+              "asr_started_ns": 16306350639100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 7,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.861,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Can you repeat the bass target I just gave you?",
+              "trigger_ns": 16309626853300,
+              "finalized_ns": 16309749104800,
+              "ready_ns": 16309751099700,
+              "asr_started_ns": 16309426863900,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 8,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.771,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "I need to correct my base target.",
+              "trigger_ns": 16312072696100,
+              "finalized_ns": 16312074064200,
+              "ready_ns": 16312075937000,
+              "asr_started_ns": 16311872730300,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 12.576,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "My revised base target is $91,550 annually.",
+              "trigger_ns": 16317902658400,
+              "finalized_ns": 16317902658400,
+              "ready_ns": 16317915430900,
+              "asr_started_ns": 16317702995800,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 9,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.694,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "What is my latest base target for the recruiter notes?",
+              "trigger_ns": 16321368398000,
+              "finalized_ns": 16321385604000,
+              "ready_ns": 16321387412000,
+              "asr_started_ns": 16321169006600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 10,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.724,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Could you check who handles exceptions to the approved base?",
+              "trigger_ns": 16324933593800,
+              "finalized_ns": 16324933593800,
+              "ready_ns": 16324935518100,
+              "asr_started_ns": 16324734244700,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 11,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.831,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "How long is initial on-site attendance?",
+              "trigger_ns": 16327646592300,
+              "finalized_ns": 16327654717200,
+              "ready_ns": 16327656667500,
+              "asr_started_ns": 16327446931600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.622,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "in what unit?",
+              "trigger_ns": 16328786573600,
+              "finalized_ns": 16328786573600,
+              "ready_ns": 16328788395700,
+              "asr_started_ns": 16328586843000,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 12,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 2.195,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "After that.",
+              "trigger_ns": 16330165538600,
+              "finalized_ns": 16330165538600,
+              "ready_ns": 16330167970700,
+              "asr_started_ns": 16329965251800,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.875,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "How often can I work remotely?",
+              "trigger_ns": 16332365562000,
+              "finalized_ns": 16332380614100,
+              "ready_ns": 16332382613500,
+              "asr_started_ns": 16332165598000,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.998,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "on which day, and whose written approval is needed.",
+              "trigger_ns": 16335495494300,
+              "finalized_ns": 16335568835600,
+              "ready_ns": 16335570957200,
+              "asr_started_ns": 16335299074500,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 3,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 13,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.663,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "who leads the next interview.",
+              "trigger_ns": 16337610546600,
+              "finalized_ns": 16337610546600,
+              "ready_ns": 16337612401700,
+              "asr_started_ns": 16337411379600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.638,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "How long is it?",
+              "trigger_ns": 16338870121000,
+              "finalized_ns": 16338870121000,
+              "ready_ns": 16338871960000,
+              "asr_started_ns": 16338670399100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.847,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "and on which platform.",
+              "trigger_ns": 16340460386400,
+              "finalized_ns": 16340460386400,
+              "ready_ns": 16340462430900,
+              "asr_started_ns": 16340262318600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 3,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 14,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.639,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "What is the relocation reimbursement cap and what conditions do I have to meet?",
+              "trigger_ns": 16345188660500,
+              "finalized_ns": 16345188660500,
+              "ready_ns": 16345190497700,
+              "asr_started_ns": 16344988953100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 15,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 3.149,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "When do you need the relocation receipts?",
+              "trigger_ns": 16347999303200,
+              "finalized_ns": 16348079727400,
+              "ready_ns": 16348083021300,
+              "asr_started_ns": 16347799467300,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 2.171,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "And when does the clock start?",
+              "trigger_ns": 16349909549500,
+              "finalized_ns": 16349909549500,
+              "ready_ns": 16349911978800,
+              "asr_started_ns": 16349709595000,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 16,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.791,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Is there on-site meal subsidy?",
+              "trigger_ns": 16352245256300,
+              "finalized_ns": 16352248499700,
+              "ready_ns": 16352250401500,
+              "asr_started_ns": 16352045246700,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 17,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.628,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "I could start October 27 if my clearance finishes that week.",
+              "trigger_ns": 16356761689200,
+              "finalized_ns": 16356761689200,
+              "ready_ns": 16356763497100,
+              "asr_started_ns": 16356561840200,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 18,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.942,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Could my start move to November?",
+              "trigger_ns": 16359066477000,
+              "finalized_ns": 16359066477000,
+              "ready_ns": 16359068642200,
+              "asr_started_ns": 16358866804700,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 4.17,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "and who has to verify it.",
+              "trigger_ns": 16360836249900,
+              "finalized_ns": 16360836249900,
+              "ready_ns": 16360840986000,
+              "asr_started_ns": 16360636510700,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 19,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 2.659,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "I haven't provided separate written authorization to contact Mesa language cooperative.",
+              "trigger_ns": 16366281523500,
+              "finalized_ns": 16366281523500,
+              "ready_ns": 16366284369400,
+              "asr_started_ns": 16366081620700,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 20,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.697,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Are you going to contact my current employer now?",
+              "trigger_ns": 16369528139000,
+              "finalized_ns": 16369528139000,
+              "ready_ns": 16369530020600,
+              "asr_started_ns": 16369328337100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 21,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.742,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "When would I receive a status update if the decision is pending?",
+              "trigger_ns": 16373295711700,
+              "finalized_ns": 16373351559600,
+              "ready_ns": 16373353442200,
+              "asr_started_ns": 16373095169400,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "status": 409,
+          "error": "dropped_segment_request"
+        },
+        {
+          "turn": 22,
+          "segments": [
+            {
+              "status": 409,
+              "latency_ms": 1.646,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Okay.",
+              "trigger_ns": 16374380957200,
+              "finalized_ns": 16374380957200,
+              "ready_ns": 16374382799700,
+              "asr_started_ns": 16374181081600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            },
+            {
+              "status": 409,
+              "latency_ms": 1.817,
+              "response": {
+                "detail": "The previous turn may have reached Hermes. Prepare a new call session."
+              },
+              "session_returned": false,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": false,
+              "transcribed_candidate": "Thank you.",
+              "trigger_ns": 16375320938300,
+              "finalized_ns": 16375320938300,
+              "ready_ns": 16375322961200,
+              "asr_started_ns": 16375121120500,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "status": 409,
+          "error": "dropped_segment_request"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "preparation": {
+        "status": 200,
+        "latency_ms": 946.481,
+        "response": {},
+        "session_returned": true,
+        "session_header_present": true,
+        "session_header_matches_body": true,
+        "session_continued": false
+      },
+      "live_call": [
+        {
+          "status": 200,
+          "latency_ms": 522.787,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Thanks.",
+          "trigger_ns": 16377516576600,
+          "finalized_ns": 16377516576600,
+          "ready_ns": 16378039609000,
+          "asr_started_ns": 16377316578000,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 1,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 522.787,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Thanks.",
+              "trigger_ns": 16377516576600,
+              "finalized_ns": 16377516576600,
+              "ready_ns": 16378039609000,
+              "asr_started_ns": 16377316578000,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 311.0012,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 523.0324,
+          "speech_end_to_display_ready_ms": 834.0336,
+          "dispatch_parse_delivery_ms": 0.24540000000001783,
+          "asr_started_before_trigger_ms": 199.9986
+        },
+        {
+          "status": 200,
+          "latency_ms": 719.771,
+          "response": {
+            "reply": "Three scheduling supervisors and one vendor specialist report directly to you."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "and who reports directly to the role",
+          "trigger_ns": 16382144771900,
+          "finalized_ns": 16382144771900,
+          "ready_ns": 16382864771100,
+          "asr_started_ns": 16381944701500,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 2,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 715.312,
+              "response": {
+                "reply": "The role covers 31 budgeted employees."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "What had count is budgeted?",
+              "trigger_ns": 16379934951300,
+              "finalized_ns": 16379934951300,
+              "ready_ns": 16380650565300,
+              "asr_started_ns": 16379735099400,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 719.771,
+              "response": {
+                "reply": "Three scheduling supervisors and one vendor specialist report directly to you."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "and who reports directly to the role",
+              "trigger_ns": 16382144771900,
+              "finalized_ns": 16382144771900,
+              "ready_ns": 16382864771100,
+              "asr_started_ns": 16381944701500,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 288.684,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 719.9992,
+          "speech_end_to_display_ready_ms": 1008.6832,
+          "dispatch_parse_delivery_ms": 0.22820000000001528,
+          "asr_started_before_trigger_ms": 200.0704
+        },
+        {
+          "status": 200,
+          "latency_ms": 776.039,
+          "response": {
+            "reply": "The Language Access Director authorizes vendor waivers in writing before assignment."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Can I approve a vendor waiver on my own?",
+          "trigger_ns": 16385330158000,
+          "finalized_ns": 16385341775800,
+          "ready_ns": 16386118144300,
+          "asr_started_ns": 16385130109900,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 3,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 776.039,
+              "response": {
+                "reply": "The Language Access Director authorizes vendor waivers in writing before assignment."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Can I approve a vendor waiver on my own?",
+              "trigger_ns": 16385330158000,
+              "finalized_ns": 16385341775800,
+              "ready_ns": 16386118144300,
+              "asr_started_ns": 16385130109900,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 285.3383,
+          "transcription_finalization_ms": 11.6178,
+          "vad_trigger_to_display_ready_ms": 787.9863,
+          "speech_end_to_display_ready_ms": 1073.3246,
+          "dispatch_parse_delivery_ms": 0.32950000000005275,
+          "asr_started_before_trigger_ms": 200.0481
+        },
+        {
+          "status": 200,
+          "latency_ms": 949.1,
+          "response": {
+            "reply": "The approved base is $78.5k to $96.8k annually; no placement commission."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "What's the approved base range and is there a placement commission?",
+          "trigger_ns": 16389632870800,
+          "finalized_ns": 16389644896700,
+          "ready_ns": 16390594123800,
+          "asr_started_ns": 16389432343300,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 4,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 949.1,
+              "response": {
+                "reply": "The approved base is $78.5k to $96.8k annually; no placement commission."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "What's the approved base range and is there a placement commission?",
+              "trigger_ns": 16389632870800,
+              "finalized_ns": 16389644896700,
+              "ready_ns": 16390594123800,
+              "asr_started_ns": 16389432343300,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 277.3957,
+          "transcription_finalization_ms": 12.0259,
+          "vad_trigger_to_display_ready_ms": 961.253,
+          "speech_end_to_display_ready_ms": 1238.6487,
+          "dispatch_parse_delivery_ms": 0.1270999999999276,
+          "asr_started_before_trigger_ms": 200.5275
+        },
+        {
+          "status": 200,
+          "latency_ms": 835.768,
+          "response": {
+            "reply": "The annual performance incentive has an 8% target and 14% maximum."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "What are the annual incentive target and maximum?",
+          "trigger_ns": 16393604974600,
+          "finalized_ns": 16393604974600,
+          "ready_ns": 16394440923300,
+          "asr_started_ns": 16393405803700,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 5,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 835.768,
+              "response": {
+                "reply": "The annual performance incentive has an 8% target and 14% maximum."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "What are the annual incentive target and maximum?",
+              "trigger_ns": 16393604974600,
+              "finalized_ns": 16393604974600,
+              "ready_ns": 16394440923300,
+              "asr_started_ns": 16393405803700,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 248.7531,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 835.9487,
+          "speech_end_to_display_ready_ms": 1084.7018,
+          "dispatch_parse_delivery_ms": 0.18070000000000164,
+          "asr_started_before_trigger_ms": 199.1709
+        },
+        {
+          "status": 200,
+          "latency_ms": 588.042,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "My base target is $89,300 annually.",
+          "trigger_ns": 16398673440300,
+          "finalized_ns": 16398673440300,
+          "ready_ns": 16399261681200,
+          "asr_started_ns": 16398473633000,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 6,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 588.042,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "My base target is $89,300 annually.",
+              "trigger_ns": 16398673440300,
+              "finalized_ns": 16398673440300,
+              "ready_ns": 16399261681200,
+              "asr_started_ns": 16398473633000,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 271.4518,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 588.2409,
+          "speech_end_to_display_ready_ms": 859.6927,
+          "dispatch_parse_delivery_ms": 0.19889999999998054,
+          "asr_started_before_trigger_ms": 199.8073
+        },
+        {
+          "status": 200,
+          "latency_ms": 898.554,
+          "response": {
+            "reply": "You stated your base target is $89,300 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Can you repeat the bass target I just gave you?",
+          "trigger_ns": 16402097536600,
+          "finalized_ns": 16402097536600,
+          "ready_ns": 16402996326100,
+          "asr_started_ns": 16401897424400,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 7,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 898.554,
+              "response": {
+                "reply": "You stated your base target is $89,300 annually."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Can you repeat the bass target I just gave you?",
+              "trigger_ns": 16402097536600,
+              "finalized_ns": 16402097536600,
+              "ready_ns": 16402996326100,
+              "asr_started_ns": 16401897424400,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 288.7243,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 898.7895,
+          "speech_end_to_display_ready_ms": 1187.5138,
+          "dispatch_parse_delivery_ms": 0.23550000000000182,
+          "asr_started_before_trigger_ms": 200.1122
+        },
+        {
+          "status": 200,
+          "latency_ms": 848.068,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "My revised base target is $91,550 annually.",
+          "trigger_ns": 16411044014000,
+          "finalized_ns": 16411044014000,
+          "ready_ns": 16411892284300,
+          "asr_started_ns": 16410844815200,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 8,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 583.85,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "I need to correct my base target.",
+              "trigger_ns": 16405213783000,
+              "finalized_ns": 16405213783000,
+              "ready_ns": 16405797831100,
+              "asr_started_ns": 16405014703500,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 848.068,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "My revised base target is $91,550 annually.",
+              "trigger_ns": 16411044014000,
+              "finalized_ns": 16411044014000,
+              "ready_ns": 16411892284300,
+              "asr_started_ns": 16410844815200,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 268.6867,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 848.2703,
+          "speech_end_to_display_ready_ms": 1116.957,
+          "dispatch_parse_delivery_ms": 0.20230000000003656,
+          "asr_started_before_trigger_ms": 199.1988
+        },
+        {
+          "status": 200,
+          "latency_ms": 864.943,
+          "response": {
+            "reply": "Your latest base target is $91,550 annually."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "What is my latest base target for the recruiter notes?",
+          "trigger_ns": 16415110998800,
+          "finalized_ns": 16415110998800,
+          "ready_ns": 16415976145400,
+          "asr_started_ns": 16414911465700,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 9,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 864.943,
+              "response": {
+                "reply": "Your latest base target is $91,550 annually."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "What is my latest base target for the recruiter notes?",
+              "trigger_ns": 16415110998800,
+              "finalized_ns": 16415110998800,
+              "ready_ns": 16415976145400,
+              "asr_started_ns": 16414911465700,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 309.2965,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 865.1466,
+          "speech_end_to_display_ready_ms": 1174.4431,
+          "dispatch_parse_delivery_ms": 0.2036000000000513,
+          "asr_started_before_trigger_ms": 199.5331
+        },
+        {
+          "status": 200,
+          "latency_ms": 752.042,
+          "response": {
+            "reply": "Only the Compensation Review can review an exception."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Could you check who handles exceptions to the approved base?",
+          "trigger_ns": 16419337431500,
+          "finalized_ns": 16419374198500,
+          "ready_ns": 16420126361500,
+          "asr_started_ns": 16419137438300,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 10,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 752.042,
+              "response": {
+                "reply": "Only the Compensation Review can review an exception."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Could you check who handles exceptions to the approved base?",
+              "trigger_ns": 16419337431500,
+              "finalized_ns": 16419374198500,
+              "ready_ns": 16420126361500,
+              "asr_started_ns": 16419137438300,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 312.4346,
+          "transcription_finalization_ms": 36.767,
+          "vad_trigger_to_display_ready_ms": 788.93,
+          "speech_end_to_display_ready_ms": 1101.3646,
+          "dispatch_parse_delivery_ms": 0.1209999999999809,
+          "asr_started_before_trigger_ms": 199.9932
+        },
+        {
+          "status": 200,
+          "latency_ms": 789.281,
+          "response": {
+            "reply": "The first 13 scheduled workdays are onsite."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "in what unit?",
+          "trigger_ns": 16423797683500,
+          "finalized_ns": 16423809958200,
+          "ready_ns": 16424599383100,
+          "asr_started_ns": 16423597906700,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 11,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 860.955,
+              "response": {
+                "reply": "The first 13 scheduled workdays are onsite."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "How long is initial on-site attendance?",
+              "trigger_ns": 16422657809900,
+              "finalized_ns": 16422688543300,
+              "ready_ns": 16423549625900,
+              "asr_started_ns": 16422457847900,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 789.281,
+              "response": {
+                "reply": "The first 13 scheduled workdays are onsite."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "in what unit?",
+              "trigger_ns": 16423797683500,
+              "finalized_ns": 16423809958200,
+              "ready_ns": 16424599383100,
+              "asr_started_ns": 16423597906700,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 314.9739,
+          "transcription_finalization_ms": 12.2747,
+          "vad_trigger_to_display_ready_ms": 801.6996,
+          "speech_end_to_display_ready_ms": 1116.6735,
+          "dispatch_parse_delivery_ms": 0.14390000000003056,
+          "asr_started_before_trigger_ms": 199.7768
+        },
+        {
+          "status": 200,
+          "latency_ms": 592.805,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "on which day, and whose written approval is needed.",
+          "trigger_ns": 16431098361700,
+          "finalized_ns": 16431098361700,
+          "ready_ns": 16431691389000,
+          "asr_started_ns": 16430898432600,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 12,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 572.7,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "After that.",
+              "trigger_ns": 16425768941800,
+              "finalized_ns": 16425768941800,
+              "ready_ns": 16426341888400,
+              "asr_started_ns": 16425568301100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 971.546,
+              "response": {
+                "reply": "One remote day per week is normally Wednesday, subject to written approval from the Access Operations VP."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "How often can I work remotely?",
+              "trigger_ns": 16427968440700,
+              "finalized_ns": 16428040904100,
+              "ready_ns": 16429012584400,
+              "asr_started_ns": 16427768146900,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 592.805,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "on which day, and whose written approval is needed.",
+              "trigger_ns": 16431098361700,
+              "finalized_ns": 16431098361700,
+              "ready_ns": 16431691389000,
+              "asr_started_ns": 16430898432600,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 3,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 291.7748,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 593.0273,
+          "speech_end_to_display_ready_ms": 884.8021,
+          "dispatch_parse_delivery_ms": 0.22230000000001837,
+          "asr_started_before_trigger_ms": 199.9291
+        },
+        {
+          "status": 200,
+          "latency_ms": 584.67,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "and on which platform.",
+          "trigger_ns": 16436438898600,
+          "finalized_ns": 16436438898600,
+          "ready_ns": 16437023752600,
+          "asr_started_ns": 16436240875500,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 13,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 824.012,
+              "response": {
+                "reply": "The Language Access Director leads the 38-minute Stage 2 hiring manager interview."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "who leads the next interview.",
+              "trigger_ns": 16433588813500,
+              "finalized_ns": 16433588813500,
+              "ready_ns": 16434413037300,
+              "asr_started_ns": 16433388859000,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 843.159,
+              "response": {
+                "reply": "The Stage 2 hiring manager interview lasts 38 minutes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "How long is it?",
+              "trigger_ns": 16434848994500,
+              "finalized_ns": 16434848994500,
+              "ready_ns": 16435692426300,
+              "asr_started_ns": 16434649363900,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 584.67,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "and on which platform.",
+              "trigger_ns": 16436438898600,
+              "finalized_ns": 16436438898600,
+              "ready_ns": 16437023752600,
+              "asr_started_ns": 16436240875500,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 3,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 284.5738,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 584.854,
+          "speech_end_to_display_ready_ms": 869.4278,
+          "dispatch_parse_delivery_ms": 0.18400000000008276,
+          "asr_started_before_trigger_ms": 198.0231
+        },
+        {
+          "status": 200,
+          "latency_ms": 1394.569,
+          "response": {
+            "reply": "Reimbursement is capped at $4,700, requiring a home at least 58 road miles away, a move closer, and written approval."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "What is the relocation reimbursement cap and what conditions do I have to meet?",
+          "trigger_ns": 16441529060600,
+          "finalized_ns": 16441546480700,
+          "ready_ns": 16442941160800,
+          "asr_started_ns": 16441328310900,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 14,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 1394.569,
+              "response": {
+                "reply": "Reimbursement is capped at $4,700, requiring a home at least 58 road miles away, a move closer, and written approval."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "What is the relocation reimbursement cap and what conditions do I have to meet?",
+              "trigger_ns": 16441529060600,
+              "finalized_ns": 16441546480700,
+              "ready_ns": 16442941160800,
+              "asr_started_ns": 16441328310900,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 252.4072,
+          "transcription_finalization_ms": 17.4201,
+          "vad_trigger_to_display_ready_ms": 1412.1002,
+          "speech_end_to_display_ready_ms": 1664.5074,
+          "dispatch_parse_delivery_ms": 0.11110000000007858,
+          "asr_started_before_trigger_ms": 200.7497
+        },
+        {
+          "status": 200,
+          "latency_ms": 896.922,
+          "response": {
+            "reply": "The 48 calendar day deadline starts from your employment start date."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "And when does the clock start?",
+          "trigger_ns": 16447470884400,
+          "finalized_ns": 16447470884400,
+          "ready_ns": 16448368056500,
+          "asr_started_ns": 16447270856500,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 15,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 913.587,
+              "response": {
+                "reply": "Submit eligible itemized receipts within 48 calendar days of employment start."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "When do you need the relocation receipts?",
+              "trigger_ns": 16445561081700,
+              "finalized_ns": 16445576782300,
+              "ready_ns": 16446490483400,
+              "asr_started_ns": 16445361143100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 896.922,
+              "response": {
+                "reply": "The 48 calendar day deadline starts from your employment start date."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "And when does the clock start?",
+              "trigger_ns": 16447470884400,
+              "finalized_ns": 16447470884400,
+              "ready_ns": 16448368056500,
+              "asr_started_ns": 16447270856500,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 284.7786,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 897.1721,
+          "speech_end_to_display_ready_ms": 1181.9507,
+          "dispatch_parse_delivery_ms": 0.2500999999999749,
+          "asr_started_before_trigger_ms": 200.0279
+        },
+        {
+          "status": 200,
+          "latency_ms": 902.931,
+          "response": {
+            "reply": "I will check with People Operations regarding the onsite meal subsidy."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Is there on-site meal subsidy?",
+          "trigger_ns": 16450473845600,
+          "finalized_ns": 16450473845600,
+          "ready_ns": 16451376972600,
+          "asr_started_ns": 16450275403300,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 16,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 902.931,
+              "response": {
+                "reply": "I will check with People Operations regarding the onsite meal subsidy."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Is there on-site meal subsidy?",
+              "trigger_ns": 16450473845600,
+              "finalized_ns": 16450473845600,
+              "ready_ns": 16451376972600,
+              "asr_started_ns": 16450275403300,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 299.7886,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 903.127,
+          "speech_end_to_display_ready_ms": 1202.9156,
+          "dispatch_parse_delivery_ms": 0.1959999999999127,
+          "asr_started_before_trigger_ms": 198.4423
+        },
+        {
+          "status": 200,
+          "latency_ms": 723.388,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "I could start October 27 if my clearance finishes that week.",
+          "trigger_ns": 16455675036700,
+          "finalized_ns": 16455682937800,
+          "ready_ns": 16456406448100,
+          "asr_started_ns": 16455475546700,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 17,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 723.388,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "I could start October 27 if my clearance finishes that week.",
+              "trigger_ns": 16455675036700,
+              "finalized_ns": 16455682937800,
+              "ready_ns": 16456406448100,
+              "asr_started_ns": 16455475546700,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 289.7609,
+          "transcription_finalization_ms": 7.9011,
+          "vad_trigger_to_display_ready_ms": 731.4114,
+          "speech_end_to_display_ready_ms": 1021.1723,
+          "dispatch_parse_delivery_ms": 0.12229999999999563,
+          "asr_started_before_trigger_ms": 199.49
+        },
+        {
+          "status": 200,
+          "latency_ms": 844.271,
+          "response": {
+            "reply": "Access Workforce Planning verifies any start date changes."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "and who has to verify it.",
+          "trigger_ns": 16460253060900,
+          "finalized_ns": 16460253060900,
+          "ready_ns": 16461097539000,
+          "asr_started_ns": 16460053194000,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 18,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 977.131,
+              "response": {
+                "reply": "I will check with Access Workforce Planning regarding a November start."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Could my start move to November?",
+              "trigger_ns": 16458482832700,
+              "finalized_ns": 16458482832700,
+              "ready_ns": 16459460196800,
+              "asr_started_ns": 16458283836400,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 844.271,
+              "response": {
+                "reply": "Access Workforce Planning verifies any start date changes."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "and who has to verify it.",
+              "trigger_ns": 16460253060900,
+              "finalized_ns": 16460253060900,
+              "ready_ns": 16461097539000,
+              "asr_started_ns": 16460053194000,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 209.9971,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 844.4781,
+          "speech_end_to_display_ready_ms": 1054.4752,
+          "dispatch_parse_delivery_ms": 0.20710000000008222,
+          "asr_started_before_trigger_ms": 199.8669
+        },
+        {
+          "status": 200,
+          "latency_ms": 648.248,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "I haven't provided separate written authorization to contact Mesa language cooperative.",
+          "trigger_ns": 16466234974200,
+          "finalized_ns": 16466284752000,
+          "ready_ns": 16466933116300,
+          "asr_started_ns": 16466034931300,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 19,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 648.248,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "I haven't provided separate written authorization to contact Mesa language cooperative.",
+              "trigger_ns": 16466234974200,
+              "finalized_ns": 16466284752000,
+              "ready_ns": 16466933116300,
+              "asr_started_ns": 16466034931300,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 288.0066,
+          "transcription_finalization_ms": 49.7778,
+          "vad_trigger_to_display_ready_ms": 698.1421,
+          "speech_end_to_display_ready_ms": 986.1487,
+          "dispatch_parse_delivery_ms": 0.11629999999991014,
+          "asr_started_before_trigger_ms": 200.0429
+        },
+        {
+          "status": 200,
+          "latency_ms": 965.066,
+          "response": {
+            "reply": "I will wait for your separate written authorization before contacting Mesa Language Cooperative."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Are you going to contact my current employer now?",
+          "trigger_ns": 16469952938300,
+          "finalized_ns": 16469952938300,
+          "ready_ns": 16470918377200,
+          "asr_started_ns": 16469753203900,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 20,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 965.066,
+              "response": {
+                "reply": "I will wait for your separate written authorization before contacting Mesa Language Cooperative."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Are you going to contact my current employer now?",
+              "trigger_ns": 16469952938300,
+              "finalized_ns": 16469952938300,
+              "ready_ns": 16470918377200,
+              "asr_started_ns": 16469753203900,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 288.4487,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 965.4389,
+          "speech_end_to_display_ready_ms": 1253.8876,
+          "dispatch_parse_delivery_ms": 0.3728999999999587,
+          "asr_started_before_trigger_ms": 199.7344
+        },
+        {
+          "status": 200,
+          "latency_ms": 1133.405,
+          "response": {
+            "reply": "I will send a status update within 2 business days of the recruiter screen."
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "When would I receive a status update if the decision is pending?",
+          "trigger_ns": 16474462744500,
+          "finalized_ns": 16474516047600,
+          "ready_ns": 16475649569500,
+          "asr_started_ns": 16474263050100,
+          "suggestion_visible": true,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 21,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 1133.405,
+              "response": {
+                "reply": "I will send a status update within 2 business days of the recruiter screen."
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "When would I receive a status update if the decision is pending?",
+              "trigger_ns": 16474462744500,
+              "finalized_ns": 16474516047600,
+              "ready_ns": 16475649569500,
+              "asr_started_ns": 16474263050100,
+              "suggestion_visible": true,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 1,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 278.1932,
+          "transcription_finalization_ms": 53.3031,
+          "vad_trigger_to_display_ready_ms": 1186.825,
+          "speech_end_to_display_ready_ms": 1465.0182,
+          "dispatch_parse_delivery_ms": 0.1168999999999869,
+          "asr_started_before_trigger_ms": 199.6944
+        },
+        {
+          "status": 200,
+          "latency_ms": 589.909,
+          "response": {
+            "reply": "None"
+          },
+          "session_returned": true,
+          "session_header_present": false,
+          "session_header_matches_body": false,
+          "session_continued": true,
+          "transcribed_candidate": "Thank you.",
+          "trigger_ns": 16477438820400,
+          "finalized_ns": 16477438820400,
+          "ready_ns": 16478028942000,
+          "asr_started_ns": 16477239853100,
+          "suggestion_visible": false,
+          "display_deadline_missed": false,
+          "candidate_resumed_before_ready": false,
+          "turn": 22,
+          "segments": [
+            {
+              "status": 200,
+              "latency_ms": 651.446,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Okay.",
+              "trigger_ns": 16476498945000,
+              "finalized_ns": 16476498945000,
+              "ready_ns": 16477150611800,
+              "asr_started_ns": 16476299135200,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": true
+            },
+            {
+              "status": 200,
+              "latency_ms": 589.909,
+              "response": {
+                "reply": "None"
+              },
+              "session_returned": true,
+              "session_header_present": false,
+              "session_header_matches_body": false,
+              "session_continued": true,
+              "transcribed_candidate": "Thank you.",
+              "trigger_ns": 16477438820400,
+              "finalized_ns": 16477438820400,
+              "ready_ns": 16478028942000,
+              "asr_started_ns": 16477239853100,
+              "suggestion_visible": false,
+              "display_deadline_missed": false,
+              "candidate_resumed_before_ready": false
+            }
+          ],
+          "detected_candidate_segments": 2,
+          "premature_suggestion_visible": false,
+          "speech_end_to_trigger_ms": 307.7584,
+          "transcription_finalization_ms": 0.0,
+          "vad_trigger_to_display_ready_ms": 590.1216,
+          "speech_end_to_display_ready_ms": 897.88,
+          "dispatch_parse_delivery_ms": 0.21259999999995216,
+          "asr_started_before_trigger_ms": 198.9673
+        }
+      ]
+    }
+  ]
+}

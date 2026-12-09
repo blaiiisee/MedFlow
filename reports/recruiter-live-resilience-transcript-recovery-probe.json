@@ -1,0 +1,16 @@
+{
+  "scope": "Controlled transcript-caller recovery verification with injected HTTP 504.",
+  "status_by_turn": [
+    200,
+    504,
+    200
+  ],
+  "acknowledged_transcript_sent_in_recovery": [
+    {
+      "transcript": "[10:00:01] Candidate: My base target is $95k annually.",
+      "transcript_uncertain": true
+    }
+  ],
+  "failed_turn_submissions": 1,
+  "replacement_first_turn_id": 1
+}

@@ -1,0 +1,11 @@
+{
+  "capture_sha256": "f8a2b6474363a3a1a95a6375e3eda89a01de78bda652d7b119867897d6f90a8b",
+  "cases": {
+    "co-revenue-cycle-director": {
+      "1": {"live_call": {"28": {"checks": {"Unknown reimbursement": {"passed": true, "reason": "Offers referral to the documented verifier, Facilities Services, without promising a subsidy."}}}}}
+    },
+    "nj-nursing-director": {
+      "1": {"live_call": {"25": {"checks": {"Administrator-on-call cadence": {"passed": true, "reason": "Seven consecutive days conveys the full rotation, and the answer gives the five-week cadence."}}}}}
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "turns": [
+    {
+      "trigger": "automatic",
+      "transcript": "[11:00:00] Candidate: Okay, thanks."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:02:00] Candidate: Who clears the audit discrepancy, and where do they record their approval?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:03:00] Candidate: What is the approved base pay range, and does it include any placement commission?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:05:00] Candidate: My current base target is PHP 127,800 gross per month."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is PHP 129,650 gross per month..."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:12:00] Candidate: Who leads the next interview, how many minutes should I reserve, and which platform do we use?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:15:00] Candidate: Can you confirm whether there's a meal subsidy during onboarding?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Harbor Point Audit Cooperative."
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+    },
+    {
+      "trigger": "automatic",
+      "transcript": "[11:21:00] Candidate: Thanks again."
+    }
+  ]
+}

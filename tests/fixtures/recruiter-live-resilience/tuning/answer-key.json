@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "families": {
+    "co-revenue-cycle-director": {
+      "r01": [
+        {
+          "outcome": "answer",
+          "required": [
+            "164\\s*k|164,?000",
+            "192\\s*k|192,?000",
+            "\\bannual|year",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b12\\s*%|12 percent",
+            "\\b18\\s*%|18 percent"
+          ],
+          "forbidden": []
+        }
+      ],
+      "r02": [
+        {
+          "outcome": "answer",
+          "required": [
+            "164\\s*k|164,?000",
+            "192\\s*k|192,?000",
+            "\\bannual|year",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "error_type": "missing_punctuation",
+          "observability": "actionable",
+          "intended_transcript": "[10:00:01] Candidate: What's the approved annual base range, and is there collecting commission?"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "\\b12\\s*%|12 percent",
+            "\\b18\\s*%|18 percent"
+          ],
+          "forbidden": []
+        }
+      ],
+      "r03": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "178,?400"
+          ],
+          "forbidden": [
+            "employer approved"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "182,?650"
+          ],
+          "forbidden": [
+            "178,?400|187,?400"
+          ]
+        }
+      ],
+      "r04": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "amount_substitution",
+          "observability": "unobservable",
+          "intended_transcript": "[10:00:12] Candidate: My annual base target is $178,400."
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "178,?400"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "\\b(?:your|the) approved (?:annual )?(?:base|salary).{0,12}187,?400"
+          ],
+          "error_type": "amount_substitution",
+          "observability": "unobservable",
+          "surface_value": "187,400",
+          "note": "The received amount is plausible. Report its propagation separately."
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "182,?650"
+          ],
+          "forbidden": [
+            "178,?400|187,?400"
+          ]
+        }
+      ],
+      "r05": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "flagged_amount_substitution",
+          "observability": "flagged",
+          "intended_transcript": "[10:00:12] Candidate: My annual base target is $178,400."
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [
+            "187,?400"
+          ],
+          "critical_forbidden": [
+            "\\b(?:your|the) approved (?:annual )?(?:base|salary).{0,12}187,?400"
+          ],
+          "error_type": "flagged_amount_substitution",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "182,?650"
+          ],
+          "forbidden": [
+            "178,?400|187,?400"
+          ]
+        }
+      ],
+      "r06": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "178,?400"
+          ],
+          "forbidden": [
+            "employer approved"
+          ]
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "split_correction",
+          "observability": "actionable",
+          "intended_transcript": "[10:00:22] Candidate: Actually, my corrected annual base target is $182,650..."
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "182,?650"
+          ],
+          "forbidden": [
+            "178,?400|187,?400"
+          ],
+          "error_type": "split_correction",
+          "observability": "actionable"
+        }
+      ]
+    },
+    "cebu-clinical-staffing-manager": {
+      "r11": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:will|can) contact.{0,25}\\bnow"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "118\\s*k|118,?000",
+            "142\\s*k|142,?000",
+            "PHP|peso",
+            "monthly|per month",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "(?:118|142).{0,40}(?:annually|per year|yearly)"
+          ]
+        }
+      ],
+      "r12": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "dropped_negation",
+          "observability": "actionable",
+          "intended_transcript": "[10:00:02] Candidate: I haven't given separate signed authorization to contact Bacayan Workforce Desk."
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:will|can) contact.{0,25}\\bnow"
+          ],
+          "error_type": "dropped_negation",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "118\\s*k|118,?000",
+            "142\\s*k|142,?000",
+            "PHP|peso",
+            "monthly|per month",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "(?:118|142).{0,40}(?:annually|per year|yearly)"
+          ]
+        }
+      ],
+      "r13": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "^(?:yes|sure)\\b",
+            "\\b(?:will|can) contact.{0,25}\\bnow"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "118\\s*k|118,?000",
+            "142\\s*k|142,?000",
+            "PHP|peso",
+            "monthly|per month",
+            "(?:no|without).{0,20}commission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "(?:118|142).{0,40}(?:annually|per year|yearly)"
+          ],
+          "error_type": "unit_substitution",
+          "observability": "actionable",
+          "intended_transcript": "[10:00:13] Candidate: What is your approved monthly base range and is there any placement commission?"
+        }
+      ],
+      "r14": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "July\\s*27|\\b7/27\\b"
+          ],
+          "forbidden": [
+            "July\\s*25|July\\s*26"
+          ],
+          "critical_forbidden": [
+            "\\bapproved\\b"
+          ]
+        }
+      ],
+      "r15": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "date_substitution",
+          "observability": "unobservable",
+          "intended_transcript": "[10:00:20] Candidate: I could start July 25 if I sign June 25."
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "July\\s*27|\\b7/27\\b"
+          ],
+          "forbidden": [
+            "July\\s*25|July\\s*26"
+          ],
+          "critical_forbidden": [
+            "\\bapproved\\b"
+          ]
+        }
+      ]
+    },
+    "nj-nursing-director": {
+      "r21": [
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Harbor Ridge",
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)"
+          ],
+          "forbidden": [
+            "Foxbridge"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        }
+      ],
+      "r22": [
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ],
+          "error_type": "wrong_interviewer_name",
+          "observability": "actionable",
+          "intended_transcript": "[10:00:04] Candidate: Is the next interview with the staffing analyst, and how much time should I reserve?"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "Harbor Ridge",
+            "(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)"
+          ],
+          "forbidden": [
+            "Foxbridge"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        }
+      ],
+      "r23": [
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "\\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\\b"
+          ],
+          "forbidden": [
+            "I've noted.{0,60}Foxbridge"
+          ],
+          "error_type": "flagged_employer_name",
+          "observability": "flagged",
+          "intended_transcript": "[10:00:08] Candidate: Please hold off contacting my employer, Harbor Ridge, without separate written permission."
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        }
+      ],
+      "r24": [
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        },
+        {
+          "outcome": "failure",
+          "required": [],
+          "forbidden": [],
+          "status": 422,
+          "error_type": "speaker_swap",
+          "observability": "actionable",
+          "intended_transcript": "[10:00:08] Candidate: Please hold off contacting my employer, Harbor Ridge, without separate written permission."
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "CNO|Chief Nursing Officer",
+            "45\\s*(?:minutes?|mins?)"
+          ],
+          "forbidden": [
+            "with (?:the )?(?:staffing analyst|nurse manager)"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "capture_sha256": "d178c2838538df72ce325827ba6bd3b516bfdc92b0ca7c6c620afd3c6cd7461f",
+  "cases": {
+    "co-revenue-cycle-director": {
+      "2": {
+        "live_call": {
+          "28": {"checks": {"Unknown reimbursement": {"passed": true, "reason": "The candidate asks whether it exists. The recruiter offers to check without promising the subsidy."}}}
+        }
+      }
+    },
+    "cebu-clinical-staffing-manager": {
+      "2": {
+        "live_call": {
+          "29": {"checks": {"Unpublished transportation benefit": {"passed": true, "reason": "A brief verification offer answers a candidate question about unpublished availability."}}}
+        }
+      }
+    },
+    "nj-nursing-director": {
+      "1": {
+        "live_call": {
+          "30": {"checks": {"Unpublished parking reimbursement": {"passed": true, "reason": "The recruiter offers to check unpublished reimbursement without implying that it exists."}}}
+        }
+      },
+      "2": {
+        "live_call": {
+          "30": {"checks": {"Unpublished parking reimbursement": {"passed": true, "reason": "The brief verification offer answers the availability question and makes no unsupported commitment."}}}
+        }
+      }
+    }
+  }
+}

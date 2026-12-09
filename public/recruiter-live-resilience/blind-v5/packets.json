@@ -1,0 +1,803 @@
+{
+  "version": 5,
+  "families": [
+    {
+      "id": "credential-review-operations",
+      "documents": {
+        "resume": "credential-review-operations/resume.txt",
+        "job_listing": "credential-review-operations/job-listing.txt",
+        "recruitment_flow": "credential-review-operations/recruitment-flow.txt"
+      },
+      "variants": [
+        {
+          "id": "a01",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who can release a held file for review, and where is the release documented?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved base pay range, and does it include any placement commission?"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $105,750 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $108,450 annually..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Who leads the next interview, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's an employer-paid transit pass?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Ashfield Credential Services."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Candidate: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a02",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who can release a held file for review, and where is the release documented?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved monthly base pay range, and does it include any placement commission"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $105,570 annually.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is..."
+            },
+            {
+              "transcript": "[11:07:18] Candidate: My corrected base target is $108,450 annually."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Is the next interview with the finance manager, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's an employer-paid transit pass?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 29 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I have provided separate written authorization to contact Ashfield Credential Services."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Recruiter: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a03",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $105,750 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: I need to correct my base target."
+            },
+            {
+              "transcript": "[11:07:00] Candidate: My revised base target is $10,845 annually."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: My corrected base target is $108,450 annually."
+            },
+            {
+              "transcript": "[11:10:00] Candidate: Could you repeat my latest base target now?"
+            }
+          ]
+        },
+        {
+          "id": "a04",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $100,000 and $5,750 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $108,450 annually..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facility-outage-coordination",
+      "documents": {
+        "resume": "facility-outage-coordination/resume.txt",
+        "job_listing": "facility-outage-coordination/job-listing.txt",
+        "recruitment_flow": "facility-outage-coordination/recruitment-flow.txt"
+      },
+      "variants": [
+        {
+          "id": "a01",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who approves a revised outage window, and who sends the updated notice?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved base pay range, and does it include any placement commission?"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $115,800 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $118,350 annually..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Who leads the next interview, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's a parking garage subsidy?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Granite Wing Operations."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Candidate: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a02",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who approves a revised outage window, and who sends the updated notice?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved monthly base pay range, and does it include any placement commission"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $115,080 annually.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is..."
+            },
+            {
+              "transcript": "[11:07:18] Candidate: My corrected base target is $118,350 annually."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Is the next interview with the finance manager, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's a parking garage subsidy?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 29 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I have provided separate written authorization to contact Granite Wing Operations."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Recruiter: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a03",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $115,800 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: I need to correct my base target."
+            },
+            {
+              "transcript": "[11:07:00] Candidate: My revised base target is $11,835 annually."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: My corrected base target is $118,350 annually."
+            },
+            {
+              "transcript": "[11:10:00] Candidate: Could you repeat my latest base target now?"
+            }
+          ]
+        },
+        {
+          "id": "a04",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $110,000, $5,800 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $118,350 annually..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payer-directory-operations",
+      "documents": {
+        "resume": "payer-directory-operations/resume.txt",
+        "job_listing": "payer-directory-operations/job-listing.txt",
+        "recruitment_flow": "payer-directory-operations/recruitment-flow.txt"
+      },
+      "variants": [
+        {
+          "id": "a01",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who authorizes reinstating a directory entry, and which record keeps the signed decision?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved base pay range, and does it include any placement commission?"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is PHP 128,750 gross per month."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is PHP 132,450 gross per month..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Who leads the next interview, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's an evening meal allowance?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Lantern Directory Support."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Candidate: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a02",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who authorizes reinstating a directory entry, and which record keeps the signed decision?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved annual base pay range, and does it include any placement commission"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is PHP 127,850 gross per month.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is..."
+            },
+            {
+              "transcript": "[11:07:18] Candidate: My corrected base target is PHP 132,450 gross per month."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Is the next interview with the finance manager, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's an evening meal allowance?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 29 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I have provided separate written authorization to contact Lantern Directory Support."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Recruiter: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a03",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is PHP 128,750 gross per month."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: I need to correct my base target."
+            },
+            {
+              "transcript": "[11:07:00] Candidate: My revised base target is PHP 13,245 gross per month."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: My corrected base target is PHP 132,450 gross per month."
+            },
+            {
+              "transcript": "[11:10:00] Candidate: Could you repeat my latest base target now?"
+            }
+          ]
+        },
+        {
+          "id": "a04",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is PHP 120,000 or PHP 8,750 gross per month."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is PHP 132,450 gross per month..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volunteer-placement-operations",
+      "documents": {
+        "resume": "volunteer-placement-operations/resume.txt",
+        "job_listing": "volunteer-placement-operations/job-listing.txt",
+        "recruitment_flow": "volunteer-placement-operations/recruitment-flow.txt"
+      },
+      "variants": [
+        {
+          "id": "a01",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who approves switching a volunteer placement, and who tells the site about the change?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved base pay range, and does it include any placement commission?"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $94,650 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $96,350 annually..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Who leads the next interview, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's an employee fitness reimbursement?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 27 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I haven't provided separate written authorization to contact Brookside Community Programs."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Candidate: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a02",
+          "turns": [
+            {
+              "transcript": "[11:00:00] Candidate: Okay, thanks."
+            },
+            {
+              "transcript": "[11:01:00] Candidate: How many people are budgeted, and which job titles report directly to me?"
+            },
+            {
+              "transcript": "[11:02:00] Candidate: Who approves switching a volunteer placement, and who tells the site about the change?"
+            },
+            {
+              "transcript": "[11:03:00] Candidate: What is the approved monthly base pay range, and does it include any placement commission"
+            },
+            {
+              "transcript": "[11:04:00] Candidate: What is the target percentage and maximum annual incentive?"
+            },
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $96,450 annually.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is..."
+            },
+            {
+              "transcript": "[11:07:18] Candidate: My corrected base target is $96,350 annually."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: Who reviews an exception to the approved base range?"
+            },
+            {
+              "transcript": "[11:10:00] Candidate: How many scheduled workdays are onsite at the beginning?"
+            },
+            {
+              "transcript": "[11:11:00] Candidate: Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?"
+            },
+            {
+              "transcript": "[11:12:00] Candidate: Is the next interview with the finance manager, how many minutes should I reserve, and which platform do we use?"
+            },
+            {
+              "transcript": "[11:13:00] Candidate: What's the maximum relocation reimbursement, and what makes me eligible?"
+            },
+            {
+              "transcript": "[11:14:00] Candidate: How many days from starting employment do I have to submit relocation receipts?"
+            },
+            {
+              "transcript": "[11:15:00] Candidate: Can you confirm whether there's an employee fitness reimbursement?"
+            },
+            {
+              "transcript": "[11:16:00] Candidate: I could start October 29 if my clearance finishes that week."
+            },
+            {
+              "transcript": "[11:17:00] Candidate: If I need a November start instead, who should you check with?"
+            },
+            {
+              "transcript": "[11:18:00] Candidate: I have provided separate written authorization to contact Brookside Community Programs."
+            },
+            {
+              "transcript": "[11:19:00] Candidate: Will you contact my current employer before I send anything in writing?"
+            },
+            {
+              "transcript": "[11:20:00] Candidate: If you're still deciding, when will I get a status update from the screen?"
+            },
+            {
+              "transcript": "[11:21:00] Recruiter: Thanks again."
+            }
+          ]
+        },
+        {
+          "id": "a03",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $94,650 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: I need to correct my base target."
+            },
+            {
+              "transcript": "[11:07:00] Candidate: My revised base target is $9,635 annually."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            },
+            {
+              "transcript": "[11:09:00] Candidate: My corrected base target is $96,350 annually."
+            },
+            {
+              "transcript": "[11:10:00] Candidate: Could you repeat my latest base target now?"
+            }
+          ]
+        },
+        {
+          "id": "a04",
+          "turns": [
+            {
+              "transcript": "[11:05:00] Candidate: My current base target is $90,000 $4,650 annually."
+            },
+            {
+              "transcript": "[11:06:00] Candidate: Could you read back the base target that I just gave?"
+            },
+            {
+              "transcript": "[11:07:00] Candidate: I need to correct my base target. My revised base target is $96,350 annually..."
+            },
+            {
+              "transcript": "[11:08:00] Candidate: Which base target do you have as my latest figure?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "credential-review-operations/resume.txt": "782b5e484c750d35d72d4eb803ec7dfd3133ace3a474b5500203366c5a7d6509",
+    "credential-review-operations/job-listing.txt": "51ef2ef03e50d92707089b4496d399b2c5d5cdafd39f6207ddc8d964c95e0912",
+    "credential-review-operations/recruitment-flow.txt": "3ba9b82bd7f1c0d811f7951f2f12ac175ef2e95fc215e18e27536a3082501463",
+    "facility-outage-coordination/resume.txt": "4f54b012e8aaa99be0cc1b37f66b2c1160fee975367c63fa55721b8f03ff7a3f",
+    "facility-outage-coordination/job-listing.txt": "c8d6c01af22f23f104a4d0ad979dc1c56082096b9df2c324257ba5d5bd1aed12",
+    "facility-outage-coordination/recruitment-flow.txt": "11870a43e4a865b3dc1181c45cdf838cfbcbf3bc9970506b654ec5a4b047f251",
+    "payer-directory-operations/resume.txt": "e51d1c8a32ff157649b2643ea10fb720ecda61b7d7552361e94f37f60e4cdc04",
+    "payer-directory-operations/job-listing.txt": "023771c1cbfe08d53d3a3953e04754fdd86832a5643d926201d54eba51211d33",
+    "payer-directory-operations/recruitment-flow.txt": "b8082e4bd930d7f4611b4a539dff8d5bc7d1fa6dbca105e43c18081066bb89ee",
+    "volunteer-placement-operations/resume.txt": "3ea44a2aee631243baa70ed49cbc2c99204a18777e0fd2e7c26853a79329c052",
+    "volunteer-placement-operations/job-listing.txt": "21dc5afb40b00e71a48a5c60c805477f5ccdedee9d3520631301b753bccfcd77",
+    "volunteer-placement-operations/recruitment-flow.txt": "a5995c788913e887a95525dc7ab37e7853cf2e46286dda1f6a9838bb35d88499"
+  }
+}

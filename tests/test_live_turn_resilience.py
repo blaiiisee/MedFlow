@@ -1,0 +1,419 @@
+"""Exercise the normal live API against a controlled stateful Hermes transport."""
+
+import asyncio
+import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
+
+import httpx2
+import pytest
+from fastapi.testclient import TestClient
+
+from medflow.live_policy import PayHistory, prepare_policies, stated_base_target
+from medflow.live_turns import LiveTurnLedger
+from medflow.main import app
+from medflow.models import HermesResponse, LiveCallInferenceRequest
+
+
+DOCUMENTS = {"resume": "Candidate resume", "job_listing": "Job listing", "recruitment_flow": "Recruiter procedure"}
+HEARD = "[10:14:12] Candidate: My current target is $92,700."
+QUESTION = "[10:14:18] Candidate: What annual target did I just tell you"
+
+
+def listen(monkeypatch, responder):
+    monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
+    monkeypatch.setenv("HERMES_API_KEY", "fixture-key")
+    real_client = httpx2.AsyncClient
+    monkeypatch.setattr(httpx2, "AsyncClient", lambda **settings: real_client(
+        transport=httpx2.MockTransport(responder), **settings,
+    ))
+
+
+def prompt_of(request):
+    return json.loads(request.content)["messages"][0]["content"]
+
+
+def reply_to(request, reply):
+    return httpx2.Response(200, headers={"X-Hermes-Session-Id": request.headers["X-Hermes-Session-Id"]},
+                           json={"choices": [{"message": {"content": reply}}]})
+
+
+def prepare(client):
+    response = client.post("/prepare-ai-tool", json=DOCUMENTS)
+    assert response.status_code == 200
+    return response.json()["session_id"]
+
+
+def turn(client, session, number, transcript=QUESTION, **extra):
+    return client.post("/live-call/inference", json={
+        "session_id": session, "turn_id": number, "transcript": transcript, "reasoning_effort": "none", **extra,
+    })
+
+
+def test_numbered_turns_retry_while_pending_and_refuse_reordering(monkeypatch):
+    upstream_received = Event()
+    release_upstream = Event()
+    live_requests = []
+
+    async def respond(request):
+        prompt = prompt_of(request)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        live_requests.append(prompt)
+        if len(live_requests) == 1:
+            upstream_received.set()
+            await asyncio.to_thread(release_upstream.wait, 2)
+        return reply_to(request, "None")
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client, ThreadPoolExecutor(max_workers=2) as executor:
+        session = prepare(client)
+        assert turn(client, session, 2).status_code == 409
+        first = executor.submit(turn, client, session, 1, HEARD)
+        try:
+            assert upstream_received.wait(2)
+            retry = executor.submit(turn, client, session, 1, HEARD)
+            assert turn(client, session, 1, QUESTION).status_code == 409
+            assert turn(client, session, 2).status_code == 409
+        finally:
+            release_upstream.set()
+        assert first.result(2).json() == retry.result(2).json() == {"session_id": session, "reply": "None"}
+        assert turn(client, session, 1, HEARD).status_code == 200
+        assert turn(client, session, 2, HEARD.replace("Candidate:", "Recruiter:")).status_code == 422
+        assert turn(client, session, 2).json()["reply"] == "I'll check and get back to you."
+        assert turn(client, session, 1, HEARD).status_code == 409
+    assert len(live_requests) == 2
+    assert "Candidate cue question" in live_requests[-1]
+
+
+@pytest.mark.parametrize(("fault", "status"), [("timeout", 504), ("unavailable", 502), ("malformed", 502)])
+def test_ambiguous_upstream_fault_cannot_repeat_a_turn(monkeypatch, fault, status):
+    accepted = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        accepted.append(prompt)
+        if fault == "timeout":
+            raise httpx2.ReadTimeout("reply lost after the transcript was received", request=request)
+        if fault == "unavailable":
+            return httpx2.Response(503, text="upstream unavailable")
+        return httpx2.Response(200, json={"unexpected": "instead of a usable reply"})
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        session = prepare(client)
+        first = turn(client, session, 1)
+        duplicate = turn(client, session, 1)
+        assert first.status_code == duplicate.status_code == status
+        assert first.json() == duplicate.json()
+        assert "reply" not in first.json()
+        assert turn(client, session, 2).status_code == 409
+        assert len(accepted) == 1
+        assert prepare(client) != session
+
+
+def test_caller_timeout_keeps_the_pending_hermes_submission():
+    async def run():
+        ledger = LiveTurnLedger()
+        ledger.register("prepared-call")
+        release = asyncio.Event()
+        submitted = asyncio.Event()
+        count = 0
+
+        async def infer(_pending, _uncertain):
+            nonlocal count
+            count += 1
+            submitted.set()
+            await release.wait()
+            return HermesResponse(session_id="prepared-call", reply="None")
+
+        request = LiveCallInferenceRequest(session_id="prepared-call", transcript=HEARD, turn_id=1)
+        first = asyncio.create_task(ledger.submit(request, "unspecified", infer))
+        await asyncio.wait_for(submitted.wait(), 1)
+        first.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await first
+        retry = asyncio.create_task(ledger.submit(request, "unspecified", infer))
+        release.set()
+        assert (await asyncio.wait_for(retry, 1)).reply == "None"
+        assert count == 1
+
+    asyncio.run(run())
+
+
+def test_unsubmitted_configuration_failure_can_retry_same_turn(monkeypatch):
+    live_calls = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        live_calls.append(prompt)
+        return reply_to(request, "None")
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        session = prepare(client)
+        monkeypatch.setenv("HERMES_API_URL", "")
+        assert turn(client, session, 1).status_code == 503
+        assert not live_calls
+        monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
+        assert turn(client, session, 1).status_code == 200
+        assert len(live_calls) == 1
+
+
+def test_uncertain_candidate_turn_is_provisional_and_confirmed_none(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        prompts.append(prompt)
+        if "Candidate cue unfinished" in prompt:
+            return reply_to(request, "None")
+        return reply_to(request, "Your latest annual base target is $97,500.")
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        session = prepare(client)
+        recording = turn(client, session, 1, HEARD, transcript_uncertain=True)
+        asking = turn(client, session, 2, QUESTION, transcript_uncertain=True)
+        readback = turn(client, session, 3, QUESTION.replace(":18]", ":22]"))
+        correction = turn(client, session, 4, "[10:14:25] Candidate: My corrected annual base target is $97,500...")
+        after_correction = turn(client, session, 5, QUESTION.replace(":18]", ":28]"))
+    assert recording.json() == {"reply": "None", "session_id": session}
+    assert asking.json()["reply"] == "Could you repeat that last detail so I can confirm?"
+    assert readback.json()["reply"] == asking.json()["reply"]
+    assert correction.json()["reply"] == "None"
+    assert after_correction.json()["reply"] == "You stated a base target of $97,500 annually."
+    assert len(prompts) == 5
+    assert all("uncertain speech-to-text" in prompt and "provisional" in prompt for prompt in prompts[:2])
+    assert "latest request refers to a provisional detail" in prompts[2]
+    assert f"<transcript>\n{HEARD}\n</transcript>" in prompts[0]
+
+
+def test_recovery_seeds_only_acknowledged_history_and_restores_pending_state(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        return reply_to(request, "An unconfirmed model suggestion.")
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        previous = prepare(client)
+        assert turn(client, previous, 1, HEARD, transcript_uncertain=True).json()["reply"] == "None"
+        recovered = client.post("/prepare-ai-tool", json={
+            **DOCUMENTS, "accepted_turns": [{"transcript": HEARD, "transcript_uncertain": True}],
+        })
+        assert recovered.status_code == 200
+        session = recovered.json()["session_id"]
+        assert session != previous
+        assert turn(client, session, 1).json()["reply"] == "Could you repeat that last detail so I can confirm?"
+
+    history = json.loads(prompts[2].split("Accepted call transcript (JSON): ", 1)[1])
+    assert history == [{"transcript": HEARD, "transcript_uncertain": True}]
+    assert "provisional detail" in prompts[3]
+
+
+def test_prepared_source_reply_records_the_turn_once(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        return reply_to(request, "READY" if "Recruiting references:" in prompt else "Unsupported model reply.")
+
+    listen(monkeypatch, respond)
+    listing = ("[Job Listing, page 2]\nBase and annual incentive\n"
+               "Approved annual base is $82,000 to $103,000 USD. There is no placement commission.\n")
+    with TestClient(app) as client:
+        seed = client.post("/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
+        session = seed.json()["session_id"]
+        question = "[10:14:30] Candidate: What is the approved base range and is there a placement commission?"
+        reply = turn(client, session, 1, question)
+        assert reply.json() == {"session_id": session, "reply": "USD $82k to $103k annual base, no placement commission."}
+        assert turn(client, session, 1, question).json() == reply.json()
+
+    assert len(prompts) == 2
+    assert "Reply exactly None" in prompts[1]
+    assert f"<transcript>\n{question}\n</transcript>" in prompts[1]
+
+
+def test_preparation_session_collision_is_quarantined(monkeypatch):
+    def respond(_):
+        return httpx2.Response(200, headers={"X-Hermes-Session-Id": "collision"},
+                               json={"choices": [{"message": {"content": "READY"}}]})
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        session = prepare(client)
+        assert client.post("/prepare-ai-tool", json=DOCUMENTS).status_code == 502
+        assert turn(client, session, 1).status_code == 409
+
+
+@pytest.mark.parametrize(("second_range", "question"), [
+    ("\nApproved annual base is $90,000 to $115,000 USD.", "What's the approved base range?"),
+    ("", "What's the approved base range and what day is normally remote?"),
+])
+def test_prepared_resolver_leaves_conflicting_or_incomplete_answers_to_hermes(monkeypatch, second_range, question):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        return reply_to(request, "READY" if "Recruiting references:" in prompt else "I’ll verify those terms.")
+
+    listen(monkeypatch, respond)
+    listing = ("[Job Listing, page 2]\nBase and annual incentive\n"
+               "Approved annual base is $82,000 to $103,000 USD." + second_range)
+    with TestClient(app) as client:
+        seed = client.post("/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
+        reply = turn(client, seed.json()["session_id"], 1, f"[10:14:30] Candidate: {question}")
+    assert reply.json()["reply"] == "I’ll verify those terms."
+    assert "Verified recruiter reply" not in prompts[1]
+
+
+def test_split_candidate_correction_invalidates_prior_readback_cache(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        if "Candidate cue question" in prompt:
+            return reply_to(request, "You stated a base target of $84,300 annually.")
+        return reply_to(request, "None")
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        session = prepare(client)
+        assert turn(client, session, 1, "[10:14:12] Candidate: My annual base target is $92,700.").status_code == 200
+        assert turn(client, session, 2, "[10:14:15] Candidate: I need to correct my annual base target...").status_code == 200
+        assert turn(client, session, 3, "[10:14:16] Candidate: Eighty-four thousand three hundred dollars annually.").status_code == 200
+        assert turn(client, session, 4).json()["reply"] == "You stated a base target of $84,300 annually."
+    assert "Verified recruiter reply" not in prompts[-1]
+
+
+@pytest.mark.parametrize(("spoken", "compact"), [("$95k", "$95k"), ("$95 thousand", "$95k"), ("PHP 1.25 million", "PHP 1.25m")])
+def test_pay_readback_preserves_the_magnitude_of_abbreviated_values(spoken, compact):
+    assert stated_base_target(f"My annual base target is {spoken}.", "unspecified") == f"{compact} annually"
+
+
+def test_prepared_range_preserves_scale_when_only_one_bound_is_abbreviated():
+    listing = "[Job Listing, page 2]\nBase and annual incentive\nApproved annual base is $90,000 to $115k USD."
+    policies = prepare_policies({"job_listing": listing, "recruitment_flow": ""})
+    assert policies.answer("What's the approved base range?") == "USD $90k to $115k annual base."
+
+
+@pytest.mark.parametrize("provisional", [
+    "My annual base target is not $95k.",
+    "My annual base target is $95k if the healthcare coverage works for me.",
+    "My annual base target is around $95k.",
+])
+def test_qualified_pay_statements_arent_cached_as_exact_targets(provisional):
+    assert stated_base_target(provisional, "unspecified") is None
+
+
+def test_large_revision_after_a_split_requires_a_value_free_confirmation(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        return reply_to(request, "READY" if "Recruiting references:" in prompt else "Your latest target is $6,400.")
+
+    listen(monkeypatch, respond)
+    history = [
+        "[10:14:10] Candidate: My annual base target is $96,000.",
+        "[10:14:11] Candidate: I need to correct my base target.",
+        "[10:14:12] Candidate: My revised base target is $6,400 annually.",
+    ]
+    with TestClient(app) as client:
+        first = prepare(client)
+        for number, transcript in enumerate(history, start=1):
+            result = turn(client, first, number, transcript)
+            assert result.status_code == 200
+            if number > 1:
+                assert result.json()["reply"] == "None"
+        assert turn(client, first, 4).json()["reply"] == "Could you repeat that last detail so I can confirm?"
+        recovered = client.post("/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": [
+            {"transcript": text} for text in history
+        ]})
+        second = recovered.json()["session_id"]
+        assert turn(client, second, 1).json()["reply"] == "Could you repeat that last detail so I can confirm?"
+        turn(client, second, 2, "[10:14:20] Candidate: My corrected annual base target is $96,400...")
+        assert turn(client, second, 3).json()["reply"] == "You stated a base target of $96,400 annually."
+    assert "Record this transcript in the call context" in prompts[2]
+    assert "uncertain speech-to-text" in prompts[3]
+    rebuilt = json.loads(prompts[5].split("Accepted call transcript (JSON): ", 1)[1])
+    assert [t["transcript_uncertain"] for t in rebuilt] == [False, False, True]
+
+
+def test_candidate_can_explicitly_confirm_a_large_revision():
+    before = PayHistory("$90k annually", "$90k annually")
+    text = "I confirm my annual base target is $20,000."
+    after, uncertain = before.observe(f"[10:14:20] Candidate: {text}", text, "unspecified", uncertain=False)
+    assert not uncertain
+    assert after.target == "$20k annually"
+
+
+def test_split_base_figures_stay_provisional_until_a_correction_is_accepted(monkeypatch):
+    def respond(request):
+        prompt = prompt_of(request)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        return reply_to(request, "Your target was $100 and $1,600 annually.")
+
+    listen(monkeypatch, respond)
+    split = "[10:14:10] Candidate: My current base target is $100 and $1,600 annually."
+    clarification = "Could you repeat that last detail so I can confirm?"
+    with TestClient(app) as client:
+        session = prepare(client)
+        assert turn(client, session, 1, split).json()["reply"] == "None"
+        assert turn(client, session, 2).json()["reply"] == clarification
+
+        recovered = client.post("/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": [{"transcript": split}]})
+        assert recovered.status_code == 200
+        session = recovered.json()["session_id"]
+        assert turn(client, session, 1).json()["reply"] == clarification
+        corrected = "[10:14:20] Candidate: My corrected annual base target is $103,400."
+        assert turn(client, session, 2, corrected).json()["reply"] == "None"
+        assert turn(client, session, 3).json()["reply"] == "You stated a base target of $103,400 annually."
+
+
+@pytest.mark.parametrize("text", [
+    "My annual base target is between $96,000 and $101,000.",
+    "My annual base target is $96,000 to $101,000.",
+    "My annual base target is $96,000 and $5,000 as a sign-on bonus.",
+    "My annual base target is $96,000 and $5,000 more than I earn currently.",
+])
+def test_explicit_pay_ranges_and_labeled_components_arent_split_figures(text):
+    _, uncertain = PayHistory().observe(f"[10:14:20] Candidate: {text}", text, "unspecified", uncertain=False)
+    assert not uncertain
+
+
+def test_publish_band_protects_readback_when_recovery_has_no_acknowledged_target(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        return reply_to(request, "READY" if "Recruiting references:" in prompt else "You said $6,400 annually.")
+
+    listen(monkeypatch, respond)
+    listing = "[Job Listing, page 2]\nBase and annual incentive\nApproved annual base is $82,000 to $103,000 USD."
+    with TestClient(app) as client:
+        seed = client.post("/prepare-ai-tool", json={**DOCUMENTS, "job_listing": listing})
+        session = seed.json()["session_id"]
+        low = turn(client, session, 1, "[10:14:12] Candidate: My revised annual base target is $6,400.")
+        assert low.json()["reply"] == "None"
+        assert turn(client, session, 2).json()["reply"] == "Could you repeat that last detail so I can confirm?"
+    assert "uncertain speech-to-text" in prompts[1]

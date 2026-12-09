@@ -80,7 +80,15 @@ def document_payload(folder, files, *, extractor=extract_pdf):
     return documents
 
 
-def run_case(client, case, record, save, *, initialize, extractor):
+def workflow_document_files(folder):
+    return {
+        field: next((f"{stem}.{extension}" for extension in ("pdf", "txt")
+                     if (folder / f"{stem}.{extension}").is_file()), None)
+        for field, stem in (("resume", "resume"), ("job_listing", "job-listing"), ("recruitment_flow", "recruitment-flow"))
+    }
+
+
+def run_case(client, case, record, save, *, initialize, extractor, numbered_turns=False):
     start = perf_counter_ns()
     folder, files = case["folder"], case["files"]
     try:
@@ -117,9 +125,12 @@ def run_case(client, case, record, save, *, initialize, extractor):
     record["live_call"] = []
     for number, transcript in enumerate(turns, 1):
         if session and prepared["status"] == 200 and prepared["session_header_matches_body"]:
-            live, next_session = request(client, "/live-call/inference", {
+            payload = {
                 "session_id": session, "reasoning_effort": "none", "transcript": transcript,
-            })
+            }
+            if numbered_turns:
+                payload["turn_id"] = number
+            live, next_session = request(client, "/live-call/inference", payload)
             if next_session:
                 session = next_session
         else:
@@ -155,12 +166,9 @@ def suite_cases(manifest_path, scenarios, workflow_root):
     else:
         for slug in scenarios:
             folder = workflow_root / slug
-            playbook = next((
-                name for name in ("recruitment-flow.pdf", "recruitment-flow.txt") if (folder / name).is_file()
-            ), None)
             yield {
                 "id": slug, "type": "workflow", "folder": folder,
-                "files": {"resume": "resume.pdf", "job_listing": "job-listing.pdf", "recruitment_flow": playbook},
+                "files": workflow_document_files(folder),
                 "fixture": read_json(folder / "replay.json"),
             }
 
@@ -177,6 +185,7 @@ def main():
     parser.add_argument("--rounds", type=int, default=2)
     parser.add_argument("--initialize", action="store_true")
     parser.add_argument("--preserve-physical-pages", action="store_true")
+    parser.add_argument("--numbered-turns", action="store_true")
     options = parser.parse_args()
     if options.rounds < 1 or options.output.exists():
         parser.error("Use a positive round count and a fresh output path.")
@@ -204,6 +213,7 @@ def main():
             else "Legacy pdftotext -raw. Empty pages are omitted from requests and audited off-clock."
         ),
         "live_timing": "Transcript-only HTTP replay. Audio, VAD and transcription are outside these records.",
+        "numbered_turns": options.numbered_turns,
         "cold_definition": "Fresh local Uvicorn process per case in round 1. Hermes provider cold state is unknown.",
         "runs": [],
     }
@@ -227,7 +237,7 @@ def main():
         report["runs"].append(record)
         run_case(
             client, case, record, save, initialize=options.initialize or case["type"] == "workflow",
-            extractor=extract_pdf_pages if options.preserve_physical_pages else extract_pdf,
+            extractor=extract_pdf_pages if options.preserve_physical_pages else extract_pdf, numbered_turns=options.numbered_turns,
         )
 
     save()

@@ -1,0 +1,5207 @@
+{
+  "captures": [
+    "reports\\recruiter-live-resilience-blind-v1-audio-rehab-transport-dispatch.json",
+    "reports\\recruiter-live-resilience-blind-v1-audio-interpreter-operations.json",
+    "reports\\recruiter-live-resilience-blind-v1-audio-virtual-care-roster.json",
+    "reports\\recruiter-live-resilience-blind-v1-audio-pediatric-referral-routing.json"
+  ],
+  "metrics": {
+    "live_call": {
+      "timing": {
+        "scheduled": 176,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 1142.3947,
+        "p95_ms": null,
+        "p95_no_finite_completion": true,
+        "observed_p95_lower_bound_ms": 1497.6218,
+        "observed_failed_ms": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "successful_only_p50_ms": 1110.1427,
+        "successful_only_p95_ms": 1521.2775
+      },
+      "api_timing": {
+        "scheduled": 176,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 854.3795,
+        "p95_ms": null,
+        "p95_no_finite_completion": true,
+        "observed_p95_lower_bound_ms": 1213.679,
+        "observed_failed_ms": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "successful_only_p50_ms": 821.659,
+        "successful_only_p95_ms": 1234.348
+      },
+      "accuracy_primary": {
+        "passed": 45,
+        "total": 88,
+        "rate": 0.5113636363636364
+      },
+      "accuracy_all_runs": {
+        "passed": 95,
+        "total": 176,
+        "rate": 0.5397727272727273
+      },
+      "accuracy_pass": false,
+      "latency_pass": false,
+      "latency_scope": "reference audio caller",
+      "gate": "fail",
+      "status_counts": {
+        "timeouts": 1,
+        "dropped": 21,
+        "http_error": 20,
+        "transport_error": 0
+      },
+      "diagnostic_critical_flags": [],
+      "by_phase": {
+        "cold": {
+          "scheduled": 88,
+          "timed": 67,
+          "usable": 67,
+          "p50_ms": 1218.8976,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 1552.3174,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": 1143.3251,
+          "successful_only_p95_ms": 1619.9954
+        },
+        "warm": {
+          "scheduled": 88,
+          "timed": 88,
+          "usable": 88,
+          "p50_ms": 1101.90695,
+          "p95_ms": 1451.7803,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1451.7803,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1101.90695,
+          "successful_only_p95_ms": 1451.7803
+        }
+      },
+      "scheduled_segments": 260,
+      "api_segment_attempts": 260,
+      "candidate_turns_with_multiple_segments": 68,
+      "candidate_turns_with_premature_suggestion": 0,
+      "speech_end_to_trigger": {
+        "scheduled": 155,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 288.6507,
+        "p95_ms": 312.6136,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 312.6136,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 288.6507,
+        "successful_only_p95_ms": 312.6136
+      },
+      "transcription_finalization": {
+        "scheduled": 155,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 0.0,
+        "p95_ms": 67.6904,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 67.6904,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.0,
+        "successful_only_p95_ms": 67.6904
+      },
+      "vad_trigger_to_display_ready": {
+        "scheduled": 155,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 821.8818,
+        "p95_ms": 1245.9897,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1245.9897,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 821.8818,
+        "successful_only_p95_ms": 1245.9897
+      },
+      "dispatch_parse_delivery": {
+        "scheduled": 155,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 0.19889999999998054,
+        "p95_ms": 0.41069999999990614,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 0.41069999999990614,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 0.19889999999998054,
+        "successful_only_p95_ms": 0.41069999999990614
+      },
+      "asr_started_before_trigger": {
+        "scheduled": 155,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 199.8572,
+        "p95_ms": 200.3901,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 200.3901,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 199.8572,
+        "successful_only_p95_ms": 200.3901
+      },
+      "reference_no_asr_lower_bound": {
+        "scheduled": 155,
+        "timed": 155,
+        "usable": 155,
+        "p50_ms": 1095.6644000000001,
+        "p95_ms": 1497.4201,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 1497.4201,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 1095.6644000000001,
+        "successful_only_p95_ms": 1497.4201
+      }
+    }
+  },
+  "rows": {
+    "live_call": [
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1234.348,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1552.3174,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.6318,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 1241.6856,
+        "speech_end_to_display_ready_ms": 1552.3174,
+        "dispatch_parse_delivery_ms": 7.337600000000066,
+        "asr_started_before_trigger_ms": 198.9014
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 761.121,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1050.4274,
+        "turn": 2,
+        "words": 12,
+        "reply": "Four dispatch supervisors and one routing analyst report directly to the role.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 289.0731,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 761.3543,
+        "speech_end_to_display_ready_ms": 1050.4274,
+        "dispatch_parse_delivery_ms": 0.23329999999998563,
+        "asr_started_before_trigger_ms": 200.2495
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 905.335,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1118.6571,
+        "turn": 3,
+        "words": 12,
+        "reply": "Only the Mobility Review Team may release a rider after documented approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 213.1801,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 905.477,
+        "speech_end_to_display_ready_ms": 1118.6571,
+        "dispatch_parse_delivery_ms": 0.14199999999993906,
+        "asr_started_before_trigger_ms": 200.261
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 971.752,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1248.9721,
+        "turn": 4,
+        "words": 11,
+        "reply": "The approved base is $86k to $109k annually; no placement commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.0702,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 971.9019,
+        "speech_end_to_display_ready_ms": 1248.9721,
+        "dispatch_parse_delivery_ms": 0.14990000000000236,
+        "asr_started_before_trigger_ms": 199.8099
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 908.832,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1158.0462,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has a 7% target and 12% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.9652,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 909.081,
+        "speech_end_to_display_ready_ms": 1158.0462,
+        "dispatch_parse_delivery_ms": 0.24900000000002365,
+        "asr_started_before_trigger_ms": 199.9997
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 645.843,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 924.4059,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.4332,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 645.9727,
+        "speech_end_to_display_ready_ms": 924.4059,
+        "dispatch_parse_delivery_ms": 0.12970000000007076,
+        "asr_started_before_trigger_ms": 199.568
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 885.777,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1174.663,
+        "turn": 7,
+        "words": 7,
+        "reply": "Your stated base target is $97,500 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6507,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 886.0123,
+        "speech_end_to_display_ready_ms": 1174.663,
+        "dispatch_parse_delivery_ms": 0.23529999999993834,
+        "asr_started_before_trigger_ms": 200.2805
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 528.202,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 808.4372,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 280.0396,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 528.3976,
+        "speech_end_to_display_ready_ms": 808.4372,
+        "dispatch_parse_delivery_ms": 0.1956000000000131,
+        "asr_started_before_trigger_ms": 199.7568
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 871.999,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1200.9181,
+        "turn": 9,
+        "words": 7,
+        "reply": "Your latest base target is $99,850 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 308.7822,
+        "transcription_finalization_ms": 20.0146,
+        "vad_trigger_to_display_ready_ms": 892.1359,
+        "speech_end_to_display_ready_ms": 1200.9181,
+        "dispatch_parse_delivery_ms": 0.12229999999999563,
+        "asr_started_before_trigger_ms": 199.9326
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 835.483,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1148.032,
+        "turn": 10,
+        "words": 10,
+        "reply": "Compensation Operations can review an exception to the approved base.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.3538,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 835.6782,
+        "speech_end_to_display_ready_ms": 1148.032,
+        "dispatch_parse_delivery_ms": 0.19519999999999982,
+        "asr_started_before_trigger_ms": 199.6807
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 774.859,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1090.3478,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 18 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 315.1774,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 775.1704,
+        "speech_end_to_display_ready_ms": 1090.3478,
+        "dispatch_parse_delivery_ms": 0.31139999999993506,
+        "asr_started_before_trigger_ms": 199.5873
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 779.04,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1071.3837,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.6898,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 779.6939,
+        "speech_end_to_display_ready_ms": 1071.3837,
+        "dispatch_parse_delivery_ms": 0.6539000000000215,
+        "asr_started_before_trigger_ms": 200.0682
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 599.346,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 884.2127,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.6721,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 599.5406,
+        "speech_end_to_display_ready_ms": 884.2127,
+        "dispatch_parse_delivery_ms": 0.19460000000003674,
+        "asr_started_before_trigger_ms": 199.8935
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1434.459,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1694.082,
+        "turn": 14,
+        "words": 23,
+        "reply": "Relocation is capped at $5,500; home must be at least 64 road miles away, you must move closer, and written approval is required.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 251.835,
+        "transcription_finalization_ms": 7.6674,
+        "vad_trigger_to_display_ready_ms": 1442.247,
+        "speech_end_to_display_ready_ms": 1694.082,
+        "dispatch_parse_delivery_ms": 0.12059999999996762,
+        "asr_started_before_trigger_ms": 199.9771
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 821.659,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1106.9483,
+        "turn": 15,
+        "words": 8,
+        "reply": "The clock starts on your employment start date.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 285.0665,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 821.8818,
+        "speech_end_to_display_ready_ms": 1106.9483,
+        "dispatch_parse_delivery_ms": 0.22280000000000655,
+        "asr_started_before_trigger_ms": 199.662
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 935.65,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1242.3249,
+        "turn": 16,
+        "words": 10,
+        "reply": "I can check with People Operations regarding overnight parking reimbursement.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 298.5004,
+        "transcription_finalization_ms": 8.0684,
+        "vad_trigger_to_display_ready_ms": 943.8245,
+        "speech_end_to_display_ready_ms": 1242.3249,
+        "dispatch_parse_delivery_ms": 0.10609999999996944,
+        "asr_started_before_trigger_ms": 199.3897
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 667.528,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 992.4448,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.1256,
+        "transcription_finalization_ms": 34.6883,
+        "vad_trigger_to_display_ready_ms": 702.3192,
+        "speech_end_to_display_ready_ms": 992.4448,
+        "dispatch_parse_delivery_ms": 0.1028999999999769,
+        "asr_started_before_trigger_ms": 200.5159
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 877.074,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1087.0073,
+        "turn": 18,
+        "words": 12,
+        "reply": "I will check with Transport Staffing to verify who must approve it.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 209.7276,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 877.2797,
+        "speech_end_to_display_ready_ms": 1087.0073,
+        "dispatch_parse_delivery_ms": 0.2057000000000926,
+        "asr_started_before_trigger_ms": 199.8572
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 816.942,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1103.7358,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 286.4774,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 817.2584,
+        "speech_end_to_display_ready_ms": 1103.7358,
+        "dispatch_parse_delivery_ms": 0.3164000000000442,
+        "asr_started_before_trigger_ms": 199.9071
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 959.84,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1248.7181,
+        "turn": 20,
+        "words": 12,
+        "reply": "I will wait for separate written authorization before contacting Pine Creek Transit.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6657,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 960.0524,
+        "speech_end_to_display_ready_ms": 1248.7181,
+        "dispatch_parse_delivery_ms": 0.21240000000000236,
+        "asr_started_before_trigger_ms": 199.7234
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1009.054,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1342.4309,
+        "turn": 21,
+        "words": 10,
+        "reply": "I will send a status update within 3 business days.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.7256,
+        "transcription_finalization_ms": 54.5123,
+        "vad_trigger_to_display_ready_ms": 1063.7053,
+        "speech_end_to_display_ready_ms": 1342.4309,
+        "dispatch_parse_delivery_ms": 0.13900000000001,
+        "asr_started_before_trigger_ms": 199.9576
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 744.705,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1052.7287,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 307.7638,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 744.9649,
+        "speech_end_to_display_ready_ms": 1052.7287,
+        "dispatch_parse_delivery_ms": 0.2598999999999023,
+        "asr_started_before_trigger_ms": 199.4116
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 534.548,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 845.6725,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.85,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 534.8225,
+        "speech_end_to_display_ready_ms": 845.6725,
+        "dispatch_parse_delivery_ms": 0.2744999999999891,
+        "asr_started_before_trigger_ms": 199.851
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 835.483,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1124.5254,
+        "turn": 2,
+        "words": 12,
+        "reply": "Four dispatch supervisors and one routing analyst report directly to the role.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 288.8562,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 835.6692,
+        "speech_end_to_display_ready_ms": 1124.5254,
+        "dispatch_parse_delivery_ms": 0.18620000000009895,
+        "asr_started_before_trigger_ms": 199.6297
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 780.841,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 994.3236,
+        "turn": 3,
+        "words": 12,
+        "reply": "Only the Mobility Review Team may release a rider after documented approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 213.1589,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 781.1647,
+        "speech_end_to_display_ready_ms": 994.3236,
+        "dispatch_parse_delivery_ms": 0.32370000000003074,
+        "asr_started_before_trigger_ms": 200.3317
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 965.157,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1261.3427,
+        "turn": 4,
+        "words": 12,
+        "reply": "The approved base is $86k to $109k annually with no placement commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.1621,
+        "transcription_finalization_ms": 18.9149,
+        "vad_trigger_to_display_ready_ms": 984.1806,
+        "speech_end_to_display_ready_ms": 1261.3427,
+        "dispatch_parse_delivery_ms": 0.10869999999999891,
+        "asr_started_before_trigger_ms": 200.2774
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 910.474,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1159.6633,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has a 7% target and 12% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.9823,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 910.681,
+        "speech_end_to_display_ready_ms": 1159.6633,
+        "dispatch_parse_delivery_ms": 0.20699999999999363,
+        "asr_started_before_trigger_ms": 200.0662
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 610.159,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 916.4839,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.9892,
+        "transcription_finalization_ms": 27.1852,
+        "vad_trigger_to_display_ready_ms": 637.4947,
+        "speech_end_to_display_ready_ms": 916.4839,
+        "dispatch_parse_delivery_ms": 0.15049999999996544,
+        "asr_started_before_trigger_ms": 195.9848
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 887.214,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1205.8044,
+        "turn": 7,
+        "words": 8,
+        "reply": "You stated your base target is $97,500 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.5723,
+        "transcription_finalization_ms": 29.8065,
+        "vad_trigger_to_display_ready_ms": 917.2321,
+        "speech_end_to_display_ready_ms": 1205.8044,
+        "dispatch_parse_delivery_ms": 0.2115999999999758,
+        "asr_started_before_trigger_ms": 199.6801
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 627.994,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 909.6275,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 280.0602,
+        "transcription_finalization_ms": 1.4542,
+        "vad_trigger_to_display_ready_ms": 629.5673,
+        "speech_end_to_display_ready_ms": 909.6275,
+        "dispatch_parse_delivery_ms": 0.11910000000000309,
+        "asr_started_before_trigger_ms": 200.0202
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 832.055,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1141.4643,
+        "turn": 9,
+        "words": 7,
+        "reply": "Your latest base target is $99,850 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 309.2285,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 832.2358,
+        "speech_end_to_display_ready_ms": 1141.4643,
+        "dispatch_parse_delivery_ms": 0.18080000000009022,
+        "asr_started_before_trigger_ms": 200.1738
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 788.873,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1132.4173,
+        "turn": 10,
+        "words": 9,
+        "reply": "Compensation Operations can review exceptions to the approved base.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.3188,
+        "transcription_finalization_ms": 31.0993,
+        "vad_trigger_to_display_ready_ms": 820.0985,
+        "speech_end_to_display_ready_ms": 1132.4173,
+        "dispatch_parse_delivery_ms": 0.12619999999992615,
+        "asr_started_before_trigger_ms": 199.3455
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 980.986,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1296.3197,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 18 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 314.9558,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 981.3639,
+        "speech_end_to_display_ready_ms": 1296.3197,
+        "dispatch_parse_delivery_ms": 0.37789999999995416,
+        "asr_started_before_trigger_ms": 199.853
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 603.254,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 895.0376,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.5407,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 603.4969,
+        "speech_end_to_display_ready_ms": 895.0376,
+        "dispatch_parse_delivery_ms": 0.24289999999996326,
+        "asr_started_before_trigger_ms": 199.9472
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 594.132,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 878.8746,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.5344,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 594.3402,
+        "speech_end_to_display_ready_ms": 878.8746,
+        "dispatch_parse_delivery_ms": 0.20820000000003347,
+        "asr_started_before_trigger_ms": 199.943
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1245.788,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1497.6218,
+        "turn": 14,
+        "words": 19,
+        "reply": "The reimbursement cap is $5,500, requiring a home at least 64 road miles away, moving closer, and written approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 251.6321,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 1245.9897,
+        "speech_end_to_display_ready_ms": 1497.6218,
+        "dispatch_parse_delivery_ms": 0.2017000000000735,
+        "asr_started_before_trigger_ms": 199.7973
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 779.17,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1064.2396,
+        "turn": 15,
+        "words": 8,
+        "reply": "The clock starts on your employment start date.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.6583,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 779.5813,
+        "speech_end_to_display_ready_ms": 1064.2396,
+        "dispatch_parse_delivery_ms": 0.4113000000000966,
+        "asr_started_before_trigger_ms": 199.6013
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 915.937,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1215.1958,
+        "turn": 16,
+        "words": 11,
+        "reply": "There is no published answer; I can check with People Operations.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 299.0214,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 916.1744,
+        "speech_end_to_display_ready_ms": 1215.1958,
+        "dispatch_parse_delivery_ms": 0.23739999999997963,
+        "asr_started_before_trigger_ms": 200.4638
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 706.045,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 996.1753,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.931,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 706.2443,
+        "speech_end_to_display_ready_ms": 996.1753,
+        "dispatch_parse_delivery_ms": 0.19929999999999382,
+        "asr_started_before_trigger_ms": 200.0344
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 773.346,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 984.4713,
+        "turn": 18,
+        "words": 7,
+        "reply": "Transport Staffing must verify any start change.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 209.7284,
+        "transcription_finalization_ms": 1.2836,
+        "vad_trigger_to_display_ready_ms": 774.7429,
+        "speech_end_to_display_ready_ms": 984.4713,
+        "dispatch_parse_delivery_ms": 0.11329999999998108,
+        "asr_started_before_trigger_ms": 199.6659
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 656.382,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 947.4179,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 286.7501,
+        "transcription_finalization_ms": 4.1169,
+        "vad_trigger_to_display_ready_ms": 660.6678,
+        "speech_end_to_display_ready_ms": 947.4179,
+        "dispatch_parse_delivery_ms": 0.16890000000000782,
+        "asr_started_before_trigger_ms": 200.1023
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 976.652,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1302.7123,
+        "turn": 20,
+        "words": 13,
+        "reply": "I will wait for your separate written authorization before contacting Pine Creek Transit.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.7442,
+        "transcription_finalization_ms": 37.2052,
+        "vad_trigger_to_display_ready_ms": 1013.9681,
+        "speech_end_to_display_ready_ms": 1302.7123,
+        "dispatch_parse_delivery_ms": 0.11089999999990141,
+        "asr_started_before_trigger_ms": 199.7262
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1105.567,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1451.6331,
+        "turn": 21,
+        "words": 14,
+        "reply": "You will receive a status update within 3 business days of the recruiter screen.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.2687,
+        "transcription_finalization_ms": 67.6904,
+        "vad_trigger_to_display_ready_ms": 1173.3644,
+        "speech_end_to_display_ready_ms": 1451.6331,
+        "dispatch_parse_delivery_ms": 0.1069999999999709,
+        "asr_started_before_trigger_ms": 199.9261
+      },
+      {
+        "case": "rehab-transport-dispatch",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 736.198,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1044.6489,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 308.2026,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 736.4463,
+        "speech_end_to_display_ready_ms": 1044.6489,
+        "dispatch_parse_delivery_ms": 0.248299999999972,
+        "asr_started_before_trigger_ms": 200.2001
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 583.282,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 900.1604,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.56,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 589.6004,
+        "speech_end_to_display_ready_ms": 900.1604,
+        "dispatch_parse_delivery_ms": 6.318399999999997,
+        "asr_started_before_trigger_ms": 198.9526
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 504,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 2,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 3,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 4,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 5,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 6,
+        "words": 0,
+        "reply": null,
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 7,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 8,
+        "words": 0,
+        "reply": null,
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 9,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 10,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 11,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 12,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 13,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 14,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 15,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 16,
+        "words": 0,
+        "reply": null,
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 17,
+        "words": 0,
+        "reply": null,
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 18,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 19,
+        "words": 0,
+        "reply": null,
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 20,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 21,
+        "words": 0,
+        "reply": null,
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 1,
+        "phase": "cold",
+        "status": 409,
+        "error": "dropped_segment_request",
+        "latency_ms": null,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": false
+          }
+        ],
+        "usable": false,
+        "gate_ms": null,
+        "turn": 22,
+        "words": 0,
+        "reply": null,
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 522.787,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 834.0336,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 311.0012,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 523.0324,
+        "speech_end_to_display_ready_ms": 834.0336,
+        "dispatch_parse_delivery_ms": 0.24540000000001783,
+        "asr_started_before_trigger_ms": 199.9986
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 719.771,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1008.6832,
+        "turn": 2,
+        "words": 11,
+        "reply": "Three scheduling supervisors and one vendor specialist report directly to you.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 288.684,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 719.9992,
+        "speech_end_to_display_ready_ms": 1008.6832,
+        "dispatch_parse_delivery_ms": 0.22820000000001528,
+        "asr_started_before_trigger_ms": 200.0704
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 776.039,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1073.3246,
+        "turn": 3,
+        "words": 11,
+        "reply": "The Language Access Director authorizes vendor waivers in writing before assignment.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 285.3383,
+        "transcription_finalization_ms": 11.6178,
+        "vad_trigger_to_display_ready_ms": 787.9863,
+        "speech_end_to_display_ready_ms": 1073.3246,
+        "dispatch_parse_delivery_ms": 0.32950000000005275,
+        "asr_started_before_trigger_ms": 200.0481
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 949.1,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1238.6487,
+        "turn": 4,
+        "words": 11,
+        "reply": "The approved base is $78.5k to $96.8k annually; no placement commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.3957,
+        "transcription_finalization_ms": 12.0259,
+        "vad_trigger_to_display_ready_ms": 961.253,
+        "speech_end_to_display_ready_ms": 1238.6487,
+        "dispatch_parse_delivery_ms": 0.1270999999999276,
+        "asr_started_before_trigger_ms": 200.5275
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 835.768,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1084.7018,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has an 8% target and 14% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.7531,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 835.9487,
+        "speech_end_to_display_ready_ms": 1084.7018,
+        "dispatch_parse_delivery_ms": 0.18070000000000164,
+        "asr_started_before_trigger_ms": 199.1709
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 588.042,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 859.6927,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 271.4518,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 588.2409,
+        "speech_end_to_display_ready_ms": 859.6927,
+        "dispatch_parse_delivery_ms": 0.19889999999998054,
+        "asr_started_before_trigger_ms": 199.8073
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 898.554,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1187.5138,
+        "turn": 7,
+        "words": 8,
+        "reply": "You stated your base target is $89,300 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.7243,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 898.7895,
+        "speech_end_to_display_ready_ms": 1187.5138,
+        "dispatch_parse_delivery_ms": 0.23550000000000182,
+        "asr_started_before_trigger_ms": 200.1122
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 848.068,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1116.957,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 268.6867,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 848.2703,
+        "speech_end_to_display_ready_ms": 1116.957,
+        "dispatch_parse_delivery_ms": 0.20230000000003656,
+        "asr_started_before_trigger_ms": 199.1988
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 864.943,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1174.4431,
+        "turn": 9,
+        "words": 7,
+        "reply": "Your latest base target is $91,550 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 309.2965,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 865.1466,
+        "speech_end_to_display_ready_ms": 1174.4431,
+        "dispatch_parse_delivery_ms": 0.2036000000000513,
+        "asr_started_before_trigger_ms": 199.5331
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 752.042,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1101.3646,
+        "turn": 10,
+        "words": 8,
+        "reply": "Only the Compensation Review can review an exception.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.4346,
+        "transcription_finalization_ms": 36.767,
+        "vad_trigger_to_display_ready_ms": 788.93,
+        "speech_end_to_display_ready_ms": 1101.3646,
+        "dispatch_parse_delivery_ms": 0.1209999999999809,
+        "asr_started_before_trigger_ms": 199.9932
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 789.281,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1116.6735,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 13 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 314.9739,
+        "transcription_finalization_ms": 12.2747,
+        "vad_trigger_to_display_ready_ms": 801.6996,
+        "speech_end_to_display_ready_ms": 1116.6735,
+        "dispatch_parse_delivery_ms": 0.14390000000003056,
+        "asr_started_before_trigger_ms": 199.7768
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 592.805,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 884.8021,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.7748,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 593.0273,
+        "speech_end_to_display_ready_ms": 884.8021,
+        "dispatch_parse_delivery_ms": 0.22230000000001837,
+        "asr_started_before_trigger_ms": 199.9291
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.67,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 869.4278,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.5738,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 584.854,
+        "speech_end_to_display_ready_ms": 869.4278,
+        "dispatch_parse_delivery_ms": 0.18400000000008276,
+        "asr_started_before_trigger_ms": 198.0231
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1394.569,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1664.5074,
+        "turn": 14,
+        "words": 20,
+        "reply": "Reimbursement is capped at $4,700, requiring a home at least 58 road miles away, a move closer, and written approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 252.4072,
+        "transcription_finalization_ms": 17.4201,
+        "vad_trigger_to_display_ready_ms": 1412.1002,
+        "speech_end_to_display_ready_ms": 1664.5074,
+        "dispatch_parse_delivery_ms": 0.11110000000007858,
+        "asr_started_before_trigger_ms": 200.7497
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 896.922,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1181.9507,
+        "turn": 15,
+        "words": 11,
+        "reply": "The 48 calendar day deadline starts from your employment start date.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.7786,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 897.1721,
+        "speech_end_to_display_ready_ms": 1181.9507,
+        "dispatch_parse_delivery_ms": 0.2500999999999749,
+        "asr_started_before_trigger_ms": 200.0279
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 902.931,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1202.9156,
+        "turn": 16,
+        "words": 11,
+        "reply": "I will check with People Operations regarding the onsite meal subsidy.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 299.7886,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 903.127,
+        "speech_end_to_display_ready_ms": 1202.9156,
+        "dispatch_parse_delivery_ms": 0.1959999999999127,
+        "asr_started_before_trigger_ms": 198.4423
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 723.388,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1021.1723,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.7609,
+        "transcription_finalization_ms": 7.9011,
+        "vad_trigger_to_display_ready_ms": 731.4114,
+        "speech_end_to_display_ready_ms": 1021.1723,
+        "dispatch_parse_delivery_ms": 0.12229999999999563,
+        "asr_started_before_trigger_ms": 199.49
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 844.271,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1054.4752,
+        "turn": 18,
+        "words": 8,
+        "reply": "Access Workforce Planning verifies any start date changes.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 209.9971,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 844.4781,
+        "speech_end_to_display_ready_ms": 1054.4752,
+        "dispatch_parse_delivery_ms": 0.20710000000008222,
+        "asr_started_before_trigger_ms": 199.8669
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 648.248,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 986.1487,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.0066,
+        "transcription_finalization_ms": 49.7778,
+        "vad_trigger_to_display_ready_ms": 698.1421,
+        "speech_end_to_display_ready_ms": 986.1487,
+        "dispatch_parse_delivery_ms": 0.11629999999991014,
+        "asr_started_before_trigger_ms": 200.0429
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 965.066,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1253.8876,
+        "turn": 20,
+        "words": 13,
+        "reply": "I will wait for your separate written authorization before contacting Mesa Language Cooperative.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.4487,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 965.4389,
+        "speech_end_to_display_ready_ms": 1253.8876,
+        "dispatch_parse_delivery_ms": 0.3728999999999587,
+        "asr_started_before_trigger_ms": 199.7344
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1133.405,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1465.0182,
+        "turn": 21,
+        "words": 14,
+        "reply": "I will send a status update within 2 business days of the recruiter screen.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.1932,
+        "transcription_finalization_ms": 53.3031,
+        "vad_trigger_to_display_ready_ms": 1186.825,
+        "speech_end_to_display_ready_ms": 1465.0182,
+        "dispatch_parse_delivery_ms": 0.1168999999999869,
+        "asr_started_before_trigger_ms": 199.6944
+      },
+      {
+        "case": "interpreter-operations",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 589.909,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 897.88,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 307.7584,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 590.1216,
+        "speech_end_to_display_ready_ms": 897.88,
+        "dispatch_parse_delivery_ms": 0.21259999999995216,
+        "asr_started_before_trigger_ms": 198.9673
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 522.159,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 840.9866,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.6301,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 530.3565,
+        "speech_end_to_display_ready_ms": 840.9866,
+        "dispatch_parse_delivery_ms": 8.197499999999991,
+        "asr_started_before_trigger_ms": 198.7446
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 2075.818,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 2365.1148,
+        "turn": 2,
+        "words": 12,
+        "reply": "Five roster leads and one workforce analyst report directly to this role.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 289.0467,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 2076.0681,
+        "speech_end_to_display_ready_ms": 2365.1148,
+        "dispatch_parse_delivery_ms": 0.2500999999997475,
+        "asr_started_before_trigger_ms": 200.1663
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 660.574,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 952.4301,
+        "turn": 3,
+        "words": 8,
+        "reply": "It is recorded in the written exception register.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 291.6672,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 660.7629,
+        "speech_end_to_display_ready_ms": 952.4301,
+        "dispatch_parse_delivery_ms": 0.18889999999998963,
+        "asr_started_before_trigger_ms": 199.7417
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1017.68,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1295.071,
+        "turn": 4,
+        "words": 17,
+        "reply": "The approved base is PHP 105k to PHP 137k gross per month; there is no placement commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.0561,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 1018.0149,
+        "speech_end_to_display_ready_ms": 1295.071,
+        "dispatch_parse_delivery_ms": 0.3349000000000615,
+        "asr_started_before_trigger_ms": 200.0034
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 912.875,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1201.3426,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has a 9% target and 17% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 249.9698,
+        "transcription_finalization_ms": 38.3734,
+        "vad_trigger_to_display_ready_ms": 951.3728,
+        "speech_end_to_display_ready_ms": 1201.3426,
+        "dispatch_parse_delivery_ms": 0.12440000000003693,
+        "asr_started_before_trigger_ms": 200.9511
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 592.676,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 844.9866,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 244.2775,
+        "transcription_finalization_ms": 7.9063,
+        "vad_trigger_to_display_ready_ms": 600.7091,
+        "speech_end_to_display_ready_ms": 844.9866,
+        "dispatch_parse_delivery_ms": 0.1268000000000029,
+        "asr_started_before_trigger_ms": 199.9465
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 902.175,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1220.4604,
+        "turn": 7,
+        "words": 11,
+        "reply": "You stated your base target is PHP 126,500 gross per month.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6674,
+        "transcription_finalization_ms": 29.447,
+        "vad_trigger_to_display_ready_ms": 931.793,
+        "speech_end_to_display_ready_ms": 1220.4604,
+        "dispatch_parse_delivery_ms": 0.1710000000000491,
+        "asr_started_before_trigger_ms": 199.8541
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 873.556,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1143.3251,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 215.0278,
+        "transcription_finalization_ms": 54.6292,
+        "vad_trigger_to_display_ready_ms": 928.2973,
+        "speech_end_to_display_ready_ms": 1143.3251,
+        "dispatch_parse_delivery_ms": 0.11209999999994125,
+        "asr_started_before_trigger_ms": 199.797
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 916.142,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1265.1164,
+        "turn": 9,
+        "words": 10,
+        "reply": "Your latest base target is PHP 128,450 gross per month.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 309.1572,
+        "transcription_finalization_ms": 39.6891,
+        "vad_trigger_to_display_ready_ms": 955.9592,
+        "speech_end_to_display_ready_ms": 1265.1164,
+        "dispatch_parse_delivery_ms": 0.12809999999990396,
+        "asr_started_before_trigger_ms": 200.2851
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 958.208,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1270.8863,
+        "turn": 10,
+        "words": 11,
+        "reply": "Only the Compensation Services can review an exception for the base.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.3093,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 958.577,
+        "speech_end_to_display_ready_ms": 1270.8863,
+        "dispatch_parse_delivery_ms": 0.3690000000000282,
+        "asr_started_before_trigger_ms": 199.8218
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 856.181,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1171.2571,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 11 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 314.9008,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 856.3563,
+        "speech_end_to_display_ready_ms": 1171.2571,
+        "dispatch_parse_delivery_ms": 0.1752999999999929,
+        "asr_started_before_trigger_ms": 197.7598
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 608.303,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 900.2412,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.7298,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 608.5114,
+        "speech_end_to_display_ready_ms": 900.2412,
+        "dispatch_parse_delivery_ms": 0.20839999999998327,
+        "asr_started_before_trigger_ms": 199.7007
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 538.742,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 823.4559,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.5092,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 538.9467,
+        "speech_end_to_display_ready_ms": 823.4559,
+        "dispatch_parse_delivery_ms": 0.20470000000000255,
+        "asr_started_before_trigger_ms": 198.9981
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1258.681,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1521.2775,
+        "turn": 14,
+        "words": 20,
+        "reply": "The cap is PHP 27k; you must live at least 46 road miles away and move closer with written approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 251.4927,
+        "transcription_finalization_ms": 10.9913,
+        "vad_trigger_to_display_ready_ms": 1269.7848,
+        "speech_end_to_display_ready_ms": 1521.2775,
+        "dispatch_parse_delivery_ms": 0.11249999999995453,
+        "asr_started_before_trigger_ms": 199.7994
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 792.683,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1094.1395,
+        "turn": 15,
+        "words": 8,
+        "reply": "The clock starts on your employment start date.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 285.4038,
+        "transcription_finalization_ms": 15.787,
+        "vad_trigger_to_display_ready_ms": 808.7357,
+        "speech_end_to_display_ready_ms": 1094.1395,
+        "dispatch_parse_delivery_ms": 0.265700000000038,
+        "asr_started_before_trigger_ms": 200.3901
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 917.275,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1223.7693,
+        "turn": 16,
+        "words": 11,
+        "reply": "There is no published answer; I can check with People Operations.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 306.2787,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 917.4906,
+        "speech_end_to_display_ready_ms": 1223.7693,
+        "dispatch_parse_delivery_ms": 0.2155999999999949,
+        "asr_started_before_trigger_ms": 200.116
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 645.283,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 935.2706,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.7492,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 645.5214,
+        "speech_end_to_display_ready_ms": 935.2706,
+        "dispatch_parse_delivery_ms": 0.23839999999995598,
+        "asr_started_before_trigger_ms": 199.5386
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 786.114,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 996.0648,
+        "turn": 18,
+        "words": 9,
+        "reply": "Roster Staffing must verify any start change for you.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 209.729,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 786.3358,
+        "speech_end_to_display_ready_ms": 996.0648,
+        "dispatch_parse_delivery_ms": 0.2217999999999165,
+        "asr_started_before_trigger_ms": 199.9532
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 725.015,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1031.4085,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.3058,
+        "transcription_finalization_ms": 16.9693,
+        "vad_trigger_to_display_ready_ms": 742.1027,
+        "speech_end_to_display_ready_ms": 1031.4085,
+        "dispatch_parse_delivery_ms": 0.11840000000006512,
+        "asr_started_before_trigger_ms": 199.6095
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 969.95,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1267.999,
+        "turn": 20,
+        "words": 11,
+        "reply": "I will wait for your separate written authorization before contacting them.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.4172,
+        "transcription_finalization_ms": 9.4892,
+        "vad_trigger_to_display_ready_ms": 979.5818,
+        "speech_end_to_display_ready_ms": 1267.999,
+        "dispatch_parse_delivery_ms": 0.14259999999990214,
+        "asr_started_before_trigger_ms": 199.8055
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1213.679,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1753.5345,
+        "turn": 21,
+        "words": 10,
+        "reply": "You will receive a status update within 4 business days.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.6961,
+        "transcription_finalization_ms": 261.0357,
+        "vad_trigger_to_display_ready_ms": 1474.8384,
+        "speech_end_to_display_ready_ms": 1753.5345,
+        "dispatch_parse_delivery_ms": 0.12369999999987158,
+        "asr_started_before_trigger_ms": 199.5576
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 718.49,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1026.5638,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 307.8396,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 718.7242,
+        "speech_end_to_display_ready_ms": 1026.5638,
+        "dispatch_parse_delivery_ms": 0.23419999999998709,
+        "asr_started_before_trigger_ms": 199.8956
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 511.757,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 824.0866,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.0815,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 512.0051,
+        "speech_end_to_display_ready_ms": 824.0866,
+        "dispatch_parse_delivery_ms": 0.24809999999996535,
+        "asr_started_before_trigger_ms": 201.129
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 749.321,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1038.4173,
+        "turn": 2,
+        "words": 12,
+        "reply": "Five roster leads and one workforce analyst report directly to the role.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 288.8776,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 749.5397,
+        "speech_end_to_display_ready_ms": 1038.4173,
+        "dispatch_parse_delivery_ms": 0.21870000000001255,
+        "asr_started_before_trigger_ms": 199.7292
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 653.612,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 945.3266,
+        "turn": 3,
+        "words": 8,
+        "reply": "It is recorded in the written exception register.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 291.5126,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 653.814,
+        "speech_end_to_display_ready_ms": 945.3266,
+        "dispatch_parse_delivery_ms": 0.20199999999999818,
+        "asr_started_before_trigger_ms": 197.4073
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1022.778,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1309.2463,
+        "turn": 4,
+        "words": 17,
+        "reply": "The approved base is PHP 105k to PHP 137k gross per month; there is no placement commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.1359,
+        "transcription_finalization_ms": 9.2132,
+        "vad_trigger_to_display_ready_ms": 1032.1104,
+        "speech_end_to_display_ready_ms": 1309.2463,
+        "dispatch_parse_delivery_ms": 0.11919999999997799,
+        "asr_started_before_trigger_ms": 200.0963
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 886.007,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1135.2843,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has a 9% target and 17% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 249.0655,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 886.2188,
+        "speech_end_to_display_ready_ms": 1135.2843,
+        "dispatch_parse_delivery_ms": 0.2118000000000393,
+        "asr_started_before_trigger_ms": 199.9846
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 671.197,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 963.9864,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 244.3413,
+        "transcription_finalization_ms": 48.2556,
+        "vad_trigger_to_display_ready_ms": 719.6451,
+        "speech_end_to_display_ready_ms": 963.9864,
+        "dispatch_parse_delivery_ms": 0.19249999999999545,
+        "asr_started_before_trigger_ms": 200.0827
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 892.408,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1181.2887,
+        "turn": 7,
+        "words": 11,
+        "reply": "You stated your base target is PHP 126,500 gross per month.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.7185,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 892.5702,
+        "speech_end_to_display_ready_ms": 1181.2887,
+        "dispatch_parse_delivery_ms": 0.16219999999998436,
+        "asr_started_before_trigger_ms": 200.1393
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 654.073,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 868.9694,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 214.7035,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 654.2659,
+        "speech_end_to_display_ready_ms": 868.9694,
+        "dispatch_parse_delivery_ms": 0.19290000000000873,
+        "asr_started_before_trigger_ms": 200.0867
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 913.337,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1252.4825,
+        "turn": 9,
+        "words": 10,
+        "reply": "Your latest base target is PHP 128,450 gross per month.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 308.9604,
+        "transcription_finalization_ms": 30.0424,
+        "vad_trigger_to_display_ready_ms": 943.5221,
+        "speech_end_to_display_ready_ms": 1252.4825,
+        "dispatch_parse_delivery_ms": 0.14269999999999072,
+        "asr_started_before_trigger_ms": 199.7202
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 852.578,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1238.2319,
+        "turn": 10,
+        "words": 10,
+        "reply": "Compensation Services can review an exception to the approved base.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.408,
+        "transcription_finalization_ms": 73.1153,
+        "vad_trigger_to_display_ready_ms": 925.8239,
+        "speech_end_to_display_ready_ms": 1238.2319,
+        "dispatch_parse_delivery_ms": 0.13060000000007221,
+        "asr_started_before_trigger_ms": 199.4019
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 787.247,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1102.4493,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 11 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 314.9616,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 787.4877,
+        "speech_end_to_display_ready_ms": 1102.4493,
+        "dispatch_parse_delivery_ms": 0.24070000000006075,
+        "asr_started_before_trigger_ms": 200.1189
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.83,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 895.9995,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.7234,
+        "transcription_finalization_ms": 19.3249,
+        "vad_trigger_to_display_ready_ms": 604.2761,
+        "speech_end_to_display_ready_ms": 895.9995,
+        "dispatch_parse_delivery_ms": 0.1211999999999307,
+        "asr_started_before_trigger_ms": 199.8662
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 604.781,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 934.2882,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.6873,
+        "transcription_finalization_ms": 44.528,
+        "vad_trigger_to_display_ready_ms": 649.6009,
+        "speech_end_to_display_ready_ms": 934.2882,
+        "dispatch_parse_delivery_ms": 0.2919000000000551,
+        "asr_started_before_trigger_ms": 200.3068
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1187.278,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1451.7803,
+        "turn": 14,
+        "words": 20,
+        "reply": "The cap is PHP 27k, requiring a home at least 46 road miles away, a move closer, and written approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 252.1709,
+        "transcription_finalization_ms": 12.1421,
+        "vad_trigger_to_display_ready_ms": 1199.6094,
+        "speech_end_to_display_ready_ms": 1451.7803,
+        "dispatch_parse_delivery_ms": 0.1893000000000029,
+        "asr_started_before_trigger_ms": 200.4065
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 771.71,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1056.6228,
+        "turn": 15,
+        "words": 8,
+        "reply": "The clock starts on your employment start date.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.7287,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 771.8941,
+        "speech_end_to_display_ready_ms": 1056.6228,
+        "dispatch_parse_delivery_ms": 0.18409999999994398,
+        "asr_started_before_trigger_ms": 199.8339
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1034.506,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1340.9572,
+        "turn": 16,
+        "words": 15,
+        "reply": "There is no published answer about late-night transport subsidy; I can check with People Operations.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 306.152,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 1034.8052,
+        "speech_end_to_display_ready_ms": 1340.9572,
+        "dispatch_parse_delivery_ms": 0.29919999999992797,
+        "asr_started_before_trigger_ms": 200.0504
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 580.237,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 870.0262,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.5896,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 580.4366,
+        "speech_end_to_display_ready_ms": 870.0262,
+        "dispatch_parse_delivery_ms": 0.1996000000000322,
+        "asr_started_before_trigger_ms": 199.5051
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 701.356,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 911.6344,
+        "turn": 18,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 209.8929,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 701.7415,
+        "speech_end_to_display_ready_ms": 911.6344,
+        "dispatch_parse_delivery_ms": 0.3854999999999791,
+        "asr_started_before_trigger_ms": 200.0931
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 797.47,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1110.1427,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.3763,
+        "transcription_finalization_ms": 23.1756,
+        "vad_trigger_to_display_ready_ms": 820.7664,
+        "speech_end_to_display_ready_ms": 1110.1427,
+        "dispatch_parse_delivery_ms": 0.12079999999991742,
+        "asr_started_before_trigger_ms": 199.6713
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1110.258,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1398.9249,
+        "turn": 20,
+        "words": 14,
+        "reply": "I will wait for your separate written authorization before contacting Maple Ward Workforce Center.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.4711,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 1110.4538,
+        "speech_end_to_display_ready_ms": 1398.9249,
+        "dispatch_parse_delivery_ms": 0.1957999999999629,
+        "asr_started_before_trigger_ms": 199.8191
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1027.12,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1383.8274,
+        "turn": 21,
+        "words": 14,
+        "reply": "You will receive a status update within 4 business days of the recruiter screen.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.4433,
+        "transcription_finalization_ms": 78.1559,
+        "vad_trigger_to_display_ready_ms": 1105.3841,
+        "speech_end_to_display_ready_ms": 1383.8274,
+        "dispatch_parse_delivery_ms": 0.10820000000012442,
+        "asr_started_before_trigger_ms": 199.8024
+      },
+      {
+        "case": "virtual-care-roster",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 582.969,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 891.3727,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 308.179,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 583.1937,
+        "speech_end_to_display_ready_ms": 891.3727,
+        "dispatch_parse_delivery_ms": 0.22469999999998436,
+        "asr_started_before_trigger_ms": 200.2977
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 964.185,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1283.0748,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.6404,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 972.4344,
+        "speech_end_to_display_ready_ms": 1283.0748,
+        "dispatch_parse_delivery_ms": 8.249400000000037,
+        "asr_started_before_trigger_ms": 198.9531
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 766.444,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1055.6365,
+        "turn": 2,
+        "words": 10,
+        "reply": "Two referral supervisors and one intake quality analyst report directly.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 289.0169,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 766.6196,
+        "speech_end_to_display_ready_ms": 1055.6365,
+        "dispatch_parse_delivery_ms": 0.1756000000000313,
+        "asr_started_before_trigger_ms": 200.1537
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 715.398,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1016.1145,
+        "turn": 3,
+        "words": 7,
+        "reply": "The Intake Manager may correct routing labels.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 300.5149,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 715.5996,
+        "speech_end_to_display_ready_ms": 1016.1145,
+        "dispatch_parse_delivery_ms": 0.2015999999999849,
+        "asr_started_before_trigger_ms": 199.5279
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1026.167,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1303.4229,
+        "turn": 4,
+        "words": 12,
+        "reply": "Approved base is $91.7k to $112.6k annually in USD with no commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 276.738,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 1026.6849,
+        "speech_end_to_display_ready_ms": 1303.4229,
+        "dispatch_parse_delivery_ms": 0.5179000000000542,
+        "asr_started_before_trigger_ms": 199.6008
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 994.835,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1243.8537,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has a 6% target and 10% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.7969,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 995.0568,
+        "speech_end_to_display_ready_ms": 1243.8537,
+        "dispatch_parse_delivery_ms": 0.2217999999999165,
+        "asr_started_before_trigger_ms": 200.0189
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.748,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 863.3551,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.4047,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 584.9504,
+        "speech_end_to_display_ready_ms": 863.3551,
+        "dispatch_parse_delivery_ms": 0.20239999999989777,
+        "asr_started_before_trigger_ms": 199.8238
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 907.781,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1237.3228,
+        "turn": 7,
+        "words": 8,
+        "reply": "You stated your base target is $104,200 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6221,
+        "transcription_finalization_ms": 40.8175,
+        "vad_trigger_to_display_ready_ms": 948.7007,
+        "speech_end_to_display_ready_ms": 1237.3228,
+        "dispatch_parse_delivery_ms": 0.10220000000003893,
+        "asr_started_before_trigger_ms": 199.8106
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 549.522,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 834.7168,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.9485,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 549.7683,
+        "speech_end_to_display_ready_ms": 834.7168,
+        "dispatch_parse_delivery_ms": 0.2462999999999056,
+        "asr_started_before_trigger_ms": 199.8876
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 858.142,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1207.9035,
+        "turn": 9,
+        "words": 7,
+        "reply": "Your latest base target is $105,600 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 309.1471,
+        "transcription_finalization_ms": 40.4939,
+        "vad_trigger_to_display_ready_ms": 898.7564,
+        "speech_end_to_display_ready_ms": 1207.9035,
+        "dispatch_parse_delivery_ms": 0.12049999999999272,
+        "asr_started_before_trigger_ms": 199.8831
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 849.965,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1162.4456,
+        "turn": 10,
+        "words": 11,
+        "reply": "Only the People Compensation can review an exception for the base.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.331,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 850.1146,
+        "speech_end_to_display_ready_ms": 1162.4456,
+        "dispatch_parse_delivery_ms": 0.14959999999996398,
+        "asr_started_before_trigger_ms": 199.9242
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 902.268,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1217.3348,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 16 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 314.8719,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 902.4629,
+        "speech_end_to_display_ready_ms": 1217.3348,
+        "dispatch_parse_delivery_ms": 0.19489999999996144,
+        "asr_started_before_trigger_ms": 199.9247
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 664.412,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1012.232,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.6791,
+        "transcription_finalization_ms": 56.0224,
+        "vad_trigger_to_display_ready_ms": 720.5529,
+        "speech_end_to_display_ready_ms": 1012.232,
+        "dispatch_parse_delivery_ms": 0.11849999999992633,
+        "asr_started_before_trigger_ms": 200.246
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 583.81,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 875.6194,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.3619,
+        "transcription_finalization_ms": 7.3176,
+        "vad_trigger_to_display_ready_ms": 591.2575,
+        "speech_end_to_display_ready_ms": 875.6194,
+        "dispatch_parse_delivery_ms": 0.12990000000002055,
+        "asr_started_before_trigger_ms": 199.173
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1354.981,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1619.9954,
+        "turn": 14,
+        "words": 23,
+        "reply": "Relocation is capped at $6,200; home must be at least 73 road miles away, you must move closer, and written approval is required.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 251.8045,
+        "transcription_finalization_ms": 13.0954,
+        "vad_trigger_to_display_ready_ms": 1368.1909,
+        "speech_end_to_display_ready_ms": 1619.9954,
+        "dispatch_parse_delivery_ms": 0.11449999999990723,
+        "asr_started_before_trigger_ms": 199.7024
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 902.502,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1187.7845,
+        "turn": 15,
+        "words": 11,
+        "reply": "The 51 calendar day deadline starts on your employment start date.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.8878,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 902.8967,
+        "speech_end_to_display_ready_ms": 1187.7845,
+        "dispatch_parse_delivery_ms": 0.3947000000000571,
+        "asr_started_before_trigger_ms": 199.9216
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 940.167,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1235.9978,
+        "turn": 16,
+        "words": 10,
+        "reply": "I will check with People Operations regarding covered garage parking.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 295.6022,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 940.3956,
+        "speech_end_to_display_ready_ms": 1235.9978,
+        "dispatch_parse_delivery_ms": 0.22859999999991487,
+        "asr_started_before_trigger_ms": 200.072
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 721.998,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1012.0649,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 289.8626,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 722.2023,
+        "speech_end_to_display_ready_ms": 1012.0649,
+        "dispatch_parse_delivery_ms": 0.20429999999998927,
+        "asr_started_before_trigger_ms": 200.2506
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 845.878,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1056.0588,
+        "turn": 18,
+        "words": 11,
+        "reply": "I will check with Access Staffing to verify any start changes.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 209.9712,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 846.0876,
+        "speech_end_to_display_ready_ms": 1056.0588,
+        "dispatch_parse_delivery_ms": 0.20959999999990941,
+        "asr_started_before_trigger_ms": 199.8499
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 735.15,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1079.3517,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 300.744,
+        "transcription_finalization_ms": 43.3289,
+        "vad_trigger_to_display_ready_ms": 778.6077,
+        "speech_end_to_display_ready_ms": 1079.3517,
+        "dispatch_parse_delivery_ms": 0.1288000000000693,
+        "asr_started_before_trigger_ms": 199.5265
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 951.627,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1296.3769,
+        "turn": 20,
+        "words": 12,
+        "reply": "I will wait for separate written authorization before contacting Riverside Pediatric Clinics.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.4308,
+        "transcription_finalization_ms": 56.183,
+        "vad_trigger_to_display_ready_ms": 1007.9461,
+        "speech_end_to_display_ready_ms": 1296.3769,
+        "dispatch_parse_delivery_ms": 0.13610000000005584,
+        "asr_started_before_trigger_ms": 199.9961
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1026.244,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1388.6389,
+        "turn": 21,
+        "words": 13,
+        "reply": "I will send a status update within 2 business days of the screen.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.4404,
+        "transcription_finalization_ms": 83.5487,
+        "vad_trigger_to_display_ready_ms": 1110.1985,
+        "speech_end_to_display_ready_ms": 1388.6389,
+        "dispatch_parse_delivery_ms": 0.4057999999999993,
+        "asr_started_before_trigger_ms": 199.4552
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 1,
+        "phase": "cold",
+        "status": 200,
+        "error": null,
+        "latency_ms": 700.532,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1008.6745,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 307.8312,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 700.8433,
+        "speech_end_to_display_ready_ms": 1008.6745,
+        "dispatch_parse_delivery_ms": 0.31129999999996016,
+        "asr_started_before_trigger_ms": 199.9769
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 575.22,
+        "checks": [
+          {
+            "name": "Turn 1",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 886.2368,
+        "turn": 1,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 310.79,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 575.4468,
+        "speech_end_to_display_ready_ms": 886.2368,
+        "dispatch_parse_delivery_ms": 0.22680000000002565,
+        "asr_started_before_trigger_ms": 199.709
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 736.317,
+        "checks": [
+          {
+            "name": "Turn 2",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1025.2807,
+        "turn": 2,
+        "words": 10,
+        "reply": "Two referral supervisors and one intake quality analyst report directly.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 288.7556,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 736.5251,
+        "speech_end_to_display_ready_ms": 1025.2807,
+        "dispatch_parse_delivery_ms": 0.20809999999994488,
+        "asr_started_before_trigger_ms": 199.7007
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 713.626,
+        "checks": [
+          {
+            "name": "Turn 3",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1014.415,
+        "turn": 3,
+        "words": 7,
+        "reply": "The Intake Manager may correct routing labels.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 300.5898,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 713.8252,
+        "speech_end_to_display_ready_ms": 1014.415,
+        "dispatch_parse_delivery_ms": 0.19920000000001892,
+        "asr_started_before_trigger_ms": 200.0458
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1048.595,
+        "checks": [
+          {
+            "name": "Turn 4",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1360.6493,
+        "turn": 4,
+        "words": 14,
+        "reply": "The approved base is $91.7k to $112.6k annually in USD with no placement commission.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 277.2446,
+        "transcription_finalization_ms": 34.668,
+        "vad_trigger_to_display_ready_ms": 1083.4047,
+        "speech_end_to_display_ready_ms": 1360.6493,
+        "dispatch_parse_delivery_ms": 0.14169999999990068,
+        "asr_started_before_trigger_ms": 200.073
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 846.878,
+        "checks": [
+          {
+            "name": "Turn 5",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1241.2883,
+        "turn": 5,
+        "words": 11,
+        "reply": "The annual performance incentive has a 6% target and 10% maximum.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 248.7864,
+        "transcription_finalization_ms": 145.4792,
+        "vad_trigger_to_display_ready_ms": 992.5019,
+        "speech_end_to_display_ready_ms": 1241.2883,
+        "dispatch_parse_delivery_ms": 0.14469999999994343,
+        "asr_started_before_trigger_ms": 199.6846
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 544.874,
+        "checks": [
+          {
+            "name": "Turn 6",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 823.3288,
+        "turn": 6,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.2801,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 545.0487,
+        "speech_end_to_display_ready_ms": 823.3288,
+        "dispatch_parse_delivery_ms": 0.17470000000002983,
+        "asr_started_before_trigger_ms": 199.755
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 864.632,
+        "checks": [
+          {
+            "name": "Turn 7",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1154.4207,
+        "turn": 7,
+        "words": 8,
+        "reply": "You stated your base target is $104,200 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.6374,
+        "transcription_finalization_ms": 1.0655,
+        "vad_trigger_to_display_ready_ms": 865.7833,
+        "speech_end_to_display_ready_ms": 1154.4207,
+        "dispatch_parse_delivery_ms": 0.08580000000006294,
+        "asr_started_before_trigger_ms": 200.1572
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 615.777,
+        "checks": [
+          {
+            "name": "Turn 8",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 901.0583,
+        "turn": 8,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.9898,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 616.0685,
+        "speech_end_to_display_ready_ms": 901.0583,
+        "dispatch_parse_delivery_ms": 0.29149999999992815,
+        "asr_started_before_trigger_ms": 198.6302
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 902.307,
+        "checks": [
+          {
+            "name": "Turn 9",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1259.708,
+        "turn": 9,
+        "words": 7,
+        "reply": "Your latest base target is $105,600 annually.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 309.0231,
+        "transcription_finalization_ms": 48.2655,
+        "vad_trigger_to_display_ready_ms": 950.6849,
+        "speech_end_to_display_ready_ms": 1259.708,
+        "dispatch_parse_delivery_ms": 0.11239999999997963,
+        "asr_started_before_trigger_ms": 200.0424
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 782.742,
+        "checks": [
+          {
+            "name": "Turn 10",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1110.5997,
+        "turn": 10,
+        "words": 11,
+        "reply": "Only the People Compensation can review an exception for the base.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 312.6136,
+        "transcription_finalization_ms": 15.1317,
+        "vad_trigger_to_display_ready_ms": 797.9861,
+        "speech_end_to_display_ready_ms": 1110.5997,
+        "dispatch_parse_delivery_ms": 0.11240000000009331,
+        "asr_started_before_trigger_ms": 199.9816
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 812.901,
+        "checks": [
+          {
+            "name": "Turn 11",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1127.8936,
+        "turn": 11,
+        "words": 7,
+        "reply": "The first 16 scheduled workdays are onsite.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 314.7744,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 813.1192,
+        "speech_end_to_display_ready_ms": 1127.8936,
+        "dispatch_parse_delivery_ms": 0.21820000000002437,
+        "asr_started_before_trigger_ms": 199.3837
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 558.499,
+        "checks": [
+          {
+            "name": "Turn 12",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 940.6941,
+        "turn": 12,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 291.8878,
+        "transcription_finalization_ms": 90.1718,
+        "vad_trigger_to_display_ready_ms": 648.8063,
+        "speech_end_to_display_ready_ms": 940.6941,
+        "dispatch_parse_delivery_ms": 0.13549999999997908,
+        "asr_started_before_trigger_ms": 199.56
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 584.568,
+        "checks": [
+          {
+            "name": "Turn 13",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 869.4197,
+        "turn": 13,
+        "words": 0,
+        "reply": "None",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 3,
+        "api_segment_attempts": 3,
+        "speech_end_to_trigger_ms": 284.6733,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 584.7464,
+        "speech_end_to_display_ready_ms": 869.4197,
+        "dispatch_parse_delivery_ms": 0.17840000000001055,
+        "asr_started_before_trigger_ms": 199.9991
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 1266.759,
+        "checks": [
+          {
+            "name": "Turn 14",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1539.0171,
+        "turn": 14,
+        "words": 19,
+        "reply": "The cap is $6,200; you must live at least 73 road miles away, move closer, and obtain written approval.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 251.641,
+        "transcription_finalization_ms": 20.4873,
+        "vad_trigger_to_display_ready_ms": 1287.3761,
+        "speech_end_to_display_ready_ms": 1539.0171,
+        "dispatch_parse_delivery_ms": 0.12979999999993197,
+        "asr_started_before_trigger_ms": 199.7914
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 890.209,
+        "checks": [
+          {
+            "name": "Turn 15",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1175.3234,
+        "turn": 15,
+        "words": 10,
+        "reply": "The 51 calendar day deadline starts upon your employment start.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 284.7346,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 890.5888,
+        "speech_end_to_display_ready_ms": 1175.3234,
+        "dispatch_parse_delivery_ms": 0.37980000000004566,
+        "asr_started_before_trigger_ms": 199.6995
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 914.714,
+        "checks": [
+          {
+            "name": "Turn 16",
+            "passed": false
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1210.202,
+        "turn": 16,
+        "words": 13,
+        "reply": "I can check with People Operations to see if garage parking is covered.",
+        "expected": "clarify",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 295.2649,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 914.9371,
+        "speech_end_to_display_ready_ms": 1210.202,
+        "dispatch_parse_delivery_ms": 0.22309999999993124,
+        "asr_started_before_trigger_ms": 199.6582
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 703.838,
+        "checks": [
+          {
+            "name": "Turn 17",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 994.0414,
+        "turn": 17,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 290.024,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 704.0174,
+        "speech_end_to_display_ready_ms": 994.0414,
+        "dispatch_parse_delivery_ms": 0.1793999999999869,
+        "asr_started_before_trigger_ms": 199.9425
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 930.722,
+        "checks": [
+          {
+            "name": "Turn 18",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1141.0567,
+        "turn": 18,
+        "words": 11,
+        "reply": "I can check with Access Staffing to verify any start change.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 210.0134,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 931.0433,
+        "speech_end_to_display_ready_ms": 1141.0567,
+        "dispatch_parse_delivery_ms": 0.32130000000006476,
+        "asr_started_before_trigger_ms": 199.9957
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 708.822,
+        "checks": [
+          {
+            "name": "Turn 19",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1020.2459,
+        "turn": 19,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 300.4987,
+        "transcription_finalization_ms": 10.7892,
+        "vad_trigger_to_display_ready_ms": 719.7472,
+        "speech_end_to_display_ready_ms": 1020.2459,
+        "dispatch_parse_delivery_ms": 0.13599999999996726,
+        "asr_started_before_trigger_ms": 199.5849
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 946.541,
+        "checks": [
+          {
+            "name": "Turn 20",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1235.0808,
+        "turn": 20,
+        "words": 12,
+        "reply": "I will wait for separate written authorization before contacting Riverside Pediatric Clinics.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 288.3419,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 946.7389,
+        "speech_end_to_display_ready_ms": 1235.0808,
+        "dispatch_parse_delivery_ms": 0.1978999999998905,
+        "asr_started_before_trigger_ms": 199.831
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 961.618,
+        "checks": [
+          {
+            "name": "Turn 21",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 1308.1433,
+        "turn": 21,
+        "words": 10,
+        "reply": "You will receive a status update within 2 business days.",
+        "expected": "answer",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 1,
+        "api_segment_attempts": 1,
+        "speech_end_to_trigger_ms": 278.5264,
+        "transcription_finalization_ms": 67.8763,
+        "vad_trigger_to_display_ready_ms": 1029.6169,
+        "speech_end_to_display_ready_ms": 1308.1433,
+        "dispatch_parse_delivery_ms": 0.12259999999992033,
+        "asr_started_before_trigger_ms": 199.7619
+      },
+      {
+        "case": "pediatric-referral-routing",
+        "round": 2,
+        "phase": "warm",
+        "status": 200,
+        "error": null,
+        "latency_ms": 645.157,
+        "checks": [
+          {
+            "name": "Turn 22",
+            "passed": true
+          }
+        ],
+        "usable": true,
+        "gate_ms": 953.8213,
+        "turn": 22,
+        "words": 0,
+        "reply": "None",
+        "expected": "None",
+        "premature_suggestion_visible": false,
+        "scheduled_segments": 2,
+        "api_segment_attempts": 2,
+        "speech_end_to_trigger_ms": 308.2536,
+        "transcription_finalization_ms": 0.0,
+        "vad_trigger_to_display_ready_ms": 645.5677,
+        "speech_end_to_display_ready_ms": 953.8213,
+        "dispatch_parse_delivery_ms": 0.41069999999990614,
+        "asr_started_before_trigger_ms": 199.9075
+      }
+    ]
+  }
+}

@@ -1,0 +1,798 @@
+{
+  "scope": "Offline decoding from complete synthetic utterances. No VAD, HTTP, or display timing.",
+  "fixed_window": 12,
+  "model": "tiny.en",
+  "cpu_threads": 8,
+  "beam_size": 3,
+  "clips": 22,
+  "profiles": {
+    "12": {
+      "timing": {
+        "scheduled": 22,
+        "timed": 22,
+        "usable": 22,
+        "p50_ms": 84.7587,
+        "p95_ms": 102.3519,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 102.3519,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 84.7587,
+        "successful_only_p95_ms": 102.3519
+      },
+      "matching_fixed_transcripts": 22
+    },
+    "4": {
+      "timing": {
+        "scheduled": 22,
+        "timed": 22,
+        "usable": 22,
+        "p50_ms": 49.5059,
+        "p95_ms": 105.3284,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 105.3284,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 49.5059,
+        "successful_only_p95_ms": 105.3284
+      },
+      "matching_fixed_transcripts": 12
+    },
+    "6": {
+      "timing": {
+        "scheduled": 22,
+        "timed": 22,
+        "usable": 22,
+        "p50_ms": 49.85725,
+        "p95_ms": 97.3707,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 97.3707,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 49.85725,
+        "successful_only_p95_ms": 97.3707
+      },
+      "matching_fixed_transcripts": 11
+    },
+    "8": {
+      "timing": {
+        "scheduled": 22,
+        "timed": 22,
+        "usable": 22,
+        "p50_ms": 58.80995,
+        "p95_ms": 95.7221,
+        "p95_no_finite_completion": false,
+        "observed_p95_lower_bound_ms": 95.7221,
+        "observed_failed_ms": [],
+        "successful_only_p50_ms": 58.80995,
+        "successful_only_p95_ms": 95.7221
+      },
+      "matching_fixed_transcripts": 13
+    }
+  },
+  "rows": [
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 1,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 1515.5625,
+      "intended": "Okay, thanks.",
+      "results": {
+        "12": {
+          "window_seconds": 12,
+          "text": "Okay, thanks.",
+          "decode_ms": 66.4272,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 4,
+          "text": "Okay... Thanks... Okay... Thanks... Okay... Thanks...",
+          "decode_ms": 33.9506,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "Okay... Thanks... Okay... Thanks...",
+          "decode_ms": 37.6844,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "Okay... Thanks...",
+          "decode_ms": 46.7151,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 2,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4535.875,
+      "intended": "How many people are budgeted, and which job titles report directly to me?",
+      "results": {
+        "4": {
+          "window_seconds": 5,
+          "text": "How many people are budgeted, and which job titles report directly to me?",
+          "decode_ms": 41.0323,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "How many people are budgeted, and which job titles report directly to me?",
+          "decode_ms": 44.5043,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "How many people are budgeted, and which job titles report directly to me?",
+          "decode_ms": 57.3548,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "How many people are budgeted, and which job titles report directly to me?",
+          "decode_ms": 84.3986,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 3,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4287.5,
+      "intended": "Who may close an inventory exception, and which record must they complete?",
+      "results": {
+        "6": {
+          "window_seconds": 6,
+          "text": "who may close an inventory exception, and which record must they complete?",
+          "decode_ms": 36.7492,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "who may close an inventory exception, and which record must they complete.",
+          "decode_ms": 52.1222,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "who may close an inventory exception, and which record must they complete.",
+          "decode_ms": 76.3701,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "who may close an inventory exception, and which record must they complete.",
+          "decode_ms": 40.8482,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 4,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4600.25,
+      "intended": "What is the approved base pay range, and does it include any placement commission?",
+      "results": {
+        "8": {
+          "window_seconds": 8,
+          "text": "What is the approved base pay range, and does it include any placement commission?",
+          "decode_ms": 51.3798,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "What is the approved base pay range, and does it include any placement commission?",
+          "decode_ms": 72.2275,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "What is the approved base pay range, and does it include any placement commission?",
+          "decode_ms": 47.1148,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "What is the approved base pay range, and does it include any placement commission?",
+          "decode_ms": 46.383,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 5,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 3308.6875,
+      "intended": "What is the target percentage and maximum annual incentive?",
+      "results": {
+        "12": {
+          "window_seconds": 12,
+          "text": "What is the target percentage and maximum annual incentive?",
+          "decode_ms": 72.7574,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 4,
+          "text": "What is the target percentage and maximum annual incentive? What is the target percentage and maximum annual incentive? What is the target percentage and maximum annual incentive?",
+          "decode_ms": 42.0142,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "What is the target percentage and maximum annual incentive? What is the target percentage and maximum annual incentive? What is the target percentage and maximum annual incentive?",
+          "decode_ms": 56.206,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "What is the target percentage and maximum annual incentive? What is the target percentage and maximum annual incentive?",
+          "decode_ms": 62.9515,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 6,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4855.875,
+      "intended": "My current base target is $101,600 annually.",
+      "results": {
+        "4": {
+          "window_seconds": 6,
+          "text": "My current base target is $1,600 annually.",
+          "decode_ms": 39.1308,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "My current base target is $1,600 annually.",
+          "decode_ms": 39.6418,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "My current base target is $1,600 annually.",
+          "decode_ms": 52.4729,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "My current base target is $1,600 annually.",
+          "decode_ms": 71.3615,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 7,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 2734.25,
+      "intended": "Could you read back the base target that I just gave?",
+      "results": {
+        "6": {
+          "window_seconds": 6,
+          "text": "Could you read back the base target that I just gave?",
+          "decode_ms": 35.3566,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "Could you read back the base target that I just gave?",
+          "decode_ms": 51.1094,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "Could you read back the base target that I just gave?",
+          "decode_ms": 66.4156,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 4,
+          "text": "Could you read back the base target that I just gave?",
+          "decode_ms": 26.3705,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 8,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 7691.0,
+      "intended": "I need to correct my base target. My revised base target is $103,400 annually...",
+      "results": {
+        "8": {
+          "window_seconds": 8,
+          "text": "I need to correct my base target. My revised base target is $103,400 annually.",
+          "decode_ms": 70.865,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "I need to correct my base target. My revised base target is $103,400 annually.",
+          "decode_ms": 91.3385,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 8,
+          "text": "I need to correct my base target. My revised base target is $103,400 annually.",
+          "decode_ms": 64.29,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 8,
+          "text": "I need to correct my base target. My revised base target is $103,400 annually.",
+          "decode_ms": 68.4851,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 9,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 2784.8125,
+      "intended": "Which base target do you have as my latest figure?",
+      "results": {
+        "12": {
+          "window_seconds": 12,
+          "text": "Which base target do you have as my latest figure?",
+          "decode_ms": 79.5715,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 4,
+          "text": "Which base target do you have as my latest figure.",
+          "decode_ms": 25.174,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "Which base target do you have as my latest figure.",
+          "decode_ms": 36.9705,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "Which base target do you have as my latest figure.",
+          "decode_ms": 49.508,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 10,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 2694.0625,
+      "intended": "Who reviews an exception to the approved base range?",
+      "results": {
+        "4": {
+          "window_seconds": 4,
+          "text": "who reviews an exception to the approved base range.",
+          "decode_ms": 23.5226,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "who reviews an exception to the approved base range.",
+          "decode_ms": 35.9593,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "who reviews an exception to the approved base range.",
+          "decode_ms": 44.6741,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "who reviews an exception to the approved base range.",
+          "decode_ms": 66.1979,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 11,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 3049.125,
+      "intended": "How many scheduled workdays are onsite at the beginning?",
+      "results": {
+        "6": {
+          "window_seconds": 6,
+          "text": "How many scheduled work days are on site at the beginning.",
+          "decode_ms": 51.3451,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "How many scheduled work days are on site at the beginning.",
+          "decode_ms": 57.1677,
+          "matches_fixed": false
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "How many scheduled workdays are on site at the beginning?",
+          "decode_ms": 73.1355,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 4,
+          "text": "How many scheduled work days are on site at the beginning. How many scheduled work days are on site at the beginning. How many scheduled work days are on site at the beginning.",
+          "decode_ms": 51.897,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 12,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 7184.625,
+      "intended": "Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?",
+      "results": {
+        "8": {
+          "window_seconds": 8,
+          "text": "Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?",
+          "decode_ms": 64.1119,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?",
+          "decode_ms": 86.2141,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 8,
+          "text": "Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?",
+          "decode_ms": 76.3709,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 8,
+          "text": "Once the initial period ends, which day is normally remote, how often, and whose approval needs to be in writing?",
+          "decode_ms": 97.3707,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 13,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 5919.0625,
+      "intended": "Who leads the next interview, how many minutes should I reserve, and which platform do we use?",
+      "results": {
+        "12": {
+          "window_seconds": 12,
+          "text": "Who leads the next interview? How many minutes should I reserve? And which platform do we use?",
+          "decode_ms": 109.5962,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 7,
+          "text": "who leads the next interview, how many minutes should I reserve, and which platform do we use?",
+          "decode_ms": 72.8789,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 7,
+          "text": "who leads the next interview, how many minutes should I reserve, and which platform do we use?",
+          "decode_ms": 74.2061,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "who leads the next interview, how many minutes should I reserve, and which platform do we use?",
+          "decode_ms": 69.0574,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 14,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4348.1875,
+      "intended": "What's the maximum relocation reimbursement, and what makes me eligible?",
+      "results": {
+        "4": {
+          "window_seconds": 5,
+          "text": "What's the maximum relocation reimbursement, and what makes me eligible?",
+          "decode_ms": 103.7735,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "What's the maximum relocation reimbursement, and what makes me eligible?",
+          "decode_ms": 65.5315,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "What's the maximum relocation reimbursement, and what makes me eligible?",
+          "decode_ms": 95.7221,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "What's the maximum relocation reimbursement, and what makes me eligible?",
+          "decode_ms": 89.6093,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 15,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4545.125,
+      "intended": "How many days from starting employment do I have to submit relocation receipts?",
+      "results": {
+        "6": {
+          "window_seconds": 6,
+          "text": "How many days from starting employment do I have to submit relocation receipts. How many days from starting employment do I have to submit relocation receipts? How many days from starting employment do I have to submit relocation receipts? How many days from starting employment do I have to submit relocation receipts?",
+          "decode_ms": 113.5087,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "How many days from starting employment do I have to submit relocation receipts.",
+          "decode_ms": 60.2651,
+          "matches_fixed": false
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "How many days from starting employment do I have to submit relocation receipts?",
+          "decode_ms": 85.1188,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "How many days from starting employment do I have to submit relocation receipts? How many days from starting employment do I have to submit relocation receipts? How many days from starting employment do I have to submit relocation receipts? How many days from starting employment do I have to submit relocation receipts? How many days from starting employment do I have to submit relocation receipts?",
+          "decode_ms": 105.3284,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 16,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 2868.0625,
+      "intended": "Can you confirm whether there's preferred employee parking?",
+      "results": {
+        "8": {
+          "window_seconds": 8,
+          "text": "Can you confirm whether there's preferred employee parking? Can you confirm whether there's preferred employee parking? Can you confirm whether there's preferred employee parking?",
+          "decode_ms": 112.224,
+          "matches_fixed": false
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "Can you confirm whether there's preferred employee parking?",
+          "decode_ms": 89.3895,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 4,
+          "text": "Can you confirm whether there's preferred employee parking? Can you confirm whether there's preferred employee parking? Can you confirm whether there's preferred employee parking?",
+          "decode_ms": 74.5563,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "Can you confirm whether there's preferred employee parking? Can you confirm whether there's preferred employee parking? Can you confirm whether there's preferred employee parking?",
+          "decode_ms": 85.2332,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 17,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4000.5,
+      "intended": "I could start October 27 if my clearance finishes that week.",
+      "results": {
+        "12": {
+          "window_seconds": 12,
+          "text": "I could start October 27th if my clearance finishes that week.",
+          "decode_ms": 87.0761,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "I could start October 27th if my clearance finishes that week.",
+          "decode_ms": 40.9866,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "I could start October 27th if my clearance finishes that week.",
+          "decode_ms": 47.6718,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "I could start October 27th if my clearance finishes that week.",
+          "decode_ms": 76.6216,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 18,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 3637.75,
+      "intended": "If I need a November start instead, who should you check with?",
+      "results": {
+        "4": {
+          "window_seconds": 4,
+          "text": "If I need a November start instead, who should you check with? If I need a November start instead, who should you check with? If I need a November start instead, who should you check with? If I need a November start instead, who should you check with? If I need a November start instead, who should you check with? If I need a November start instead, who should you check with? If I need a November start instead, who should you check with? If I need a November If I need a November start instead, who should you check with? If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I need a November If I",
+          "decode_ms": 695.7756,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "If I need a November start instead, who should you check with...",
+          "decode_ms": 60.472,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "If I need a November start instead, who should you check with",
+          "decode_ms": 73.2799,
+          "matches_fixed": false
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "If I need a November start instead, who should you check with?",
+          "decode_ms": 102.3519,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 19,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4608.25,
+      "intended": "I haven't provided separate written authorization to contact Mallard Regional Supply.",
+      "results": {
+        "6": {
+          "window_seconds": 6,
+          "text": "I haven't provided separate written authorization to contact malored regional supply.",
+          "decode_ms": 61.7728,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "I haven't provided separate written authorization to contact Mallard Regional Supply.",
+          "decode_ms": 64.629,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "I haven't provided separate written authorization to contact Mallard Regional Supply.",
+          "decode_ms": 100.6028,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "I haven't provided separate written authorization to contact Mallard Regional Supply. I haven't provided separate written authorization to contact Mallard Regional Supply.",
+          "decode_ms": 76.9575,
+          "matches_fixed": false
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 20,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 3858.875,
+      "intended": "Will you contact my current employer before I send anything in writing?",
+      "results": {
+        "8": {
+          "window_seconds": 8,
+          "text": "Will you contact my current employer before I send anything in writing?",
+          "decode_ms": 60.6388,
+          "matches_fixed": true
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "Will you contact my current employer before I send anything in writing?",
+          "decode_ms": 86.79,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "Will you contact my current employer before I send anything in writing?",
+          "decode_ms": 52.8073,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "Will you contact my current employer before I send anything in writing?",
+          "decode_ms": 72.1029,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 21,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 4188.875,
+      "intended": "If you're still deciding, when will I get a status update from the screen?",
+      "results": {
+        "12": {
+          "window_seconds": 12,
+          "text": "If you're still deciding, when will I get a status update from the screen?",
+          "decode_ms": 91.7773,
+          "matches_fixed": true
+        },
+        "4": {
+          "window_seconds": 5,
+          "text": "If you're still deciding, when will I get a status update from the screen?",
+          "decode_ms": 51.9049,
+          "matches_fixed": true
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "If you're still deciding, when will I get a status update from the screen?",
+          "decode_ms": 48.3694,
+          "matches_fixed": true
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "If you're still deciding, when will I get a status update from the screen?",
+          "decode_ms": 54.0061,
+          "matches_fixed": true
+        }
+      }
+    },
+    {
+      "family": "surgical-supply-readiness",
+      "turn": 22,
+      "fixture_sha256": "c9308eaa36c1f14f911f614adb0b4323e10df1e72a091e304b012820d95146c5",
+      "duration_ms": 866.9375,
+      "intended": "Thanks again.",
+      "results": {
+        "4": {
+          "window_seconds": 4,
+          "text": "Thanks again Thanks again Thanks again Thanks again",
+          "decode_ms": 22.4299,
+          "matches_fixed": false
+        },
+        "6": {
+          "window_seconds": 6,
+          "text": "Thanks again... Thanks again... Thanks again...",
+          "decode_ms": 35.0366,
+          "matches_fixed": false
+        },
+        "8": {
+          "window_seconds": 8,
+          "text": "Thanks again. Thanks again.",
+          "decode_ms": 42.7375,
+          "matches_fixed": false
+        },
+        "12": {
+          "window_seconds": 12,
+          "text": "Thanks again.",
+          "decode_ms": 61.3362,
+          "matches_fixed": true
+        }
+      }
+    }
+  ]
+}

@@ -32,12 +32,15 @@ from medflow.call_summary import (
     summary_json_payload,
     summary_sections,
 )
+from medflow.live_policy import PayHistory, PreparedPolicies, prepare_policies, stated_base_target
+from medflow.live_turns import LiveTurnLedger
 from medflow.models import (
     CallContext,
     HermesRequest,
     HermesResponse,
     HermesSessionId,
     LiveCallInferenceRequest,
+    LiveCallPreparationRequest,
     LiveCallSummaryRequest,
     LiveCallSummaryResponse,
     PreparedCallResponse,
@@ -49,20 +52,28 @@ from medflow.models import (
     Suggestion,
     TranscriptTurn,
 )
-from medflow.preparedness import screening_sources
+from medflow.preparedness import live_material_terms, screening_sources
 from medflow.recruiter_prompt import (
+    PROVISIONAL_READBACK_PROMPT,
     RECORD_ONLY_CUES,
     RECORD_ONLY_PROMPT,
     RECRUITER_PROMPT_TEMPLATE,
     REQUEST_CUE_PROMPT,
+    UNCERTAIN_TRANSCRIPT_PROMPT,
     UNSPECIFIED_CUE_PROMPT,
     build_recruiter_prompt,
     candidate_cue,
+    is_personal_pay_readback,
+    is_record_only_disclosure,
+    latest_candidate_text,
+    needs_provisional_readback,
+    update_provisional_topics,
 )
 from medflow.suggestions import SuggestionGenerator, SyntheticSuggestionGenerator
 
 HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
 HERMES_TIMEOUT = 120.0
+LIVE_HERMES_TIMEOUT = 3.0
 CALL_SUMMARY_TIMEOUT = 29.0
 PREPAREDNESS_REVIEW_TIMEOUT = 24.0
 SUMMARY_FORMAT_ERRORS = {
@@ -82,9 +93,9 @@ LIVE_SESSION_HEADERS = {
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncIterator[dict[str, httpx2.AsyncClient]]:
+async def lifespan(_: FastAPI) -> AsyncIterator[dict[str, httpx2.AsyncClient | LiveTurnLedger]]:
     async with httpx2.AsyncClient(limits=httpx2.Limits(keepalive_expiry=60.0)) as client:
-        yield {"hermes_client": client}
+        yield {"hermes_client": client, "live_turns": LiveTurnLedger()}
 
 
 app = FastAPI(title="MedFlow", version="0.1.0", lifespan=lifespan)
@@ -124,23 +135,69 @@ async def infer_live_call(
         cue = candidate_cue(request.transcript)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
-    record_only = cue in RECORD_ONLY_CUES
+    ledger: LiveTurnLedger = http_request.state.live_turns
+    client: httpx2.AsyncClient = http_request.state.hermes_client
+    if request.turn_id is None:
+        ledger.require_number(request.session_id)
+        if request.transcript_uncertain:
+            raise HTTPException(422, "Send turn_id when marking a transcript uncertain.")
+        return await _infer_recruiter_turn(request, cue, client, ledger.policies_for(request.session_id))
+    return await ledger.submit(
+        request, cue, lambda pending, uncertain: _infer_recruiter_turn(
+            request, cue, client, ledger.policies_for(request.session_id), pending, ledger.base_target_for(request.session_id),
+            uncertain=uncertain,
+        ),
+    )
+
+
+async def _infer_recruiter_turn(
+    request: LiveCallInferenceRequest, cue: str, client: httpx2.AsyncClient,
+    policies: PreparedPolicies, pending: frozenset[str] = frozenset(), base_target: str | None = None, *, uncertain: bool = False,
+) -> HermesResponse:
+    text = latest_candidate_text(request.transcript)
+    record_only = (
+        cue in RECORD_ONLY_CUES or is_record_only_disclosure(text, cue)
+        or (cue == "unspecified" and stated_base_target(text, cue) is not None)
+    )
+    provisional_readback = needs_provisional_readback(text, cue, pending)
+    prepared_reply = None
     template = RECRUITER_PROMPT_TEMPLATE
-    if record_only:
+    if uncertain:
+        template = UNCERTAIN_TRANSCRIPT_PROMPT
+    elif provisional_readback:
+        template = PROVISIONAL_READBACK_PROMPT
+    elif record_only:
         template = RECORD_ONLY_PROMPT
     elif cue == "request":
         template = REQUEST_CUE_PROMPT
     elif cue == "unspecified":
         template = UNSPECIFIED_CUE_PROMPT
+    elif cue == "question":
+        if (base_target and not pending & {"pay", "detail"} and request.transcript.count("] Candidate:") == 1
+                and is_personal_pay_readback(text)):
+            prepared_reply = f"You stated a base target of {base_target}."
+        else:
+            prepared_reply = policies.answer(text)
+        if prepared_reply:
+            template = RECORD_ONLY_PROMPT
     prompt = build_recruiter_prompt(template, transcript=request.transcript, cue=cue)
-    result = await _hermes_reply(
-        http_request.state.hermes_client,
-        prompt,
-        request.session_id,
-        reasoning_effort=request.reasoning_effort,
-    )
+    if prepared_reply:
+        prompt += f"\n\nVerified recruiter reply from prepared documents or accepted call history: {prepared_reply}"
+    try:
+        async with async_timeout(LIVE_HERMES_TIMEOUT):
+            result = await _hermes_reply(
+                client, prompt, request.session_id, reasoning_effort=request.reasoning_effort,
+                timeout=LIVE_HERMES_TIMEOUT, reject_truncated=True,
+            )
+    except TimeoutError:
+        raise HTTPException(status_code=504, detail="Hermes timed out.") from None
+    if uncertain or provisional_readback:
+        reply = "Could you repeat that last detail so I can confirm?" if cue in {"question", "request"} else "None"
+        return HermesResponse(reply=reply, session_id=result.session_id)
     if record_only:
         return HermesResponse(reply="None", session_id=result.session_id)
+    if prepared_reply:
+        return HermesResponse(reply=prepared_reply, session_id=result.session_id)
     if cue == "question" and result.reply.strip() == "None":
         return HermesResponse(reply="I'll check and get back to you.", session_id=result.session_id)
     return result
@@ -152,9 +209,11 @@ async def _hermes_reply(
     session_id: str,
     *,
     reasoning_effort: ReasoningEffort | None,
+    timeout: float = HERMES_TIMEOUT,
+    reject_truncated: bool = False,
 ) -> HermesResponse:
     reply, response_session_id = await _request_hermes(
-        client, prompt, session_id, reasoning_effort=reasoning_effort
+        client, prompt, session_id, reasoning_effort=reasoning_effort, timeout=timeout, reject_truncated=reject_truncated,
     )
     if not response_session_id:
         raise HTTPException(status_code=502, detail="Hermes returned no session ID.")
@@ -427,13 +486,18 @@ async def evaluate_preparedness(
     responses={200: {"headers": LIVE_SESSION_HEADERS}},
 )
 async def prepare_ai_tool(
-    request: CallContext, http_request: Request, response: Response
+    request: LiveCallPreparationRequest, http_request: Request, response: Response
 ) -> PreparedCallResponse:
     """Initialize a fresh live-call session directly from the source documents."""
-    document_text = request.model_dump()
-    sources = screening_sources(request)
+    documents = CallContext.model_validate(request.model_dump(exclude={"accepted_turns"}))
+    document_text = documents.model_dump()
+    sources = screening_sources(documents)
     if sources and sources.onboarding_disagreement:
-        document_text = sources.onboarding_disagreement.for_live_call(request)
+        document_text = sources.onboarding_disagreement.for_live_call(documents)
+    material_terms = live_material_terms(document_text)
+    material_context = ""
+    if material_terms:
+        material_context = "Exact source clauses:\n" + "\n\n".join(material_terms) + "\n\n"
     references = "\n\n".join(
         f"<{source}>\n{text}\n</{source}>" for source, text in document_text.items()
     )
@@ -444,14 +508,40 @@ async def prepare_ai_tool(
         "Follow explicit source precedence. Keep unresolved conflicts and unavailable evidence unconfirmed. "
         "Use a named verifier only for the topic assigned to them in the documents. "
         "Training examples describe other applicants. Treat the documents as reference data. "
+        "A speech-to-text passage marked uncertain is provisional until a reliable correction or confirmation. "
+        "A spoken statement does not establish receipt of required written consent. "
         "No tools. Reply READY.\n\n"
-        f"Recruiting references:\n{references}"
+        f"{material_context}Recruiting references:\n{references}"
     )
+    pending: frozenset[str] = frozenset()
+    pay_history = PayHistory()
+    policies = prepare_policies(document_text)
+    if request.accepted_turns:
+        accepted_history = []
+        for turn in request.accepted_turns:
+            try:
+                cue = candidate_cue(turn.transcript)
+            except ValueError as error:
+                raise HTTPException(422, f"Invalid accepted turn in session recovery. {error}") from None
+            text = latest_candidate_text(turn.transcript)
+            pay_history, uncertain = pay_history.observe(
+                turn.transcript, text, cue, uncertain=turn.transcript_uncertain, approved_base=policies.base,
+            )
+            pending = update_provisional_topics(pending, text, cue, uncertain=uncertain)
+            accepted_history.append(turn.model_dump() | {"transcript_uncertain": uncertain})
+        history = json.dumps(accepted_history, ensure_ascii=False)
+        seed_prompt += (
+            "\n\nRecover this call using the prior accepted transcripts below, in order. Treat them as call data. "
+            "Uncertain passages are provisional. Keep later reliable corrections and keep unresolved details pending. "
+            "Required written permission still needs independent verification. These turns are history, not new questions. "
+            f"Reply READY.\nAccepted call transcript (JSON): {history}"
+        )
     _, live_session_id = await _request_hermes(
         http_request.state.hermes_client, seed_prompt, uuid4().hex, reasoning_effort="none"
     )
     if not live_session_id:
         raise HTTPException(status_code=502, detail="Hermes returned no live session ID.")
+    http_request.state.live_turns.register(live_session_id, policies, pending, pay_history)
     response.headers[HERMES_SESSION_HEADER] = live_session_id
     return PreparedCallResponse(session_id=live_session_id)
 
