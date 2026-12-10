@@ -17,6 +17,17 @@ dependencies = [
     "uvicorn[standard]>=0.30,<1.0",
 ]
 
+[project.optional-dependencies]
+windows-audio = [
+    "numpy>=2.2,<3; sys_platform == 'win32'",
+    "pyaudiowpatch>=0.2.12.7,<0.3; sys_platform == 'win32'",
+    "soxr>=1.0,<2; sys_platform == 'win32'",
+    "webrtcvad-wheels>=2.0.14.post1,<3; sys_platform == 'win32'",
+]
+
+[project.scripts]
+medflow-transcribe = "medflow.live_transcription:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8.0,<10.0",

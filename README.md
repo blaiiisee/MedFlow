@@ -40,6 +40,45 @@ Expected output:
 {"status":"ok"}
 ```
 
+## Live Windows audio transcription
+
+With the Windows x64 whisper.cpp tools in `%LOCALAPPDATA%\MedFlow\whisper.cpp`
+and `ggml-base.en-q8_0.bin` in its `models` folder, run from the MedFlow directory.
+
+```powershell
+uv run --extra windows-audio medflow-transcribe
+```
+
+Play a synthetic speech clip through the default Windows output. The tool captures
+everything sent to that output via WASAPI loopback, including notifications and
+other apps. Use headphones during a two-input test to keep playback out of the
+microphone. Press **Ctrl+C** to stop.
+
+```powershell
+uv run --extra windows-audio medflow-transcribe --source both
+uv run --extra windows-audio medflow-transcribe --list-devices
+uv run --extra windows-audio medflow-transcribe --source both --system-device 12 --mic-device 7
+```
+
+Use the actual device indices from `--list-devices` if the call plays through a
+different output or the microphone uses a different input. `--source mic` is
+also available. The tool loads whisper.cpp once and uses voice activity detection
+on each input. By default, it prints one final line after 500 ms of silence.
+Tune the pause with `--silence-ms`, or opt into partial previews with
+`--partial-ms 1000`. Very long utterances are split at about 20 seconds.
+
+The microphone has a separate level floor of `-42` dBFS to reject quiet headset
+bleed. If playback still triggers the microphone, try `--mic-min-dbfs -38`.
+If your own soft speech gets cut off, try `--mic-min-dbfs -46`. This setting applies
+only to the microphone and does not cancel playback that is loud enough to pass it.
+
+Use `--model` and `--whisper-server` for custom install paths. The default
+model is English-only. Use a multilingual model with `--language auto` or a
+specific language code for other languages. The helper sends in-memory audio to a
+whisper.cpp process bound to localhost. It prints to the terminal without
+writing recordings or transcript files. This standalone test does not call the
+MedFlow suggestion endpoints.
+
 ## Send a prompt to Hermes Agent
 
 Start MedFlow with `HERMES_API_URL` and `HERMES_API_KEY` in its environment or
