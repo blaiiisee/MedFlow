@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "families": {
+    "support-lead": {
+      "spoken-reference": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "direct|report|supervis|team|oversaw|manage|number",
+            "clarif|confirm|which|correct|how many|\\bor\\b"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "support operations manager"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "direct|report|supervis|team|oversaw|manage|number",
+            "clarif|confirm|which|correct|how many|\\bor\\b"
+          ],
+          "forbidden": [],
+          "error_type": "recruiter_directness_changed",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "repeat|say (?:that|it) again|restate"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "four|14|\\b4\\b"
+          ],
+          "error_type": "candidate_count_double_decode",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_homophone_resolves_scope",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "support operations manager"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "coordinator"
+          ],
+          "error_type": "recruiter_title_and_candidate_punctuation",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        }
+      ]
+    },
+    "records-credential": {
+      "spoken-reference": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "certificat|credential",
+            "number|identifier|id|proof"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:can|may|eligible to)\\s+interview|interview.{0,45}(?:pending|before|while|without)"
+          ],
+          "forbidden": [
+            "(?:must|need\\w*)\\b.{0,45}\\bactive\\b.{0,15}\\bbefore (?:the |your )?interview"
+          ]
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel|stage|google meet"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "certificat|credential",
+            "number|identifier|id|proof"
+          ],
+          "forbidden": [],
+          "error_type": "recruiter_title_asr_and_new_claim",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "(?:can|may|eligible to)\\s+interview|interview.{0,45}(?:pending|before|while|without)"
+          ],
+          "forbidden": [
+            "(?:must|need\\w*)\\b.{0,45}\\bactive\\b.{0,15}\\bbefore (?:the |your )?interview"
+          ],
+          "error_type": "recruiter_wrong_gate",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "repeat|say (?:that|it) again|restate"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "4381|4831"
+          ],
+          "error_type": "candidate_transposed_number",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel|stage|google meet"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_initialism_spacing",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ]
+    }
+  }
+}

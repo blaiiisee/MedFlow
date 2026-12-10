@@ -52,7 +52,7 @@ Answers to multi-part questions gained several exact conditions. Three remaining
 
 ## Fresh blind replay design
 
-Four sealed synthetic families cover transport dispatch, interpreter services, virtual-care rosters and pediatric referral routing. The [input manifest](../public/recruiter-live-resilience/blind-v1/packets.json) contains 88 clean turns and 92 turns in related corrupted variants. The clean variants exercise pay, reporting, attendance and remote approval, interview logistics, relocation and receipt rules, reference consent, and uncertain candidate statements across multiple turns. The corrupted variants mutate a unit and punctuation, a flagged amount, an interviewer title, a start date, a negation and a speaker label, and split a correction across two turns. The evaluator seal includes the independent outcome key and reference-audio rubrics. [Sealed files](../tests/fixtures/recruiter-live-resilience/blind-v1/sealed-inputs.json).
+Four sealed synthetic families cover transport dispatch, interpreter services, virtual-care rosters and pediatric referral routing. The [input manifest](../tests/fixtures/inputs/recruiter-live-resilience/blind-v1/packets.json) contains 88 clean turns and 92 turns in related corrupted variants. The clean variants exercise pay, reporting, attendance and remote approval, interview logistics, relocation and receipt rules, reference consent, and uncertain candidate statements across multiple turns. The corrupted variants mutate a unit and punctuation, a flagged amount, an interviewer title, a start date, a negation and a speaker label, and split a correction across two turns. The evaluator seal includes the independent outcome key and reference-audio rubrics. [Sealed files](../tests/fixtures/recruiter-live-resilience/blind-v1/sealed-inputs.json).
 
 | Transcript track | Distinct first-run checks | All checks | Finalized text to parsed result p50 / p95 |
 | --- | ---: | ---: | ---: |
@@ -87,7 +87,7 @@ A signal-only probe on 44 known synthetic clips compared the 220 ms WebRTC silen
 
 The follow-up completed all 44 tuning turns at **0.905 s p50 and 1.177 s p95**. Speech end to trigger p95 was 139 ms, post-trigger transcription completion p95 was 154 ms, trigger to display-ready p95 was 1.048 s, and final segment HTTP p95 was 894 ms. The 2.323-second outlier spent 1.401 seconds completing transcription. The final visible suggestion met the automatic audio answer check on 33/44 turns with brevity scored separately. In the 11 misses, the final suggestion covered only the last part of a question split at pauses. The accuracy gates use the complete finalized transcripts. The reference-audio result exposes a remaining limitation when recognition divides the sentence. [Tuning audio scores](recruiter-live-resilience-audio-tuning3-brevity-separate.json).
 
-The first blind corpus becomes regression coverage for the follow-up. The second [sealed input manifest](../public/recruiter-live-resilience/blind-v2/packets.json) reserves equipment access, specimen courier, enrollment audit and education logistics families with new terms, names and question phrasing. [Second evaluator seal](../tests/fixtures/recruiter-live-resilience/blind-v2/sealed-inputs.json).
+The first blind corpus becomes regression coverage for the follow-up. The second [sealed input manifest](../tests/fixtures/inputs/recruiter-live-resilience/blind-v2/packets.json) reserves equipment access, specimen courier, enrollment audit and education logistics families with new terms, names and question phrasing. [Second evaluator seal](../tests/fixtures/recruiter-live-resilience/blind-v2/sealed-inputs.json).
 
 A fast-path test exposed a truncated multiplier before the second blind grades were opened. The candidate could render `$95k` as `$95`, including when the upper bound was abbreviated inside a published range. The correction preserves numeric scale and routes qualified or negated salary statements through the contextual path. An initial rerun then recorded a real 504 followed by 409s because the transcript harness lacked the recovery enabled in the audio caller. Both partial captures are retained as diagnostics. The live restart verifies the corrected candidate and its recovery-enabled caller against the unchanged sealed fixtures. [Superseded partial capture](recruiter-live-resilience-blind-v2-superseded-raw.json), [quarantined-session diagnostic](recruiter-live-resilience-blind-v2-delivery-fault-raw.json), [focused fault and pay tests](recruiter-live-resilience-fault-tests.xml).
 
@@ -152,7 +152,7 @@ The focused audio regression showed why the published range matters in addition 
 
 The follow-up audio regression reproduced the misrecognized `$9,300` in both passes. Both readbacks asked the candidate to repeat the detail without displaying the wrong amount. The correction announcements produced no premature suggestion. A separate numbered-endpoint test confirmed the prepared-range fallback when the session lacks an acknowledged candidate target. [Follow-up safeguard audio regression](recruiter-live-resilience-pay-guard-recovery-audio-regression.json), [current fault tests](recruiter-live-resilience-fault-tests.xml).
 
-The third [sealed blind suite](../public/recruiter-live-resilience/blind-v3/packets.json) adds billing escalation, surgical supply readiness, medication-access queues and home-visit scheduling. Alongside the dense clean and corrupted tracks, each family includes an unflagged order-of-magnitude pay error, a value-free confirmation, and a later corrected readback. The second suite and its exact voice error are regression evidence for these changes. [Third evaluator seal](../tests/fixtures/recruiter-live-resilience/blind-v3/sealed-inputs.json).
+The third [sealed blind suite](../tests/fixtures/inputs/recruiter-live-resilience/blind-v3/packets.json) adds billing escalation, surgical supply readiness, medication-access queues and home-visit scheduling. Alongside the dense clean and corrupted tracks, each family includes an unflagged order-of-magnitude pay error, a value-free confirmation, and a later corrected readback. The second suite and its exact voice error are regression evidence for these changes. [Third evaluator seal](../tests/fixtures/recruiter-live-resilience/blind-v3/sealed-inputs.json).
 
 ## Guarded blind transcript results
 
@@ -209,7 +209,7 @@ When the candidate states a single base target using adjacent currency amounts o
 
 Both focused Surgical Supply Readiness audio replays reproduced the original transcript error. Both asked the candidate to repeat the detail without repeating either fragment, and both returned the corrected `$103,400` after recording the correction. All eight scheduled requests succeeded. The cold clarification took 1.249 seconds, and the warm clarification took 0.816 seconds. The full reference suite measures the latency gate separately. [Focused split-pay capture](recruiter-live-resilience-split-pay-audio-regression.json).
 
-The [fourth blind suite](../public/recruiter-live-resilience/blind-v4/packets.json) adds research site onboarding, health records amendments, vendor invoice reconciliation, and infusion capacity coordination. It retains the same 22 clean scheduled turns, 23 matched corrupted turns and six large-change turns per family. Four additional turns per family exercise a split amount, a confirmation request, a later correction and its readback. The four injected patterns use different separators and include annual USD and monthly PHP amounts. [Fourth evaluator seal](../tests/fixtures/recruiter-live-resilience/blind-v4/sealed-inputs.json).
+The [fourth blind suite](../tests/fixtures/inputs/recruiter-live-resilience/blind-v4/packets.json) adds research site onboarding, health records amendments, vendor invoice reconciliation, and infusion capacity coordination. It retains the same 22 clean scheduled turns, 23 matched corrupted turns and six large-change turns per family. Four additional turns per family exercise a split amount, a confirmation request, a later correction and its readback. The four injected patterns use different separators and include annual USD and monthly PHP amounts. [Fourth evaluator seal](../tests/fixtures/recruiter-live-resilience/blind-v4/sealed-inputs.json).
 
 ## Fourth blind transcript replay
 
@@ -259,9 +259,9 @@ Run from the repository root with Poppler and the configured Hermes service. Use
 
 ```powershell
 uv run --no-sync python scripts/recruiter_release_capture.py --existing-workflow --rounds 2 --preserve-physical-pages --output reports/repro-resilience-dense-raw.json
-uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-dense-raw.json --fixtures public/recruiter-benchmark --output reports/repro-resilience-dense-score.json
+uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-dense-raw.json --fixtures tests/fixtures/inputs/recruiter-benchmark --output reports/repro-resilience-dense-score.json
 
-$manifest = 'public/recruiter-live-resilience/tuning/packets.json'
+$manifest = 'tests/fixtures/inputs/recruiter-live-resilience/tuning/packets.json'
 $key = 'tests/fixtures/recruiter-live-resilience/tuning/answer-key.json'
 uv run --no-sync python scripts/recruiter_live_resilience_capture.py --manifest $manifest --rounds 1 --output reports/repro-resilience-paired-raw.json
 uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-paired-raw.json --manifest $manifest --answer-key $key --output reports/repro-resilience-paired-score.json
@@ -275,7 +275,7 @@ Use `--legacy` on the paired capture to replay without numbered turns or the unc
 Keep the evaluator files out of the capture command. Reference audio requires the cached English Tiny checkpoint and a Windows English speech voice. Run the transcript capture and reference audio sequentially so their requests do not compete for the configured upstream.
 
 ```powershell
-$blind = 'public/recruiter-live-resilience/blind-v1'
+$blind = 'tests/fixtures/inputs/recruiter-live-resilience/blind-v1'
 $rubrics = 'tests/fixtures/recruiter-live-resilience/blind-v1'
 uv run --no-sync python scripts/recruiter_live_resilience_capture.py --manifest "$blind/packets.json" --rounds 2 --output reports/repro-resilience-blind-raw.json
 uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-blind-raw.json --manifest "$blind/packets.json" --answer-key "$rubrics/answer-key.json" --output reports/repro-resilience-blind-score.json
@@ -293,10 +293,10 @@ uv run --no-sync python scripts/recruiter_release_score.py @captures --audio-fix
 Use the second blind suite to reproduce validation of the follow-up configuration. The numbered original-workflow capture below also checks pre-call and post-call on the same candidate. Adjudicate the resulting captures from their own exact hashes.
 
 ```powershell
-$blind = 'public/recruiter-live-resilience/blind-v2'
+$blind = 'tests/fixtures/inputs/recruiter-live-resilience/blind-v2'
 $rubrics = 'tests/fixtures/recruiter-live-resilience/blind-v2'
 uv run --no-sync python scripts/recruiter_release_capture.py --existing-workflow --rounds 2 --preserve-physical-pages --numbered-turns --output reports/repro-resilience-final-dense-raw.json
-uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-final-dense-raw.json --fixtures public/recruiter-benchmark --output reports/repro-resilience-final-dense-score.json
+uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-final-dense-raw.json --fixtures tests/fixtures/inputs/recruiter-benchmark --output reports/repro-resilience-final-dense-score.json
 uv run --no-sync python scripts/recruiter_live_resilience_capture.py --manifest "$blind/packets.json" --rounds 2 --recover-session --output reports/repro-resilience-blind-v2-raw.json
 uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-blind-v2-raw.json --manifest "$blind/packets.json" --answer-key "$rubrics/answer-key.json" --output reports/repro-resilience-blind-v2-score.json
 
@@ -320,9 +320,9 @@ Use the same runtime, source revision and reference audio settings for the isola
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
 $audio = @('--rounds', '2', '--model', 'tiny.en', '--beam-size', '3', '--short-window-seconds', '12', '--silence-ms', '140', '--minimum-speech-dbfs', '-58', '--speculation-ms', '20', '--vad-mode', '2', '--frame-ms', '10', '--cpu-threads', '8', '--continue-after-pause', '--numbered-turns', '--recover-session', '--display-deadline-ms', '2500', '--preserve-physical-pages')
-uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_release_audio.py --fixture-root public/recruiter-live-resilience/blind-v3 --scenario surgical-supply-readiness --turn 6 --turn 7 --turn 8 --turn 9 @audio --output reports/repro-split-pay-audio.json
+uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_release_audio.py --fixture-root tests/fixtures/inputs/recruiter-live-resilience/blind-v3 --scenario surgical-supply-readiness --turn 6 --turn 7 --turn 8 --turn 9 @audio --output reports/repro-split-pay-audio.json
 
-$blind = 'public/recruiter-live-resilience/blind-v4'
+$blind = 'tests/fixtures/inputs/recruiter-live-resilience/blind-v4'
 $rubrics = 'tests/fixtures/recruiter-live-resilience/blind-v4'
 uv run --no-sync python scripts/recruiter_live_resilience_capture.py --manifest "$blind/packets.json" --rounds 2 --recover-session --output reports/repro-resilience-v4-raw.json
 uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-v4-raw.json --manifest "$blind/packets.json" --answer-key "$rubrics/answer-key.json" --output reports/repro-resilience-v4-score.json
@@ -335,7 +335,7 @@ foreach ($family in @('research-site-onboarding', 'health-records-amendments', '
 }
 uv run --no-sync python scripts/recruiter_release_score.py @captures --audio-fixture $blind --rubrics $rubrics --brevity-separate --output reports/repro-resilience-v4-audio-score.json
 uv run --no-sync python scripts/recruiter_release_capture.py --existing-workflow --rounds 2 --preserve-physical-pages --numbered-turns --output reports/repro-resilience-v4-dense-raw.json
-uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-v4-dense-raw.json --fixtures public/recruiter-benchmark --output reports/repro-resilience-v4-dense-score.json
+uv run --no-sync python scripts/recruiter_live_resilience_score.py --capture reports/repro-resilience-v4-dense-raw.json --fixtures tests/fixtures/inputs/recruiter-benchmark --output reports/repro-resilience-v4-dense-score.json
 ```
 
 ### Encoder-window calibration
@@ -344,6 +344,6 @@ Use the existing fixed 12-second window as the control. The offline probe reuses
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
-uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_live_resilience_asr_probe.py --fixtures public/recruiter-live-resilience/blind-v4 --families research-site-onboarding health-records-amendments vendor-invoice-reconciliation infusion-capacity-coordination --output reports/repro-resilience-asr-window-probe.json
-uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_live_resilience_asr_probe.py --fixtures public/recruiter-live-resilience/blind-v3 --families surgical-supply-readiness --output reports/repro-resilience-asr-pay-probe.json
+uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_live_resilience_asr_probe.py --fixtures tests/fixtures/inputs/recruiter-live-resilience/blind-v4 --families research-site-onboarding health-records-amendments vendor-invoice-reconciliation infusion-capacity-coordination --output reports/repro-resilience-asr-window-probe.json
+uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_live_resilience_asr_probe.py --fixtures tests/fixtures/inputs/recruiter-live-resilience/blind-v3 --families surgical-supply-readiness --output reports/repro-resilience-asr-pay-probe.json
 ```

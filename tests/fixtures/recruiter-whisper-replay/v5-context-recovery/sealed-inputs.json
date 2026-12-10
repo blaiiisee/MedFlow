@@ -1,0 +1,10 @@
+{
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/operations-panel/job_listing.txt": "c6af6922e94dcb7b887e970fde9a917066af3d8cbd866ac0f9ba271954d2c3be",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/operations-panel/recruitment_flow.txt": "53e45e7d579295eba8077f8fa42492fd044c881322d9a6ddc7915eb4240ec299",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/operations-panel/resume.txt": "656026f0ea9205345ab1786d738e1a39aea8e123974b9bb206643ab75f0a9b9f",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/packets.json": "0309d2ffd405e7486e5ebfd7a47757e40610fb228ef1021f7748ed01359ea06e",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/release-handoff/job_listing.txt": "9c538d9ca6958cf03732deae2d1408d6252b0e8da8eda18e351909e806ce7552",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/release-handoff/recruitment_flow.txt": "cdc1966abd55d614d1df74adba9e99168961e1fec0c81d1903e1e4c736907d3d",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v5-context-recovery/release-handoff/resume.txt": "aaeb8d82d1c079442c4d997263b21e3746eb1ff26d9ed65aaa42d6bfe2be102b",
+  "tests/fixtures/recruiter-whisper-replay/v5-context-recovery/answer-key.json": "064c853846e19f37c91fcb7e0dd070c337ab129a36f314b2b60c0c0fcc13a13b"
+}

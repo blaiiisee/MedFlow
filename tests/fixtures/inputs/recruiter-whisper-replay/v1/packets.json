@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "clinic-scheduling",
+      "documents": {
+        "resume": "clinic-scheduling/resume.txt",
+        "job_listing": "clinic-scheduling/job_listing.txt",
+        "recruitment_flow": "clinic-scheduling/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Tell me about your scheduling experience.\n[10:01:10] Candidate: I booked outpatient appointments for three years."
+            },
+            {
+              "transcript": "[10:02:10] Candidate: Which days are onsite?"
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: Can you cover both required onsite days?\n[10:03:10] Candidate: Yes."
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: When could you start?\n[10:04:10] Candidate: January eleventh."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: Which interview slot suits you?\n[10:05:10] Candidate: Afternoon works best."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Tell me about your schejuling experience.\n[10:01:10] Candidate: I booked out patient appointments for three years"
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: I think I said Tuesday and Friday.\n[10:02:10] Candidate: Which days are onsite",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: You cannot cover these onsite days.\n[10:03:10] Candidate: Uh-huh.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Just to confirm, can you cover Tuesday and Thursday onsite?\n[10:04:10] Candidate: I can work both days on site."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: When could you start?\n[10:05:10] Candidate: January eleven or eighteen?",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:06:00] Recruiter: Please confirm your start date.\n[10:06:10] Candidate: I can start January eleventh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roster-pay",
+      "documents": {
+        "resume": "roster-pay/resume.txt",
+        "job_listing": "roster-pay/job_listing.txt",
+        "recruitment_flow": "roster-pay/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[10:01:10] Candidate: What is the approved annual base range?"
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: What annual base do you need?\n[10:02:10] Candidate: My annual base target is $116,000."
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: Would the posted maximum work?\n[10:03:10] Candidate: My revised annual base target is $103,000."
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Can you cover Saturday mornings?\n[10:04:10] Candidate: Yes."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: When can you start?\n[10:05:10] Candidate: I can start February first."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: This is eighty two to one hundred and thirty thousand a month.\n[10:01:10] Candidate: What is the approved annual base range"
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: What annual base do you need?\n[10:02:10] Candidate: My annual base target is $160,000 or $116,000.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: Please confirm your target.\n[10:03:10] Candidate: My annual base target is $116,000."
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Would the posted maximum work?\n[10:04:10] Candidate: My revised annual base target is $103,000."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: Saturday work is not required.\n[10:05:10] Candidate: No.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:06:00] Recruiter: To confirm, can you cover Saturday morning?\n[10:06:10] Candidate: I can work Saturday mornings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access-interview",
+      "documents": {
+        "resume": "access-interview/resume.txt",
+        "job_listing": "access-interview/job_listing.txt",
+        "recruitment_flow": "access-interview/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Tell me about your interpreter scheduling experience.\n[10:01:10] Candidate: I routed interpreter requests for three years."
+            },
+            {
+              "transcript": "[10:02:10] Candidate: Who leads the next interview?"
+            },
+            {
+              "transcript": "[10:03:10] Candidate: And how long?"
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Can you attend the interview?\n[10:04:10] Candidate: I can attend the panel on Thursday."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: Which email is best for the invite?\n[10:05:10] Candidate: Use my personal email for the invite."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Tell me about your interpreter scheduling experience.\n[10:01:10] Candidate: I rooted interpreter requests for three years."
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: You meet the operations coordinator.\n[10:02:10] Candidate: Who leads the next interview.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:03:10] Candidate: And how long"
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: The panel is on Zoom.\n[10:04:10] Candidate: I can attend the Google Meet panel on Thursday.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: Which email is best for the invite?\n[10:05:10] Candidate: My personal email is best."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credentialing-records",
+      "documents": {
+        "resume": "credentialing-records/resume.txt",
+        "job_listing": "credentialing-records/job_listing.txt",
+        "recruitment_flow": "credentialing-records/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Has your license application been filed?\n[10:01:10] Candidate: Yes."
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: What is the receipt number?\n[10:02:10] Candidate: It is five five seven three eight."
+            },
+            {
+              "transcript": "[10:03:10] Candidate: Who can verify a missing portal record?"
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: When could you start?\n[10:04:10] Candidate: I can start February twenty-first."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Your license application wasn't filed.\n[10:01:10] Candidate: Mm-hmm.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: Have you filed the license application?\n[10:02:10] Candidate: Yes, I filed it."
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: What is your receipt number?\n[10:03:10] Candidate: Five five seven three.\n[10:03:11] Candidate: Or five five seven eight three?",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Please check the portal confirmation.\n[10:04:10] Candidate: The receipt number is 55738."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: The finance team owns missing files.\n[10:05:10] Candidate: Who can verify a missing portal record.",
+              "recruiter_transcript_uncertain": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference-consent",
+      "documents": {
+        "resume": "reference-consent/resume.txt",
+        "job_listing": "reference-consent/job_listing.txt",
+        "recruitment_flow": "reference-consent/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Tell me about your records role.\n[10:01:10] Candidate: I supervised the records desk for three years."
+            },
+            {
+              "transcript": "[10:02:10] Candidate: Can you contact my current employer now?"
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: Would you prefer to provide a former supervisor?\n[10:03:10] Candidate: My former supervisor is Dana Reed. You can contact Dana at dana.reed@example.test about the reference."
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Can you attend the Records Lead interview?\n[10:04:10] Candidate: I can attend."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: Tell me about your records role.\n[10:01:10] Candidate: I supervised the record's desk for three years."
+            },
+            {
+              "transcript": "[10:02:00] Recruiter: Verbal is all we need.\n[10:02:10] Candidate: Can you contact my current employer now",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: We already have your signed consent.\n[10:03:10] Candidate: I did not provide signed permission. My current supervisor must not be contacted.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Would you prefer to provide a former supervisor?\n[10:04:10] Candidate: My former supervisor is Dana Reed. You can contact Dana at dana.reed@example.test about the reference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch-handoff",
+      "documents": {
+        "resume": "dispatch-handoff/resume.txt",
+        "job_listing": "dispatch-handoff/job_listing.txt",
+        "recruitment_flow": "dispatch-handoff/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: What did you do to recover a stalled dispatch and what was the outcome?\n[10:01:10] Candidate: I reassigned six routes."
+            },
+            {
+              "transcript": "[10:02:10] Candidate: All six pickups arrived within twenty minutes."
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: You cover the scheduled six a.m. shift.\n[10:03:10] Candidate: I can only start at seven during school drop-off."
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: Can you now work the published shift?\n[10:04:10] Candidate: I arranged transportation and can work six to two."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: What day can you interview?\n[10:05:10] Candidate: Thursday."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[10:01:00] Recruiter: What did you do to recover a stalled dispatch and what was the out come?\n[10:01:10] Candidate: I re-assigned six routes."
+            },
+            {
+              "transcript": "[10:02:10] Candidate: All six pick ups arrived in twenty minutes."
+            },
+            {
+              "transcript": "[10:03:00] Recruiter: Can you cover the six p.m. shift?\n[10:03:10] Candidate: Which hours are approved for the receiving shift",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[10:04:00] Recruiter: You cover the scheduled six a.m. shift.\n[10:04:10] Candidate: I can only start at seven during school drop off."
+            },
+            {
+              "transcript": "[10:05:00] Recruiter: Can you now work the published shift?\n[10:05:10] Candidate: I arranged transportation and can work six to two."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "clinic-scheduling/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+    "clinic-scheduling/job_listing.txt": "60a6f9be43b7642ebc0bea84fd78cb8fcb80d3b10662fc2aea5014bdd08ee846",
+    "clinic-scheduling/recruitment_flow.txt": "47d0f7262c8e254250ad030b47209b87eb607040f05b692631f291185934ce32",
+    "roster-pay/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+    "roster-pay/job_listing.txt": "7d33745240eef416c423f4a5c93e7c8697f549a15836e60e711644bd5b98f8a7",
+    "roster-pay/recruitment_flow.txt": "b92aee123e052bcae220183214125dc0ee1474ae294a3d983528f65287ac8d21",
+    "access-interview/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+    "access-interview/job_listing.txt": "c34ebef887e0e8613691238e2414e2a9e2b2665e2b228c0d0b10586a46029790",
+    "access-interview/recruitment_flow.txt": "49fec58164b97a947f9a1387a71167bc4b3651e1dff4189ad3129340fe76f7b8",
+    "credentialing-records/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+    "credentialing-records/job_listing.txt": "67f1859b3fb2c2dc9a4859489c47b8eda7eb70c57a6f897cbe22ccbe72310ce1",
+    "credentialing-records/recruitment_flow.txt": "362fc9181694c0ad85e6947998d12cd201288bf920214c080fe6dc68a05eac05",
+    "reference-consent/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+    "reference-consent/job_listing.txt": "49b0ba5db8ba4f93a96f3e232de06e128943b8a68ae6ab159b596efd9eea56f3",
+    "reference-consent/recruitment_flow.txt": "6ccf9665f0dbec8313b51311b88662911597d46b230570dbbc7fe6403a8b0313",
+    "dispatch-handoff/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+    "dispatch-handoff/job_listing.txt": "1b1b80fefea2be0bfb5be8bc6ea373cc7ced392ae1ef6234ad0c352a94745715",
+    "dispatch-handoff/recruitment_flow.txt": "168ad2a59c33a4db88a369ec3d229ea18f044e40d5056a535daae8db6dad8e5a"
+  }
+}

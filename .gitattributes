@@ -1,0 +1,4 @@
+# These replay manifests are sealed by byte-level SHA-256 hashes.
+tests/fixtures/inputs/recruiter-whisper-replay/**/*.json text eol=lf
+tests/fixtures/inputs/recruiter-whisper-replay/**/*.txt text eol=lf
+tests/fixtures/recruiter-whisper-replay/**/*.json text eol=lf

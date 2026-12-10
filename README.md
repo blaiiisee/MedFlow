@@ -63,9 +63,16 @@ uv run --extra windows-audio medflow-transcribe --source both --system-device 12
 Use the actual device indices from `--list-devices` if the call plays through a
 different output or the microphone uses a different input. `--source mic` is
 also available. The tool loads whisper.cpp once and uses voice activity detection
-on each input. By default, it prints one final line after 500 ms of silence.
-Tune the pause with `--silence-ms`, or opt into partial previews with
+on each input. By default, it finalizes after 380 ms of microphone silence
+or 480 ms of system-audio silence. The decoder sizes its encoder context to
+the buffered clip and includes trailing context.
+Override both pauses with `--silence-ms`, or opt into partial previews with
 `--partial-ms 1000`. Very long utterances are split at about 20 seconds.
+
+The desktop recruiter workflow launches the helper with
+`--profile staffing-balanced`. That profile applies the recruiting vocabulary
+to both sources, with a 370 ms mic pause, a 460 ms system-audio pause, and up to
+eight decoder threads. The standalone command also accepts this profile.
 
 The microphone has a separate level floor of `-42` dBFS to reject quiet headset
 bleed. If playback still triggers the microphone, try `--mic-min-dbfs -38`.
@@ -78,6 +85,47 @@ specific language code for other languages. The helper sends in-memory audio to 
 whisper.cpp process bound to localhost. It prints to the terminal without
 writing recordings or transcript files. This standalone test does not call the
 MedFlow suggestion endpoints.
+
+### Benchmark both transcription paths
+
+The benchmark synthesizes both speakers and feeds native-rate PCM into the
+same capture queues, resampler, voice detector, and decoder used by the Windows
+helper. The microphone mix includes quiet speech, background noise, reflections,
+and playback bleed. System audio includes reduced bandwidth, noise, and a tone.
+It measures dialogue-end to final transcript, including endpoint and decoder
+queue time, and reports word error rate and missed, split, merged, or extra lines.
+
+```powershell
+$benchmark = Join-Path $env:TEMP ('medflow-asr-' + [guid]::NewGuid() + '.json')
+uv run --extra windows-audio python scripts/benchmark_whisper_audio.py --suite validation --realtime --output $benchmark baseline production
+```
+
+[Before-and-after benchmark results](reports/whisper-cpp-audio-tuning.md)
+
+To verify the staffing profile through the desktop process launcher and
+transcript assembler, run the synthetic frontend replay with a .NET 10 SDK
+and the desktop project's path. The replay injects PCM at the capture queues.
+
+```powershell
+$frontend = '../MedFlow Frontend/MedFlow.Desktop'
+$benchmark = Join-Path $env:TEMP ('medflow-frontend-' + [guid]::NewGuid() + '.json')
+uv run --extra windows-audio python scripts/benchmark_staffing_frontend.py --frontend $frontend --output $benchmark
+```
+
+### Replay audio through live suggestions
+
+The desktop suggestion replay opens the built WPF recruiter window with a
+prepared synthetic case. It feeds audio into both capture queues and lets the
+window send Whisper's decoded transcript through its normal inference client
+to MedFlow and Hermes. The capture records the displayed suggestion, the
+desktop's round trip, and the exact request received by the server. Selected
+synthetic recruiter lines contain incorrect terms to exercise source conflicts.
+
+```powershell
+$desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows/MedFlow.Desktop.dll'
+$results = Join-Path $env:TEMP ('medflow-live-' + [guid]::NewGuid() + '.json')
+uv run --extra windows-audio python scripts/benchmark_desktop_live_suggestions.py --desktop $desktop --output $results
+```
 
 ## Send a prompt to Hermes Agent
 
@@ -135,7 +183,10 @@ string for a missing document.
 After the caller's VAD detects a candidate pause, send the new timestamped
 transcript to `POST /recruitment/live-call/inference` once using the prepared session ID.
 Include at least one candidate line. The backend accepts finalized text and
-builds the prompt from the [standard recruiter template](src/medflow/recruiter_prompt.md).
+uses the [standard recruiter template](src/medflow/recruiter_prompt.md) for questions.
+An objection can trigger a suggested follow-up even when the candidate speaks in a
+statement. A completed screening answer can trigger the next applicable topic
+from the uploaded Recruitment Flow.
 
 ```json
 {
@@ -153,7 +204,9 @@ builds the prompt from the [standard recruiter template](src/medflow/recruiter_p
 Use consecutive `turn_id` values starting at 1 for ordered delivery. To retry a
 turn, send the same number and unchanged content. When the caller detects a
 material transcription ambiguity, set `transcript_uncertain` to `true` on the
-numbered turn. Such a detail stays provisional until confirmed or corrected.
+numbered turn for candidate speech or `recruiter_transcript_uncertain` for
+recruiter speech. Use both flags when both speakers are affected. Include these
+flags when recovering previously accepted turns.
 
 A timeout can leave MedFlow unsure whether Hermes recorded a turn. The API
 keeps that result separate from `"None"` and can return `409` on a later turn.
@@ -237,6 +290,47 @@ memory and is not logged by the application.
 
 ```powershell
 uv run pytest
+```
+
+The four demo samples live in `public/`. Replay inputs and evaluation keys live
+under `tests/fixtures/inputs/` and `tests/fixtures/`, respectively.
+
+### Replay transcription errors on both sides
+
+The synthetic suite covers answers, next playbook topics, objections,
+clarifications, and turns that should remain silent. Each scenario includes a
+spoken reference and a variant with plausible ASR substitutions, split turns, or
+speaker-specific uncertainty. The evaluator requires more than 95% correct,
+zero critical fact errors, and every measured server RTT below 1.2 s.
+
+| Suite | Main cases |
+| --- | --- |
+| `v1` | Interview, compensation, credentialing, reference consent, and schedule errors |
+| `v2-tenure-dates` | Résumé date conflicts, year substitutions, and misheard weekdays |
+| `v3-scope-credentials` | Direct versus indirect reports, unlisted credentials, and transposed certificate IDs |
+| `v4-numbers-authority` | Pay cadence, uncertain amounts, contribution, and decision ownership |
+| `v5-context-recovery` | Ambiguous acknowledgments, split questions, uncertain corrections, and release authority |
+
+Choose the suite below and grade it independently. Repeat the commands with
+each suite name to exercise all four new sets.
+
+```powershell
+$suite = 'v2-tenure-dates'
+$manifest = "tests/fixtures/inputs/recruiter-whisper-replay/$suite/packets.json"
+$key = "tests/fixtures/recruiter-whisper-replay/$suite/answer-key.json"
+$capture = Join-Path $env:TEMP ('medflow-live-' + [guid]::NewGuid() + '.json')
+uv run --no-sync python scripts/recruiter_live_resilience_capture.py --manifest $manifest --output $capture --rounds 2 --recover-session
+uv run --no-sync python scripts/recruiter_live_resilience_score.py --manifest $manifest --answer-key $key --capture $capture --output ($capture + '.score.json') --live-gate
+```
+
+For a replay using actual whisper.cpp output, generate a fresh manifest with
+the Windows speech voices and the configured local whisper.cpp model. Pass the
+decoded manifest to the same capture and score commands with the original
+answer key. Decoding happens before the timed HTTP requests.
+
+```powershell
+$decoded = Join-Path $env:TEMP ('medflow-asr-' + [guid]::NewGuid() + '.json')
+uv run --no-sync python scripts/recruiter_whisper_cpp_replay.py --manifest $manifest --output $decoded
 ```
 
 To replay the synthetic recruiter screens through Hermes, install Poppler's

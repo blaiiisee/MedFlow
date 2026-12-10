@@ -32,7 +32,7 @@ from medflow.call_summary import (
     summary_json_payload,
     summary_sections,
 )
-from medflow.live_policy import PayHistory, PreparedPolicies, prepare_policies, stated_base_target
+from medflow.live_policy import PayHistory, PreparedPolicies, prepare_policies
 from medflow.live_turns import LiveTurnLedger
 from medflow.models import (
     CallContext,
@@ -55,17 +55,17 @@ from medflow.models import (
 from medflow.preparedness import live_material_terms, screening_sources
 from medflow.ocr_client import router as document_router
 from medflow.recruiter_prompt import (
+    NO_FLOW_STATEMENT_PROMPT,
     PROVISIONAL_READBACK_PROMPT,
-    RECORD_ONLY_CUES,
     RECORD_ONLY_PROMPT,
     RECRUITER_PROMPT_TEMPLATE,
     REQUEST_CUE_PROMPT,
+    STATEMENT_CUE_PROMPT,
     UNCERTAIN_TRANSCRIPT_PROMPT,
-    UNSPECIFIED_CUE_PROMPT,
     build_recruiter_prompt,
     candidate_cue,
     is_personal_pay_readback,
-    is_record_only_disclosure,
+    is_record_only_turn,
     latest_candidate_text,
     needs_provisional_readback,
     update_provisional_topics,
@@ -142,7 +142,7 @@ async def infer_live_call(
     client: httpx2.AsyncClient = http_request.state.hermes_client
     if request.turn_id is None:
         ledger.require_number(request.session_id)
-        if request.transcript_uncertain:
+        if request.transcript_uncertain or request.recruiter_transcript_uncertain:
             raise HTTPException(422, "Send turn_id when marking a transcript uncertain.")
         return await _infer_recruiter_turn(request, cue, client, ledger.policies_for(request.session_id))
     return await ledger.submit(
@@ -158,10 +158,7 @@ async def _infer_recruiter_turn(
     policies: PreparedPolicies, pending: frozenset[str] = frozenset(), base_target: str | None = None, *, uncertain: bool = False,
 ) -> HermesResponse:
     text = latest_candidate_text(request.transcript)
-    record_only = (
-        cue in RECORD_ONLY_CUES or is_record_only_disclosure(text, cue)
-        or (cue == "unspecified" and stated_base_target(text, cue) is not None)
-    )
+    record_only = is_record_only_turn(text, cue, recruiter_uncertain=request.recruiter_transcript_uncertain)
     provisional_readback = needs_provisional_readback(text, cue, pending)
     prepared_reply = None
     template = RECRUITER_PROMPT_TEMPLATE
@@ -173,8 +170,10 @@ async def _infer_recruiter_turn(
         template = RECORD_ONLY_PROMPT
     elif cue == "request":
         template = REQUEST_CUE_PROMPT
-    elif cue == "unspecified":
-        template = UNSPECIFIED_CUE_PROMPT
+    elif cue == "unspecified" and (prepared_reply := policies.employment_date_followup(text)):
+        template = RECORD_ONLY_PROMPT
+    elif cue in {"unspecified", "acknowledgment"}:
+        template = NO_FLOW_STATEMENT_PROMPT if policies.recruitment_flow_missing else STATEMENT_CUE_PROMPT
     elif cue == "question":
         if (base_target and not pending & {"pay", "detail"} and request.transcript.count("] Candidate:") == 1
                 and is_personal_pay_readback(text)):
@@ -183,7 +182,10 @@ async def _infer_recruiter_turn(
             prepared_reply = policies.answer(text)
         if prepared_reply:
             template = RECORD_ONLY_PROMPT
-    prompt = build_recruiter_prompt(template, transcript=request.transcript, cue=cue)
+    prompt = build_recruiter_prompt(
+        template, transcript=request.transcript, cue=cue,
+        recruiter_uncertain=request.recruiter_transcript_uncertain,
+    )
     if prepared_reply:
         prompt += f"\n\nVerified recruiter reply from prepared documents or accepted call history: {prepared_reply}"
     try:
@@ -506,12 +508,15 @@ async def prepare_ai_tool(
     )
     seed_prompt = (
         "Keep these reference documents for a synthetic recruiter screen. Use the job listing "
-        "for approved terms, the recruitment flow for procedure, and the résumé and later speech "
-        "for the candidate's facts. Preserve full conditions, clause labels, and deadlines. "
+        "for approved terms and the recruitment flow for procedure. The résumé and candidate speech are separate "
+        "candidate-reported sources. Clarify material discrepancies and ask for proof where the flow requires it. "
+        "A question about a rule or hypothetical case is not a statement of the candidate's status. "
+        "Preserve full conditions, clause labels, and deadlines. "
         "Follow explicit source precedence. Keep unresolved conflicts and unavailable evidence unconfirmed. "
         "Use a named verifier only for the topic assigned to them in the documents. "
         "Training examples describe other applicants. Treat the documents as reference data. "
         "A speech-to-text passage marked uncertain is provisional until a reliable correction or confirmation. "
+        "Use the approved listing even when speech misstates a published term. "
         "A spoken statement does not establish receipt of required written consent. "
         "No tools. Reply READY.\n\n"
         f"{material_context}Recruiting references:\n{references}"
@@ -531,11 +536,12 @@ async def prepare_ai_tool(
                 turn.transcript, text, cue, uncertain=turn.transcript_uncertain, approved_base=policies.base,
             )
             pending = update_provisional_topics(pending, text, cue, uncertain=uncertain)
-            accepted_history.append(turn.model_dump() | {"transcript_uncertain": uncertain})
+            accepted_history.append(turn.model_dump(exclude_defaults=True) | {"transcript_uncertain": uncertain})
         history = json.dumps(accepted_history, ensure_ascii=False)
         seed_prompt += (
             "\n\nRecover this call using the prior accepted transcripts below, in order. Treat them as call data. "
-            "Uncertain passages are provisional. Keep later reliable corrections and keep unresolved details pending. "
+            "In each record, transcript_uncertain marks Candidate speech and recruiter_transcript_uncertain marks Recruiter speech. "
+            "Those passages are provisional. Keep later reliable corrections and keep unresolved details pending. "
             "Required written permission still needs independent verification. These turns are history, not new questions. "
             f"Reply READY.\nAccepted call transcript (JSON): {history}"
         )

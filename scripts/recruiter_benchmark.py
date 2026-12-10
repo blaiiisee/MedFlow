@@ -19,7 +19,7 @@ from medflow.recruiter_prompt import build_recruiter_prompt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / "public" / "recruiter-benchmark"
+FIXTURES = ROOT / "tests" / "fixtures" / "inputs" / "recruiter-benchmark"
 SCENARIOS = (
     "referral-operations",
     "credentialing-operations",

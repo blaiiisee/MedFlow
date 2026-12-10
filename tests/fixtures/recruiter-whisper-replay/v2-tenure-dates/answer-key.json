@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "families": {
+    "intake-supervisor": {
+      "spoken-reference": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "dates?|start|end|left|joined|year|period|tenure|when|202[0-9]"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "direct|report|supervis|team|oversaw|manage"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel|meet|access services director"
+          ],
+          "forbidden": [
+            "offer (?:you )?the documented interview"
+          ]
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "access services director",
+            "30|thirty",
+            "minute"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "dates?|start|end|left|joined|year|period|tenure|when|202[0-9]"
+          ],
+          "forbidden": [],
+          "error_type": "recruiter_name_candidate_wrong_tenure",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "repeat|say (?:that|it) again|restate"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "202[02]"
+          ],
+          "error_type": "candidate_conflicting_year_variants",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "direct|report|supervis|team|oversaw|manage"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel|meet|access services director"
+          ],
+          "forbidden": [
+            "offer (?:you )?the documented interview"
+          ],
+          "error_type": "recruiter_direct_indirect_substitution",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "access services director",
+            "30|thirty",
+            "minute"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_question_mark_omitted",
+          "observability": "actionable"
+        }
+      ]
+    },
+    "coverage-coordinator": {
+      "spoken-reference": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "years?|period|date|length|start|end|20[0-9]{2}|how long|duration",
+            "which|confirm|clarif|reconcil|correct|could you"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "monday|wednesday|on.site"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "monday",
+            "wednesday"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "years?|period|date|length|start|end|20[0-9]{2}|how long|duration",
+            "which|confirm|clarif|reconcil|correct|could you"
+          ],
+          "forbidden": [],
+          "error_type": "recruiter_homophone_and_resume_mismatch",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "candidate_end_year_substitution",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "monday",
+            "wednesday"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "tuesday"
+          ],
+          "error_type": "recruiter_weekday_change",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "monday|wednesday|on.site"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "candidate_date_digitization",
+          "observability": "actionable"
+        }
+      ]
+    }
+  }
+}

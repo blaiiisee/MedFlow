@@ -1,0 +1,10 @@
+{
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/coverage-coordinator/job_listing.txt": "f37dcb009027c069a320f6e6cdc00fbac4870fc428a674f8267075d42f4a6178",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/coverage-coordinator/recruitment_flow.txt": "2c8ad91243c6eb7a263a199307130efa38ebf38c7c088736cbc615d3f976b4bc",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/coverage-coordinator/resume.txt": "a73ca016729b9c87a8a37ea171fb4ed0f5d231548cb9d6a02e4b0c8d21d88c41",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/intake-supervisor/job_listing.txt": "fcc717e5dd40fc72c632c3bbacff001c5f3440966f08c9660d4764a8341f321f",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/intake-supervisor/recruitment_flow.txt": "56372aaed7efd73563b861740f62cf68283cbbcf967e83d9d996c7a3f21fb390",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/intake-supervisor/resume.txt": "6e9feb822d4c5429109ffe4e8e58ce56af433d5d38212452d2eba3501426183a",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v2-tenure-dates/packets.json": "84e2f3fccd809d8465fcbdd777526f3a2f4e80f752df82bef427919fdf15edc3",
+  "tests/fixtures/recruiter-whisper-replay/v2-tenure-dates/answer-key.json": "2f258118f42ee9a68e38548ab3aab4585bcd2331dc600667764702b60c517370"
+}

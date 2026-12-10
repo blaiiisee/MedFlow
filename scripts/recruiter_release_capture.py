@@ -15,7 +15,7 @@ from recruiter_benchmark import FIXTURES, ROOT, SESSION_HEADER, extract_pdf, ser
 from recruiter_workflow_benchmark import SCENARIOS
 
 
-PRE_MANIFEST = ROOT / "public" / "recruiter-precall-holdout" / "v1" / "packets.json"
+PRE_MANIFEST = ROOT / "tests" / "fixtures" / "inputs" / "recruiter-precall-holdout" / "v1" / "packets.json"
 FIELDS = {"resume": "Resume", "job_listing": "Job Listing", "recruitment_flow": "Recruitment Flow"}
 
 

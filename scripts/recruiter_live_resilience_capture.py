@@ -12,6 +12,7 @@ from recruiter_release_capture import document_payload, elapsed_ms, read_json, r
 
 
 LIVE_ENDPOINT = "/recruitment/live-call/inference"
+UNCERTAINTY_FIELDS = ("transcript_uncertain", "recruiter_transcript_uncertain")
 
 
 def write_capture(path, result):
@@ -40,8 +41,7 @@ def run_variant(client, manifest_dir, family, variant, run, *, legacy, recover_s
         payload = {"session_id": session, "transcript": turn["transcript"], "reasoning_effort": "none"}
         if not legacy:
             payload["turn_id"] = turn.get("turn_id", next_turn)
-            if "transcript_uncertain" in turn:
-                payload["transcript_uncertain"] = turn["transcript_uncertain"]
+            payload.update({key: turn[key] for key in UNCERTAINTY_FIELDS if key in turn})
         dispatch_ms = elapsed_ms(started)
         if session:
             result, returned = request(client, LIVE_ENDPOINT, payload)
@@ -53,7 +53,7 @@ def run_variant(client, manifest_dir, family, variant, run, *, legacy, recover_s
                 if recover_session:
                     accepted_turns.append({
                         "transcript": payload["transcript"],
-                        "transcript_uncertain": payload.get("transcript_uncertain", False),
+                        **{key: payload[key] for key in UNCERTAINTY_FIELDS if key in payload},
                     })
             total_ms = elapsed_ms(started)
         else:

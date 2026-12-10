@@ -16,7 +16,7 @@ from build_recruiter_release_holdout import ROOT, write_json
 
 
 SUITE = "medflow-pre-call-holdout"
-PUBLIC = ROOT / "public" / "recruiter-precall-holdout" / "v2"
+PUBLIC = ROOT / "tests" / "fixtures" / "inputs" / "recruiter-precall-holdout" / "v2"
 EVALUATOR = ROOT / "tests" / "fixtures" / "recruiter-precall-holdout" / "v2"
 BODY = ParagraphStyle("body", fontName="Times-Roman", fontSize=11, leading=15)
 

@@ -7,7 +7,7 @@ from recruiter_release_capture import sha256
 from recruiter_live_resilience_capture import write_capture
 
 
-PUBLIC = ROOT / "public" / "recruiter-live-resilience" / "tuning"
+PUBLIC = ROOT / "tests" / "fixtures" / "inputs" / "recruiter-live-resilience" / "tuning"
 EVALUATOR = ROOT / "tests" / "fixtures" / "recruiter-live-resilience" / "tuning"
 VERIFY = r"\b(?:confirm|check|reconfirm|repeat|clarify|verify|make sure)\b"
 CONSENT = r"(?:separate|signed).{0,30}(?:authorization|permission|consent)|(?:authorization|permission|consent).{0,25}(?:in writing|separately|signed)"

@@ -1,0 +1,10 @@
+{
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/packets.json": "77147505bc251311c1b490b6afaf21570b9950122ce8e0fdc4553a67c86b5284",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/records-credential/job_listing.txt": "668df1999e318789f04bf9513b80ae2f8f014acb08ca7372f4b25e1159ad02f8",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/records-credential/recruitment_flow.txt": "b9a56b7ef9a4d4ba6efd7a42129f660c36bf6a4b8c906168a632f7532b327232",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/records-credential/resume.txt": "c41c225467630aa8197a54011ab4bae7e4aa001bfd716817e59074e19ccba928",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/support-lead/job_listing.txt": "296f13dd7a173201431a94dda66ec57164030f6f33a35598356801007b663c9b",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/support-lead/recruitment_flow.txt": "a776cec6a0f73b64fe40cd36ce39c823177edefa69f1f9278fab53e0b027ae55",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/support-lead/resume.txt": "f2c1e304a532564a2e5f58866c3dd00fa4f2034faa2abc97ea37b68286013e9a",
+  "tests/fixtures/recruiter-whisper-replay/v3-scope-credentials/answer-key.json": "aac42dcf0731a335ff4b8dc0c9e3fbd216f6c238e1ed1554c04558ebe5ce5049"
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "families": {
+    "operations-panel": {
+      "spoken-reference": [
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "clinic operations director"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "35|thirty.five",
+            "minute"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "recruiter_negation_backchannel",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "clinic operations director"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "coordinator"
+          ],
+          "error_type": "recruiter_title_noise",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "35|thirty.five",
+            "minute"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_split_question",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "repeat|say (?:that|it) again|restate"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "march|may|sixteen|16"
+          ],
+          "error_type": "both_sides_start_date",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ]
+    },
+    "release-handoff": {
+      "spoken-reference": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "sign|approv|authoriz|manager|résumé|resume"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "friday|on.site"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "release controls"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "sign|approv|authoriz|manager|résumé|resume"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_word_boundary_and_wrong_authority",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "recruiter_wrong_authority_short_negative",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "friday|on.site"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_split_resolves_scope",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "release controls"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "finance"
+          ],
+          "error_type": "recruiter_owner_substitution",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "candidate_dropped_article",
+          "observability": "actionable"
+        }
+      ]
+    }
+  }
+}

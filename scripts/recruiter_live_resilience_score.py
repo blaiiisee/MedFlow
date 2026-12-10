@@ -154,6 +154,8 @@ def main():
     parser.add_argument("--answer-key", type=Path)
     parser.add_argument("--rubrics", type=Path)
     parser.add_argument("--judgments", type=Path)
+    parser.add_argument("--live-gate", action="store_true",
+                        help="Require >95%% correct, no critical errors, and every server RTT below 1200 ms.")
     args = parser.parse_args()
     if len(args.capture) != 1:
         parser.error("Score one capture at a time")
@@ -170,11 +172,32 @@ def main():
         result = score_paired(capture, read_json(args.answer_key), judgments["rows"])
         headline = {k: result["metrics"][k]["primary"] for k in ("all", "actionable_corrupted", "unobservable_corrupted")}
     else:
+        if args.live_gate:
+            parser.error("--live-gate requires a paired transcript manifest")
         result = score_dense(capture, args)
         headline = result["metrics"]["live_call"]["word_cap_comparison"]
+    if args.live_gate:
+        rows = result["rows"]
+        accuracy = rate(rows)
+        elapsed = [row["latency_ms"] for row in rows if row["latency_ms"] is not None]
+        within_limit = sum(row["usable"] and row["latency_ms"] is not None and row["latency_ms"] < 1200 for row in rows)
+        critical_errors = sum(bool(row["critical_flags"]) for row in rows)
+        gate = {
+            "accuracy": accuracy,
+            "by_outcome": {outcome: rate([row for row in rows if row["expected"] == outcome])
+                           for outcome in sorted({row["expected"] for row in rows})},
+            "server_rtt": result["metrics"]["all"]["http"],
+            "maximum_observed_ms": max(elapsed, default=None),
+            "within_1200_ms": within_limit,
+            "critical_errors": critical_errors,
+            "passed": accuracy["rate"] > .95 and within_limit == len(rows) and not critical_errors,
+        }
+        result["live_gate"] = headline["gate"] = gate
     result["capture_sha256"] = sha256(capture_path)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(headline, indent=2))
+    if args.live_gate and not result["live_gate"]["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

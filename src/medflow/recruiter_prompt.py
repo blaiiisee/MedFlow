@@ -13,19 +13,28 @@ QUESTION_OPENING = re.compile(
     r"(?:who|what|which|when|where|why|how(?: (?:long|far(?: away)?|many|much|soon|often))?)\s+"
     r"(?:is|are|was|were|do|does|did|can|could|will|would|should|may)\b|"
     r"(?:who|what|when|where|why|how)(?:['’]s|['’]re)\b|"
+    r"who\s+(?:leads?|runs?|owns?|handles?|reviews?|verifies?|signs?)\b|"
     r"(?:what|which)\s+(?:[\w'-]+\s+){1,5}(?:is|are|was|were|do|does|did|can|could|will|would|should)\s+"
     r"(?:I|we|you|they|it|there|the|my|your|this|that)\b|"
+    r"(?:what|which)\s+(?:[\w'-]+\s+){1,5}(?:is|are|was|were)\s+"
+    r"(?:on(?:[ -]?site)?|remote|required|approved|published|covered|included|available|next|open|eligible)\b|"
     r"(?:can|could|would|will|should|may)\s+(?:I|we|you|they|the)\b|"
     r"(?:is|are|do|does)\s+(?:it|there|you|that|the|my|your|this)\b)", re.I,
 )
-_ACK_WORDS = r"yes|yeah|yep|ok(?:ay)?|sure|absolutely|thanks|thank you|great|perfect"
+_ACK_WORDS = r"yes|yeah|yep|uh[ -]huh|mm[ -]hmm|ok(?:ay)?|sure|absolutely|thanks|thank you|great|perfect"
 SIMPLE_ACKNOWLEDGMENT = re.compile(
     rf"(?:{_ACK_WORDS})(?:[ ,.!]+(?:{_ACK_WORDS}))*[.!]*", re.IGNORECASE
+)
+POSSIBLE_YES_ANSWER = re.compile(r"^(?:yes|yeah|yep|uh[ -]huh|mm[ -]hmm|sure|absolutely)\b", re.IGNORECASE)
+SHORT_NEGATIVE_ANSWER = re.compile(r"(?:no|nope|uh[ -]uh)[.!]*", re.IGNORECASE)
+HOLDING_FLOOR = re.compile(
+    r"(?:I (?:still )?have (?:more|something else) to add|let me (?:finish|think))"
+    r"(?: (?:about|on|of) (?:my |an? |the )?[\w'-]+(?: [\w'-]+){0,2})?\s*[.!]?",
+    re.IGNORECASE,
 )
 RECRUITER_PROMPT_TEMPLATE = (
     files("medflow").joinpath("recruiter_prompt.md").read_text(encoding="utf-8").strip()
 )
-RECORD_ONLY_CUES = {"unfinished", "acknowledgment"}
 DETAIL_TOPICS = {
     "pay": re.compile(r"\b(?:pay|base|salary|gross|compensation|dollars|pesos|annual target|monthly target)\b|\$", re.I),
     "start": re.compile(r"\b(?:start|notice|available|availability)\b", re.I),
@@ -35,10 +44,6 @@ DETAIL_TOPICS = {
 PERSONAL_DETAIL = re.compile(r"\b(?:my|for me)\b|\bI (?:just |previously )?(?:said|stated|gave|tell|told|mentioned|revised|corrected)\b", re.I)
 READBACK = re.compile(r"\b(?:read\s*back|repeat|restate|recall|recap|remind|heard|noted|using|stated|said|tell|told|latest)\b", re.I)
 START_DISCLOSURE = re.compile(r"^I (?:can|could|would be able to) start\b", re.I)
-PAY_REVISION_ANNOUNCEMENT = re.compile(
-    r"^(?:(?:actually|wait)[, ]+)?I (?:need|want|have) to (?:correct|change|revise|update) my\b.{0,40}"
-    r"\b(?:base|pay|salary|compensation|target)\b", re.I,
-)
 RELIABLE_PAY_UPDATE = re.compile(r"\b(?:my|I)\b.{0,55}\b(?:is|am|will|corrected|revised|targeting)\b", re.I)
 PAY_VALUE = re.compile(r"\d|\b(?:dollars|pesos|thousand|hundred)\b", re.I)
 DATE_VALUE = re.compile(
@@ -66,13 +71,27 @@ REQUEST_CUE_PROMPT = (
     "name who or what it applies to and repeat the condition that lifts it. Give priority to a restriction "
     "when the same turn also offers a reference. A request spoken on the call does not supply written consent."
 )
-UNSPECIFIED_CUE_PROMPT = (
-    "Trigger automatic. Candidate cue {candidate_cue}. "
-    "Decide from the latest candidate speech whether the candidate explicitly asks the recruiter "
-    "a question or gives the recruiter a direct instruction. Reply exactly None for statements, "
-    "evidence, availability, preferences, and acknowledgments. Otherwise answer the request "
-    "in one recruiter sentence, usually 8–12 words, using the prepared documents and call history. "
-    "Include any material condition. Require confirmation of a detail that is only present in uncertain speech. No tools."
+STATEMENT_CUE_PROMPT = (
+    "Trigger automatic. Candidate cue {candidate_cue}. No tools. Output None or one short sentence the recruiter can say directly. "
+    "Use reliable speech and prepared documents. In order:\n"
+    "1. If the candidate only acknowledges, adds a side comment, or signals they'll continue, think, or correct themselves, output None.\n"
+    "2. Address a blocker before advancing. If an above-band amount or conditional schedule is given, offer to verify that exact alternative "
+    "with its assigned owner if known. Otherwise ask what would work. Keep conditional consent open. Speech cannot supply "
+    "written consent. Never promise exceptions.\n"
+    "3. Answer a clear question or instruction. A hypothetical question does not change a candidate's stated facts.\n"
+    "4. For a résumé conflict, ask for the correct detail without repeating the competing values. For an unlisted claim, ask for evidence only "
+    "if required. A clear correction that agrees with the résumé resolves the earlier discrepancy. Ask only for missing screening details. "
+    "A brief yes counts only for a pending question. Ignore earlier suggestions, uncertain speech, and examples as completion evidence.\n"
+    "5. Ask about the first applicable uncovered topic in the recruitment flow when the candidate completes a step. "
+    "Say the actual question, never a description of the action to take. With no applicable topic, output None."
+)
+NO_FLOW_STATEMENT_PROMPT = (
+    "Trigger automatic. Candidate cue {candidate_cue}. No recruitment playbook was supplied. "
+    "Use only the prepared documents and spoken turns. No tools. "
+    "For a material objection or constraint, give one short recruiter sentence that asks what would work "
+    "or offers to verify the candidate's stated alternative. Leave the owner unnamed. Never promise a change or just repeat published terms. "
+    "Answer a clear candidate question or instruction. For any other turn, including a partial or completed "
+    "screening answer, output exactly None."
 )
 QUESTION_GUIDANCE = (
     (
@@ -181,7 +200,7 @@ def candidate_cue(transcript: str) -> str:
     text = latest_candidate_text(transcript)
     if text.endswith(("...", "…")):
         return "unfinished"
-    if text.endswith("?") or QUESTION_OPENING.match(text):
+    if text.endswith("?") or QUESTION_OPENING.match(text) or DURATION_FOLLOWUP.match(text):
         return "question"
     if DIRECT_REQUEST.search(text):
         return "request"
@@ -194,8 +213,13 @@ def detail_topics(text: str) -> frozenset[str]:
     return frozenset(topic for topic, pattern in DETAIL_TOPICS.items() if pattern.search(text))
 
 
-def is_record_only_disclosure(text: str, cue: str) -> bool:
-    return cue == "unspecified" and bool(START_DISCLOSURE.match(text) or PAY_REVISION_ANNOUNCEMENT.match(text))
+def is_record_only_turn(text: str, cue: str, *, recruiter_uncertain: bool = False) -> bool:
+    return (
+        cue == "unfinished"
+        or (recruiter_uncertain and (cue == "acknowledgment" or SHORT_NEGATIVE_ANSWER.fullmatch(text) is not None))
+        or (cue == "acknowledgment" and not POSSIBLE_YES_ANSWER.match(text))
+        or (cue == "unspecified" and HOLDING_FLOOR.fullmatch(text) is not None)
+    )
 
 
 def needs_provisional_readback(text: str, cue: str, pending: frozenset[str]) -> bool:
@@ -226,7 +250,9 @@ def update_provisional_topics(
     return pending - confirmed
 
 
-def build_recruiter_prompt(template: str, *, transcript: str, cue: str | None = None) -> str:
+def build_recruiter_prompt(
+    template: str, *, transcript: str, cue: str | None = None, recruiter_uncertain: bool = False,
+) -> str:
     """Render the shared prompt for the newest transcript."""
     guidance = ""
     if "{policy_guidance}" in template:
@@ -235,4 +261,10 @@ def build_recruiter_prompt(template: str, *, transcript: str, cue: str | None = 
     header = template.format(
         trigger="automatic", candidate_cue=cue or candidate_cue(transcript), policy_guidance=guidance
     ).rstrip()
+    if recruiter_uncertain:
+        header += (
+            "\n\nThe Recruiter lines in this transcript block are uncertain speech-to-text. "
+            "Treat only those Recruiter lines as provisional. A self-contained Candidate answer can complete "
+            "a documented step without the Recruiter lines. Clarify only if it depends on them."
+        )
     return f"{header}\n\n<transcript>\n{transcript}\n</transcript>"

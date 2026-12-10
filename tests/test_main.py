@@ -21,6 +21,8 @@ client = TestClient(app)
         ("I wanted to ask...", "unfinished"),
         ("I wanted to ask…", "unfinished"),
         ("When does it start?", "question"),
+        ("And how long", "question"),
+        ("Who leads the next interview", "question"),
         ("Yes, absolutely.", "acknowledgment"),
         ("Thanks. After hearing the range, please use my revised figure.", "request"),
         ("Please hold off until I confirm.", "request"),

@@ -1,4 +1,4 @@
-"""Prepare exact replies for questions fully covered by a published source clause."""
+"""Prepare grounded replies for published terms and explicit résumé discrepancies."""
 
 import re
 from dataclasses import dataclass
@@ -7,6 +7,14 @@ from decimal import Decimal
 from medflow.preparedness import live_material_terms
 
 
+EMPLOYMENT_PERIOD = re.compile(
+    r"\bat (?P<employer>[\w][\w &'’,-]{0,79}?)\s+(?:from\s+)?"
+    r"(?P<first>(?:19|20)\d{2})\s*(?:[-–—]|\b(?:to|through|until)\b)\s*(?P<last>(?:19|20)\d{2})\b",
+    re.I,
+)
+YEAR_WORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+EMPLOYMENT_YEARS = re.compile(rf"\bfor\s+(\d{{1,2}}|{'|'.join(YEAR_WORDS)})\s+years\b", re.I)
+QUALIFIED_EMPLOYMENT = re.compile(r"\b(?:not|never|if|whether|might|maybe|think|believe|said|told)\b|n['’]t\b", re.I)
 AMOUNT = (
     r"(?:[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d*)(?:\.\d+)?"
     r"(?:\s*[kmb]|\s+(?:thousand|million|billion))?(?!\w|[.,]\d|\s+(?:thousand|million|billion)\b)"
@@ -206,6 +214,37 @@ class PreparedPolicies:
     direct_reports: str | None = None
     indirect_reports: str | None = None
     contact_condition: str | None = None
+    recruitment_flow_missing: bool = False
+    resume_periods: tuple[tuple[str, int, int], ...] = ()
+
+    def employment_date_followup(self, candidate: str) -> str | None:
+        """Ask about an explicit period or duration mismatch for one unambiguous employer."""
+        if not candidate.casefold().startswith(("i ", "my ")) or QUALIFIED_EMPLOYMENT.search(candidate):
+            return None
+        claims = list(EMPLOYMENT_PERIOD.finditer(candidate))
+        durations = list(EMPLOYMENT_YEARS.finditer(candidate))
+        if len(claims) > 1 or (not claims and len(durations) != 1):
+            return None
+        if claims:
+            employer = claims[0]["employer"].casefold()
+            match = _unique(period for period in self.resume_periods
+                            if period[0].casefold() == employer or period[0].casefold().startswith(employer + " "))
+        else:
+            match = _unique(period for period in self.resume_periods
+                            if re.search(rf"\b{re.escape(period[0])}\b", candidate, re.I))
+        if not match:
+            return None
+        name, first, last = match
+        if claims:
+            stated_first, stated_last = int(claims[0]["first"]), int(claims[0]["last"])
+            if stated_first > stated_last or first <= stated_first <= stated_last <= last:
+                return None
+            return f"Could you confirm your dates at {name}?"
+        spoken = durations[0][1].casefold()
+        years = int(spoken) if spoken.isdecimal() else YEAR_WORDS.index(spoken) + 1
+        if years > last - first + 1:
+            return f"Could you confirm how long you worked at {name}?"
+        return None
 
     def answer(self, question: str) -> str | None:
         """Only shortcut recognized questions whose requested conditions are all covered."""
@@ -322,4 +361,10 @@ def prepare_policies(references: dict[str, str]) -> PreparedPolicies:
         interview=_unique(interviews), pay_review=_unique(pay_review), update=_unique(updates),
         headcount=_unique(scope), direct_reports=_unique(directs), indirect_reports=_unique(indirect),
         contact_condition=_unique(contact),
+        recruitment_flow_missing=not references.get("recruitment_flow", "").strip(),
+        resume_periods=tuple(
+            (match["employer"], int(match["first"]), int(match["last"]))
+            for match in EMPLOYMENT_PERIOD.finditer(references.get("resume", ""))
+            if int(match["first"]) <= int(match["last"])
+        ),
     )

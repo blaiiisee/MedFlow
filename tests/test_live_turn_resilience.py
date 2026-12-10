@@ -50,6 +50,108 @@ def turn(client, session, number, transcript=QUESTION, **extra):
     })
 
 
+def test_statement_suggestions_keep_the_same_session_and_one_request_per_turn(monkeypatch):
+    samples = [
+        ("[10:14:01] Recruiter: Can you work Thursdays onsite?\n"
+         "[10:14:04] Candidate: I cannot get there by nine on Thursdays.",
+         "unspecified", "Address a blocker before advancing", "What time could you get onsite on Thursdays?", False),
+        ("[10:14:08] Recruiter: Can you now work Thursdays onsite?\n[10:14:11] Candidate: Yes.",
+         "acknowledgment", "first applicable uncovered topic", "When could you start?", False),
+        ("[10:14:16] Recruiter: When could you start?\n[10:14:19] Candidate: I can start January 11.",
+         "unspecified", "first applicable uncovered topic", "Does morning or afternoon work for your interview?", False),
+        ("[10:14:25] Candidate: Okay, thanks.",
+         "acknowledgment", "Reply exactly None", "None", False),
+        ("[10:14:27] Candidate: I have more to add about my availability.",
+         "unspecified", "Reply exactly None", "None", False),
+        ("[10:14:30] Candidate: Afternoon should work.",
+         "unspecified", "uncertain speech-to-text", "None", True),
+    ]
+    requests = iter(samples)
+    sessions = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        sessions.append(request.headers["X-Hermes-Session-Id"])
+        assert json.loads(request.content)["model_options"]["reasoning_effort"] == "none"
+        if "Recruiting references:" in prompt:
+            assert "Confirm onsite availability, earliest start, then interview slot." in prompt
+            return reply_to(request, "READY")
+        transcript, cue, instruction, reply, _ = next(requests)
+        assert f"Candidate cue {cue}." in prompt
+        assert instruction in prompt
+        assert f"<transcript>\n{transcript}\n</transcript>" in prompt
+        return reply_to(request, "Unexpected model reply" if reply == "None" else reply)
+
+    listen(monkeypatch, respond)
+    playbook = "Confirm onsite availability, earliest start, then interview slot."
+    with TestClient(app) as client:
+        seed = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "recruitment_flow": playbook})
+        session = seed.json()["session_id"]
+        for number, (transcript, _, _, expected, uncertain) in enumerate(samples, 1):
+            response = turn(client, session, number, transcript, transcript_uncertain=uncertain)
+            assert response.status_code == 200
+            assert response.json() == {"session_id": session, "reply": expected}
+    assert sessions == [session] * (1 + len(samples))
+
+
+def test_without_a_playbook_statements_can_raise_objections_but_cannot_advance(monkeypatch):
+    def respond(request):
+        prompt = prompt_of(request)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        assert "No recruitment playbook was supplied." in prompt
+        assert "partial or completed screening answer, output exactly None." in prompt
+        reply = "I can check whether any later shifts are available." if "before seven" in prompt else "None"
+        return reply_to(request, reply)
+
+    listen(monkeypatch, respond)
+    with TestClient(app) as client:
+        seed = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "recruitment_flow": ""})
+        session = seed.json()["session_id"]
+        answer = "[10:14:12] Candidate: I worked in inventory for three years."
+        objection = "[10:14:18] Candidate: I cannot start before seven."
+        assert turn(client, session, 1, answer).json()["reply"] == "None"
+        assert turn(client, session, 2, objection).json()["reply"] == "I can check whether any later shifts are available."
+
+
+def test_recruiter_and_candidate_uncertainty_are_independent_and_survive_recovery(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        if "Recruiting references:" in prompt:
+            return reply_to(request, "READY")
+        return reply_to(request, "Tuesdays and Thursdays are onsite.")
+
+    listen(monkeypatch, respond)
+    question = "[10:14:00] Recruiter: Tuesdays and Fridays onsite.\n[10:14:12] Candidate: Which days are onsite"
+    short_reply = "[10:14:13] Recruiter: You cannot cover the onsite days.\n[10:14:15] Candidate: Uh-huh."
+    ambiguous = "[10:14:17] Recruiter: Confirm your start.\n[10:14:19] Candidate: Is that January 11 or January 18?"
+    accepted = [
+        {"transcript": question, "recruiter_transcript_uncertain": True},
+        {"transcript": short_reply, "recruiter_transcript_uncertain": True},
+        {"transcript": ambiguous, "transcript_uncertain": True, "recruiter_transcript_uncertain": True},
+    ]
+    with TestClient(app) as client:
+        session = prepare(client)
+        for number, (payload, expected) in enumerate(zip(accepted, [
+            "Tuesdays and Thursdays are onsite.", "None", "Could you repeat that last detail so I can confirm?",
+        ], strict=True), 1):
+            response = turn(client, session, number, **payload)
+            assert response.json() == {"session_id": session, "reply": expected}
+        assert "Candidate cue question" in prompts[1]
+        assert "The Recruiter lines in this transcript block are uncertain" in prompts[1]
+        assert "Record this transcript in the call context." in prompts[2]
+        assert "uncertain speech-to-text. Candidate amounts" in prompts[3]
+        recovered = client.post("/recruitment/prepare-ai-tool", json={**DOCUMENTS, "accepted_turns": accepted})
+        assert recovered.status_code == 200
+    history = json.loads(prompts[-1].split("Accepted call transcript (JSON): ", 1)[1])
+    assert [(row["transcript_uncertain"], row["recruiter_transcript_uncertain"]) for row in history] == [
+        (False, True), (False, True), (True, True),
+    ]
+
+
 def test_numbered_turns_retry_while_pending_and_refuse_reordering(monkeypatch):
     upstream_received = Event()
     release_upstream = Event()
@@ -280,6 +382,33 @@ def test_prepared_resolver_leaves_conflicting_or_incomplete_answers_to_hermes(mo
     assert "Verified recruiter reply" not in prompts[1]
 
 
+def test_resume_date_mismatch_asks_once_without_repeating_uncertain_dates(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompt = prompt_of(request)
+        prompts.append(prompt)
+        return reply_to(request, "READY" if "Recruiting references:" in prompt else "None")
+
+    listen(monkeypatch, respond)
+    documents = {**DOCUMENTS, "resume": "Intake lead at Easton Access from 2020 through 2024."}
+    with TestClient(app) as client:
+        seed = client.post("/recruitment/prepare-ai-tool", json=documents)
+        session = seed.json()["session_id"]
+        response = turn(client, session, 1, "[10:14:12] Candidate: I worked at Easton from 2018 until 2021.")
+        assert response.json()["reply"] == "Could you confirm your dates at Easton Access?"
+    assert len(prompts) == 2
+    assert "Record this transcript in the call context" in prompts[1]
+    policies = prepare_policies(documents)
+    assert policies.employment_date_followup("I worked at Easton from 2021 to 2023.") is None
+    assert policies.employment_date_followup("I did not work at Easton from 2018 to 2021.") is None
+    assert policies.employment_date_followup("I worked at Easton Access for six years.") == (
+        "Could you confirm how long you worked at Easton Access?"
+    )
+    ambiguous = documents | {"resume": documents["resume"] + " Later at Easton Clinic from 2024 to 2025."}
+    assert prepare_policies(ambiguous).employment_date_followup("I worked at Easton from 2018 to 2021.") is None
+
+
 def test_split_candidate_correction_invalidates_prior_readback_cache(monkeypatch):
     prompts = []
 
@@ -328,6 +457,8 @@ def test_large_revision_after_a_split_requires_a_value_free_confirmation(monkeyp
     def respond(request):
         prompt = prompt_of(request)
         prompts.append(prompt)
+        if "Candidate cue unspecified" in prompt:
+            return reply_to(request, "None")
         return reply_to(request, "READY" if "Recruiting references:" in prompt else "Your latest target is $6,400.")
 
     listen(monkeypatch, respond)
@@ -351,7 +482,7 @@ def test_large_revision_after_a_split_requires_a_value_free_confirmation(monkeyp
         assert turn(client, second, 1).json()["reply"] == "Could you repeat that last detail so I can confirm?"
         turn(client, second, 2, "[10:14:20] Candidate: My corrected annual base target is $96,400...")
         assert turn(client, second, 3).json()["reply"] == "You stated a base target of $96,400 annually."
-    assert "Record this transcript in the call context" in prompts[2]
+    assert "continue, think, or correct themselves" in prompts[2]
     assert "uncertain speech-to-text" in prompts[3]
     rebuilt = json.loads(prompts[5].split("Accepted call transcript (JSON): ", 1)[1])
     assert [t["transcript_uncertain"] for t in rebuilt] == [False, False, True]
@@ -370,6 +501,8 @@ def test_split_base_figures_stay_provisional_until_a_correction_is_accepted(monk
         prompt = prompt_of(request)
         if "Recruiting references:" in prompt:
             return reply_to(request, "READY")
+        if "My corrected annual base target is $103,400." in prompt:
+            return reply_to(request, "None")
         return reply_to(request, "Your target was $100 and $1,600 annually.")
 
     listen(monkeypatch, respond)

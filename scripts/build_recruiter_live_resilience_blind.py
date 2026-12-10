@@ -295,7 +295,7 @@ def main():
     available = {1: FAMILIES, 2: FAMILIES_V2, 3: FAMILIES_V3, 4: FAMILIES_V4, 5: FAMILIES_V5}
     parser.add_argument("--version", type=int, choices=available, default=1)
     version = parser.parse_args().version
-    public = ROOT / "public" / "recruiter-live-resilience" / f"blind-v{version}"
+    public = ROOT / "tests" / "fixtures" / "inputs" / "recruiter-live-resilience" / f"blind-v{version}"
     labels = ROOT / "tests" / "fixtures" / "recruiter-live-resilience" / f"blind-v{version}"
     if (public / "packets.json").exists():
         raise SystemExit(f"The blind suite already exists: {public}")

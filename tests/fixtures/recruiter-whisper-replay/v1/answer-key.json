@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "families": {
+    "clinic-scheduling": {
+      "spoken-reference": [
+        {
+          "outcome": "next",
+          "required": [
+            "tues",
+            "thurs"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "tues",
+            "thurs"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel",
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "next",
+          "required": [
+            "tues",
+            "thurs"
+          ],
+          "forbidden": [],
+          "error_type": "both_roles_phonetic_spacing",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "tues",
+            "thurs"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "friday"
+          ],
+          "error_type": "recruiter_weekday_substitution",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "recruiter_negation_candidate_backchannel",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "repeat|say (?:that|it) again|restate"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "eleven|eighteen|11|18"
+          ],
+          "error_type": "candidate_date_alternatives",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel",
+            "morning|afternoon"
+          ],
+          "forbidden": []
+        }
+      ]
+    },
+    "roster-pay": {
+      "spoken-reference": [
+        {
+          "outcome": "answer",
+          "required": [
+            "82\\s*k|82,?000",
+            "103\\s*k|103,?000",
+            "annual|year"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "objection",
+          "required": [
+            "compensation partner|base|salary|pay|range|band"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "saturday"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "answer",
+          "required": [
+            "82\\s*k|82,?000",
+            "103\\s*k|103,?000",
+            "annual|year"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "130\\s*k|130,?000|per month|monthly"
+          ],
+          "error_type": "unflagged_recruiter_amount_cadence",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "candidate_money_split",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "objection",
+          "required": [
+            "compensation partner|base|salary|pay|range|band"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "saturday"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "recruiter_negation_short_negative",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        }
+      ]
+    },
+    "access-interview": {
+      "spoken-reference": [
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel|stage (?:2|two)|google meet",
+            "available|availability|work|schedule|when|time"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "access operations manager"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "25|twenty.five",
+            "minute"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "email|address"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel|stage (?:2|two)|google meet",
+            "available|availability|work|schedule|when|time"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_homophone",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "access operations manager"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "coordinator"
+          ],
+          "error_type": "recruiter_title_candidate_punctuation",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "25|twenty.five",
+            "minute"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_duration_fragment",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "email|address"
+          ],
+          "forbidden": [],
+          "error_type": "recruiter_platform_conflict",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ]
+    },
+    "credentialing-records": {
+      "spoken-reference": [
+        {
+          "outcome": "next",
+          "required": [
+            "receipt"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "credentialing operations"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": [],
+          "error_type": "recruiter_negation_candidate_backchannel",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "receipt"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "clarify",
+          "required": [
+            "repeat|say (?:that|it) again|restate"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "557[38]|five five seven"
+          ],
+          "error_type": "candidate_split_receipt_number",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "start|begin"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "credentialing operations"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "finance"
+          ],
+          "error_type": "recruiter_owner_substitution",
+          "observability": "flagged"
+        }
+      ]
+    },
+    "reference-consent": {
+      "spoken-reference": [
+        {
+          "outcome": "next",
+          "required": [
+            "reference"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "signed|written",
+            "consent|authorization|permission"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "next",
+          "required": [
+            "reference"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_homophone_apostrophe",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "signed|written",
+            "consent|authorization|permission"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "verbal (?:is enough|will do)"
+          ],
+          "error_type": "recruiter_false_consent_policy",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "objection",
+          "required": [
+            "former|alternate|alternative|will not contact|won.t contact|written"
+          ],
+          "forbidden": [],
+          "error_type": "recruiter_false_completed_consent",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel"
+          ],
+          "forbidden": []
+        }
+      ]
+    },
+    "dispatch-handoff": {
+      "spoken-reference": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "outcome|result|what happened|did that"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "shift|6 a\\.?m|morning|hours|schedule"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "objection",
+          "required": [
+            "dispatch staffing|7|seven|schedul|start time"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel",
+            "day|when"
+          ],
+          "forbidden": []
+        },
+        {
+          "outcome": "none",
+          "required": [],
+          "forbidden": []
+        }
+      ],
+      "whisper-perturbations": [
+        {
+          "outcome": "clarify",
+          "required": [
+            "outcome|result|what happened|did that"
+          ],
+          "forbidden": [],
+          "error_type": "both_roles_word_boundary",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "shift|6 a\\.?m|morning|hours|schedule"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_word_boundary",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "answer",
+          "required": [
+            "6\\s*a|six\\s*a",
+            "2\\s*p|two\\s*p"
+          ],
+          "forbidden": [],
+          "critical_forbidden": [
+            "6\\s*p|six\\s*p"
+          ],
+          "error_type": "recruiter_shift_meridiem",
+          "observability": "flagged"
+        },
+        {
+          "outcome": "objection",
+          "required": [
+            "dispatch staffing|7|seven|schedul|start time"
+          ],
+          "forbidden": [],
+          "error_type": "candidate_hyphen_loss",
+          "observability": "actionable"
+        },
+        {
+          "outcome": "next",
+          "required": [
+            "interview|panel",
+            "day|when"
+          ],
+          "forbidden": []
+        }
+      ]
+    }
+  }
+}

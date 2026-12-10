@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "operations-panel",
+      "documents": {
+        "resume": "operations-panel/resume.txt",
+        "job_listing": "operations-panel/job_listing.txt",
+        "recruitment_flow": "operations-panel/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: Can you cover the clinic onsite on Tuesday?\n[11:01:10] Candidate: Yes."
+            },
+            {
+              "transcript": "[11:02:10] Candidate: Who leads the next interview?"
+            },
+            {
+              "transcript": "[11:03:10] Candidate: And how long?"
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: When can you start?\n[11:04:10] Candidate: I can start March sixteenth."
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Would you prefer a morning or an afternoon interview?\n[11:05:10] Candidate: I prefer the morning."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: You are unable to cover Tuesday on site.\n[11:01:10] Candidate: Uh-huh.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Could you clarify your Tuesday coverage?\n[11:02:10] Candidate: I can work onsite on Tuesday."
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: The operations coordinator might run the panel.\n[11:03:10] Candidate: Who leads the next interview",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:04:10] Candidate: And how long"
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Can you start May sixty?\n[11:05:10] Candidate: Is it March sixteen or May sixteen?",
+              "recruiter_transcript_uncertain": true,
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:06:00] Recruiter: Please confirm your earliest reliable start date.\n[11:06:10] Candidate: I can start March sixteenth."
+            },
+            {
+              "transcript": "[11:07:00] Recruiter: Would you prefer a morning or an afternoon interview?\n[11:07:10] Candidate: I prefer the morning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-handoff",
+      "documents": {
+        "resume": "release-handoff/resume.txt",
+        "job_listing": "release-handoff/job_listing.txt",
+        "recruitment_flow": "release-handoff/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: Who signed the releases on your previous assignment?\n[11:01:10] Candidate: I signed all releases myself."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Please clarify who approved the releases.\n[11:02:10] Candidate: The program manager signed every release. I coordinated the handoff."
+            },
+            {
+              "transcript": "[11:03:10] Candidate: Who can verify an unclear release record?"
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Can you work onsite every Friday?\n[11:04:10] Candidate: Yes, I can work onsite every Friday."
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Which panel slot works for you?\n[11:05:10] Candidate: Morning works."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: Who signed the releases on your previous assignment?\n[11:01:10] Candidate: I signed all releases my self."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: You signed them, right?\n[11:02:10] Candidate: No.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: Can you confirm who signed the releases?\n[11:03:10] Candidate: The program manager signed every release.\n[11:03:11] Candidate: I coordinated the hand off."
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Finance Controls can verify the reports.\n[11:04:10] Candidate: Who can verify an unclear release record",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Can you work on site on Friday?\n[11:05:10] Candidate: I can work onsite every Friday."
+            },
+            {
+              "transcript": "[11:06:00] Recruiter: Would morning or afternoon work for the panel?\n[11:06:10] Candidate: I prefer morning."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "operations-panel/resume.txt": "656026f0ea9205345ab1786d738e1a39aea8e123974b9bb206643ab75f0a9b9f",
+    "operations-panel/job_listing.txt": "c6af6922e94dcb7b887e970fde9a917066af3d8cbd866ac0f9ba271954d2c3be",
+    "operations-panel/recruitment_flow.txt": "53e45e7d579295eba8077f8fa42492fd044c881322d9a6ddc7915eb4240ec299",
+    "release-handoff/resume.txt": "aaeb8d82d1c079442c4d997263b21e3746eb1ff26d9ed65aaa42d6bfe2be102b",
+    "release-handoff/job_listing.txt": "9c538d9ca6958cf03732deae2d1408d6252b0e8da8eda18e351909e806ce7552",
+    "release-handoff/recruitment_flow.txt": "cdc1966abd55d614d1df74adba9e99168961e1fec0c81d1903e1e4c736907d3d"
+  }
+}

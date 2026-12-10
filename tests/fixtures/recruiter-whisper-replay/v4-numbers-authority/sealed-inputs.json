@@ -1,0 +1,10 @@
+{
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/packets.json": "f12debd621d0d63f41522cf4b8c5a4984f916d7a3e9941693aef2f57bca85246",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/regional-pay/job_listing.txt": "7048f1865459c0caae115ec849d65c8cf9bd81d39d8d159763257a7f3e9d5444",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/regional-pay/recruitment_flow.txt": "68a8c52433361cfb02f083d49cb6f8c83d8fcfd6c21bef87d27a55b24ac86b1c",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/regional-pay/resume.txt": "f6922560c576d638c84f9a9376967ef781b34cb9244e243d391c5f5e26b34687",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/training-results/job_listing.txt": "a9a0bd0a4e166bf3a2101791c3edbdd47a8521427418a65dc8be025463ff5666",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/training-results/recruitment_flow.txt": "450894360c828b2db50bb7f80fe276937f2c0fef9ad86569e9c5a4ed29e614ef",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v4-numbers-authority/training-results/resume.txt": "be9e3228ebf62ae17d4b7b02e58c2695b8db90d3ee8d09f35d5170913cab67e4",
+  "tests/fixtures/recruiter-whisper-replay/v4-numbers-authority/answer-key.json": "e158765ac7c7c14ce805db22a2bb8fea36226d9e173cca30b7930e4b8fc038cf"
+}

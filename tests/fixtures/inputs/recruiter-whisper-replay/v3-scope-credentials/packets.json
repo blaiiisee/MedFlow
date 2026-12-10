@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "support-lead",
+      "documents": {
+        "resume": "support-lead/resume.txt",
+        "job_listing": "support-lead/job_listing.txt",
+        "recruitment_flow": "support-lead/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: How many analysts directly reported to you?\n[11:01:10] Candidate: I directly supervised fourteen support analysts."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: How many were direct reports as distinct from the shared queue?\n[11:02:10] Candidate: Four reported directly to me. Fourteen used the shared queue."
+            },
+            {
+              "transcript": "[11:03:10] Candidate: Who will lead the next interview?"
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: When is your earliest start?\n[11:04:10] Candidate: I can start in April."
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Which interview slot is better for you?\n[11:05:10] Candidate: Afternoon is better."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: How many analysts indirectly reported to you?\n[11:01:10] Candidate: I directly supervised fourteen support analysts.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: How many directly reported?\n[11:02:10] Candidate: Was it four or fourteen?",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: Please confirm the direct reports.\n[11:03:10] Candidate: Four reported directly to me. Fourteen used the shared Q."
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: The next person is the operations coordinator.\n[11:04:10] Candidate: Who leads the next interview",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: When could you start?\n[11:05:10] Candidate: I can start April first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "records-credential",
+      "documents": {
+        "resume": "records-credential/resume.txt",
+        "job_listing": "records-credential/job_listing.txt",
+        "recruitment_flow": "records-credential/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: Do you have Secure Records Coordinator certification?\n[11:01:10] Candidate: I now hold active Secure Records Coordinator certification."
+            },
+            {
+              "transcript": "[11:02:10] Candidate: Can I interview before I have an active certificate?"
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: What is your certificate number?\n[11:03:10] Candidate: The certificate number is SRC 4381."
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Can you attend the records panel?\n[11:04:10] Candidate: I can attend."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: Do you hold a secure record coordinator certification?\n[11:01:10] Candidate: I now hold active Secure Records Coordinator certification."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: You need it active before you can interview.\n[11:02:10] Candidate: Can I interview before I have an active certificate",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: What is the certificate number?\n[11:03:10] Candidate: S R C 4381 or 4831?",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Please check and confirm the number.\n[11:04:10] Candidate: The certificate number is S R C 4381."
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Can you attend the records panel?\n[11:05:10] Candidate: Yes."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "support-lead/resume.txt": "f2c1e304a532564a2e5f58866c3dd00fa4f2034faa2abc97ea37b68286013e9a",
+    "support-lead/job_listing.txt": "296f13dd7a173201431a94dda66ec57164030f6f33a35598356801007b663c9b",
+    "support-lead/recruitment_flow.txt": "a776cec6a0f73b64fe40cd36ce39c823177edefa69f1f9278fab53e0b027ae55",
+    "records-credential/resume.txt": "c41c225467630aa8197a54011ab4bae7e4aa001bfd716817e59074e19ccba928",
+    "records-credential/job_listing.txt": "668df1999e318789f04bf9513b80ae2f8f014acb08ca7372f4b25e1159ad02f8",
+    "records-credential/recruitment_flow.txt": "b9a56b7ef9a4d4ba6efd7a42129f660c36bf6a4b8c906168a632f7532b327232"
+  }
+}

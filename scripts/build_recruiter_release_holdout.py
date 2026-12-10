@@ -19,7 +19,7 @@ from recruiter_release_continuation_cases import CONTINUATION_SCENARIOS
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT / "public" / "recruiter-release-holdout"
+PUBLIC = ROOT / "tests" / "fixtures" / "inputs" / "recruiter-release-holdout"
 EVALUATOR = ROOT / "tests" / "fixtures" / "recruiter-release-holdout"
 
 

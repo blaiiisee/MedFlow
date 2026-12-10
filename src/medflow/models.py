@@ -68,6 +68,10 @@ class LiveCallInferenceRequest(BaseModel):
         default=False,
         description="Mark the latest candidate speech as provisional when the caller detects a material transcription ambiguity.",
     )
+    recruiter_transcript_uncertain: bool = Field(
+        default=False,
+        description="Mark the new recruiter lines as provisional when the caller detects a material transcription ambiguity.",
+    )
     turn_id: int | None = Field(
         default=None,
         ge=1,
@@ -141,6 +145,7 @@ class AcceptedLiveTurn(BaseModel):
 
     transcript: str = Field(min_length=1, max_length=10_000)
     transcript_uncertain: bool = False
+    recruiter_transcript_uncertain: bool = False
 
 
 class LiveCallPreparationRequest(CallContext):

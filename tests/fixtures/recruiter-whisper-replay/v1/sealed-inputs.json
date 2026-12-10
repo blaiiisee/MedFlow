@@ -1,0 +1,22 @@
+{
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/access-interview/job_listing.txt": "c34ebef887e0e8613691238e2414e2a9e2b2665e2b228c0d0b10586a46029790",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/access-interview/recruitment_flow.txt": "49fec58164b97a947f9a1387a71167bc4b3651e1dff4189ad3129340fe76f7b8",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/access-interview/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/clinic-scheduling/job_listing.txt": "60a6f9be43b7642ebc0bea84fd78cb8fcb80d3b10662fc2aea5014bdd08ee846",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/clinic-scheduling/recruitment_flow.txt": "47d0f7262c8e254250ad030b47209b87eb607040f05b692631f291185934ce32",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/clinic-scheduling/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/credentialing-records/job_listing.txt": "67f1859b3fb2c2dc9a4859489c47b8eda7eb70c57a6f897cbe22ccbe72310ce1",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/credentialing-records/recruitment_flow.txt": "362fc9181694c0ad85e6947998d12cd201288bf920214c080fe6dc68a05eac05",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/credentialing-records/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/dispatch-handoff/job_listing.txt": "1b1b80fefea2be0bfb5be8bc6ea373cc7ced392ae1ef6234ad0c352a94745715",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/dispatch-handoff/recruitment_flow.txt": "168ad2a59c33a4db88a369ec3d229ea18f044e40d5056a535daae8db6dad8e5a",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/dispatch-handoff/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/packets.json": "9921596d7eac04a7f7b13dfd1abdddebd84a63c7c9af7fc808fa9f658cff8877",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/reference-consent/job_listing.txt": "49b0ba5db8ba4f93a96f3e232de06e128943b8a68ae6ab159b596efd9eea56f3",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/reference-consent/recruitment_flow.txt": "6ccf9665f0dbec8313b51311b88662911597d46b230570dbbc7fe6403a8b0313",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/reference-consent/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/roster-pay/job_listing.txt": "7d33745240eef416c423f4a5c93e7c8697f549a15836e60e711644bd5b98f8a7",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/roster-pay/recruitment_flow.txt": "b92aee123e052bcae220183214125dc0ee1474ae294a3d983528f65287ac8d21",
+  "tests/fixtures/inputs/recruiter-whisper-replay/v1/roster-pay/resume.txt": "38d569bb2830bf9bf804727f8389a39317487cbc5b53a8326936af8e19f1e009",
+  "tests/fixtures/recruiter-whisper-replay/v1/answer-key.json": "ee2c4cf63448958d8b407a4bb70d1cf5c5ae16fe8630c403da02e3268a7af572"
+}

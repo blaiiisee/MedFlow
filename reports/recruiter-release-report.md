@@ -17,7 +17,7 @@ Pre-call extraction took 0.087 / 0.146 s (p50 / p95). Evaluation HTTP took 1.736
 
 [V4 raw responses](recruiter-release-v4-raw.json), [scored checks](recruiter-release-v4-scored.json), [sealed fixture hashes](../tests/fixtures/recruiter-release-holdout/v4/sealed-inputs.json).
 
-The fresh [pre-call-only V2 manifest](../public/recruiter-precall-holdout/v2/packets.json) defines 12 packets across four other recruiting families. It provides four controls and eight variants for isolated source or extraction checks. Its PDF layout, hashes, and extraction behavior were verified without sending any packet to the endpoint. The [evaluator seal](../tests/fixtures/recruiter-precall-holdout/v2/sealed-inputs.json) covers the public manifest and answer key.
+The fresh [pre-call-only V2 manifest](../tests/fixtures/inputs/recruiter-precall-holdout/v2/packets.json) defines 12 packets across four other recruiting families. It provides four controls and eight variants for isolated source or extraction checks. Its PDF layout, hashes, and extraction behavior were verified without sending any packet to the endpoint. The [evaluator seal](../tests/fixtures/recruiter-precall-holdout/v2/sealed-inputs.json) covers the public manifest and answer key.
 
 ### Reference audio
 
@@ -234,12 +234,12 @@ tar -xf $archive -C $baseline
 $patch = (Resolve-Path reports/recruiter-release-baseline-source.patch).Path
 git -C $baseline apply $patch
 
-uv run python scripts/recruiter_release_capture.py --source $baseline --pre-manifest public/recruiter-precall-holdout/v1/packets.json --rounds 2 --initialize --output reports/repro-pre-baseline-raw.json
+uv run python scripts/recruiter_release_capture.py --source $baseline --pre-manifest tests/fixtures/inputs/recruiter-precall-holdout/v1/packets.json --rounds 2 --initialize --output reports/repro-pre-baseline-raw.json
 uv run python scripts/recruiter_release_capture.py --source $baseline --existing-workflow --rounds 2 --output reports/repro-workflow-baseline-raw.json
-uv run python scripts/recruiter_release_score.py --capture reports/repro-workflow-baseline-raw.json --fixtures public/recruiter-benchmark --output reports/repro-workflow-baseline-scored.json
+uv run python scripts/recruiter_release_score.py --capture reports/repro-workflow-baseline-raw.json --fixtures tests/fixtures/inputs/recruiter-benchmark --output reports/repro-workflow-baseline-scored.json
 
 uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_release_audio.py --source $baseline --scenario co-revenue-cycle-director --turn 1 --turn 3 --turn 13 --turn 14 --turn 15 --turn 18 --turn 28 --turn 29 --turn 36 --turn 37 --rounds 2 --output reports/repro-audio-baseline-raw.json
-uv run python scripts/recruiter_release_score.py --capture reports/repro-audio-baseline-raw.json --audio-fixture public/recruiter-benchmark/co-revenue-cycle-director/replay.json --output reports/repro-audio-baseline-scored.json
+uv run python scripts/recruiter_release_score.py --capture reports/repro-audio-baseline-raw.json --audio-fixture tests/fixtures/inputs/recruiter-benchmark/co-revenue-cycle-director/replay.json --output reports/repro-audio-baseline-scored.json
 ```
 
 For pre-call, score newly captured raw responses against the untouched answer key only after capture completes. The committed judgment files apply to the exact recorded response hashes. A new capture requires a fresh adjudication.
@@ -252,10 +252,10 @@ Run from the repository root with Poppler and the Hermes environment configured.
 uv run pytest
 uv run python scripts/recruiter_release_latency_probe.py --samples 100 --output reports/repro-local-latency-probe.json
 uv run python scripts/recruiter_release_post_probes.py --inputs reports/recruiter-release-post-tuning-probes-baseline.json --output reports/repro-post-probes.json
-uv run python scripts/recruiter_release_capture.py --workflow-root public/recruiter-release-holdout/v2 --rounds 3 --preserve-physical-pages --output reports/repro-followup-raw.json
-uv run python scripts/recruiter_release_score.py --capture reports/repro-followup-raw.json --fixtures public/recruiter-release-holdout/v2 --rubrics tests/fixtures/recruiter-release-holdout/v2 --output reports/repro-followup-automatic-score.json
+uv run python scripts/recruiter_release_capture.py --workflow-root tests/fixtures/inputs/recruiter-release-holdout/v2 --rounds 3 --preserve-physical-pages --output reports/repro-followup-raw.json
+uv run python scripts/recruiter_release_score.py --capture reports/repro-followup-raw.json --fixtures tests/fixtures/inputs/recruiter-release-holdout/v2 --rubrics tests/fixtures/recruiter-release-holdout/v2 --output reports/repro-followup-automatic-score.json
 
-$sourceFixtures = 'public/recruiter-release-holdout/v2'
+$sourceFixtures = 'tests/fixtures/inputs/recruiter-release-holdout/v2'
 foreach ($scenario in @('cardiac-diagnostics', 'pharmacy-revenue-integrity', 'rehabilitation-intake')) {
     uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_release_audio.py --fixture-root $sourceFixtures --scenario $scenario --rounds 2 --model tiny.en --silence-ms 380 --speculation-ms 80 --preserve-physical-pages --output "reports/repro-followup-audio-$scenario.json"
 }
@@ -267,7 +267,7 @@ Compare the automatic scores against the frozen source obligations and document 
 ## Reproduce the live latency follow-up
 
 ```powershell
-$v2 = 'public/recruiter-release-holdout/v2'
+$v2 = 'tests/fixtures/inputs/recruiter-release-holdout/v2'
 $pairs = @(
     '--capture', 'reports/recruiter-release-live-audio-followup-cardiac-diagnostics.json',
     '--capture', 'reports/recruiter-release-live-audio-followup-pharmacy-revenue-integrity.json',
@@ -276,7 +276,7 @@ $pairs = @(
 uv run --with faster-whisper==1.2.1 --with webrtcvad-wheels==2.0.14 python scripts/recruiter_release_audio_frontier.py @pairs --fixture-root $v2 --silero --output reports/repro-audio-frontier.json
 uv run python scripts/recruiter_release_stream_probe.py --fixture "$v2/cardiac-diagnostics/replay.json" --output reports/repro-hermes-stream-probe.json
 
-$v3 = 'public/recruiter-release-holdout/v3'
+$v3 = 'tests/fixtures/inputs/recruiter-release-holdout/v3'
 $rubrics = 'tests/fixtures/recruiter-release-holdout/v3'
 uv run python scripts/recruiter_release_capture.py --workflow-root $v3 --rounds 3 --preserve-physical-pages --output reports/repro-v3-raw.json
 uv run python scripts/recruiter_release_score.py --capture reports/repro-v3-raw.json --fixtures $v3 --rubrics $rubrics --output reports/repro-v3-automatic-score.json
@@ -308,7 +308,7 @@ foreach ($scenario in @('equipment-distribution', 'referral-records')) {
 Run from the repository root with Hermes, Poppler, the Windows English speech voice and the cached `tiny.en` model available. Use a fresh output filename on each capture.
 
 ```powershell
-$v4 = 'public/recruiter-release-holdout/v4'
+$v4 = 'tests/fixtures/inputs/recruiter-release-holdout/v4'
 $rubrics = 'tests/fixtures/recruiter-release-holdout/v4'
 uv run --no-sync python scripts/recruiter_release_capture.py --workflow-root $v4 --rounds 3 --preserve-physical-pages --output reports/repro-v4-raw.json
 uv run --no-sync python scripts/recruiter_release_score.py --capture reports/repro-v4-raw.json --fixtures $v4 --rubrics $rubrics --output reports/repro-v4-scored.json
@@ -323,9 +323,9 @@ foreach ($scenario in @('coding-operations', 'materials-coordination', 'release-
 uv run --no-sync python scripts/recruiter_release_score.py @audio --audio-fixture $v4 --rubrics $rubrics --output reports/repro-v4-audio-scored.json
 
 uv run --no-sync python scripts/recruiter_release_capture.py --existing-workflow --rounds 1 --preserve-physical-pages --output reports/repro-v4-existing-raw.json
-uv run --no-sync python scripts/recruiter_release_score.py --capture reports/repro-v4-existing-raw.json --fixtures public/recruiter-benchmark --output reports/repro-v4-existing-automatic-score.json
+uv run --no-sync python scripts/recruiter_release_score.py --capture reports/repro-v4-existing-raw.json --fixtures tests/fixtures/inputs/recruiter-benchmark --output reports/repro-v4-existing-automatic-score.json
 
-uv run --no-sync python scripts/recruiter_release_capture.py --pre-manifest public/recruiter-precall-holdout/v2/packets.json --rounds 2 --preserve-physical-pages --initialize --output reports/recruiter-precall-v2-raw.json
+uv run --no-sync python scripts/recruiter_release_capture.py --pre-manifest tests/fixtures/inputs/recruiter-precall-holdout/v2/packets.json --rounds 2 --preserve-physical-pages --initialize --output reports/recruiter-precall-v2-raw.json
 ```
 
 Save the pre-call capture before opening the evaluator key. Have the grader assess whole claims and critical unsupported statements against the relevant source pages. Bind each adjudication to the raw capture's SHA-256. The pre-call scorer takes the raw capture, `--answer-key`, `--judgments`, and a fresh `--output` path.

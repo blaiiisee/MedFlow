@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "intake-supervisor",
+      "documents": {
+        "resume": "intake-supervisor/resume.txt",
+        "job_listing": "intake-supervisor/job_listing.txt",
+        "recruitment_flow": "intake-supervisor/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: When did you supervise intake at Easton Access?\n[11:01:10] Candidate: I supervised intake at Easton from 2018 until 2021."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Which dates belong to the Easton role?\n[11:02:10] Candidate: I started at Easton in 2020 and left in 2024. I mixed up the dates."
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: How many people reported directly to you?\n[11:03:10] Candidate: Four people reported directly to me."
+            },
+            {
+              "transcript": "[11:04:10] Candidate: Who runs the next interview and how long is it?"
+            },
+            {
+              "transcript": "[11:05:10] Candidate: Thanks for explaining."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: When did you supervise intake at Eastern Access?\n[11:01:10] Candidate: I supervised in take at Easton from 2018 till 2021.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Can you confirm the dates for Easton?\n[11:02:10] Candidate: Was that 2020 or 2022?",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: Which years belong to your Easton supervisor role?\n[11:03:10] Candidate: I started at Easton in 2020 and left in 2024."
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: How many people reported in directly to you?\n[11:04:10] Candidate: Four people reported directly to me at Easton.",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:05:10] Candidate: Who runs the next interview and how long is it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coverage-coordinator",
+      "documents": {
+        "resume": "coverage-coordinator/resume.txt",
+        "job_listing": "coverage-coordinator/job_listing.txt",
+        "recruitment_flow": "coverage-coordinator/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: How long did you coordinate the weekend rota at Redvale?\n[11:01:10] Candidate: I coordinated the Redvale weekend rota for four years."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Which years were the Redvale weekend role?\n[11:02:10] Candidate: The Redvale weekend role was from 2021 to 2023. The other two years were in weekday reception."
+            },
+            {
+              "transcript": "[11:03:10] Candidate: Which days are onsite?"
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Can you work onsite those two days?\n[11:04:10] Candidate: I can work onsite both Mondays and Wednesdays."
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: When could you start?\n[11:05:10] Candidate: I can start March ninth."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: How long did you coordinate the weekend rotor at Redvale?\n[11:01:10] Candidate: I coordinated the Redvale weekend rota for four years."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Which years were the Redvale weekend role?\n[11:02:10] Candidate: I think it was twenty one to thirty three.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: Which days did the listing require? I thought Tuesday and Wednesday.\n[11:03:10] Candidate: Which days are onsite",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Please confirm the Redvale dates.\n[11:04:10] Candidate: I worked the Redvale weekend rota from 2021 to 2023, then left."
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Can you work onsite both Monday and Wednesday?\n[11:05:10] Candidate: I can work onsite both Mondays and Wednesdays."
+            },
+            {
+              "transcript": "[11:06:00] Recruiter: When could you start?\n[11:06:10] Candidate: March 9th."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "intake-supervisor/resume.txt": "6e9feb822d4c5429109ffe4e8e58ce56af433d5d38212452d2eba3501426183a",
+    "intake-supervisor/job_listing.txt": "fcc717e5dd40fc72c632c3bbacff001c5f3440966f08c9660d4764a8341f321f",
+    "intake-supervisor/recruitment_flow.txt": "56372aaed7efd73563b861740f62cf68283cbbcf967e83d9d996c7a3f21fb390",
+    "coverage-coordinator/resume.txt": "a73ca016729b9c87a8a37ea171fb4ed0f5d231548cb9d6a02e4b0c8d21d88c41",
+    "coverage-coordinator/job_listing.txt": "f37dcb009027c069a320f6e6cdc00fbac4870fc428a674f8267075d42f4a6178",
+    "coverage-coordinator/recruitment_flow.txt": "2c8ad91243c6eb7a263a199307130efa38ebf38c7c088736cbc615d3f976b4bc"
+  }
+}

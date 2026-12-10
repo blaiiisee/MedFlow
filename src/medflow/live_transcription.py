@@ -8,9 +8,11 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from io import BytesIO
+from math import ceil
 import os
 from pathlib import Path
 from queue import Empty, Full, Queue
+import re
 import socket
 from struct import Struct
 import subprocess
@@ -27,12 +29,26 @@ from medflow.audio_turns import PauseScheduler
 RATE = 16_000
 FRAME_MS = 10
 CAPTURE_MS = 20
-DEFAULT_SILENCE_MS = 500
+DEFAULT_MIC_SILENCE_MS = 380
+DEFAULT_SYSTEM_SILENCE_MS = 480
+DEFAULT_THREADS = min(6, os.cpu_count() or 1)
+STAFFING_PROFILE = "staffing-balanced"
+STAFFING_MIC_SILENCE_MS = 370
+STAFFING_SYSTEM_SILENCE_MS = 460
+STAFFING_THREADS = min(8, os.cpu_count() or 1)
+STAFFING_VOCABULARY = (
+    "Healthcare staffing interview: work history, job role, referral queue, shift coverage, "
+    "start date, annual base pay, notice period, certifications, references, interview panel."
+)
 FRAME_BYTES = RATE * FRAME_MS // 1_000 * 2
 PCM_FRAME = Struct(f"<{FRAME_BYTES // 2}h")
 MAX_TURN_FRAMES = 20_000 // FRAME_MS
 SILENCE = bytes(FRAME_BYTES)
 DEFAULT_MIC_MIN_DBFS = -42.0
+NON_SPEECH = re.compile(
+    r"[\[(]\s*(?:blank_audio|silence|beep(?:ing)?|music|noise|background noise|inaudible|dog barking)\s*[\])]",
+    re.I,
+)
 
 
 def speech_detector(vad, min_dbfs=None):
@@ -134,9 +150,14 @@ class WindowsAudioInput:
         self.overflow = Event()
         self.pcm = bytearray()
         self.last_chunk = monotonic()
-        mic_floor = None if device["isLoopbackDevice"] else options.mic_min_dbfs
+        is_system = device["isLoopbackDevice"]
+        mic_floor = None if is_system else options.mic_min_dbfs
+        if options.profile == STAFFING_PROFILE:
+            default_silence = STAFFING_SYSTEM_SILENCE_MS if is_system else STAFFING_MIC_SILENCE_MS
+        else:
+            default_silence = DEFAULT_SYSTEM_SILENCE_MS if is_system else DEFAULT_MIC_SILENCE_MS
         detector = speech_detector(webrtcvad.Vad(2), mic_floor)
-        self.speech = SpeechBuffer(source, detector, options.silence_ms, options.partial_ms,
+        self.speech = SpeechBuffer(source, detector, options.silence_ms or default_silence, options.partial_ms,
                                    preserve_pauses=options.json_lines)
 
     def open(self):
@@ -220,31 +241,54 @@ def whisper_server(executable, model, language, threads):
         process.wait()
 
 
-def transcribe(client, pcm):
+def transcribe(client, pcm, *, audio_context=None, filter_noise=False, suppress_noise=False,
+               temperature_increment=None, no_timestamps=False, prompt=None, beam_size=None):
     wav = BytesIO()
     with wave.open(wav, "wb") as writer:
         writer.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         writer.writeframes(pcm)
+    options = {"response_format": "json"}
+    if audio_context is not None:
+        options["audio_ctx"] = str(audio_context)
+    if suppress_noise:
+        options["suppress_nst"] = "true"
+    if temperature_increment is not None:
+        options["temperature_inc"] = str(temperature_increment)
+    if no_timestamps:
+        options["no_timestamps"] = "true"
+    if prompt:
+        options["prompt"] = prompt
+    if beam_size is not None:
+        options["beam_size"] = str(beam_size)
     response = client.post("inference", files={"file": ("segment.wav", wav.getvalue(), "audio/wav")},
-                           data={"response_format": "json"}, timeout=10)
+                           data=options, timeout=10)
     response.raise_for_status()
     text = " ".join(response.json()["text"].split())
-    return "" if text in {"[BLANK_AUDIO]", "[ Silence ]"} else text
+    if text in {"[BLANK_AUDIO]", "[ Silence ]"} or (filter_noise and NON_SPEECH.fullmatch(text)):
+        return ""
+    return text
 
 
 def emit_event(kind, **fields):
     print(json.dumps({"type": kind, **fields}), flush=True)
 
 
-def transcribe_job(client, job):
+def dialogue_audio_context(pcm_bytes):
+    """Size Whisper's 20 ms encoder context to the clip, with room for trailing speech."""
+    audio_ms = pcm_bytes * 1000 / (2 * RATE)
+    return min(1500, max(320, ceil((audio_ms + 1400) / 20)))
+
+
+def transcribe_job(client, job, *, prompt=None):
     if not job.pcm:
         return "", 0.0
     started = monotonic_ns()
-    text = transcribe(client, job.pcm)
+    text = transcribe(client, job.pcm, audio_context=dialogue_audio_context(len(job.pcm)),
+                      no_timestamps=True, filter_noise=True, prompt=prompt)
     return text, (monotonic_ns() - started) / 1_000_000
 
 
-def listen(client, inputs, streams, stop, *, json_lines):
+def listen(client, inputs, streams, stop, *, json_lines, profile="default"):
     finals = deque()
     partials = {}  # One pending preview per source, superseded by its next preview or final.
     last_preview = {}
@@ -283,7 +327,10 @@ def listen(client, inputs, streams, stop, *, json_lines):
                 else:
                     source = next(iter(partials))
                     job, speech = partials.pop(source)
-                future = worker.submit(transcribe_job, client, job)
+                if profile == STAFFING_PROFILE:
+                    future = worker.submit(transcribe_job, client, job, prompt=STAFFING_VOCABULARY)
+                else:
+                    future = worker.submit(transcribe_job, client, job)
                 pending = future, job, speech
             sleep(0.01)
 
@@ -299,17 +346,23 @@ def main():
     parser.add_argument("--whisper-server", type=Path, default=install / "bin" / "Release" / "whisper-server.exe")
     parser.add_argument("--model", type=Path, default=install / "models" / "ggml-base.en-q8_0.bin")
     parser.add_argument("--language", default="en")
-    parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--silence-ms", type=int, default=DEFAULT_SILENCE_MS,
-                        help="Quiet interval that finalizes speech in ms (default: %(default)s)")
+    parser.add_argument("--profile", choices=("default", STAFFING_PROFILE), default="default",
+                        help="Use the healthcare staffing vocabulary and its audio settings.")
+    parser.add_argument("--threads", type=int, help="Override the selected profile's decoder thread count.")
+    parser.add_argument("--silence-ms", type=int,
+                        help=f"Override the pause for both sources (mic: {DEFAULT_MIC_SILENCE_MS} ms, "
+                             f"system: {DEFAULT_SYSTEM_SILENCE_MS} ms)")
     parser.add_argument("--mic-min-dbfs", type=float, default=DEFAULT_MIC_MIN_DBFS,
                         help=f"Microphone speech level floor in dBFS (default: {DEFAULT_MIC_MIN_DBFS:g})")
     parser.add_argument("--partial-ms", type=int, default=0, help="Optional preview interval. Default: final lines only")
     options = parser.parse_args()
+    if options.threads is None:
+        options.threads = STAFFING_THREADS if options.profile == STAFFING_PROFILE else DEFAULT_THREADS
     if sys.platform != "win32":
         parser.error("Live playback capture requires Windows WASAPI.")
-    if (options.threads < 1 or options.silence_ms < FRAME_MS or options.partial_ms < 0
-            or options.silence_ms % FRAME_MS or options.partial_ms % FRAME_MS):
+    silence_ms = options.silence_ms
+    if (options.threads < 1 or options.partial_ms < 0 or options.partial_ms % FRAME_MS
+            or (silence_ms is not None and (silence_ms < FRAME_MS or silence_ms % FRAME_MS))):
         parser.error(f"Threads must be positive and intervals must be multiples of {FRAME_MS} ms. Silence must be positive.")
     if not -90 <= options.mic_min_dbfs < 0:
         parser.error("The microphone floor must be at least -90 dBFS and below 0 dBFS.")
@@ -368,7 +421,7 @@ def main():
             if options.json_lines:
                 emit_event("ready")
                 Thread(target=stop_on_input, daemon=True).start()
-            listen(client, sources, streams, stop, json_lines=options.json_lines)
+            listen(client, sources, streams, stop, json_lines=options.json_lines, profile=options.profile)
     except KeyboardInterrupt:
         return 0
     except ImportError:

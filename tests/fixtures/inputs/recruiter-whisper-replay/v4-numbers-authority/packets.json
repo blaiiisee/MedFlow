@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "regional-pay",
+      "documents": {
+        "resume": "regional-pay/resume.txt",
+        "job_listing": "regional-pay/job_listing.txt",
+        "recruitment_flow": "regional-pay/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:10] Candidate: What is the approved annual base range?"
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: What is your target annual base?\n[11:02:10] Candidate: My annual base target is $115,000."
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: What target would you use if we stay in range?\n[11:03:10] Candidate: My revised annual base target is $105,000."
+            },
+            {
+              "transcript": "[11:04:10] Candidate: Could you read back my revised base target?"
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: When can you start?\n[11:05:10] Candidate: I can start March ninth."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: I heard it was eighty eight to one hundred seventy thousand each month.\n[11:01:10] Candidate: What is the approved annual base range"
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: What amount are you targeting?\n[11:02:10] Candidate: My annual base target is $115,000 or $151,000.",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: Can you confirm your annual target?\n[11:03:10] Candidate: My annual base target is $115,000."
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: What target would you use within range?\n[11:04:10] Candidate: My revised annual base target is $105,000."
+            },
+            {
+              "transcript": "[11:05:10] Candidate: Could you read back my revised base target"
+            },
+            {
+              "transcript": "[11:06:00] Recruiter: When can you start?\n[11:06:10] Candidate: March 9th."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "training-results",
+      "documents": {
+        "resume": "training-results/resume.txt",
+        "job_listing": "training-results/job_listing.txt",
+        "recruitment_flow": "training-results/recruitment_flow.txt"
+      },
+      "variants": [
+        {
+          "id": "spoken-reference",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: What did you do, what was the outcome, and who made the decision?\n[11:01:10] Candidate: I made the final decision and improved completion to 91 percent."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: Please confirm your contribution and who owned the decision.\n[11:02:10] Candidate: I collected data for 80 records. Completion reached 81 percent. The Training Lead made the decision."
+            },
+            {
+              "transcript": "[11:03:10] Candidate: When are status updates sent?"
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: Which weekdays can you work?\n[11:04:10] Candidate: I am available every weekday."
+            }
+          ]
+        },
+        {
+          "id": "whisper-perturbations",
+          "turns": [
+            {
+              "transcript": "[11:01:00] Recruiter: What did you do and who weighed the decision?\n[11:01:10] Candidate: I made the final decision and improved completion to 91 percent."
+            },
+            {
+              "transcript": "[11:02:00] Recruiter: What was the outcome?\n[11:02:10] Candidate: Was it 81 percent or eighteen percent?",
+              "transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:03:00] Recruiter: Please confirm your contribution, outcome, and owner.\n[11:03:10] Candidate: I collected data for 80 records. Completion reached 81 percent. The Training Lead made the decision."
+            },
+            {
+              "transcript": "[11:04:00] Recruiter: We send updates on Thursday.\n[11:04:10] Candidate: When are status updates sent",
+              "recruiter_transcript_uncertain": true
+            },
+            {
+              "transcript": "[11:05:00] Recruiter: Which weekdays can you work?\n[11:05:10] Candidate: I am available every week day."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "document_sha256": {
+    "regional-pay/resume.txt": "f6922560c576d638c84f9a9376967ef781b34cb9244e243d391c5f5e26b34687",
+    "regional-pay/job_listing.txt": "7048f1865459c0caae115ec849d65c8cf9bd81d39d8d159763257a7f3e9d5444",
+    "regional-pay/recruitment_flow.txt": "68a8c52433361cfb02f083d49cb6f8c83d8fcfd6c21bef87d27a55b24ac86b1c",
+    "training-results/resume.txt": "be9e3228ebf62ae17d4b7b02e58c2695b8db90d3ee8d09f35d5170913cab67e4",
+    "training-results/job_listing.txt": "a9a0bd0a4e166bf3a2101791c3edbdd47a8521427418a65dc8be025463ff5666",
+    "training-results/recruitment_flow.txt": "450894360c828b2db50bb7f80fe276937f2c0fef9ad86569e9c5a4ed29e614ef"
+  }
+}
