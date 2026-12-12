@@ -1,6 +1,21 @@
 from medflow.document_text import UNREADABLE_PAGE, extract_pdf_pages
 from medflow.models import CallContext
-from medflow.preparedness import screening_sources
+from medflow.preparedness import cite_candidate_evidence, screening_sources
+
+
+def test_candidate_evidence_cites_the_page_that_contains_the_matching_passage():
+    summary = "Candidate evidence: Maya reports two years of appointment scheduling.\nPublished terms: Monday orientation."
+    resume = "[Resume, page 1]\nMaya Reed\n\n[Resume, page 2]\nTwo years of appointment scheduling."
+    cited = cite_candidate_evidence(summary, resume)
+    assert "scheduling. (Resume, page 2)\nPublished terms" in cited
+    assert cite_candidate_evidence(cited, resume) == cited
+    assert cite_candidate_evidence(summary, "[Resume, page 1]\nUnrelated experience.") == summary
+
+
+def test_candidate_evidence_citation_precedes_inline_published_terms():
+    summary = "Candidate evidence: Two years of appointment scheduling. Published terms: Monday orientation. Open items: Availability."
+    cited = cite_candidate_evidence(summary, "[Resume, page 1]\nTwo years of appointment scheduling.")
+    assert "appointment scheduling. (Resume, page 1) Published terms:" in cited
 
 
 def test_pdf_extraction_keeps_native_page_numbers(monkeypatch, tmp_path):

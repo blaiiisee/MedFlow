@@ -69,17 +69,19 @@ REQUEST_CUE_PROMPT = (
     "Acknowledge the latest candidate instruction in one recruiter sentence, usually 8–12 words. "
     "Start with 'I've noted' for revised values and give the exact value and units. For a restriction, "
     "name who or what it applies to and repeat the condition that lifts it. Give priority to a restriction "
-    "when the same turn also offers a reference. A request spoken on the call does not supply written consent."
+    "when the same turn also offers a reference. A request spoken on the call does not supply written consent. "
+    "Acknowledge link requests without promising immediate delivery or presenting an interview as scheduled."
 )
 STATEMENT_CUE_PROMPT = (
     "Trigger automatic. Candidate cue {candidate_cue}. No tools. Output None or one short sentence the recruiter can say directly. "
     "Use reliable speech and prepared documents. In order:\n"
     "1. If the candidate only acknowledges, adds a side comment, or signals they'll continue, think, or correct themselves, output None.\n"
     "2. Address a blocker before advancing. If an above-band amount or conditional schedule is given, offer to verify that exact alternative "
-    "with its assigned owner if known. Otherwise ask what would work. Keep conditional consent open. Speech cannot supply "
+    "with its assigned owner if known. When asking about a stated restriction, name that restriction. Keep conditional consent open. Speech cannot supply "
     "written consent. Never promise exceptions.\n"
     "3. Answer a clear question or instruction. A hypothetical question does not change a candidate's stated facts.\n"
-    "4. For a résumé conflict, ask for the correct detail without repeating the competing values. For an unlisted claim, ask for evidence only "
+    "4. For a résumé conflict, use the 12 words to ask for the exact disputed detail. Omit the recap of both claims. "
+    "For example: 'How many people reported directly to you?' For an unlisted claim, ask for evidence only "
     "if required. A clear correction that agrees with the résumé resolves the earlier discrepancy. Ask only for missing screening details. "
     "A brief yes counts only for a pending question. Ignore earlier suggestions, uncertain speech, and examples as completion evidence.\n"
     "5. Ask about the first applicable uncovered topic in the recruitment flow when the candidate completes a step. "
@@ -195,6 +197,11 @@ def latest_candidate_text(transcript: str) -> str:
     raise ValueError("Transcript must include a timestamped Candidate line with speech.")
 
 
+def live_reply_text(text: str) -> str:
+    """Remove a trailing model-generated action label from a spoken suggestion."""
+    return re.split(r"\n[ \t]*next action[ \t]*:", text.strip(), maxsplit=1, flags=re.I)[0].rstrip()
+
+
 def candidate_cue(transcript: str) -> str:
     """Classify observable cues in the newest candidate speech."""
     text = latest_candidate_text(transcript)
@@ -265,6 +272,8 @@ def build_recruiter_prompt(
         header += (
             "\n\nThe Recruiter lines in this transcript block are uncertain speech-to-text. "
             "Treat only those Recruiter lines as provisional. A self-contained Candidate answer can complete "
-            "a documented step without the Recruiter lines. Clarify only if it depends on them."
+            "a documented step without the Recruiter lines. Reconcile disagreements between the candidate's statement "
+            "and prepared evidence before advancing. For a self-contained answer that resolves the step, ask the next "
+            "applicable playbook question. Do not correct a provisional premise unless the candidate asks about it."
         )
     return f"{header}\n\n<transcript>\n{transcript}\n</transcript>"

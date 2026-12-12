@@ -103,6 +103,9 @@ try:
         def start_stream(self):
             pass
 
+        def stop_stream(self):
+            pass
+
         def is_active(self):
             return True
 

@@ -1,11 +1,15 @@
+from dataclasses import replace
+from queue import Queue
 from struct import pack
+from threading import Event
 from types import SimpleNamespace
 
 import pytest
 
 from medflow.live_transcription import (
     DEFAULT_MIC_MIN_DBFS, DEFAULT_MIC_SILENCE_MS, DEFAULT_SYSTEM_SILENCE_MS, FRAME_BYTES, FRAME_MS, RATE,
-    SILENCE, STAFFING_VOCABULARY, SpeechBuffer, TranscriptJob, dialogue_audio_context, speech_detector, transcribe_job,
+    SILENCE, STAFFING_BRIEF_TURN_MS, STAFFING_VOCABULARY, SpeechBuffer, TranscriptJob, WindowsAudioInput, dialogue_audio_context,
+    listen, speech_detector, transcribe_job,
 )
 
 
@@ -32,6 +36,87 @@ def test_speech_resuming_inside_pause_preserves_audio_in_final_result():
     assert buffer.observe(SILENCE) is None
 
 
+@pytest.mark.parametrize("resumes", [False, True])
+def test_provisional_audio_matches_only_the_committed_pause(resumes):
+    voiced = b"\x01" * FRAME_BYTES
+    buffer = SpeechBuffer("System", lambda frame: frame == voiced, silence_ms=300, partial_ms=0,
+                          preserve_pauses=True, speculate_ms=120)
+    assert buffer.observe(voiced) is None
+    for _ in range(11):
+        assert buffer.observe(SILENCE) is None
+    early = buffer.observe(SILENCE)
+    assert not early.final and early.boundary == "speculate"
+    if resumes:
+        assert buffer.observe(voiced) is None
+    silence_so_far = 0 if resumes else 12
+    jobs = [job for _ in range(silence_so_far, 30) if (job := buffer.observe(SILENCE))]
+    final = jobs[-1]
+    assert final.final and final.boundary == "pause"
+    assert (early.pcm == final.pcm) is not resumes
+    if resumes:
+        assert jobs[0].boundary == "speculate" and jobs[0].pcm == final.pcm
+
+
+def test_brief_candidate_fragment_keeps_middle_pause_and_longer_turn_uses_normal_silence():
+    voiced = b"\x01" * FRAME_BYTES
+    brief_frames = STAFFING_BRIEF_TURN_MS // FRAME_MS
+    buffer = SpeechBuffer("System", lambda frame: frame == voiced, silence_ms=300, partial_ms=0,
+                          preserve_pauses=True, speculate_ms=120, brief_silence_ms=460)
+    for _ in range(brief_frames):
+        assert buffer.observe(voiced) is None
+    first_pause = [job for _ in range(380 // FRAME_MS) if (job := buffer.observe(SILENCE))]
+    assert [job.boundary for job in first_pause] == ["speculate"]
+    assert buffer.observe(voiced) is None
+
+    final_pause = [job for _ in range(300 // FRAME_MS) if (job := buffer.observe(SILENCE))]
+    provisional, final = final_pause
+    assert [job.boundary for job in final_pause] == ["speculate", "pause"]
+    assert final.turn == first_pause[0].turn
+    assert final.pcm == provisional.pcm == voiced * brief_frames + SILENCE * 38 + voiced + SILENCE * 10
+
+    assert buffer.observe(voiced) is None
+    brief_pause = [job for _ in range(460 // FRAME_MS - 1) if (job := buffer.observe(SILENCE))]
+    assert [job.boundary for job in brief_pause] == ["speculate"]
+    assert buffer.observe(SILENCE).boundary == "pause"
+
+
+@pytest.mark.parametrize("same_audio", [True, False])
+def test_listener_only_publishes_committed_audio(monkeypatch, same_audio):
+    early = TranscriptJob("System", 1, "09:00:00", SILENCE, False, 100, "speculate", None)
+    final = replace(early, pcm=SILENCE if same_audio else b"\x01" * FRAME_BYTES,
+                    final=True, boundary="pause", paused_ms=400)
+    speech = SimpleNamespace(pause=SimpleNamespace(active=True, quiet_frames=12), turn=1, speculation_frames=12)
+    decoding_started = Event()
+    stop = Event()
+    decoded = []
+    emitted = []
+    jobs = iter((early, final))
+
+    def read_jobs():
+        job = next(jobs, None)
+        if job is final:
+            assert decoding_started.wait(2)
+        if job:
+            yield job
+
+    def decode(_client, job):
+        decoded.append(job)
+        decoding_started.set()
+        return ("partial" if job is early else "complete"), 4.0
+
+    def emit(kind, **fields):
+        emitted.append((kind, fields))
+        stop.set()
+
+    monkeypatch.setattr("medflow.live_transcription.transcribe_job", decode)
+    monkeypatch.setattr("medflow.live_transcription.emit_event", emit)
+    listen(None, [SimpleNamespace(speech=speech, read_jobs=read_jobs)],
+           [SimpleNamespace(is_active=lambda: True)], stop, json_lines=True)
+
+    assert decoded == ([early] if same_audio else [early, final])
+    assert len(emitted) == 1
+    assert emitted[0][1]["boundary"] == "pause"
+    assert emitted[0][1]["text"] == ("partial" if same_audio else "complete")
 def test_microphone_and_system_have_independent_pause_state():
     voiced = b"\x01" * FRAME_BYTES
     system = SpeechBuffer("System", lambda frame: frame == voiced, silence_ms=2 * FRAME_MS, partial_ms=0)
@@ -123,3 +208,81 @@ def test_structured_decoder_limit_does_not_split_the_pause(monkeypatch):
     assert final.pcm == b""  # The decoder only sees the two voiced chunks.
     assert {first.turn, second.turn, final.turn} == {1}
     assert first.started_ms == second.started_ms == final.started_ms
+
+
+def test_stop_closes_a_turn_at_the_decoder_limit(monkeypatch):
+    monkeypatch.setattr("medflow.live_transcription.MAX_TURN_FRAMES", 1)
+    voiced = b"\x01" * FRAME_BYTES
+    buffer = SpeechBuffer("System", lambda frame: frame == voiced, silence_ms=30, partial_ms=0,
+                          preserve_pauses=True)
+
+    first = buffer.observe(voiced)
+    final = buffer.finish()
+
+    assert first.boundary == "limit"
+    assert final.boundary == "stop"
+    assert final.started_ms == first.started_ms
+    assert final.pcm == b""
+    assert buffer.finish() is None
+
+
+def test_stop_drains_queued_pcm_and_partial_resampler_frame_on_both_inputs(monkeypatch):
+    np = pytest.importorskip("numpy")
+    voice = b"\x01" * FRAME_BYTES
+    tail = voice[:FRAME_BYTES // 2]
+    stop = Event()
+    finish_requested = Event()
+    stopped_streams = []
+    all_stopped = Event()
+    segments = []
+
+    def input_with_queued_speech(source):
+        channel = WindowsAudioInput.__new__(WindowsAudioInput)
+        channel.np = np
+        channel.channels = 1
+        channel.chunks = Queue(maxsize=100)
+        channel.overflow = Event()
+        channel.pcm = bytearray()
+        channel.speech = SpeechBuffer(source, lambda frame: frame.startswith(tail), silence_ms=30, partial_ms=0,
+                                      preserve_pauses=True)
+        channel.resampler = SimpleNamespace(
+            resample_chunk=lambda data, last=False: np.frombuffer(tail, dtype="<i2") if last else data,
+            clear=lambda: None,
+        )
+        return channel
+
+    mic = input_with_queued_speech("Microphone")
+    system = input_with_queued_speech("System")
+    mic.chunks.put(voice + 3 * SILENCE)
+
+    def stop_stream(source):
+        stopped_streams.append(source)
+        if len(stopped_streams) == 2:
+            all_stopped.set()
+
+    streams = [SimpleNamespace(is_active=lambda: True, stop_stream=lambda: stop_stream("Microphone")),
+               SimpleNamespace(is_active=lambda: True, stop_stream=lambda: stop_stream("System"))]
+
+    def decode(_client, job):
+        if job.boundary == "pause":
+            # Add the closing frames while the previous utterance is still decoding.
+            mic.chunks.put(voice)
+            system.chunks.put(voice)
+            finish_requested.set()
+            stop.set()
+            assert all_stopped.wait(2)
+            return "Opening", 0
+        assert job.pcm.endswith(tail + bytes(len(tail)))
+        assert stopped_streams == ["Microphone", "System"]
+        return f"{job.source} closing", 0
+
+    # Starting this way keeps the test independent of the wall clock and actual devices.
+    mic.last_chunk = system.last_chunk = float("inf")
+    monkeypatch.setattr("medflow.live_transcription.transcribe_job", decode)
+    monkeypatch.setattr("medflow.live_transcription.emit_event", lambda _, **fields: segments.append(fields))
+
+    listen(None, [mic, system], streams, stop, json_lines=True, finish_requested=finish_requested)
+
+    assert [(item["text"], item["boundary"]) for item in segments] == [
+        ("Opening", "pause"), ("Microphone closing", "stop"), ("System closing", "stop"),
+    ]

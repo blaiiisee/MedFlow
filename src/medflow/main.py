@@ -52,7 +52,9 @@ from medflow.models import (
     Suggestion,
     TranscriptTurn,
 )
-from medflow.preparedness import live_material_terms, screening_sources
+from medflow.preparedness import cite_candidate_evidence, live_material_terms, screening_sources
+from medflow.quick_screening import ScreeningFacts
+from medflow.recruiter_intent import is_unsupported_link_reply
 from medflow.ocr_client import router as document_router
 from medflow.recruiter_prompt import (
     NO_FLOW_STATEMENT_PROMPT,
@@ -67,6 +69,7 @@ from medflow.recruiter_prompt import (
     is_personal_pay_readback,
     is_record_only_turn,
     latest_candidate_text,
+    live_reply_text,
     needs_provisional_readback,
     update_provisional_topics,
 )
@@ -142,20 +145,21 @@ async def infer_live_call(
     client: httpx2.AsyncClient = http_request.state.hermes_client
     if request.turn_id is None:
         ledger.require_number(request.session_id)
-        if request.transcript_uncertain or request.recruiter_transcript_uncertain:
-            raise HTTPException(422, "Send turn_id when marking a transcript uncertain.")
+        if request.transcript_uncertain or request.recruiter_transcript_uncertain or request.prefer_document_answers:
+            raise HTTPException(422, "Send turn_id for uncertainty flags or source-backed answers.")
         return await _infer_recruiter_turn(request, cue, client, ledger.policies_for(request.session_id))
     return await ledger.submit(
         request, cue, lambda pending, uncertain: _infer_recruiter_turn(
             request, cue, client, ledger.policies_for(request.session_id), pending, ledger.base_target_for(request.session_id),
-            uncertain=uncertain,
+            uncertain=uncertain, deferred_transcript=ledger.deferred_transcript_for(request.session_id),
         ),
     )
 
 
 async def _infer_recruiter_turn(
     request: LiveCallInferenceRequest, cue: str, client: httpx2.AsyncClient,
-    policies: PreparedPolicies, pending: frozenset[str] = frozenset(), base_target: str | None = None, *, uncertain: bool = False,
+    policies: PreparedPolicies, pending: frozenset[str] = frozenset(), base_target: str | None = None, *,
+    uncertain: bool = False, deferred_transcript: str = "",
 ) -> HermesResponse:
     text = latest_candidate_text(request.transcript)
     record_only = is_record_only_turn(text, cue, recruiter_uncertain=request.recruiter_transcript_uncertain)
@@ -188,6 +192,11 @@ async def _infer_recruiter_turn(
     )
     if prepared_reply:
         prompt += f"\n\nVerified recruiter reply from prepared documents or accepted call history: {prepared_reply}"
+    if deferred_transcript:
+        prompt = (
+            "Earlier accepted call turns are provided for context. Respond only to the new <transcript> block.\n"
+            f"<earlier_transcript>\n{deferred_transcript}</earlier_transcript>\n\n{prompt}"
+        )
     try:
         async with async_timeout(LIVE_HERMES_TIMEOUT):
             result = await _hermes_reply(
@@ -203,9 +212,12 @@ async def _infer_recruiter_turn(
         return HermesResponse(reply="None", session_id=result.session_id)
     if prepared_reply:
         return HermesResponse(reply=prepared_reply, session_id=result.session_id)
-    if cue == "question" and result.reply.strip() == "None":
-        return HermesResponse(reply="I'll check and get back to you.", session_id=result.session_id)
-    return result
+    reply = live_reply_text(result.reply)
+    if cue == "question" and reply == "None":
+        reply = "I'll check and get back to you."
+    elif is_unsupported_link_reply(text, reply):
+        reply = "I’ve noted your request for the interview link."
+    return HermesResponse(reply=reply, session_id=result.session_id)
 
 
 async def _hermes_reply(
@@ -442,7 +454,8 @@ async def evaluate_preparedness(
             review = sources.coverage_review()
             readiness_basis = "\n\nReadiness rating based on available document coverage."
         notes = sources.screening_notes(review.notes)
-        return PreparednessResponse(rating=review.rating, notes=notes, summary=sources.summary(notes) + readiness_basis)
+        summary = cite_candidate_evidence(sources.summary(notes), request.resume)
+        return PreparednessResponse(rating=review.rating, notes=notes, summary=summary + readiness_basis)
 
     prompt = (
         "Evaluate the recruiter's readiness for this screen from the supplied documents. "
@@ -457,13 +470,20 @@ async def evaluate_preparedness(
         "outcome numbers and ownership facts in outcome_quotes. Copy each relevant resume "
         "sentence exactly, including any sentence about an outcome the candidate did not "
         "verify or own. Use an empty array if the resume has no such evidence.\n\n"
+        "When direct reports and shared-team or queue counts are distinct, preserve both numbers "
+        "and label their different scopes in candidate evidence.\n\n"
         "Use the listing and playbook for the exact pay band, onsite requirement, and next "
-        "interview (stage, duration, platform). Mark unconfirmed candidate pay and availability "
+        "interview (stage, interviewer title, duration, platform). Preserve assigned owners of exceptions "
+        "and whether their approval must be written. Mark unconfirmed candidate pay and availability "
         "as open. Cite the source name and page or section in the summary. Sample records "
         "describe other applicants. State any missing file or unreadable page and what to verify. "
         "Do not infer an unreported employer term, credential status, or qualification decision. "
         "Keep conflicting terms unresolved unless the documents explicitly assign precedence. "
         "Separate candidate scope, employer scope, screening gates, and reference consent. "
+        "Keep mandatory credential stages and deadlines explicit, including any difference "
+        "between being eligible to interview and being eligible to start. "
+        "When current-employer contact is restricted, report the exact form of permission stated by the playbook "
+        "and whether it has been obtained. Keep required signed or written authorization explicit. "
         "Base the rating on how well the documents support this screen.\n\n"
         f"Documents (JSON): {request.model_dump_json()}"
     )
@@ -479,7 +499,7 @@ async def evaluate_preparedness(
         if any(char.isalpha() for char in quote) and quote in normalized_resume and quote not in outcomes:
             outcomes.append(quote)
 
-    summary = draft.summary
+    summary = cite_candidate_evidence(draft.summary, request.resume)
     if outcomes:
         summary = summary.rstrip() + "\n\nCandidate outcomes (Resume)\n" + "\n".join(outcomes)
     return PreparednessResponse(rating=draft.rating, notes=draft.notes, summary=summary)
@@ -550,7 +570,7 @@ async def prepare_ai_tool(
     )
     if not live_session_id:
         raise HTTPException(status_code=502, detail="Hermes returned no live session ID.")
-    http_request.state.live_turns.register(live_session_id, policies, pending, pay_history)
+    http_request.state.live_turns.register(live_session_id, policies, pending, pay_history, ScreeningFacts.from_references(document_text))
     response.headers[HERMES_SESSION_HEADER] = live_session_id
     return PreparedCallResponse(session_id=live_session_id)
 

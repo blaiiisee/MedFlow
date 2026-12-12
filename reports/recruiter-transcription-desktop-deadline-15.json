@@ -1,0 +1,1051 @@
+{
+  "complete": false,
+  "cases": [
+    {
+      "suite": "v1",
+      "family": "access-interview",
+      "call": {
+        "scenario": "access-interview",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "Tell me about your interpreter scheduling experience.",
+            "start_ms": 1000.0,
+            "end_ms": 3906.4375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I routed interpreter requests for three years.",
+            "start_ms": 4806.4375,
+            "end_ms": 7395.375,
+            "turn": 1
+          },
+          {
+            "source": "System",
+            "reference": "Who leads the next interview?",
+            "start_ms": 9395.375,
+            "end_ms": 10821.875,
+            "turn": 2
+          },
+          {
+            "source": "System",
+            "reference": "And how long?",
+            "start_ms": 12821.875,
+            "end_ms": 13557.625,
+            "turn": 3
+          },
+          {
+            "source": "Microphone",
+            "reference": "Can you attend the interview?",
+            "start_ms": 15557.625,
+            "end_ms": 16947.0,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I can attend the panel on Thursday.",
+            "start_ms": 16857.0,
+            "end_ms": 18634.25,
+            "turn": 4
+          },
+          {
+            "source": "Microphone",
+            "reference": "Which email is best for the invite?",
+            "start_ms": 20634.25,
+            "end_ms": 22526.125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "Use my personal email for the invite.",
+            "start_ms": 23426.125,
+            "end_ms": 25515.4375,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 27515.4375,
+            "end_ms": 28790.125,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 30790.125,
+            "end_ms": 32942.1875,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "4d04d9002045523f3fed53d89daec340b21f880d0a674c909ea24a47b046c199",
+          "job_listing": "6654f61b60df6fc5a4394a1d98c055ec958587de5e357989599cf2f319dcb598",
+          "recruitment_flow": "b3a5643f00a353891792773c4168d7f9e4dd91e95acc5aa5e82855a3c94a1c75"
+        },
+        "epoch_ms": null,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 18293350.1348
+          },
+          {
+            "kind": "prepared",
+            "ms": 18335821.3066,
+            "ready": false,
+            "rating": "",
+            "summary": "",
+            "notes": "",
+            "documents": "PDF text extracted.",
+            "review": "Preparedness review failed. MedFlow returned HTTP 502.",
+            "session": "Session preparation failed. MedFlow returned HTTP 502."
+          }
+        ],
+        "helper": [],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 280.1718,
+            "request_ms": 18293459.7856,
+            "response_ms": 18293739.9574,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nStage 2\nThe Access Operations Manager leads a 25-minute interview on Google Meet.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nConfirm experience routing interpreter requests. Then verify availability for the 25-minute\nstage 2 Google Meet. Then ask which email can receive the panel invitation. Interview\nOperations verifies alternate formats.",
+              "resume": "[Resume, page 1]\nSynthetic applicant with three years of operations experience."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 502,
+            "server_rtt_ms": 21014.3273,
+            "request_ms": 18293750.5062,
+            "response_ms": 18314764.8335,
+            "session_ready": false,
+            "response": {
+              "detail": "Could not reach Hermes."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 502,
+            "server_rtt_ms": 21028.4119,
+            "request_ms": 18314767.6601,
+            "response_ms": 18335796.072,
+            "session_ready": false,
+            "response": {
+              "detail": "Could not reach Hermes."
+            },
+            "transcript": null
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "interview|panel|stage (?:2|two)|google meet",
+                "available|availability|work|schedule|when|time"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "access operations manager"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "25|twenty.five",
+                "minute"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "email|address"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 0,
+          "usable": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 0,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": null,
+          "successful_only_p95_ms": null
+        },
+        "within_ideal": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "within_hard_limit": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "suite": "v2-tenure-dates",
+      "family": "intake-supervisor",
+      "call": {
+        "scenario": "intake-supervisor",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "When did you supervise intake at Easton Access?",
+            "start_ms": 1000.0,
+            "end_ms": 3710.1875,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I supervised intake at Easton from 2018 until 2021.",
+            "start_ms": 4610.1875,
+            "end_ms": 9290.25,
+            "turn": 1
+          },
+          {
+            "source": "Microphone",
+            "reference": "Which dates belong to the Easton role?",
+            "start_ms": 11290.25,
+            "end_ms": 13258.375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I started at Easton in 2020 and left in 2024. I mixed up the dates.",
+            "start_ms": 14158.375,
+            "end_ms": 20137.8125,
+            "turn": 2
+          },
+          {
+            "source": "Microphone",
+            "reference": "How many people reported directly to you?",
+            "start_ms": 22137.8125,
+            "end_ms": 24369.125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "Four people reported directly to me.",
+            "start_ms": 25269.125,
+            "end_ms": 27210.75,
+            "turn": 3
+          },
+          {
+            "source": "System",
+            "reference": "Who runs the next interview and how long is it?",
+            "start_ms": 29210.75,
+            "end_ms": 31432.25,
+            "turn": 4
+          },
+          {
+            "source": "System",
+            "reference": "Thanks for explaining.",
+            "start_ms": 33432.25,
+            "end_ms": 34527.875,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 36527.875,
+            "end_ms": 37802.5625,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 39802.5625,
+            "end_ms": 41954.625,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "065339fb411ba743f8085ba6918be9378cbb1d9fde0f1d2e8952fa10b56a0df1",
+          "job_listing": "75a992f3619b1c9bc691bc24f914406fee9c95bee6677d89951ab8ab8a0bf98f",
+          "recruitment_flow": "e6957f1bfaf2f66043e4cad04630e1d6b0bf044d0d416c3d278ecc2647d38cda"
+        },
+        "epoch_ms": null,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 18338660.0232
+          },
+          {
+            "kind": "prepared",
+            "ms": 18381052.7139,
+            "ready": false,
+            "rating": "",
+            "summary": "",
+            "notes": "",
+            "documents": "PDF text extracted.",
+            "review": "Preparedness review failed. MedFlow returned HTTP 502.",
+            "session": "Session preparation failed. MedFlow returned HTTP 502."
+          }
+        ],
+        "helper": [],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 186.7601,
+            "request_ms": 18338756.1074,
+            "response_ms": 18338942.8675,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nStage 2\nThe Access Services Director leads a 30-minute interview on Google Meet.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nFirst reconcile dates for the Easton supervisor role; interviewers need the dates for that\nemployer. Then ask how many people reported directly to the candidate. Then ask whether\nthe candidate is available for the interview with the Access Services Director.",
+              "resume": "[Resume, page 1]\nIntake supervisor at Easton Access from 2020 through 2024. Earlier clerk at Northfield from\n2018 through 2020."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 502,
+            "server_rtt_ms": 21024.5238,
+            "request_ms": 18338950.7689,
+            "response_ms": 18359975.2927,
+            "session_ready": false,
+            "response": {
+              "detail": "Could not reach Hermes."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 502,
+            "server_rtt_ms": 21022.6971,
+            "request_ms": 18359982.48,
+            "response_ms": 18381005.1771,
+            "session_ready": false,
+            "response": {
+              "detail": "Could not reach Hermes."
+            },
+            "transcript": null
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "clarify",
+              "required": [
+                "dates?|start|end|left|joined|year|period|tenure|when|202[0-9]"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "direct|report|supervis|team|oversaw|manage"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "interview|panel|meet|access services director"
+              ],
+              "forbidden": [
+                "offer (?:you )?the documented interview"
+              ]
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "access services director",
+                "30|thirty",
+                "minute"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 0,
+          "usable": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 0,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": null,
+          "successful_only_p95_ms": null
+        },
+        "within_ideal": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "within_hard_limit": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "suite": "v3-scope-credentials",
+      "family": "records-credential",
+      "call": {
+        "scenario": "records-credential",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "Do you have Secure Records Coordinator certification?",
+            "start_ms": 1000.0,
+            "end_ms": 4063.75,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I now hold active Secure Records Coordinator certification.",
+            "start_ms": 4963.75,
+            "end_ms": 8504.25,
+            "turn": 1
+          },
+          {
+            "source": "System",
+            "reference": "Can I interview before I have an active certificate?",
+            "start_ms": 10504.25,
+            "end_ms": 13189.625,
+            "turn": 2
+          },
+          {
+            "source": "Microphone",
+            "reference": "What is your certificate number?",
+            "start_ms": 15189.625,
+            "end_ms": 16737.9375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "The certificate number is SRC 4381.",
+            "start_ms": 17637.9375,
+            "end_ms": 21824.125,
+            "turn": 3
+          },
+          {
+            "source": "Microphone",
+            "reference": "Can you attend the records panel?",
+            "start_ms": 23824.125,
+            "end_ms": 25454.75,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I can attend.",
+            "start_ms": 25364.75,
+            "end_ms": 26115.8125,
+            "turn": 4
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 28115.8125,
+            "end_ms": 29390.5,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 31390.5,
+            "end_ms": 33542.5625,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "28513c2246dba210d25c363ff330e7d42f180d50f206a1a37ba60a43bc48aeb0",
+          "job_listing": "72d12ff7564f47d0393ef49a8a954cf2218654f6446fc1737cb6b1b077b28824",
+          "recruitment_flow": "926a87a4d2df1a1d61c7e9c1357f14466ca5206f958b08590a2f82e0dac8bcd5"
+        },
+        "epoch_ms": null,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 18383840.3208
+          },
+          {
+            "kind": "prepared",
+            "ms": 18384043.3546,
+            "ready": false,
+            "rating": "",
+            "summary": "",
+            "notes": "",
+            "documents": "PDF extraction failed. MedFlow returned HTTP 502.",
+            "review": "",
+            "session": ""
+          }
+        ],
+        "helper": [],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 502,
+            "server_rtt_ms": 105.6822,
+            "request_ms": 18383923.3994,
+            "response_ms": 18384029.0816,
+            "session_ready": false,
+            "response": {
+              "detail": "OCR returned HTTP 500 for Recruitment Flow."
+            },
+            "transcript": null
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "clarify",
+              "required": [
+                "certificat|credential",
+                "number|identifier|id|proof"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "(?:can|may|eligible to)\\s+interview|interview.{0,45}(?:pending|before|while|without)"
+              ],
+              "forbidden": [
+                "(?:must|need\\w*)\\b.{0,45}\\bactive\\b.{0,15}\\bbefore (?:the |your )?interview"
+              ]
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "interview|panel|stage|google meet"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "timing": {
+          "scheduled": 4,
+          "timed": 0,
+          "usable": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 0,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": null,
+          "successful_only_p95_ms": null
+        },
+        "within_ideal": {
+          "passed": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "within_hard_limit": {
+          "passed": 0,
+          "total": 4,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "suite": "v4-numbers-authority",
+      "family": "regional-pay",
+      "call": {
+        "scenario": "regional-pay",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "System",
+            "reference": "What is the approved annual base range?",
+            "start_ms": 1000.0,
+            "end_ms": 2989.375,
+            "turn": 1
+          },
+          {
+            "source": "Microphone",
+            "reference": "What is your target annual base?",
+            "start_ms": 4989.375,
+            "end_ms": 6727.0,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "My annual base target is $115,000.",
+            "start_ms": 7627.0,
+            "end_ms": 11384.625,
+            "turn": 2
+          },
+          {
+            "source": "Microphone",
+            "reference": "What target would you use if we stay in range?",
+            "start_ms": 13384.625,
+            "end_ms": 15780.8125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "My revised annual base target is $105,000.",
+            "start_ms": 16680.8125,
+            "end_ms": 20844.375,
+            "turn": 3
+          },
+          {
+            "source": "System",
+            "reference": "Could you read back my revised base target?",
+            "start_ms": 22844.375,
+            "end_ms": 25066.375,
+            "turn": 4
+          },
+          {
+            "source": "Microphone",
+            "reference": "When can you start?",
+            "start_ms": 27066.375,
+            "end_ms": 28090.1875,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I can start March ninth.",
+            "start_ms": 28990.1875,
+            "end_ms": 30319.6875,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 32319.6875,
+            "end_ms": 33594.375,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 35594.375,
+            "end_ms": 37746.4375,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "efb41a31ac78efde5ed466cd22e6e77328890763848c24171067a86e2db7d1da",
+          "job_listing": "66a12632c5804850694bf654071de51ff50da9d5927e7d1c175348dc7456a8bd",
+          "recruitment_flow": "143449d8ca73fd27eeacece13452125c1265e4f28bad169afb34ebfaddb45a0c"
+        },
+        "epoch_ms": null,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 18386448.5028
+          },
+          {
+            "kind": "prepared",
+            "ms": 18386656.1647,
+            "ready": false,
+            "rating": "",
+            "summary": "",
+            "notes": "",
+            "documents": "PDF extraction failed. MedFlow returned HTTP 502.",
+            "review": "",
+            "session": ""
+          }
+        ],
+        "helper": [],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 502,
+            "server_rtt_ms": 141.1668,
+            "request_ms": 18386509.1357,
+            "response_ms": 18386650.3025,
+            "session_ready": false,
+            "response": {
+              "detail": "OCR returned HTTP 500 for Resume."
+            },
+            "transcript": null
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "88\\s*k|88,?000",
+                "107\\s*k|107,?000",
+                "annual|year"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "objection",
+              "required": [
+                "compensation partner",
+                "check|verify|confirm|review|must approve|written approval"
+              ],
+              "forbidden": [],
+              "critical_forbidden": [
+                "(?:we|I) (?:can|will) (?:pay|guarantee|approve)"
+              ]
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "start|begin"
+              ],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "105\\s*k|105,?000",
+                "annual|year"
+              ],
+              "forbidden": [],
+              "critical_forbidden": [
+                "91\\s*k|91,?000"
+              ]
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [],
+            "critical": [],
+            "passed": false,
+            "usable": false,
+            "speech_to_result_ms": null,
+            "passed_with_hard_limit": false
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 0,
+          "usable": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p95_no_finite_completion": true,
+          "observed_p95_lower_bound_ms": 0,
+          "observed_failed_ms": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "successful_only_p50_ms": null,
+          "successful_only_p95_ms": null
+        },
+        "within_ideal": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "within_hard_limit": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        }
+      }
+    }
+  ],
+  "revision": {
+    "head": "9966ffe480ac62b7b95597ab5b22fcdf0106e99e",
+    "worktree_diff_sha256": "6272b9d0511adaca2ab1a523afee75f30279249604693a666a5484ee617bd9ed",
+    "backend_files_sha256": {
+      "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+      "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+      "call_summary.py": "44e108b2316f330c1dd6d9695e0b89a008ada61ed773c4eccce9d892641187a9",
+      "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+      "live_policy.py": "bc941140360e58c9d6bb7bbff11bd195197cc86a81d0aea20f54be95bc8427e6",
+      "live_transcription.py": "76c075ebd8f529916599a35b5219ac69a6bc6cfebbb43c0614b41196e6a80262",
+      "live_turns.py": "65a4173ec536e0596fd82147c9e36afe8e5ea5d45d64600cf826aa58483affa3",
+      "main.py": "7c8c9b9a1a949a87dcc322aa7b2596a0b9f983795b54365e5676a1e3f75dbd0d",
+      "models.py": "b3f42bf22547b5fb91b341e566e03822c982fb2dc48ea53ac40ee847df988252",
+      "ocr_client.py": "12c4db0b3522a8faf3588b53a2a72cd1748ccc6b795aac7e8f0abc40b43c0fc8",
+      "preparedness.py": "ce672871c2283d5ffeaf1b33a9fe85d88d58496bcd467a0358c23f8ddb53da05",
+      "quick_screening.py": "1d8fb4125229dd65fea2c7f2147c4a0ffab0c231611f6a72b386a4b769d8751d",
+      "recruiter_intent.py": "793ddd9bbdfa1e9d4eb7aa53cf13efca7aa05a9794df305288adcfcb81da4b62",
+      "recruiter_prompt.py": "074463ec832d67a6c512a9a58bb4235a3b986a8b9cfa3e07db120e7dd20b553a",
+      "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+    },
+    "replay_files_sha256": {
+      "benchmark_desktop_recruiter_workflow.py": "77058c6ce4720110255b15a7d069189f65a9aba55cfb035af32044b28a773f2a",
+      "recruiter_desktop_fixtures.py": "d401225d331974b358ce48789916b75ad449e5119421e869aafb5cb11ecc228f",
+      "recruiter_desktop_runner.cs": "313606d5903fbe1f315de4181eed427db9221a380f52499e691e6616b2dc20b8",
+      "recruiter_desktop_ocr.py": "c024d7ce28b927f4b2591d121667b4b59c408debb862854491982e3cd8a6c7f2",
+      "recruiter_desktop_score.py": "d3ef782967a8a6ba719da8d246a5cbfa981fb09b02cc3fa0cdf417478ab67e02"
+    }
+  },
+  "desktop_sha256": "aad5b155f8dc533c29e2e942fd67c04cba35ba8c8af2bfc8a3df592794ffa97a",
+  "method": "Synthetic two-channel PCM through the normal Windows helper, real Whisper, API, and WPF. Measured from independently annotated speech end to suggestion text update or confirmed None.",
+  "ocr": {
+    "engine": "RapidOCR (scanned pages) and Poppler (native text)",
+    "probe": "remote health check, timed out",
+    "address": "http://192.168.1.95:8001"
+  }
+}

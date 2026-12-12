@@ -28,10 +28,10 @@ PROCESS_HEADING = re.compile(r"^(?:process and consent|reference consent|escalat
 PLAYBOOK_SCHEDULE = re.compile(r"^(?:onsite onboarding|screen terms|onboarding schedule)\b", re.I)
 LIVE_SOURCE_SECTIONS = (
     re.compile(r"^(?:operating scope|portfolio and team|portfolio and reporting lines|reporting and scope)$", re.I),
-    re.compile(r"^(?:base and annual incentive|pay and annual incentive|base and shift supplement|base and incentive)$", re.I),
+    re.compile(r"^(?:base|base pay|base and annual incentive|pay and annual incentive|base and shift supplement|base and incentive)$", re.I),
     re.compile(r"^(?:above.band base|shift supplement|remote exception|relocation(?: and benefits| reimbursement)?)$", re.I),
     re.compile(r"^(?:onsite and remote (?:eligibility|work)|work location|location and on.call schedule|reference consent|start timing|unpublished terms)$", re.I),
-    re.compile(r"^(?:stage 2\s*\||stage updates$)", re.I),
+    re.compile(r"^(?:stage 2(?:$|\s*\|)|stage updates$)", re.I),
 )
 REVISION = re.compile(r"\brevision\s+(\d+)\b", re.I)
 ONBOARDING = re.compile(
@@ -121,6 +121,40 @@ class ScreeningSources:
             "Confirm the candidate's current base target, notice, and earliest start.",
             "Confirm availability for the published onsite and coverage schedule.",
         ])
+
+
+def cite_candidate_evidence(summary: str, resume: str) -> str:
+    """Cite résumé pages when the candidate summary repeats a source passage."""
+    heading = re.search(r"(?im)^Candidate evidence\b(?:[ \t]*(?:\(Resume\)|:))?", summary)
+    if heading is None:
+        return summary
+    end = re.search(
+        r"(?im)(?:^|\s)(?:Published terms|Open items)\b(?=[:\r\n]|$)", summary[heading.end():]
+    )
+    boundary = heading.end() + end.start() if end else len(summary)
+    evidence = summary[heading.start():boundary].rstrip()
+    if re.search(r"r[eé]sum[eé][^\n]*page\s+\d+", evidence, re.I):
+        return summary
+
+    def words(text: str) -> list[str]:
+        return re.findall(r"[^\W_]+", text.casefold())
+
+    evidence_words = words(evidence)
+    phrases = set(zip(evidence_words, evidence_words[1:], evidence_words[2:], evidence_words[3:]))
+    pages = set()
+    current_page = None
+    for line in resume.splitlines():
+        if label := PAGE.fullmatch(line.strip()):
+            current_page = label[1]
+        elif current_page:
+            terms = words(line)
+            if phrases.intersection(zip(terms, terms[1:], terms[2:], terms[3:])):
+                pages.add(current_page)
+    if not pages:
+        return summary
+    end = heading.start() + len(evidence)
+    citations = "; ".join(f"Resume, page {page}" for page in sorted(pages, key=int))
+    return summary[:end] + f" ({citations})" + summary[end:]
 
 
 def _resume_blocks(text: str) -> tuple[str, ...]:

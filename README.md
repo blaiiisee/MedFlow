@@ -71,8 +71,11 @@ Override both pauses with `--silence-ms`, or opt into partial previews with
 
 The desktop recruiter workflow launches the helper with
 `--profile staffing-balanced`. That profile applies the recruiting vocabulary
-to both sources, with a 370 ms mic pause, a 460 ms system-audio pause, and up to
+to both sources, with a 370 ms mic pause, a 300 ms system-audio pause, and up to
 eight decoder threads. The standalone command also accepts this profile.
+The desktop can start decoding playback audio after 120 ms of VAD silence.
+It publishes the result only after the pause commits and reuses the early
+decode only when its audio exactly matches the finalized segment.
 
 The microphone has a separate level floor of `-42` dBFS to reject quiet headset
 bleed. If playback still triggers the microphone, try `--mic-min-dbfs -38`.
@@ -126,6 +129,28 @@ $desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows/MedF
 $results = Join-Path $env:TEMP ('medflow-live-' + [guid]::NewGuid() + '.json')
 uv run --extra windows-audio python scripts/benchmark_desktop_live_suggestions.py --desktop $desktop --output $results
 ```
+
+### Replay the complete desktop recruiter workflow
+
+Build the desktop release with the .NET 10 SDK. With MedFlow's configured
+Hermes service, the Windows audio extra, the local Whisper model, and Poppler
+on PATH, run:
+
+```powershell
+$desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows/MedFlow.Desktop.dll'
+$results = Join-Path $env:TEMP ('medflow-recruiter-workflow-' + [guid]::NewGuid() + '.json')
+uv run --no-sync --extra windows-audio --with reportlab --with pillow --with rapidocr-onnxruntime python scripts/benchmark_desktop_recruiter_workflow.py --desktop $desktop --paddle-url http://192.168.1.95:8001 --output $results
+```
+
+The runner uploads synthetic PDFs, sends synthetic audio into both capture
+queues, and exercises the normal desktop controls through the editable
+handoff. It records the PaddleOCR health and scanned-upload probe and uses
+loopback RapidOCR and Poppler if that service is unavailable. Use
+`--case imaging-access`, `--case sterile-processing`, or `--case infusion-support`
+with a fresh output file to reproduce an individual case. The JSON contains
+the per-turn evidence and explicit release gates. The runner finishes writing
+the file even when a release gate fails. It uses the desktop clipboard for one
+edited-copy check and restores the previous contents.
 
 ## Send a prompt to Hermes Agent
 
@@ -207,6 +232,13 @@ material transcription ambiguity, set `transcript_uncertain` to `true` on the
 numbered turn for candidate speech or `recruiter_transcript_uncertain` for
 recruiter speech. Use both flags when both speakers are affected. Include these
 flags when recovering previously accepted turns.
+
+The Windows desktop also sends `prefer_document_answers: true` with numbered
+turns. MedFlow can answer a narrow question from unambiguous document evidence
+or record a turn without a suggestion. It holds bounded accepted context in
+memory and supplies it to Hermes on the next turn that needs model inference.
+The Windows audio helper emits speech-start events so the desktop can clear a
+previous suggestion and discard replies that arrive after the conversation moves on.
 
 A timeout can leave MedFlow unsure whether Hermes recorded a turn. The API
 keeps that result separate from `"None"` and can return `409` on a later turn.

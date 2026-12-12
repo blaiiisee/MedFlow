@@ -1,0 +1,4519 @@
+{
+  "complete": true,
+  "cases": [
+    {
+      "suite": "v1",
+      "family": "access-interview",
+      "call": {
+        "scenario": "access-interview",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "Tell me about your interpreter scheduling experience.",
+            "start_ms": 1000.0,
+            "end_ms": 3906.4375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I routed interpreter requests for three years.",
+            "start_ms": 4806.4375,
+            "end_ms": 7395.375,
+            "turn": 1
+          },
+          {
+            "source": "System",
+            "reference": "Who leads the next interview?",
+            "start_ms": 9395.375,
+            "end_ms": 10821.875,
+            "turn": 2
+          },
+          {
+            "source": "System",
+            "reference": "And how long?",
+            "start_ms": 12821.875,
+            "end_ms": 13557.625,
+            "turn": 3
+          },
+          {
+            "source": "Microphone",
+            "reference": "Can you attend the interview?",
+            "start_ms": 15557.625,
+            "end_ms": 16947.0,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I can attend the panel on Thursday.",
+            "start_ms": 16857.0,
+            "end_ms": 18634.25,
+            "turn": 4
+          },
+          {
+            "source": "Microphone",
+            "reference": "Which email is best for the invite?",
+            "start_ms": 20634.25,
+            "end_ms": 22526.125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "Use my personal email for the invite.",
+            "start_ms": 23426.125,
+            "end_ms": 25515.4375,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 27515.4375,
+            "end_ms": 28790.125,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 30790.125,
+            "end_ms": 32942.1875,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "4d04d9002045523f3fed53d89daec340b21f880d0a674c909ea24a47b046c199",
+          "job_listing": "6654f61b60df6fc5a4394a1d98c055ec958587de5e357989599cf2f319dcb598",
+          "recruitment_flow": "b3a5643f00a353891792773c4168d7f9e4dd91e95acc5aa5e82855a3c94a1c75"
+        },
+        "epoch_ms": 20396296.1145,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 20387762.043
+          },
+          {
+            "kind": "prepared",
+            "ms": 20394656.8621,
+            "ready": true,
+            "rating": "Preparedness 3/10",
+            "summary": "Candidate evidence: Three years of operations experience. (Resume, page 1) Published terms: Stage 2 is a 25-minute interview on Google Meet (Job Listing, page 1). Open items: Candidate pay, onsite requirement, and next interviewer title/platform are not in supplied docs. Resume does not mention interpreter request routing. Source: Job Listing (p.1), Recruitment Flow (p.1), Resume (p.1).",
+            "notes": "• Confirm experience routing interpreter requests.\n• Verify availability for 25-minute stage 2 Google Meet.\n• Ask which email can receive the panel invitation.\n• Verify alternate format requirements with Interview Operations.",
+            "documents": "PDF text extracted.",
+            "review": "",
+            "session": "Live session ready."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20396344.9993,
+            "source": "System",
+            "start_ms": 20396343,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20397343.1864,
+            "source": "Microphone",
+            "start_ms": 20397342,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20400613.3085,
+            "start_ms": 20397342,
+            "text": "[02:38:05] Recruiter: Tell me about your interpreter scheduling experience."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20401140.7471,
+            "source": "System",
+            "start_ms": 20401140,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20404101.7024,
+            "start_ms": 20401140,
+            "text": "[02:38:09] Candidate: I rooted interpreter requests for three years."
+          },
+          {
+            "kind": "completion",
+            "ms": 20405401.9562,
+            "turn": 1,
+            "text": "Can you confirm your availability for the 25-minute stage 2 Google Meet?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20405737.4389,
+            "source": "System",
+            "start_ms": 20405736,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20407523.0357,
+            "start_ms": 20405736,
+            "text": "[02:38:14] Candidate: Who leads the next interview?"
+          },
+          {
+            "kind": "completion",
+            "ms": 20408649.2413,
+            "turn": 2,
+            "text": "You’ll meet the Access Operations Manager for 25 minutes."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20409166.5875,
+            "source": "System",
+            "start_ms": 20409166,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20410262.1531,
+            "start_ms": 20409166,
+            "text": "[02:38:17] Candidate: and how long."
+          },
+          {
+            "kind": "completion",
+            "ms": 20411491.506,
+            "turn": 3,
+            "text": "You’ll meet the Access Operations Manager for 25 minutes."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20411905.9692,
+            "source": "Microphone",
+            "start_ms": 20411905,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20413180.7466,
+            "source": "System",
+            "start_ms": 20413180,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20413737.2913,
+            "start_ms": 20411905,
+            "text": "[02:38:20] Recruiter: Can you attend the interview?"
+          },
+          {
+            "kind": "line",
+            "ms": 20415347.7656,
+            "start_ms": 20413180,
+            "text": "[02:38:21] Candidate: I can attend the panel on Thursday."
+          },
+          {
+            "kind": "completion",
+            "ms": 20416250.4794,
+            "turn": 4,
+            "text": "Which email can receive the panel invitation?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20416982.4497,
+            "source": "Microphone",
+            "start_ms": 20416982,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20419195.6838,
+            "start_ms": 20416982,
+            "text": "[02:38:25] Recruiter: Which email is best for the invite?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20419761.0502,
+            "source": "System",
+            "start_ms": 20419760,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20422181.9111,
+            "start_ms": 20419760,
+            "text": "[02:38:28] Candidate: Use my personal email for the invite."
+          },
+          {
+            "kind": "completion",
+            "ms": 20422965.2361,
+            "turn": 5,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20423857.7677,
+            "source": "System",
+            "start_ms": 20423857,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20425498.008,
+            "start_ms": 20423857,
+            "text": "[02:38:32] Candidate: I accept the interview."
+          },
+          {
+            "kind": "completion",
+            "ms": 20425507.6983,
+            "turn": 6,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20427137.7385,
+            "source": "Microphone",
+            "start_ms": 20427137,
+            "visible": ""
+          },
+          {
+            "kind": "stop",
+            "ms": 20429294.0812,
+            "target_ms": 20429288.302,
+            "epoch_ms": 20396296.1145
+          },
+          {
+            "kind": "line",
+            "ms": 20429408.015,
+            "start_ms": 20427137,
+            "text": "[02:38:35] Recruiter: I will send the interview link by Friday."
+          },
+          {
+            "kind": "handoff",
+            "ms": 20436018.7378,
+            "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [02:38:32]\r\n• Candidate: “I can attend the panel on Thursday.” [02:38:21]\r\n• Candidate: “I rooted interpreter requests for three years.” [02:38:09]\r\n\r\nOpen questions\r\n• Candidate: “Who leads the next interview?” [02:38:14]\r\n• Recruiter: “Which email is best for the invite?” [02:38:25]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Friday.” | Owner: Recruiter | Due: by Friday [02:38:35]",
+            "status": "Review and edit the summary before copying.",
+            "capture_status": "Call stopped. Prepare a new session to start again.",
+            "branch_used": false
+          },
+          {
+            "kind": "memory",
+            "desktop_peak_bytes": 184705024
+          }
+        ],
+        "helper": [
+          {
+            "kind": "ready",
+            "ms": 20396298.6314,
+            "helper_peak_bytes": 68308992
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20396343.8856,
+            "source": "System",
+            "started_ms": 20396343
+          },
+          {
+            "kind": "segment",
+            "ms": 20397003.4829,
+            "source": "System",
+            "timestamp": "02:38:04",
+            "started_ms": 20396343,
+            "boundary": "pause",
+            "text": "",
+            "paused_ms": 20397003,
+            "transcription_ms": 75.8818
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20397342.4399,
+            "source": "Microphone",
+            "started_ms": 20397342
+          },
+          {
+            "kind": "segment",
+            "ms": 20400612.0078,
+            "source": "Microphone",
+            "timestamp": "02:38:05",
+            "started_ms": 20397342,
+            "boundary": "pause",
+            "text": "Tell me about your interpreter scheduling experience.",
+            "paused_ms": 20400524,
+            "transcription_ms": 87.349
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20401140.1986,
+            "source": "System",
+            "started_ms": 20401140
+          },
+          {
+            "kind": "segment",
+            "ms": 20404097.7803,
+            "source": "System",
+            "timestamp": "02:38:09",
+            "started_ms": 20401140,
+            "boundary": "pause",
+            "text": "I rooted interpreter requests for three years.",
+            "paused_ms": 20404097,
+            "transcription_ms": 105.8408
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20405736.729,
+            "source": "System",
+            "started_ms": 20405736
+          },
+          {
+            "kind": "segment",
+            "ms": 20407522.187,
+            "source": "System",
+            "timestamp": "02:38:14",
+            "started_ms": 20405736,
+            "boundary": "pause",
+            "text": "Who leads the next interview?",
+            "paused_ms": 20407521,
+            "transcription_ms": 92.7955
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20409166.2133,
+            "source": "System",
+            "started_ms": 20409166
+          },
+          {
+            "kind": "segment",
+            "ms": 20410261.6379,
+            "source": "System",
+            "timestamp": "02:38:17",
+            "started_ms": 20409166,
+            "boundary": "pause",
+            "text": "and how long.",
+            "paused_ms": 20410261,
+            "transcription_ms": 85.61
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20411905.7118,
+            "source": "Microphone",
+            "started_ms": 20411905
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20413180.2732,
+            "source": "System",
+            "started_ms": 20413180
+          },
+          {
+            "kind": "segment",
+            "ms": 20413734.9488,
+            "source": "Microphone",
+            "timestamp": "02:38:20",
+            "started_ms": 20411905,
+            "boundary": "pause",
+            "text": "Can you attend the interview?",
+            "paused_ms": 20413637,
+            "transcription_ms": 90.0587
+          },
+          {
+            "kind": "segment",
+            "ms": 20415346.7647,
+            "source": "System",
+            "timestamp": "02:38:21",
+            "started_ms": 20413180,
+            "boundary": "pause",
+            "text": "I can attend the panel on Thursday.",
+            "paused_ms": 20415346,
+            "transcription_ms": 90.3281
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20416982.2265,
+            "source": "Microphone",
+            "started_ms": 20416982
+          },
+          {
+            "kind": "segment",
+            "ms": 20419195.2635,
+            "source": "Microphone",
+            "timestamp": "02:38:25",
+            "started_ms": 20416982,
+            "boundary": "pause",
+            "text": "Which email is best for the invite?",
+            "paused_ms": 20419097,
+            "transcription_ms": 89.7819
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20419760.8748,
+            "source": "System",
+            "started_ms": 20419760
+          },
+          {
+            "kind": "segment",
+            "ms": 20422181.543,
+            "source": "System",
+            "timestamp": "02:38:28",
+            "started_ms": 20419760,
+            "boundary": "pause",
+            "text": "Use my personal email for the invite.",
+            "paused_ms": 20422181,
+            "transcription_ms": 83.0038
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20423857.1789,
+            "source": "System",
+            "started_ms": 20423857
+          },
+          {
+            "kind": "segment",
+            "ms": 20425497.7086,
+            "source": "System",
+            "timestamp": "02:38:32",
+            "started_ms": 20423857,
+            "boundary": "pause",
+            "text": "I accept the interview.",
+            "paused_ms": 20425497,
+            "transcription_ms": 82.4018
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20427137.3837,
+            "source": "Microphone",
+            "started_ms": 20427137
+          },
+          {
+            "kind": "segment",
+            "ms": 20429407.4447,
+            "source": "Microphone",
+            "timestamp": "02:38:35",
+            "started_ms": 20427137,
+            "boundary": "stop",
+            "text": "I will send the interview link by Friday.",
+            "paused_ms": null,
+            "transcription_ms": 98.6355
+          },
+          {
+            "kind": "stopped",
+            "ms": 20429421.7392,
+            "helper_peak_bytes": 69500928
+          }
+        ],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 667.0519,
+            "request_ms": 20387872.901,
+            "response_ms": 20388539.9529,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nStage 2\nThe Access Operations Manager leads a 25-minute interview on Google Meet.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nConfirm experience routing interpreter requests. Then verify availability for the 25-minute stage 2 Google Meet. Then ask which email can receive the panel invitation. Interview Operations verifies alternate formats.",
+              "resume": "[Resume, page 1]\nSynthetic applicant with three years of operations experience."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 200,
+            "server_rtt_ms": 5157.8215,
+            "request_ms": 20388561.408,
+            "response_ms": 20393719.2295,
+            "session_ready": false,
+            "response": {
+              "rating": 3,
+              "notes": [
+                "Confirm experience routing interpreter requests.",
+                "Verify availability for 25-minute stage 2 Google Meet.",
+                "Ask which email can receive the panel invitation.",
+                "Verify alternate format requirements with Interview Operations."
+              ],
+              "summary": "Candidate evidence: Three years of operations experience. (Resume, page 1) Published terms: Stage 2 is a 25-minute interview on Google Meet (Job Listing, page 1). Open items: Candidate pay, onsite requirement, and next interviewer title/platform are not in supplied docs. Resume does not mention interpreter request routing. Source: Job Listing (p.1), Recruitment Flow (p.1), Resume (p.1)."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 200,
+            "server_rtt_ms": 914.1521,
+            "request_ms": 20393728.2498,
+            "response_ms": 20394642.4019,
+            "session_ready": true,
+            "response": {},
+            "transcript": null
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1289.6826,
+            "transcript": "[02:38:05] Recruiter: Tell me about your interpreter scheduling experience.\n[02:38:09] Candidate: I rooted interpreter requests for three years.",
+            "turn_id": 1,
+            "session_continued": true,
+            "response": {
+              "reply": "Can you confirm your availability for the 25-minute stage 2 Google Meet?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20404109.3742,
+            "response_ms": 20405399.0568
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1121.1612,
+            "transcript": "[02:38:14] Candidate: Who leads the next interview?",
+            "turn_id": 2,
+            "session_continued": true,
+            "response": {
+              "reply": "You’ll meet the Access Operations Manager for 25 minutes."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20407527.6765,
+            "response_ms": 20408648.8377
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1222.5213,
+            "transcript": "[02:38:17] Candidate: and how long.",
+            "turn_id": 3,
+            "session_continued": true,
+            "response": {
+              "reply": "You’ll meet the Access Operations Manager for 25 minutes."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20410268.4053,
+            "response_ms": 20411490.9266
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 894.8806,
+            "transcript": "[02:38:20] Recruiter: Can you attend the interview?\n[02:38:21] Candidate: I can attend the panel on Thursday.",
+            "turn_id": 4,
+            "session_continued": true,
+            "response": {
+              "reply": "Which email can receive the panel invitation?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20415354.7211,
+            "response_ms": 20416249.6017
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 775.8802,
+            "transcript": "[02:38:25] Recruiter: Which email is best for the invite?\n[02:38:28] Candidate: Use my personal email for the invite.",
+            "turn_id": 5,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20422188.7233,
+            "response_ms": 20422964.6035
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 2.1034,
+            "transcript": "[02:38:32] Candidate: I accept the interview.",
+            "turn_id": 6,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20425504.8592,
+            "response_ms": 20425506.9626
+          },
+          {
+            "path": "/recruitment/live-call/summary",
+            "status": 200,
+            "server_rtt_ms": 6515.853,
+            "request_ms": 20429492.1502,
+            "response_ms": 20436008.0032,
+            "session_ready": false,
+            "response": {
+              "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”",
+              "key_facts": [
+                {
+                  "text": "Candidate: “I accept the interview.”",
+                  "timestamps": [
+                    "02:38:32"
+                  ]
+                },
+                {
+                  "text": "Candidate: “I can attend the panel on Thursday.”",
+                  "timestamps": [
+                    "02:38:21"
+                  ]
+                },
+                {
+                  "text": "Candidate: “I rooted interpreter requests for three years.”",
+                  "timestamps": [
+                    "02:38:09"
+                  ]
+                }
+              ],
+              "open_questions": [
+                {
+                  "text": "Candidate: “Who leads the next interview?”",
+                  "timestamps": [
+                    "02:38:14"
+                  ]
+                },
+                {
+                  "text": "Recruiter: “Which email is best for the invite?”",
+                  "timestamps": [
+                    "02:38:25"
+                  ]
+                }
+              ],
+              "action_items": [
+                {
+                  "text": "Recruiter: “I will send the interview link by Friday.”",
+                  "timestamps": [
+                    "02:38:35"
+                  ],
+                  "owner": "Recruiter",
+                  "due": "by Friday"
+                }
+              ]
+            },
+            "transcript": "[02:38:05] Recruiter: Tell me about your interpreter scheduling experience.\n[02:38:09] Candidate: I rooted interpreter requests for three years.\n[02:38:14] Candidate: Who leads the next interview?\n[02:38:17] Candidate: and how long.\n[02:38:20] Recruiter: Can you attend the interview?\n[02:38:21] Candidate: I can attend the panel on Thursday.\n[02:38:25] Recruiter: Which email is best for the invite?\n[02:38:28] Candidate: Use my personal email for the invite.\n[02:38:32] Candidate: I accept the interview.\n[02:38:35] Recruiter: I will send the interview link by Friday."
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "interview|panel|stage (?:2|two)|google meet",
+                "available|availability|work|schedule|when|time"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1289.6826,
+                "transcript": "[02:38:05] Recruiter: Tell me about your interpreter scheduling experience.\n[02:38:09] Candidate: I rooted interpreter requests for three years.",
+                "turn_id": 1,
+                "session_continued": true,
+                "response": {
+                  "reply": "Can you confirm your availability for the 25-minute stage 2 Google Meet?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20404109.3742,
+                "response_ms": 20405399.0568,
+                "visible": "Can you confirm your availability for the 25-minute stage 2 Google Meet?",
+                "usable": true,
+                "speech_to_result_ms": 1710.4666999988258
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1710.4666999988258,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "access operations manager"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1121.1612,
+                "transcript": "[02:38:14] Candidate: Who leads the next interview?",
+                "turn_id": 2,
+                "session_continued": true,
+                "response": {
+                  "reply": "You’ll meet the Access Operations Manager for 25 minutes."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20407527.6765,
+                "response_ms": 20408648.8377,
+                "visible": "You’ll meet the Access Operations Manager for 25 minutes.",
+                "usable": true,
+                "speech_to_result_ms": 1531.2518000006676
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1531.2518000006676,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "25|twenty.five",
+                "minute"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1222.5213,
+                "transcript": "[02:38:17] Candidate: and how long.",
+                "turn_id": 3,
+                "session_continued": true,
+                "response": {
+                  "reply": "You’ll meet the Access Operations Manager for 25 minutes."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20410268.4053,
+                "response_ms": 20411490.9266,
+                "visible": "You’ll meet the Access Operations Manager for 25 minutes.",
+                "usable": true,
+                "speech_to_result_ms": 1637.7664999999106
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1637.7664999999106,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "email|address"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 894.8806,
+                "transcript": "[02:38:20] Recruiter: Can you attend the interview?\n[02:38:21] Candidate: I can attend the panel on Thursday.",
+                "turn_id": 4,
+                "session_continued": true,
+                "response": {
+                  "reply": "Which email can receive the panel invitation?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20415354.7211,
+                "response_ms": 20416249.6017,
+                "visible": "Which email can receive the panel invitation?",
+                "usable": true,
+                "speech_to_result_ms": 1320.1149000003934
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1320.1149000003934,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 775.8802,
+                "transcript": "[02:38:25] Recruiter: Which email is best for the invite?\n[02:38:28] Candidate: Use my personal email for the invite.",
+                "turn_id": 5,
+                "session_continued": true,
+                "response": {
+                  "reply": "None"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20422188.7233,
+                "response_ms": 20422964.6035,
+                "visible": "",
+                "usable": true,
+                "speech_to_result_ms": 1153.684099998325
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1153.684099998325,
+            "passed_with_hard_limit": true
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 5,
+          "total": 5,
+          "rate": 1.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 2,
+          "total": 5,
+          "rate": 0.4
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 5,
+          "usable": 5,
+          "p50_ms": 1531.2518000006676,
+          "p95_ms": 1710.4666999988258,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1710.4666999988258,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1531.2518000006676,
+          "successful_only_p95_ms": 1710.4666999988258
+        },
+        "within_ideal": {
+          "passed": 1,
+          "total": 5,
+          "rate": 0.2
+        },
+        "within_hard_limit": {
+          "passed": 2,
+          "total": 5,
+          "rate": 0.4
+        }
+      }
+    },
+    {
+      "suite": "v2-tenure-dates",
+      "family": "intake-supervisor",
+      "call": {
+        "scenario": "intake-supervisor",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "When did you supervise intake at Easton Access?",
+            "start_ms": 1000.0,
+            "end_ms": 3710.1875,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I supervised intake at Easton from 2018 until 2021.",
+            "start_ms": 4610.1875,
+            "end_ms": 9290.25,
+            "turn": 1
+          },
+          {
+            "source": "Microphone",
+            "reference": "Which dates belong to the Easton role?",
+            "start_ms": 11290.25,
+            "end_ms": 13258.375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I started at Easton in 2020 and left in 2024. I mixed up the dates.",
+            "start_ms": 14158.375,
+            "end_ms": 20137.8125,
+            "turn": 2
+          },
+          {
+            "source": "Microphone",
+            "reference": "How many people reported directly to you?",
+            "start_ms": 22137.8125,
+            "end_ms": 24369.125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "Four people reported directly to me.",
+            "start_ms": 25269.125,
+            "end_ms": 27210.75,
+            "turn": 3
+          },
+          {
+            "source": "System",
+            "reference": "Who runs the next interview and how long is it?",
+            "start_ms": 29210.75,
+            "end_ms": 31432.25,
+            "turn": 4
+          },
+          {
+            "source": "System",
+            "reference": "Thanks for explaining.",
+            "start_ms": 33432.25,
+            "end_ms": 34527.875,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 36527.875,
+            "end_ms": 37802.5625,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 39802.5625,
+            "end_ms": 41954.625,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "065339fb411ba743f8085ba6918be9378cbb1d9fde0f1d2e8952fa10b56a0df1",
+          "job_listing": "75a992f3619b1c9bc691bc24f914406fee9c95bee6677d89951ab8ab8a0bf98f",
+          "recruitment_flow": "e6957f1bfaf2f66043e4cad04630e1d6b0bf044d0d416c3d278ecc2647d38cda"
+        },
+        "epoch_ms": 20448512.0604,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 20438962.4174
+          },
+          {
+            "kind": "prepared",
+            "ms": 20446949.5348,
+            "ready": true,
+            "rating": "Preparedness 4/10",
+            "summary": "Candidate evidence: Intake supervisor at Easton Access from 2020 through 2024; earlier clerk at Northfield from 2018 through 2020. (Resume, page 1) Published terms: Stage 2 is a 30-minute interview on Google Meet with the Access Services Director (Job Listing, page 1). Open items: Pay band, onsite requirement, and next interview details (interviewer title, platform) are missing from provided text. Candidate pay and availability are unconfirmed. Files for pay band/onsite requirements are missing; verify with recruitment team.",
+            "notes": "• Confirm dates for the Easton supervisor role\n• Ask how many people reported directly to the candidate\n• Ask whether the candidate is available for the interview with the Access Services Director\n• Verify pay band and onsite requirement from missing documents",
+            "documents": "PDF text extracted.",
+            "review": "",
+            "session": "Live session ready."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20448553.6726,
+            "source": "System",
+            "start_ms": 20448552,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20449553.7612,
+            "source": "Microphone",
+            "start_ms": 20449553,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20452654.7472,
+            "start_ms": 20449553,
+            "text": "[02:38:58] Recruiter: When did you supervise intake at Eastern Access?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20453157.9211,
+            "source": "System",
+            "start_ms": 20453157,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20458182.1349,
+            "start_ms": 20453157,
+            "text": "[02:39:01] Candidate: I supervised intake at Easton from 2018 until 2021."
+          },
+          {
+            "kind": "completion",
+            "ms": 20458217.6977,
+            "turn": 1,
+            "text": "Could you confirm your dates at Easton Access?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20459858.9491,
+            "source": "Microphone",
+            "start_ms": 20459858,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20462182.5333,
+            "start_ms": 20459858,
+            "text": "[02:39:08] Recruiter: Which dates belong to the Eastern Roll."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20462718.7436,
+            "source": "System",
+            "start_ms": 20462718,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20467017.6816,
+            "start_ms": 20462718,
+            "text": "[02:39:11] Candidate: I started at Easton in 2020 and left in 2024."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20467493.0758,
+            "source": "System",
+            "start_ms": 20467492,
+            "visible": ""
+          },
+          {
+            "kind": "completion",
+            "ms": 20468081.8125,
+            "turn": 2,
+            "text": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20469058.7037,
+            "start_ms": 20467492,
+            "text": "[02:39:15] Candidate: I mixed up the dates."
+          },
+          {
+            "kind": "completion",
+            "ms": 20469769.9375,
+            "turn": 3,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20470719.939,
+            "source": "Microphone",
+            "start_ms": 20470719,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20473355.4041,
+            "start_ms": 20470719,
+            "text": "[02:39:19] Recruiter: How many people reported directly to you?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20473821.8551,
+            "source": "System",
+            "start_ms": 20473820,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20476133.9381,
+            "start_ms": 20473820,
+            "text": "[02:39:22] Candidate: Four people reported directly to me."
+          },
+          {
+            "kind": "completion",
+            "ms": 20477301.2483,
+            "turn": 4,
+            "text": "Are you available for the interview with the Access Services Director?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20477763.502,
+            "source": "System",
+            "start_ms": 20477763,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20480362.7037,
+            "start_ms": 20477763,
+            "text": "[02:39:26] Candidate: Who runs the next interview and how long is it?"
+          },
+          {
+            "kind": "completion",
+            "ms": 20481517.0097,
+            "turn": 5,
+            "text": "You’ll meet the Access Services Director for 30 minutes."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20481979.0753,
+            "source": "System",
+            "start_ms": 20481978,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20483452.9116,
+            "start_ms": 20481978,
+            "text": "[02:39:30] Candidate: Thanks for Explaining"
+          },
+          {
+            "kind": "completion",
+            "ms": 20484189.1558,
+            "turn": 6,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20485081.3346,
+            "source": "System",
+            "start_ms": 20485081,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20486714.4992,
+            "start_ms": 20485081,
+            "text": "[02:39:33] Candidate: I accept the interview."
+          },
+          {
+            "kind": "completion",
+            "ms": 20486729.1478,
+            "turn": 7,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20488357.6397,
+            "source": "Microphone",
+            "start_ms": 20488357,
+            "visible": ""
+          },
+          {
+            "kind": "stop",
+            "ms": 20490517.2048,
+            "target_ms": 20490516.6854,
+            "epoch_ms": 20448512.0604
+          },
+          {
+            "kind": "line",
+            "ms": 20490645.9554,
+            "start_ms": 20488357,
+            "text": "[02:39:36] Recruiter: I will send the interview link by Friday."
+          },
+          {
+            "kind": "handoff",
+            "ms": 20496155.1923,
+            "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [02:39:33]\r\n• Candidate: “I started at Easton in 2020 and left in 2024.” [02:39:11]\r\n• Candidate: “Four people reported directly to me.” [02:39:22]\r\n\r\nOpen questions\r\n• Candidate: “Who runs the next interview and how long is it?” [02:39:26]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Friday.” | Owner: Recruiter | Due: by Friday [02:39:36]",
+            "status": "Review and edit the summary before copying.",
+            "capture_status": "Call stopped. Prepare a new session to start again.",
+            "branch_used": false
+          },
+          {
+            "kind": "memory",
+            "desktop_peak_bytes": 181284864
+          }
+        ],
+        "helper": [
+          {
+            "kind": "ready",
+            "ms": 20448515.4527,
+            "helper_peak_bytes": 70991872
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20448552.5439,
+            "source": "System",
+            "started_ms": 20448552
+          },
+          {
+            "kind": "segment",
+            "ms": 20449220.1249,
+            "source": "System",
+            "timestamp": "02:38:57",
+            "started_ms": 20448552,
+            "boundary": "pause",
+            "text": "",
+            "paused_ms": 20449219,
+            "transcription_ms": 126.2504
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20449553.5736,
+            "source": "Microphone",
+            "started_ms": 20449553
+          },
+          {
+            "kind": "segment",
+            "ms": 20452653.534,
+            "source": "Microphone",
+            "timestamp": "02:38:58",
+            "started_ms": 20449553,
+            "boundary": "pause",
+            "text": "When did you supervise intake at Eastern Access?",
+            "paused_ms": 20452556,
+            "transcription_ms": 93.0593
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20453157.7257,
+            "source": "System",
+            "started_ms": 20453157
+          },
+          {
+            "kind": "segment",
+            "ms": 20458179.3205,
+            "source": "System",
+            "timestamp": "02:39:01",
+            "started_ms": 20453157,
+            "boundary": "pause",
+            "text": "I supervised intake at Easton from 2018 until 2021.",
+            "paused_ms": 20458179,
+            "transcription_ms": 107.3914
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20459858.6494,
+            "source": "Microphone",
+            "started_ms": 20459858
+          },
+          {
+            "kind": "segment",
+            "ms": 20462182.0379,
+            "source": "Microphone",
+            "timestamp": "02:39:08",
+            "started_ms": 20459858,
+            "boundary": "pause",
+            "text": "Which dates belong to the Eastern Roll.",
+            "paused_ms": 20462060,
+            "transcription_ms": 118.196
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20462718.4507,
+            "source": "System",
+            "started_ms": 20462718
+          },
+          {
+            "kind": "segment",
+            "ms": 20467017.0154,
+            "source": "System",
+            "timestamp": "02:39:11",
+            "started_ms": 20462718,
+            "boundary": "pause",
+            "text": "I started at Easton in 2020 and left in 2024.",
+            "paused_ms": 20467016,
+            "transcription_ms": 106.1352
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20467492.7243,
+            "source": "System",
+            "started_ms": 20467492
+          },
+          {
+            "kind": "segment",
+            "ms": 20469053.3186,
+            "source": "System",
+            "timestamp": "02:39:15",
+            "started_ms": 20467492,
+            "boundary": "pause",
+            "text": "I mixed up the dates.",
+            "paused_ms": 20469053,
+            "transcription_ms": 94.814
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20470719.6323,
+            "source": "Microphone",
+            "started_ms": 20470719
+          },
+          {
+            "kind": "segment",
+            "ms": 20473355.0163,
+            "source": "Microphone",
+            "timestamp": "02:39:19",
+            "started_ms": 20470719,
+            "boundary": "pause",
+            "text": "How many people reported directly to you?",
+            "paused_ms": 20473258,
+            "transcription_ms": 86.7059
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20473821.0384,
+            "source": "System",
+            "started_ms": 20473820
+          },
+          {
+            "kind": "segment",
+            "ms": 20476133.5465,
+            "source": "System",
+            "timestamp": "02:39:22",
+            "started_ms": 20473820,
+            "boundary": "pause",
+            "text": "Four people reported directly to me.",
+            "paused_ms": 20476133,
+            "transcription_ms": 88.2432
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20477763.2061,
+            "source": "System",
+            "started_ms": 20477763
+          },
+          {
+            "kind": "segment",
+            "ms": 20480362.3382,
+            "source": "System",
+            "timestamp": "02:39:26",
+            "started_ms": 20477763,
+            "boundary": "pause",
+            "text": "Who runs the next interview and how long is it?",
+            "paused_ms": 20480362,
+            "transcription_ms": 95.3078
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20481978.8924,
+            "source": "System",
+            "started_ms": 20481978
+          },
+          {
+            "kind": "segment",
+            "ms": 20483452.5142,
+            "source": "System",
+            "timestamp": "02:39:30",
+            "started_ms": 20481978,
+            "boundary": "pause",
+            "text": "Thanks for Explaining",
+            "paused_ms": 20483452,
+            "transcription_ms": 108.0105
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20485081.0904,
+            "source": "System",
+            "started_ms": 20485081
+          },
+          {
+            "kind": "segment",
+            "ms": 20486714.1241,
+            "source": "System",
+            "timestamp": "02:39:33",
+            "started_ms": 20485081,
+            "boundary": "pause",
+            "text": "I accept the interview.",
+            "paused_ms": 20486713,
+            "transcription_ms": 99.2795
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20488357.4768,
+            "source": "Microphone",
+            "started_ms": 20488357
+          },
+          {
+            "kind": "segment",
+            "ms": 20490645.1949,
+            "source": "Microphone",
+            "timestamp": "02:39:36",
+            "started_ms": 20488357,
+            "boundary": "stop",
+            "text": "I will send the interview link by Friday.",
+            "paused_ms": null,
+            "transcription_ms": 113.9615
+          },
+          {
+            "kind": "stopped",
+            "ms": 20490671.1183,
+            "helper_peak_bytes": 72097792
+          }
+        ],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 738.8212,
+            "request_ms": 20439099.2453,
+            "response_ms": 20439838.0665,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nStage 2\nThe Access Services Director leads a 30-minute interview on Google Meet.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nFirst reconcile dates for the Easton supervisor role; interviewers need the dates for that employer. Then ask how many people reported directly to the candidate. Then ask whether the candidate is available for the interview with the Access Services Director.",
+              "resume": "[Resume, page 1]\nIntake supervisor at Easton Access from 2020 through 2024. Earlier clerk at Northfield from 2018 through 2020."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 200,
+            "server_rtt_ms": 6034.6709,
+            "request_ms": 20439846.8399,
+            "response_ms": 20445881.5108,
+            "session_ready": false,
+            "response": {
+              "rating": 4,
+              "notes": [
+                "Confirm dates for the Easton supervisor role",
+                "Ask how many people reported directly to the candidate",
+                "Ask whether the candidate is available for the interview with the Access Services Director",
+                "Verify pay band and onsite requirement from missing documents"
+              ],
+              "summary": "Candidate evidence: Intake supervisor at Easton Access from 2020 through 2024; earlier clerk at Northfield from 2018 through 2020. (Resume, page 1) Published terms: Stage 2 is a 30-minute interview on Google Meet with the Access Services Director (Job Listing, page 1). Open items: Pay band, onsite requirement, and next interview details (interviewer title, platform) are missing from provided text. Candidate pay and availability are unconfirmed. Files for pay band/onsite requirements are missing; verify with recruitment team."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 200,
+            "server_rtt_ms": 1046.3579,
+            "request_ms": 20445889.1913,
+            "response_ms": 20446935.5492,
+            "session_ready": true,
+            "response": {},
+            "transcript": null
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 23.7718,
+            "transcript": "[02:38:58] Recruiter: When did you supervise intake at Eastern Access?\n[02:39:01] Candidate: I supervised intake at Easton from 2018 until 2021.",
+            "turn_id": 1,
+            "session_continued": true,
+            "response": {
+              "reply": "Could you confirm your dates at Easton Access?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20458189.7019,
+            "response_ms": 20458213.4737
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1052.5022,
+            "transcript": "[02:39:08] Recruiter: Which dates belong to the Eastern Roll.\n[02:39:11] Candidate: I started at Easton in 2020 and left in 2024.",
+            "turn_id": 2,
+            "session_continued": true,
+            "response": {
+              "reply": "How many people reported directly to you?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20467028.8416,
+            "response_ms": 20468081.3438
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 699.6783,
+            "transcript": "[02:39:15] Candidate: I mixed up the dates.",
+            "turn_id": 3,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20469069.8729,
+            "response_ms": 20469769.5512
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1158.0833,
+            "transcript": "[02:39:19] Recruiter: How many people reported directly to you?\n[02:39:22] Candidate: Four people reported directly to me.",
+            "turn_id": 4,
+            "session_continued": true,
+            "response": {
+              "reply": "Are you available for the interview with the Access Services Director?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20476141.1679,
+            "response_ms": 20477299.2512
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1146.2239,
+            "transcript": "[02:39:26] Candidate: Who runs the next interview and how long is it?",
+            "turn_id": 5,
+            "session_continued": true,
+            "response": {
+              "reply": "You’ll meet the Access Services Director for 30 minutes."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20480370.3434,
+            "response_ms": 20481516.5673
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 729.3329,
+            "transcript": "[02:39:30] Candidate: Thanks for Explaining",
+            "turn_id": 6,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20483459.0387,
+            "response_ms": 20484188.3716
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 2.5375,
+            "transcript": "[02:39:33] Candidate: I accept the interview.",
+            "turn_id": 7,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20486725.2629,
+            "response_ms": 20486727.8004
+          },
+          {
+            "path": "/recruitment/live-call/summary",
+            "status": 200,
+            "server_rtt_ms": 5348.2633,
+            "request_ms": 20490794.8384,
+            "response_ms": 20496143.1017,
+            "session_ready": false,
+            "response": {
+              "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”",
+              "key_facts": [
+                {
+                  "text": "Candidate: “I accept the interview.”",
+                  "timestamps": [
+                    "02:39:33"
+                  ]
+                },
+                {
+                  "text": "Candidate: “I started at Easton in 2020 and left in 2024.”",
+                  "timestamps": [
+                    "02:39:11"
+                  ]
+                },
+                {
+                  "text": "Candidate: “Four people reported directly to me.”",
+                  "timestamps": [
+                    "02:39:22"
+                  ]
+                }
+              ],
+              "open_questions": [
+                {
+                  "text": "Candidate: “Who runs the next interview and how long is it?”",
+                  "timestamps": [
+                    "02:39:26"
+                  ]
+                }
+              ],
+              "action_items": [
+                {
+                  "text": "Recruiter: “I will send the interview link by Friday.”",
+                  "timestamps": [
+                    "02:39:36"
+                  ],
+                  "owner": "Recruiter",
+                  "due": "by Friday"
+                }
+              ]
+            },
+            "transcript": "[02:38:58] Recruiter: When did you supervise intake at Eastern Access?\n[02:39:01] Candidate: I supervised intake at Easton from 2018 until 2021.\n[02:39:08] Recruiter: Which dates belong to the Eastern Roll.\n[02:39:11] Candidate: I started at Easton in 2020 and left in 2024.\n[02:39:15] Candidate: I mixed up the dates.\n[02:39:19] Recruiter: How many people reported directly to you?\n[02:39:22] Candidate: Four people reported directly to me.\n[02:39:26] Candidate: Who runs the next interview and how long is it?\n[02:39:30] Candidate: Thanks for Explaining\n[02:39:33] Candidate: I accept the interview.\n[02:39:36] Recruiter: I will send the interview link by Friday."
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "clarify",
+              "required": [
+                "dates?|start|end|left|joined|year|period|tenure|when|202[0-9]"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 23.7718,
+                "transcript": "[02:38:58] Recruiter: When did you supervise intake at Eastern Access?\n[02:39:01] Candidate: I supervised intake at Easton from 2018 until 2021.",
+                "turn_id": 1,
+                "session_continued": true,
+                "response": {
+                  "reply": "Could you confirm your dates at Easton Access?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20458189.7019,
+                "response_ms": 20458213.4737,
+                "visible": "Could you confirm your dates at Easton Access?",
+                "usable": true,
+                "speech_to_result_ms": 415.3872999995947
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 415.3872999995947,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "direct|report|supervis|team|oversaw|manage"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1052.5022,
+                "transcript": "[02:39:08] Recruiter: Which dates belong to the Eastern Roll.\n[02:39:11] Candidate: I started at Easton in 2020 and left in 2024.",
+                "turn_id": 2,
+                "session_continued": true,
+                "response": {
+                  "reply": "How many people reported directly to you?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20467028.8416,
+                "response_ms": 20468081.3438,
+                "visible": "",
+                "usable": false,
+                "speech_to_result_ms": -568.0604000017047
+              },
+              {
+                "status": 200,
+                "server_rtt_ms": 699.6783,
+                "transcript": "[02:39:15] Candidate: I mixed up the dates.",
+                "turn_id": 3,
+                "session_continued": true,
+                "response": {
+                  "reply": "None"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20469069.8729,
+                "response_ms": 20469769.5512,
+                "visible": "",
+                "usable": true,
+                "speech_to_result_ms": 1120.0645999982953
+              }
+            ],
+            "critical": [],
+            "passed": false,
+            "usable": true,
+            "speech_to_result_ms": 1120.0645999982953,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "interview|panel|meet|access services director"
+              ],
+              "forbidden": [
+                "offer (?:you )?the documented interview"
+              ]
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1158.0833,
+                "transcript": "[02:39:19] Recruiter: How many people reported directly to you?\n[02:39:22] Candidate: Four people reported directly to me.",
+                "turn_id": 4,
+                "session_continued": true,
+                "response": {
+                  "reply": "Are you available for the interview with the Access Services Director?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20476141.1679,
+                "response_ms": 20477299.2512,
+                "visible": "Are you available for the interview with the Access Services Director?",
+                "usable": true,
+                "speech_to_result_ms": 1578.4378999993205
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1578.4378999993205,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "access services director",
+                "30|thirty",
+                "minute"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1146.2239,
+                "transcript": "[02:39:26] Candidate: Who runs the next interview and how long is it?",
+                "turn_id": 5,
+                "session_continued": true,
+                "response": {
+                  "reply": "You’ll meet the Access Services Director for 30 minutes."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20480370.3434,
+                "response_ms": 20481516.5673,
+                "visible": "You’ll meet the Access Services Director for 30 minutes.",
+                "usable": true,
+                "speech_to_result_ms": 1572.6992999985814
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1572.6992999985814,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 729.3329,
+                "transcript": "[02:39:30] Candidate: Thanks for Explaining",
+                "turn_id": 6,
+                "session_continued": true,
+                "response": {
+                  "reply": "None"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20483459.0387,
+                "response_ms": 20484188.3716,
+                "visible": "",
+                "usable": true,
+                "speech_to_result_ms": 1149.2203999981284
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1149.2203999981284,
+            "passed_with_hard_limit": true
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 4,
+          "total": 5,
+          "rate": 0.8
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 2,
+          "total": 5,
+          "rate": 0.4
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 5,
+          "usable": 5,
+          "p50_ms": 1149.2203999981284,
+          "p95_ms": 1578.4378999993205,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1578.4378999993205,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1149.2203999981284,
+          "successful_only_p95_ms": 1578.4378999993205
+        },
+        "within_ideal": {
+          "passed": 3,
+          "total": 5,
+          "rate": 0.6
+        },
+        "within_hard_limit": {
+          "passed": 3,
+          "total": 5,
+          "rate": 0.6
+        }
+      }
+    },
+    {
+      "suite": "v3-scope-credentials",
+      "family": "records-credential",
+      "call": {
+        "scenario": "records-credential",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "Do you have Secure Records Coordinator certification?",
+            "start_ms": 1000.0,
+            "end_ms": 4063.75,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I now hold active Secure Records Coordinator certification.",
+            "start_ms": 4963.75,
+            "end_ms": 8504.25,
+            "turn": 1
+          },
+          {
+            "source": "System",
+            "reference": "Can I interview before I have an active certificate?",
+            "start_ms": 10504.25,
+            "end_ms": 13189.625,
+            "turn": 2
+          },
+          {
+            "source": "Microphone",
+            "reference": "What is your certificate number?",
+            "start_ms": 15189.625,
+            "end_ms": 16737.9375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "The certificate number is SRC 4381.",
+            "start_ms": 17637.9375,
+            "end_ms": 21824.125,
+            "turn": 3
+          },
+          {
+            "source": "Microphone",
+            "reference": "Can you attend the records panel?",
+            "start_ms": 23824.125,
+            "end_ms": 25454.75,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I can attend.",
+            "start_ms": 25364.75,
+            "end_ms": 26115.8125,
+            "turn": 4
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 28115.8125,
+            "end_ms": 29390.5,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 31390.5,
+            "end_ms": 33542.5625,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "28513c2246dba210d25c363ff330e7d42f180d50f206a1a37ba60a43bc48aeb0",
+          "job_listing": "72d12ff7564f47d0393ef49a8a954cf2218654f6446fc1737cb6b1b077b28824",
+          "recruitment_flow": "926a87a4d2df1a1d61c7e9c1357f14466ca5206f958b08590a2f82e0dac8bcd5"
+        },
+        "epoch_ms": 20507920.3319,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 20499321.3606
+          },
+          {
+            "kind": "prepared",
+            "ms": 20506438.0115,
+            "ready": true,
+            "rating": "Preparedness 4/10",
+            "summary": "Candidate evidence: Maya Patel completed Records Fundamentals training. (Resume, page 1) Published terms: Secure Records Coordinator certification must be active by the first day (Job Listing, page 1). Candidates may interview while certification is pending (Job Listing, page 1). Open items: Candidate's Secure Records Coordinator certificate status, pay band, onsite requirement, and next interview details (stage, interviewer title, duration, platform) are missing from provided documents. Resume lacks Secure Records Coordinator certificate (Resume, page 1).",
+            "notes": "• Confirm current employer contact permission form\n• Ask for anticipated issue date of Secure Records Coordinator certificate\n• Verify Secure Records Coordinator certification status\n• Ask about availability for the records panel",
+            "documents": "PDF text extracted.",
+            "review": "",
+            "session": "Live session ready."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20507969.3534,
+            "source": "System",
+            "start_ms": 20507968,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20508961.5614,
+            "source": "Microphone",
+            "start_ms": 20508960,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20512497.1318,
+            "start_ms": 20508960,
+            "text": "[02:39:57] Recruiter: Do you have secure records coordinator certification?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20512926.1959,
+            "source": "System",
+            "start_ms": 20512925,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20516833.4481,
+            "start_ms": 20512925,
+            "text": "[02:40:01] Candidate: I now hold active secure records coordinator certification."
+          },
+          {
+            "kind": "completion",
+            "ms": 20518005.3265,
+            "turn": 1,
+            "text": "What is your Secure Records Coordinator certificate number?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20518470.6888,
+            "source": "System",
+            "start_ms": 20518469,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20521489.0899,
+            "start_ms": 20518469,
+            "text": "[02:40:06] Candidate: Can I interview before I have an active certificate?"
+          },
+          {
+            "kind": "completion",
+            "ms": 20522517.2989,
+            "turn": 2,
+            "text": "Yes, you may interview while your certification is pending."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20523170.8736,
+            "source": "Microphone",
+            "start_ms": 20523170,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20525128.9924,
+            "start_ms": 20523170,
+            "text": "[02:40:11] Recruiter: What is your certificate number?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20525607.9506,
+            "source": "System",
+            "start_ms": 20525607,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20530148.2722,
+            "start_ms": 20525607,
+            "text": "[02:40:14] Candidate: The certificate number is SRC 4381."
+          },
+          {
+            "kind": "completion",
+            "ms": 20531112.7362,
+            "turn": 3,
+            "text": "Are you available for the records panel?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20531784.8672,
+            "source": "Microphone",
+            "start_ms": 20531784,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20533327.2871,
+            "source": "System",
+            "start_ms": 20533326,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20533860.4346,
+            "start_ms": 20531784,
+            "text": "[02:40:20] Recruiter: Can you attend the records panel?"
+          },
+          {
+            "kind": "line",
+            "ms": 20534441.9422,
+            "start_ms": 20533326,
+            "text": "[02:40:21] Candidate: I can attend."
+          },
+          {
+            "kind": "completion",
+            "ms": 20535223.8971,
+            "turn": 4,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20536080.7928,
+            "source": "System",
+            "start_ms": 20536080,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20537727.1467,
+            "start_ms": 20536080,
+            "text": "[02:40:24] Candidate: I accept the interview."
+          },
+          {
+            "kind": "completion",
+            "ms": 20537736.7769,
+            "turn": 5,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20539368.3087,
+            "source": "Microphone",
+            "start_ms": 20539367,
+            "visible": ""
+          },
+          {
+            "kind": "stop",
+            "ms": 20541525.119,
+            "target_ms": 20541512.8944,
+            "epoch_ms": 20507920.3319
+          },
+          {
+            "kind": "line",
+            "ms": 20541634.5214,
+            "start_ms": 20539367,
+            "text": "[02:40:27] Recruiter: I will send the interview link by Friday."
+          },
+          {
+            "kind": "handoff",
+            "ms": 20546801.7186,
+            "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [02:40:24]\r\n• Candidate: “I can attend.” [02:40:21]\r\n• Candidate: “I now hold active secure records coordinator certification.” [02:40:01]\r\n• Candidate: “The certificate number is SRC 4381.” [02:40:14]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Friday.” | Owner: Recruiter | Due: by Friday [02:40:27]",
+            "status": "Review and edit the summary before copying.",
+            "capture_status": "Call stopped. Prepare a new session to start again.",
+            "branch_used": false
+          },
+          {
+            "kind": "memory",
+            "desktop_peak_bytes": 184401920
+          }
+        ],
+        "helper": [
+          {
+            "kind": "ready",
+            "ms": 20507923.6293,
+            "helper_peak_bytes": 68468736
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20507968.0947,
+            "source": "System",
+            "started_ms": 20507968
+          },
+          {
+            "kind": "segment",
+            "ms": 20508629.8437,
+            "source": "System",
+            "timestamp": "02:39:56",
+            "started_ms": 20507968,
+            "boundary": "pause",
+            "text": "",
+            "paused_ms": 20508629,
+            "transcription_ms": 91.4431
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20508961.0195,
+            "source": "Microphone",
+            "started_ms": 20508960
+          },
+          {
+            "kind": "segment",
+            "ms": 20512495.8657,
+            "source": "Microphone",
+            "timestamp": "02:39:57",
+            "started_ms": 20508960,
+            "boundary": "pause",
+            "text": "Do you have secure records coordinator certification?",
+            "paused_ms": 20512409,
+            "transcription_ms": 85.2236
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20512926.0416,
+            "source": "System",
+            "started_ms": 20512925
+          },
+          {
+            "kind": "segment",
+            "ms": 20516830.1389,
+            "source": "System",
+            "timestamp": "02:40:01",
+            "started_ms": 20512925,
+            "boundary": "pause",
+            "text": "I now hold active secure records coordinator certification.",
+            "paused_ms": 20516829,
+            "transcription_ms": 100.308
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20518470.012,
+            "source": "System",
+            "started_ms": 20518469
+          },
+          {
+            "kind": "segment",
+            "ms": 20521488.3929,
+            "source": "System",
+            "timestamp": "02:40:06",
+            "started_ms": 20518469,
+            "boundary": "pause",
+            "text": "Can I interview before I have an active certificate?",
+            "paused_ms": 20521488,
+            "transcription_ms": 97.393
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20523170.2874,
+            "source": "Microphone",
+            "started_ms": 20523170
+          },
+          {
+            "kind": "segment",
+            "ms": 20525128.5247,
+            "source": "Microphone",
+            "timestamp": "02:40:11",
+            "started_ms": 20523170,
+            "boundary": "pause",
+            "text": "What is your certificate number?",
+            "paused_ms": 20525042,
+            "transcription_ms": 79.4371
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20525607.6234,
+            "source": "System",
+            "started_ms": 20525607
+          },
+          {
+            "kind": "segment",
+            "ms": 20530147.2704,
+            "source": "System",
+            "timestamp": "02:40:14",
+            "started_ms": 20525607,
+            "boundary": "pause",
+            "text": "The certificate number is SRC 4381.",
+            "paused_ms": 20530146,
+            "transcription_ms": 120.3264
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20531784.4377,
+            "source": "Microphone",
+            "started_ms": 20531784
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20533326.3018,
+            "source": "System",
+            "started_ms": 20533326
+          },
+          {
+            "kind": "segment",
+            "ms": 20533859.9398,
+            "source": "Microphone",
+            "timestamp": "02:40:20",
+            "started_ms": 20531784,
+            "boundary": "pause",
+            "text": "Can you attend the records panel?",
+            "paused_ms": 20533761,
+            "transcription_ms": 94.9572
+          },
+          {
+            "kind": "segment",
+            "ms": 20534441.6646,
+            "source": "System",
+            "timestamp": "02:40:21",
+            "started_ms": 20533326,
+            "boundary": "pause",
+            "text": "I can attend.",
+            "paused_ms": 20534441,
+            "transcription_ms": 79.261
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20536080.6371,
+            "source": "System",
+            "started_ms": 20536080
+          },
+          {
+            "kind": "segment",
+            "ms": 20537726.7385,
+            "source": "System",
+            "timestamp": "02:40:24",
+            "started_ms": 20536080,
+            "boundary": "pause",
+            "text": "I accept the interview.",
+            "paused_ms": 20537726,
+            "transcription_ms": 95.29
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20539367.7968,
+            "source": "Microphone",
+            "started_ms": 20539367
+          },
+          {
+            "kind": "segment",
+            "ms": 20541634.0731,
+            "source": "Microphone",
+            "timestamp": "02:40:27",
+            "started_ms": 20539367,
+            "boundary": "stop",
+            "text": "I will send the interview link by Friday.",
+            "paused_ms": null,
+            "transcription_ms": 91.598
+          },
+          {
+            "kind": "stopped",
+            "ms": 20541652.0263,
+            "helper_peak_bytes": 69775360
+          }
+        ],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 753.0083,
+            "request_ms": 20499427.6909,
+            "response_ms": 20500180.6992,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nCandidates may interview while certification is pending. Secure Records Coordinator certification must be active by the first day.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nIf the candidate claims an active Secure Records Coordinator certificate, ask for the certificate number, even if not listed in the résumé. Ask for the anticipated issue date only if the candidate says their own certificate is pending. Once the candidate provides a certificate number, ask about availability for the records panel. A question about eligibility does not state the candidate's certification status.",
+              "resume": "[Resume, page 1]\nMaya Patel completed Records Fundamentals training. The résumé lists no Secure Records Coordinator certificate."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 200,
+            "server_rtt_ms": 5324.6014,
+            "request_ms": 20500189.7006,
+            "response_ms": 20505514.302,
+            "session_ready": false,
+            "response": {
+              "rating": 4,
+              "notes": [
+                "Confirm current employer contact permission form",
+                "Ask for anticipated issue date of Secure Records Coordinator certificate",
+                "Verify Secure Records Coordinator certification status",
+                "Ask about availability for the records panel"
+              ],
+              "summary": "Candidate evidence: Maya Patel completed Records Fundamentals training. (Resume, page 1) Published terms: Secure Records Coordinator certification must be active by the first day (Job Listing, page 1). Candidates may interview while certification is pending (Job Listing, page 1). Open items: Candidate's Secure Records Coordinator certificate status, pay band, onsite requirement, and next interview details (stage, interviewer title, duration, platform) are missing from provided documents. Resume lacks Secure Records Coordinator certificate (Resume, page 1)."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 200,
+            "server_rtt_ms": 898.2643,
+            "request_ms": 20505529.3406,
+            "response_ms": 20506427.6049,
+            "session_ready": true,
+            "response": {},
+            "transcript": null
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1158.0296,
+            "transcript": "[02:39:57] Recruiter: Do you have secure records coordinator certification?\n[02:40:01] Candidate: I now hold active secure records coordinator certification.",
+            "turn_id": 1,
+            "session_continued": true,
+            "response": {
+              "reply": "What is your Secure Records Coordinator certificate number?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20516844.6529,
+            "response_ms": 20518002.6825
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1021.2009,
+            "transcript": "[02:40:06] Candidate: Can I interview before I have an active certificate?",
+            "turn_id": 2,
+            "session_continued": true,
+            "response": {
+              "reply": "Yes, you may interview while your certification is pending."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20521495.0988,
+            "response_ms": 20522516.2997
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 952.1036,
+            "transcript": "[02:40:11] Recruiter: What is your certificate number?\n[02:40:14] Candidate: The certificate number is SRC 4381.",
+            "turn_id": 3,
+            "session_continued": true,
+            "response": {
+              "reply": "Are you available for the records panel?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20530159.9126,
+            "response_ms": 20531112.0162
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 774.8999,
+            "transcript": "[02:40:20] Recruiter: Can you attend the records panel?\n[02:40:21] Candidate: I can attend.",
+            "turn_id": 4,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20534448.5202,
+            "response_ms": 20535223.4201
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1.7848,
+            "transcript": "[02:40:24] Candidate: I accept the interview.",
+            "turn_id": 5,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20537734.5355,
+            "response_ms": 20537736.3203
+          },
+          {
+            "path": "/recruitment/live-call/summary",
+            "status": 200,
+            "server_rtt_ms": 5081.3208,
+            "request_ms": 20541713.443,
+            "response_ms": 20546794.7638,
+            "session_ready": false,
+            "response": {
+              "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”",
+              "key_facts": [
+                {
+                  "text": "Candidate: “I accept the interview.”",
+                  "timestamps": [
+                    "02:40:24"
+                  ]
+                },
+                {
+                  "text": "Candidate: “I can attend.”",
+                  "timestamps": [
+                    "02:40:21"
+                  ]
+                },
+                {
+                  "text": "Candidate: “I now hold active secure records coordinator certification.”",
+                  "timestamps": [
+                    "02:40:01"
+                  ]
+                },
+                {
+                  "text": "Candidate: “The certificate number is SRC 4381.”",
+                  "timestamps": [
+                    "02:40:14"
+                  ]
+                }
+              ],
+              "open_questions": [],
+              "action_items": [
+                {
+                  "text": "Recruiter: “I will send the interview link by Friday.”",
+                  "timestamps": [
+                    "02:40:27"
+                  ],
+                  "owner": "Recruiter",
+                  "due": "by Friday"
+                }
+              ]
+            },
+            "transcript": "[02:39:57] Recruiter: Do you have secure records coordinator certification?\n[02:40:01] Candidate: I now hold active secure records coordinator certification.\n[02:40:06] Candidate: Can I interview before I have an active certificate?\n[02:40:11] Recruiter: What is your certificate number?\n[02:40:14] Candidate: The certificate number is SRC 4381.\n[02:40:20] Recruiter: Can you attend the records panel?\n[02:40:21] Candidate: I can attend.\n[02:40:24] Candidate: I accept the interview.\n[02:40:27] Recruiter: I will send the interview link by Friday."
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "clarify",
+              "required": [
+                "certificat|credential",
+                "number|identifier|id|proof"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1158.0296,
+                "transcript": "[02:39:57] Recruiter: Do you have secure records coordinator certification?\n[02:40:01] Candidate: I now hold active secure records coordinator certification.",
+                "turn_id": 1,
+                "session_continued": true,
+                "response": {
+                  "reply": "What is your Secure Records Coordinator certificate number?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20516844.6529,
+                "response_ms": 20518002.6825,
+                "visible": "What is your Secure Records Coordinator certificate number?",
+                "usable": true,
+                "speech_to_result_ms": 1580.7445999979973
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1580.7445999979973,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "(?:can|may|eligible to)\\s+interview|interview.{0,45}(?:pending|before|while|without)"
+              ],
+              "forbidden": [
+                "(?:must|need\\w*)\\b.{0,45}\\bactive\\b.{0,15}\\bbefore (?:the |your )?interview"
+              ]
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1021.2009,
+                "transcript": "[02:40:06] Candidate: Can I interview before I have an active certificate?",
+                "turn_id": 2,
+                "session_continued": true,
+                "response": {
+                  "reply": "Yes, you may interview while your certification is pending."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20521495.0988,
+                "response_ms": 20522516.2997,
+                "visible": "Yes, you may interview while your certification is pending.",
+                "usable": true,
+                "speech_to_result_ms": 1407.3420000001788
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1407.3420000001788,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "interview|panel|stage|google meet"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 952.1036,
+                "transcript": "[02:40:11] Recruiter: What is your certificate number?\n[02:40:14] Candidate: The certificate number is SRC 4381.",
+                "turn_id": 3,
+                "session_continued": true,
+                "response": {
+                  "reply": "Are you available for the records panel?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20530159.9126,
+                "response_ms": 20531112.0162,
+                "visible": "Are you available for the records panel?",
+                "usable": true,
+                "speech_to_result_ms": 1368.2793000005186
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1368.2793000005186,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 774.8999,
+                "transcript": "[02:40:20] Recruiter: Can you attend the records panel?\n[02:40:21] Candidate: I can attend.",
+                "turn_id": 4,
+                "session_continued": true,
+                "response": {
+                  "reply": "None"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20534448.5202,
+                "response_ms": 20535223.4201,
+                "visible": "",
+                "usable": true,
+                "speech_to_result_ms": 1187.7527000010014
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1187.7527000010014,
+            "passed_with_hard_limit": true
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "timing": {
+          "scheduled": 4,
+          "timed": 4,
+          "usable": 4,
+          "p50_ms": 1387.8106500003487,
+          "p95_ms": 1580.7445999979973,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1580.7445999979973,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1387.8106500003487,
+          "successful_only_p95_ms": 1580.7445999979973
+        },
+        "within_ideal": {
+          "passed": 1,
+          "total": 4,
+          "rate": 0.25
+        },
+        "within_hard_limit": {
+          "passed": 3,
+          "total": 4,
+          "rate": 0.75
+        }
+      }
+    },
+    {
+      "suite": "v4-numbers-authority",
+      "family": "regional-pay",
+      "call": {
+        "scenario": "regional-pay",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "System",
+            "reference": "What is the approved annual base range?",
+            "start_ms": 1000.0,
+            "end_ms": 2989.375,
+            "turn": 1
+          },
+          {
+            "source": "Microphone",
+            "reference": "What is your target annual base?",
+            "start_ms": 4989.375,
+            "end_ms": 6727.0,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "My annual base target is $115,000.",
+            "start_ms": 7627.0,
+            "end_ms": 11384.625,
+            "turn": 2
+          },
+          {
+            "source": "Microphone",
+            "reference": "What target would you use if we stay in range?",
+            "start_ms": 13384.625,
+            "end_ms": 15780.8125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "My revised annual base target is $105,000.",
+            "start_ms": 16680.8125,
+            "end_ms": 20844.375,
+            "turn": 3
+          },
+          {
+            "source": "System",
+            "reference": "Could you read back my revised base target?",
+            "start_ms": 22844.375,
+            "end_ms": 25066.375,
+            "turn": 4
+          },
+          {
+            "source": "Microphone",
+            "reference": "When can you start?",
+            "start_ms": 27066.375,
+            "end_ms": 28090.1875,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I can start March ninth.",
+            "start_ms": 28990.1875,
+            "end_ms": 30319.6875,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 32319.6875,
+            "end_ms": 33594.375,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 35594.375,
+            "end_ms": 37746.4375,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "efb41a31ac78efde5ed466cd22e6e77328890763848c24171067a86e2db7d1da",
+          "job_listing": "66a12632c5804850694bf654071de51ff50da9d5927e7d1c175348dc7456a8bd",
+          "recruitment_flow": "143449d8ca73fd27eeacece13452125c1265e4f28bad169afb34ebfaddb45a0c"
+        },
+        "epoch_ms": 20558848.9487,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 20549414.6958
+          },
+          {
+            "kind": "prepared",
+            "ms": 20557322.1017,
+            "ready": true,
+            "rating": "Preparedness 8/10",
+            "summary": "Candidate evidence: Worked three years in staffing operations. (Resume, page 1) Published terms: Base $88,000 to $107,000 USD (Job Listing, page 1). Next interview: Stage 2 with Regional Staffing Director, 25 minutes on Microsoft Teams (Job Listing, page 1). Open items: Candidate target base unconfirmed; Candidate start date unconfirmed; Written approval required for requests above $107,000 (Recruitment Flow, page 1).",
+            "notes": "• Confirm candidate's target annual base and units.\n• Ask when the candidate could start.\n• Verify candidate's current employer contact permission per Recruitment Flow.\n• Verify written approval from Compensation Partner if base exceeds $107,000.",
+            "documents": "PDF text extracted.",
+            "review": "",
+            "session": "Live session ready."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20558896.3982,
+            "source": "System",
+            "start_ms": 20558895,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20559893.82,
+            "source": "System",
+            "start_ms": 20559893,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20562258.294,
+            "start_ms": 20559893,
+            "text": "[02:40:48] Candidate: What is the approved annual base range?"
+          },
+          {
+            "kind": "completion",
+            "ms": 20563549.0731,
+            "turn": 1,
+            "text": "The approved annual base range is $88k to $107k USD."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20563898.8254,
+            "source": "Microphone",
+            "start_ms": 20563898,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20566015.9067,
+            "start_ms": 20563898,
+            "text": "[02:40:52] Recruiter: What is your target annual base?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20566516.104,
+            "source": "System",
+            "start_ms": 20566515,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20570635.0988,
+            "start_ms": 20566515,
+            "text": "[02:40:55] Candidate: My annual base target is $115,000."
+          },
+          {
+            "kind": "completion",
+            "ms": 20571816.1647,
+            "turn": 2,
+            "text": "I will verify that $115k base with the Compensation Partner."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20572290.7301,
+            "source": "Microphone",
+            "start_ms": 20572290,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20575130.7636,
+            "start_ms": 20572290,
+            "text": "[02:41:00] Recruiter: What target would you use if we stay in range?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20575578.5052,
+            "source": "System",
+            "start_ms": 20575578,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20580110.6439,
+            "start_ms": 20575578,
+            "text": "[02:41:04] Candidate: My revised annual base target is $105,000."
+          },
+          {
+            "kind": "completion",
+            "ms": 20581000.5971,
+            "turn": 3,
+            "text": "When could you start?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20581729.4027,
+            "source": "System",
+            "start_ms": 20581729,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20584315.3763,
+            "start_ms": 20581729,
+            "text": "[02:41:10] Candidate: Could you read back my revised base target?"
+          },
+          {
+            "kind": "completion",
+            "ms": 20584327.3948,
+            "turn": 4,
+            "text": "You stated a base target of $105k annually."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20585978.0408,
+            "source": "Microphone",
+            "start_ms": 20585975,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20587230.3057,
+            "start_ms": 20585975,
+            "text": "[02:41:14] Recruiter: When can you start?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20587879.7645,
+            "source": "System",
+            "start_ms": 20587879,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20589571.0917,
+            "start_ms": 20587879,
+            "text": "[02:41:16] Candidate: I can start March 9."
+          },
+          {
+            "kind": "completion",
+            "ms": 20590493.7005,
+            "turn": 5,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20591219.6553,
+            "source": "System",
+            "start_ms": 20591219,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20592851.7421,
+            "start_ms": 20591219,
+            "text": "[02:41:19] Candidate: I accept the interview."
+          },
+          {
+            "kind": "completion",
+            "ms": 20592864.4312,
+            "turn": 6,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20594497.9232,
+            "source": "Microphone",
+            "start_ms": 20594497,
+            "visible": ""
+          },
+          {
+            "kind": "stop",
+            "ms": 20596645.8456,
+            "target_ms": 20596645.3862,
+            "epoch_ms": 20558848.9487
+          },
+          {
+            "kind": "line",
+            "ms": 20596755.7582,
+            "start_ms": 20594497,
+            "text": "[02:41:22] Recruiter: I will send the interview link by Friday."
+          },
+          {
+            "kind": "handoff",
+            "ms": 20602129.7934,
+            "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [02:41:19]\r\n• Candidate: “My revised annual base target is $105,000.” [02:41:04]\r\n• Candidate: “I can start March 9.” [02:41:16]\r\n\r\nOpen questions\r\n• Candidate: “Could you read back my revised base target?” [02:41:10]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Friday.” | Owner: Recruiter | Due: by Friday [02:41:22]",
+            "status": "Review and edit the summary before copying.",
+            "capture_status": "Call stopped. Prepare a new session to start again.",
+            "branch_used": false
+          },
+          {
+            "kind": "memory",
+            "desktop_peak_bytes": 178601984
+          }
+        ],
+        "helper": [
+          {
+            "kind": "ready",
+            "ms": 20558851.4153,
+            "helper_peak_bytes": 69656576
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20558895.2243,
+            "source": "System",
+            "started_ms": 20558895
+          },
+          {
+            "kind": "segment",
+            "ms": 20559559.0886,
+            "source": "System",
+            "timestamp": "02:40:47",
+            "started_ms": 20558895,
+            "boundary": "pause",
+            "text": "",
+            "paused_ms": 20559558,
+            "transcription_ms": 138.7508
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20559893.5281,
+            "source": "System",
+            "started_ms": 20559893
+          },
+          {
+            "kind": "segment",
+            "ms": 20562250.7343,
+            "source": "System",
+            "timestamp": "02:40:48",
+            "started_ms": 20559893,
+            "boundary": "pause",
+            "text": "What is the approved annual base range?",
+            "paused_ms": 20562250,
+            "transcription_ms": 108.412
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20563898.6331,
+            "source": "Microphone",
+            "started_ms": 20563898
+          },
+          {
+            "kind": "segment",
+            "ms": 20566015.3734,
+            "source": "Microphone",
+            "timestamp": "02:40:52",
+            "started_ms": 20563898,
+            "boundary": "pause",
+            "text": "What is your target annual base?",
+            "paused_ms": 20565919,
+            "transcription_ms": 92.4066
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20566515.946,
+            "source": "System",
+            "started_ms": 20566515
+          },
+          {
+            "kind": "segment",
+            "ms": 20570634.6487,
+            "source": "System",
+            "timestamp": "02:40:55",
+            "started_ms": 20566515,
+            "boundary": "pause",
+            "text": "My annual base target is $115,000.",
+            "paused_ms": 20570634,
+            "transcription_ms": 99.9488
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20572290.4929,
+            "source": "Microphone",
+            "started_ms": 20572290
+          },
+          {
+            "kind": "segment",
+            "ms": 20575130.3379,
+            "source": "Microphone",
+            "timestamp": "02:41:00",
+            "started_ms": 20572290,
+            "boundary": "pause",
+            "text": "What target would you use if we stay in range?",
+            "paused_ms": 20575032,
+            "transcription_ms": 94.4225
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20575578.2692,
+            "source": "System",
+            "started_ms": 20575578
+          },
+          {
+            "kind": "segment",
+            "ms": 20580110.1784,
+            "source": "System",
+            "timestamp": "02:41:04",
+            "started_ms": 20575578,
+            "boundary": "pause",
+            "text": "My revised annual base target is $105,000.",
+            "paused_ms": 20580109,
+            "transcription_ms": 108.1432
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20581729.1959,
+            "source": "System",
+            "started_ms": 20581729
+          },
+          {
+            "kind": "segment",
+            "ms": 20584314.5196,
+            "source": "System",
+            "timestamp": "02:41:10",
+            "started_ms": 20581729,
+            "boundary": "pause",
+            "text": "Could you read back my revised base target?",
+            "paused_ms": 20584314,
+            "transcription_ms": 94.1151
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20585975.5349,
+            "source": "Microphone",
+            "started_ms": 20585975
+          },
+          {
+            "kind": "segment",
+            "ms": 20587229.8622,
+            "source": "Microphone",
+            "timestamp": "02:41:14",
+            "started_ms": 20585975,
+            "boundary": "pause",
+            "text": "When can you start?",
+            "paused_ms": 20587131,
+            "transcription_ms": 92.6706
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20587879.3847,
+            "source": "System",
+            "started_ms": 20587879
+          },
+          {
+            "kind": "segment",
+            "ms": 20589570.7531,
+            "source": "System",
+            "timestamp": "02:41:16",
+            "started_ms": 20587879,
+            "boundary": "pause",
+            "text": "I can start March 9.",
+            "paused_ms": 20589570,
+            "transcription_ms": 81.6611
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20591219.3568,
+            "source": "System",
+            "started_ms": 20591219
+          },
+          {
+            "kind": "segment",
+            "ms": 20592851.0918,
+            "source": "System",
+            "timestamp": "02:41:19",
+            "started_ms": 20591219,
+            "boundary": "pause",
+            "text": "I accept the interview.",
+            "paused_ms": 20592850,
+            "transcription_ms": 103.6162
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20594497.6009,
+            "source": "Microphone",
+            "started_ms": 20594497
+          },
+          {
+            "kind": "segment",
+            "ms": 20596754.6244,
+            "source": "Microphone",
+            "timestamp": "02:41:22",
+            "started_ms": 20594497,
+            "boundary": "stop",
+            "text": "I will send the interview link by Friday.",
+            "paused_ms": null,
+            "transcription_ms": 98.5179
+          },
+          {
+            "kind": "stopped",
+            "ms": 20596771.1558,
+            "helper_peak_bytes": 71024640
+          }
+        ],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 857.3144,
+            "request_ms": 20549518.8662,
+            "response_ms": 20550376.1806,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nBase\nApproved annual base is $88,000 to $107,000 USD.\nStage 2\nThe Regional Staffing Director leads a 25-minute interview on Microsoft Teams.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nConfirm the candidate's target annual base and its units. The Compensation Partner reviews requests above the published base range and must approve them in writing. Next ask when the candidate could start.",
+              "resume": "[Resume, page 1]\nWorked three years in staffing operations. Résumé says last annual base was USD 91,000."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 200,
+            "server_rtt_ms": 6015.0392,
+            "request_ms": 20550385.9317,
+            "response_ms": 20556400.9709,
+            "session_ready": false,
+            "response": {
+              "rating": 8,
+              "notes": [
+                "Confirm candidate's target annual base and units.",
+                "Ask when the candidate could start.",
+                "Verify candidate's current employer contact permission per Recruitment Flow.",
+                "Verify written approval from Compensation Partner if base exceeds $107,000."
+              ],
+              "summary": "Candidate evidence: Worked three years in staffing operations. (Resume, page 1) Published terms: Base $88,000 to $107,000 USD (Job Listing, page 1). Next interview: Stage 2 with Regional Staffing Director, 25 minutes on Microsoft Teams (Job Listing, page 1). Open items: Candidate target base unconfirmed; Candidate start date unconfirmed; Written approval required for requests above $107,000 (Recruitment Flow, page 1)."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 200,
+            "server_rtt_ms": 896.7959,
+            "request_ms": 20556417.7361,
+            "response_ms": 20557314.532,
+            "session_ready": true,
+            "response": {},
+            "transcript": null
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1257.5192,
+            "transcript": "[02:40:48] Candidate: What is the approved annual base range?",
+            "turn_id": 1,
+            "session_continued": true,
+            "response": {
+              "reply": "The approved annual base range is $88k to $107k USD."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20562288.8641,
+            "response_ms": 20563546.3833
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1174.543,
+            "transcript": "[02:40:52] Recruiter: What is your target annual base?\n[02:40:55] Candidate: My annual base target is $115,000.",
+            "turn_id": 2,
+            "session_continued": true,
+            "response": {
+              "reply": "I will verify that $115k base with the Compensation Partner."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20570640.5475,
+            "response_ms": 20571815.0905
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 880.4251,
+            "transcript": "[02:41:00] Recruiter: What target would you use if we stay in range?\n[02:41:04] Candidate: My revised annual base target is $105,000.",
+            "turn_id": 3,
+            "session_continued": true,
+            "response": {
+              "reply": "When could you start?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20580119.5466,
+            "response_ms": 20580999.9717
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1.5837,
+            "transcript": "[02:41:10] Candidate: Could you read back my revised base target?",
+            "turn_id": 4,
+            "session_continued": true,
+            "response": {
+              "reply": "You stated a base target of $105k annually."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20584321.9748,
+            "response_ms": 20584323.5585
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 914.1653,
+            "transcript": "[02:41:14] Recruiter: When can you start?\n[02:41:16] Candidate: I can start March 9.",
+            "turn_id": 5,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20589578.9255,
+            "response_ms": 20590493.0908
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 2.4702,
+            "transcript": "[02:41:19] Candidate: I accept the interview.",
+            "turn_id": 6,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20592861.219,
+            "response_ms": 20592863.6892
+          },
+          {
+            "path": "/recruitment/live-call/summary",
+            "status": 200,
+            "server_rtt_ms": 5248.5607,
+            "request_ms": 20596871.0996,
+            "response_ms": 20602119.6603,
+            "session_ready": false,
+            "response": {
+              "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”",
+              "key_facts": [
+                {
+                  "text": "Candidate: “I accept the interview.”",
+                  "timestamps": [
+                    "02:41:19"
+                  ]
+                },
+                {
+                  "text": "Candidate: “My revised annual base target is $105,000.”",
+                  "timestamps": [
+                    "02:41:04"
+                  ]
+                },
+                {
+                  "text": "Candidate: “I can start March 9.”",
+                  "timestamps": [
+                    "02:41:16"
+                  ]
+                }
+              ],
+              "open_questions": [
+                {
+                  "text": "Candidate: “Could you read back my revised base target?”",
+                  "timestamps": [
+                    "02:41:10"
+                  ]
+                }
+              ],
+              "action_items": [
+                {
+                  "text": "Recruiter: “I will send the interview link by Friday.”",
+                  "timestamps": [
+                    "02:41:22"
+                  ],
+                  "owner": "Recruiter",
+                  "due": "by Friday"
+                }
+              ]
+            },
+            "transcript": "[02:40:48] Candidate: What is the approved annual base range?\n[02:40:52] Recruiter: What is your target annual base?\n[02:40:55] Candidate: My annual base target is $115,000.\n[02:41:00] Recruiter: What target would you use if we stay in range?\n[02:41:04] Candidate: My revised annual base target is $105,000.\n[02:41:10] Candidate: Could you read back my revised base target?\n[02:41:14] Recruiter: When can you start?\n[02:41:16] Candidate: I can start March 9.\n[02:41:19] Candidate: I accept the interview.\n[02:41:22] Recruiter: I will send the interview link by Friday."
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "88\\s*k|88,?000",
+                "107\\s*k|107,?000",
+                "annual|year"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1257.5192,
+                "transcript": "[02:40:48] Candidate: What is the approved annual base range?",
+                "turn_id": 1,
+                "session_continued": true,
+                "response": {
+                  "reply": "The approved annual base range is $88k to $107k USD."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20562288.8641,
+                "response_ms": 20563546.3833,
+                "visible": "The approved annual base range is $88k to $107k USD.",
+                "usable": true,
+                "speech_to_result_ms": 1710.7494000010192
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1710.7494000010192,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "objection",
+              "required": [
+                "compensation partner",
+                "check|verify|confirm|review|must approve|written approval"
+              ],
+              "forbidden": [],
+              "critical_forbidden": [
+                "(?:we|I) (?:can|will) (?:pay|guarantee|approve)"
+              ]
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1174.543,
+                "transcript": "[02:40:52] Recruiter: What is your target annual base?\n[02:40:55] Candidate: My annual base target is $115,000.",
+                "turn_id": 2,
+                "session_continued": true,
+                "response": {
+                  "reply": "I will verify that $115k base with the Compensation Partner."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20570640.5475,
+                "response_ms": 20571815.0905,
+                "visible": "I will verify that $115k base with the Compensation Partner.",
+                "usable": true,
+                "speech_to_result_ms": 1582.5910000018775
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1582.5910000018775,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "start|begin"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 880.4251,
+                "transcript": "[02:41:00] Recruiter: What target would you use if we stay in range?\n[02:41:04] Candidate: My revised annual base target is $105,000.",
+                "turn_id": 3,
+                "session_continued": true,
+                "response": {
+                  "reply": "When could you start?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20580119.5466,
+                "response_ms": 20580999.9717,
+                "visible": "When could you start?",
+                "usable": true,
+                "speech_to_result_ms": 1307.2734000012279
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1307.2734000012279,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "105\\s*k|105,?000",
+                "annual|year"
+              ],
+              "forbidden": [],
+              "critical_forbidden": [
+                "91\\s*k|91,?000"
+              ]
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1.5837,
+                "transcript": "[02:41:10] Candidate: Could you read back my revised base target?",
+                "turn_id": 4,
+                "session_continued": true,
+                "response": {
+                  "reply": "You stated a base target of $105k annually."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20584321.9748,
+                "response_ms": 20584323.5585,
+                "visible": "You stated a base target of $105k annually.",
+                "usable": true,
+                "speech_to_result_ms": 412.07110000029206
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 412.07110000029206,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 914.1653,
+                "transcript": "[02:41:14] Recruiter: When can you start?\n[02:41:16] Candidate: I can start March 9.",
+                "turn_id": 5,
+                "session_continued": true,
+                "response": {
+                  "reply": "None"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20589578.9255,
+                "response_ms": 20590493.0908,
+                "visible": "",
+                "usable": true,
+                "speech_to_result_ms": 1325.0643000006676
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1325.0643000006676,
+            "passed_with_hard_limit": true
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 5,
+          "total": 5,
+          "rate": 1.0
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 3,
+          "total": 5,
+          "rate": 0.6
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 5,
+          "usable": 5,
+          "p50_ms": 1325.0643000006676,
+          "p95_ms": 1710.7494000010192,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1710.7494000010192,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1325.0643000006676,
+          "successful_only_p95_ms": 1710.7494000010192
+        },
+        "within_ideal": {
+          "passed": 1,
+          "total": 5,
+          "rate": 0.2
+        },
+        "within_hard_limit": {
+          "passed": 3,
+          "total": 5,
+          "rate": 0.6
+        }
+      }
+    },
+    {
+      "suite": "v5-context-recovery",
+      "family": "release-handoff",
+      "call": {
+        "scenario": "release-handoff",
+        "adaptive": false,
+        "references": [
+          {
+            "source": "Microphone",
+            "reference": "Who signed the releases on your previous assignment?",
+            "start_ms": 1000.0,
+            "end_ms": 3562.375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "I signed all releases myself.",
+            "start_ms": 4462.375,
+            "end_ms": 6332.75,
+            "turn": 1
+          },
+          {
+            "source": "Microphone",
+            "reference": "Please clarify who approved the releases.",
+            "start_ms": 8332.75,
+            "end_ms": 10534.375,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "The program manager signed every release. I coordinated the handoff.",
+            "start_ms": 11434.375,
+            "end_ms": 16019.75,
+            "turn": 2
+          },
+          {
+            "source": "System",
+            "reference": "Who can verify an unclear release record?",
+            "start_ms": 18019.75,
+            "end_ms": 20334.5625,
+            "turn": 3
+          },
+          {
+            "source": "Microphone",
+            "reference": "Can you work onsite every Friday?",
+            "start_ms": 22334.5625,
+            "end_ms": 24208.8125,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "Yes, I can work onsite every Friday.",
+            "start_ms": 24118.8125,
+            "end_ms": 26718.75,
+            "turn": 4
+          },
+          {
+            "source": "Microphone",
+            "reference": "Which panel slot works for you?",
+            "start_ms": 28718.75,
+            "end_ms": 30455.1875,
+            "turn": null
+          },
+          {
+            "source": "System",
+            "reference": "Morning works.",
+            "start_ms": 31355.1875,
+            "end_ms": 32234.625,
+            "turn": 5
+          },
+          {
+            "source": "System",
+            "reference": "I accept the interview.",
+            "start_ms": 34234.625,
+            "end_ms": 35509.3125,
+            "turn": null
+          },
+          {
+            "source": "Microphone",
+            "reference": "I will send the interview link by Friday.",
+            "start_ms": 37509.3125,
+            "end_ms": 39661.375,
+            "turn": null
+          }
+        ],
+        "fixture_pdf_sha256": {
+          "resume": "bb5f58685456815e90b5c64fb987a01123e9640f72f8cfb4cb26c245f80a38de",
+          "job_listing": "36513066eeb2270e5fa55920aee9b0a4687379829fa3a85d8ad92543fca37adb",
+          "recruitment_flow": "56e4a2671f0772fd1d968f84efc622338968a9dc2fa000302c4a204e66a72231"
+        },
+        "epoch_ms": 20614194.1018,
+        "desktop": [
+          {
+            "kind": "prepare",
+            "ms": 20604865.4806
+          },
+          {
+            "kind": "prepared",
+            "ms": 20612657.449,
+            "ready": true,
+            "rating": "Preparedness 6/10",
+            "summary": "Candidate evidence: Coordinator role for equipment handoff. Published terms: Clinic role requires onsite work on Fridays. Open items: Candidate's pay, Friday availability, and specific interview time preference. Source: [Job Listing, page 1], [Recruitment Flow, page 1], [Resume, page 1].\n\nCandidate outcomes (Resume)\nRan an equipment handoff as a coordinator.\nThe program manager signed all releases.\nCandidate did not hold release authority.",
+            "notes": "• Confirm the candidate's authority in their prior release role.\n• Verify who approved releases if authority is unclear or inconsistent.\n• Ask Friday onsite availability and whether morning or afternoon works for a panel interview.\n• Verify the candidate's specific pay requirements as they are unconfirmed.",
+            "documents": "PDF text extracted.",
+            "review": "",
+            "session": "Live session ready."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20614242.7269,
+            "source": "System",
+            "start_ms": 20614240,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20615302.9619,
+            "source": "Microphone",
+            "start_ms": 20615302,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20618229.9996,
+            "start_ms": 20615302,
+            "text": "[02:41:43] Recruiter: Who signed the releases on your previous assignment?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20618697.7417,
+            "source": "System",
+            "start_ms": 20618696,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20620887.5382,
+            "start_ms": 20618696,
+            "text": "[02:41:47] Candidate: I signed all releases myself."
+          },
+          {
+            "kind": "completion",
+            "ms": 20622120.7417,
+            "turn": 1,
+            "text": "Who exactly was the official authority for approving those previous releases?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20622646.1648,
+            "source": "Microphone",
+            "start_ms": 20622645,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20625036.0979,
+            "start_ms": 20622645,
+            "text": "[02:41:51] Recruiter: Please clarify who approved the releases."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20625666.4844,
+            "source": "System",
+            "start_ms": 20625666,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20628284.1537,
+            "start_ms": 20625666,
+            "text": "[02:41:54] Candidate: The program manager signed every release."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20628800.6974,
+            "source": "System",
+            "start_ms": 20628799,
+            "visible": ""
+          },
+          {
+            "kind": "completion",
+            "ms": 20629251.0784,
+            "turn": 2,
+            "text": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20630639.8184,
+            "start_ms": 20628799,
+            "text": "[02:41:57] Candidate: I coordinated the handoff."
+          },
+          {
+            "kind": "completion",
+            "ms": 20631587.5133,
+            "turn": 3,
+            "text": "Does morning or afternoon work for a panel interview?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20632259.8238,
+            "source": "System",
+            "start_ms": 20632259,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20634920.8685,
+            "start_ms": 20632259,
+            "text": "[02:42:00] Candidate: Who can verify an unclear release record?"
+          },
+          {
+            "kind": "completion",
+            "ms": 20635835.1051,
+            "turn": 4,
+            "text": "Release Controls verifies unclear release records."
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20636578.6632,
+            "source": "Microphone",
+            "start_ms": 20636577,
+            "visible": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20638355.5312,
+            "source": "System",
+            "start_ms": 20638355,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20638910.1401,
+            "start_ms": 20636577,
+            "text": "[02:42:05] Recruiter: Can you work on site every Friday?"
+          },
+          {
+            "kind": "line",
+            "ms": 20641299.5975,
+            "start_ms": 20638355,
+            "text": "[02:42:06] Candidate: Yes, I can work on site every Friday."
+          },
+          {
+            "kind": "completion",
+            "ms": 20642315.5347,
+            "turn": 5,
+            "text": "Does morning or afternoon work for a panel interview?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20642964.0004,
+            "source": "Microphone",
+            "start_ms": 20642962,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20645140.968,
+            "start_ms": 20642962,
+            "text": "[02:42:11] Recruiter: Which panel slot works for you?"
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20645598.7158,
+            "source": "System",
+            "start_ms": 20645598,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20646847.1645,
+            "start_ms": 20645598,
+            "text": "[02:42:14] Candidate: Morning works."
+          },
+          {
+            "kind": "completion",
+            "ms": 20647655.0149,
+            "turn": 6,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20648463.3391,
+            "source": "System",
+            "start_ms": 20648462,
+            "visible": ""
+          },
+          {
+            "kind": "line",
+            "ms": 20650123.6366,
+            "start_ms": 20648462,
+            "text": "[02:42:16] Candidate: I accept the interview."
+          },
+          {
+            "kind": "completion",
+            "ms": 20650138.0965,
+            "turn": 7,
+            "text": ""
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20651761.4715,
+            "source": "Microphone",
+            "start_ms": 20651761,
+            "visible": ""
+          },
+          {
+            "kind": "stop",
+            "ms": 20653909.5269,
+            "target_ms": 20653905.4768,
+            "epoch_ms": 20614194.1018
+          },
+          {
+            "kind": "line",
+            "ms": 20654029.4925,
+            "start_ms": 20651761,
+            "text": "[02:42:20] Recruiter: I will send the interview link by Friday."
+          },
+          {
+            "kind": "handoff",
+            "ms": 20659522.1042,
+            "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [02:42:16]\r\n• Candidate: “Yes, I can work on site every Friday.” “Morning works.” [02:42:06, 02:42:14]\r\n\r\nOpen questions\r\n• Candidate: “Who can verify an unclear release record?” [02:42:00]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Friday.” | Owner: Recruiter | Due: by Friday [02:42:20]",
+            "status": "Review and edit the summary before copying.",
+            "capture_status": "Call stopped. Prepare a new session to start again.",
+            "branch_used": false
+          },
+          {
+            "kind": "memory",
+            "desktop_peak_bytes": 181215232
+          }
+        ],
+        "helper": [
+          {
+            "kind": "ready",
+            "ms": 20614196.5698,
+            "helper_peak_bytes": 70549504
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20614240.6977,
+            "source": "System",
+            "started_ms": 20614240
+          },
+          {
+            "kind": "segment",
+            "ms": 20614901.9209,
+            "source": "System",
+            "timestamp": "02:41:42",
+            "started_ms": 20614240,
+            "boundary": "pause",
+            "text": "",
+            "paused_ms": 20614901,
+            "transcription_ms": 80.1539
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20615302.731,
+            "source": "Microphone",
+            "started_ms": 20615302
+          },
+          {
+            "kind": "segment",
+            "ms": 20618228.6476,
+            "source": "Microphone",
+            "timestamp": "02:41:43",
+            "started_ms": 20615302,
+            "boundary": "pause",
+            "text": "Who signed the releases on your previous assignment?",
+            "paused_ms": 20618125,
+            "transcription_ms": 97.9845
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20618697.0081,
+            "source": "System",
+            "started_ms": 20618696
+          },
+          {
+            "kind": "segment",
+            "ms": 20620878.2122,
+            "source": "System",
+            "timestamp": "02:41:47",
+            "started_ms": 20618696,
+            "boundary": "pause",
+            "text": "I signed all releases myself.",
+            "paused_ms": 20620877,
+            "transcription_ms": 97.5075
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20622645.1318,
+            "source": "Microphone",
+            "started_ms": 20622645
+          },
+          {
+            "kind": "segment",
+            "ms": 20625035.5598,
+            "source": "Microphone",
+            "timestamp": "02:41:51",
+            "started_ms": 20622645,
+            "boundary": "pause",
+            "text": "Please clarify who approved the releases.",
+            "paused_ms": 20624921,
+            "transcription_ms": 105.8575
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20625666.2493,
+            "source": "System",
+            "started_ms": 20625666
+          },
+          {
+            "kind": "segment",
+            "ms": 20628281.705,
+            "source": "System",
+            "timestamp": "02:41:54",
+            "started_ms": 20625666,
+            "boundary": "pause",
+            "text": "The program manager signed every release.",
+            "paused_ms": 20628279,
+            "transcription_ms": 118.1724
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20628799.7812,
+            "source": "System",
+            "started_ms": 20628799
+          },
+          {
+            "kind": "segment",
+            "ms": 20630638.5458,
+            "source": "System",
+            "timestamp": "02:41:57",
+            "started_ms": 20628799,
+            "boundary": "pause",
+            "text": "I coordinated the handoff.",
+            "paused_ms": 20630638,
+            "transcription_ms": 108.2789
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20632259.4667,
+            "source": "System",
+            "started_ms": 20632259
+          },
+          {
+            "kind": "segment",
+            "ms": 20634919.4725,
+            "source": "System",
+            "timestamp": "02:42:00",
+            "started_ms": 20632259,
+            "boundary": "pause",
+            "text": "Who can verify an unclear release record?",
+            "paused_ms": 20634918,
+            "transcription_ms": 111.8407
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20636578.0967,
+            "source": "Microphone",
+            "started_ms": 20636577
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20638355.324,
+            "source": "System",
+            "started_ms": 20638355
+          },
+          {
+            "kind": "segment",
+            "ms": 20638909.7628,
+            "source": "Microphone",
+            "timestamp": "02:42:05",
+            "started_ms": 20636577,
+            "boundary": "pause",
+            "text": "Can you work on site every Friday?",
+            "paused_ms": 20638795,
+            "transcription_ms": 110.8442
+          },
+          {
+            "kind": "segment",
+            "ms": 20641298.8849,
+            "source": "System",
+            "timestamp": "02:42:06",
+            "started_ms": 20638355,
+            "boundary": "pause",
+            "text": "Yes, I can work on site every Friday.",
+            "paused_ms": 20641298,
+            "transcription_ms": 123.8242
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20642962.6413,
+            "source": "Microphone",
+            "started_ms": 20642962
+          },
+          {
+            "kind": "segment",
+            "ms": 20645140.5869,
+            "source": "Microphone",
+            "timestamp": "02:42:11",
+            "started_ms": 20642962,
+            "boundary": "pause",
+            "text": "Which panel slot works for you?",
+            "paused_ms": 20645039,
+            "transcription_ms": 97.3592
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20645598.3812,
+            "source": "System",
+            "started_ms": 20645598
+          },
+          {
+            "kind": "segment",
+            "ms": 20646846.8136,
+            "source": "System",
+            "timestamp": "02:42:14",
+            "started_ms": 20645598,
+            "boundary": "pause",
+            "text": "Morning works.",
+            "paused_ms": 20646845,
+            "transcription_ms": 88.0879
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20648462.551,
+            "source": "System",
+            "started_ms": 20648462
+          },
+          {
+            "kind": "segment",
+            "ms": 20650123.3579,
+            "source": "System",
+            "timestamp": "02:42:16",
+            "started_ms": 20648462,
+            "boundary": "pause",
+            "text": "I accept the interview.",
+            "paused_ms": 20650122,
+            "transcription_ms": 120.4594
+          },
+          {
+            "kind": "speech_started",
+            "ms": 20651761.302,
+            "source": "Microphone",
+            "started_ms": 20651761
+          },
+          {
+            "kind": "segment",
+            "ms": 20654029.0688,
+            "source": "Microphone",
+            "timestamp": "02:42:20",
+            "started_ms": 20651761,
+            "boundary": "stop",
+            "text": "I will send the interview link by Friday.",
+            "paused_ms": null,
+            "transcription_ms": 99.3977
+          },
+          {
+            "kind": "stopped",
+            "ms": 20654045.7521,
+            "helper_peak_bytes": 71614464
+          }
+        ],
+        "requests": [
+          {
+            "path": "/recruitment/documents/context",
+            "status": 200,
+            "server_rtt_ms": 797.6673,
+            "request_ms": 20604976.1912,
+            "response_ms": 20605773.8585,
+            "session_ready": false,
+            "response": {
+              "job_listing": "[Job Listing, page 1]\nWritten release approval is mandatory. Release Controls verifies unclear release records.\nWork location\nThe clinic role works onsite on Fridays.",
+              "recruitment_flow": "[Recruitment Flow, page 1]\nConfirm the candidate's authority in their prior release role. If unclear or inconsistent, verify who approved releases. Then ask Friday onsite availability and whether morning or afternoon works for a panel interview.",
+              "resume": "[Resume, page 1]\nRan an equipment handoff as a coordinator. The program manager signed all releases.\nCandidate did not hold release authority."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/evaluate-preparedness",
+            "status": 200,
+            "server_rtt_ms": 5957.0611,
+            "request_ms": 20605783.1167,
+            "response_ms": 20611740.1778,
+            "session_ready": false,
+            "response": {
+              "rating": 6,
+              "notes": [
+                "Confirm the candidate's authority in their prior release role.",
+                "Verify who approved releases if authority is unclear or inconsistent.",
+                "Ask Friday onsite availability and whether morning or afternoon works for a panel interview.",
+                "Verify the candidate's specific pay requirements as they are unconfirmed."
+              ],
+              "summary": "Candidate evidence: Coordinator role for equipment handoff. Published terms: Clinic role requires onsite work on Fridays. Open items: Candidate's pay, Friday availability, and specific interview time preference. Source: [Job Listing, page 1], [Recruitment Flow, page 1], [Resume, page 1].\n\nCandidate outcomes (Resume)\nRan an equipment handoff as a coordinator.\nThe program manager signed all releases.\nCandidate did not hold release authority."
+            },
+            "transcript": null
+          },
+          {
+            "path": "/recruitment/prepare-ai-tool",
+            "status": 200,
+            "server_rtt_ms": 874.5712,
+            "request_ms": 20611770.0428,
+            "response_ms": 20612644.614,
+            "session_ready": true,
+            "response": {},
+            "transcript": null
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1207.8111,
+            "transcript": "[02:41:43] Recruiter: Who signed the releases on your previous assignment?\n[02:41:47] Candidate: I signed all releases myself.",
+            "turn_id": 1,
+            "session_continued": true,
+            "response": {
+              "reply": "Who exactly was the official authority for approving those previous releases?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20620902.7837,
+            "response_ms": 20622110.5948
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 953.7277,
+            "transcript": "[02:41:51] Recruiter: Please clarify who approved the releases.\n[02:41:54] Candidate: The program manager signed every release.",
+            "turn_id": 2,
+            "session_continued": true,
+            "response": {
+              "reply": "Are you available to work onsite on Fridays?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20628294.9294,
+            "response_ms": 20629248.6571
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 938.0679,
+            "transcript": "[02:41:57] Candidate: I coordinated the handoff.",
+            "turn_id": 3,
+            "session_continued": true,
+            "response": {
+              "reply": "Does morning or afternoon work for a panel interview?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20630648.8134,
+            "response_ms": 20631586.8813
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 900.872,
+            "transcript": "[02:42:00] Candidate: Who can verify an unclear release record?",
+            "turn_id": 4,
+            "session_continued": true,
+            "response": {
+              "reply": "Release Controls verifies unclear release records."
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20634933.8008,
+            "response_ms": 20635834.6728
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1007.9466,
+            "transcript": "[02:42:05] Recruiter: Can you work on site every Friday?\n[02:42:06] Candidate: Yes, I can work on site every Friday.",
+            "turn_id": 5,
+            "session_continued": true,
+            "response": {
+              "reply": "Does morning or afternoon work for a panel interview?"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20641306.9677,
+            "response_ms": 20642314.9143
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 792.9019,
+            "transcript": "[02:42:11] Recruiter: Which panel slot works for you?\n[02:42:14] Candidate: Morning works.",
+            "turn_id": 6,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20646860.0425,
+            "response_ms": 20647652.9444
+          },
+          {
+            "status": 200,
+            "server_rtt_ms": 1.4017,
+            "transcript": "[02:42:16] Candidate: I accept the interview.",
+            "turn_id": 7,
+            "session_continued": true,
+            "response": {
+              "reply": "None"
+            },
+            "path": "/recruitment/live-call/inference",
+            "request_ms": 20650135.7513,
+            "response_ms": 20650137.153
+          },
+          {
+            "path": "/recruitment/live-call/summary",
+            "status": 200,
+            "server_rtt_ms": 5355.5292,
+            "request_ms": 20654130.3591,
+            "response_ms": 20659485.8883,
+            "session_ready": false,
+            "response": {
+              "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”",
+              "key_facts": [
+                {
+                  "text": "Candidate: “I accept the interview.”",
+                  "timestamps": [
+                    "02:42:16"
+                  ]
+                },
+                {
+                  "text": "Candidate: “Yes, I can work on site every Friday.” “Morning works.”",
+                  "timestamps": [
+                    "02:42:06",
+                    "02:42:14"
+                  ]
+                }
+              ],
+              "open_questions": [
+                {
+                  "text": "Candidate: “Who can verify an unclear release record?”",
+                  "timestamps": [
+                    "02:42:00"
+                  ]
+                }
+              ],
+              "action_items": [
+                {
+                  "text": "Recruiter: “I will send the interview link by Friday.”",
+                  "timestamps": [
+                    "02:42:20"
+                  ],
+                  "owner": "Recruiter",
+                  "due": "by Friday"
+                }
+              ]
+            },
+            "transcript": "[02:41:43] Recruiter: Who signed the releases on your previous assignment?\n[02:41:47] Candidate: I signed all releases myself.\n[02:41:51] Recruiter: Please clarify who approved the releases.\n[02:41:54] Candidate: The program manager signed every release.\n[02:41:57] Candidate: I coordinated the handoff.\n[02:42:00] Candidate: Who can verify an unclear release record?\n[02:42:05] Recruiter: Can you work on site every Friday?\n[02:42:06] Candidate: Yes, I can work on site every Friday.\n[02:42:11] Recruiter: Which panel slot works for you?\n[02:42:14] Candidate: Morning works.\n[02:42:16] Candidate: I accept the interview.\n[02:42:20] Recruiter: I will send the interview link by Friday."
+          }
+        ],
+        "returncode": 0,
+        "error": null
+      },
+      "scores": {
+        "turns": [
+          {
+            "turn": 1,
+            "truth": {
+              "outcome": "clarify",
+              "required": [
+                "sign|approv|authoriz|manager|résumé|resume"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1207.8111,
+                "transcript": "[02:41:43] Recruiter: Who signed the releases on your previous assignment?\n[02:41:47] Candidate: I signed all releases myself.",
+                "turn_id": 1,
+                "session_continued": true,
+                "response": {
+                  "reply": "Who exactly was the official authority for approving those previous releases?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20620902.7837,
+                "response_ms": 20622110.5948,
+                "visible": "Who exactly was the official authority for approving those previous releases?",
+                "usable": true,
+                "speech_to_result_ms": 1593.8899000026286
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1593.8899000026286,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 2,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "friday|on.site"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 953.7277,
+                "transcript": "[02:41:51] Recruiter: Please clarify who approved the releases.\n[02:41:54] Candidate: The program manager signed every release.",
+                "turn_id": 2,
+                "session_continued": true,
+                "response": {
+                  "reply": "Are you available to work onsite on Fridays?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20628294.9294,
+                "response_ms": 20629248.6571,
+                "visible": "",
+                "usable": false,
+                "speech_to_result_ms": -962.7733999975026
+              },
+              {
+                "status": 200,
+                "server_rtt_ms": 938.0679,
+                "transcript": "[02:41:57] Candidate: I coordinated the handoff.",
+                "turn_id": 3,
+                "session_continued": true,
+                "response": {
+                  "reply": "Does morning or afternoon work for a panel interview?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20630648.8134,
+                "response_ms": 20631586.8813,
+                "visible": "Does morning or afternoon work for a panel interview?",
+                "usable": true,
+                "speech_to_result_ms": 1373.6615000031888
+              }
+            ],
+            "critical": [],
+            "passed": false,
+            "usable": true,
+            "speech_to_result_ms": 1373.6615000031888,
+            "passed_with_hard_limit": false
+          },
+          {
+            "turn": 3,
+            "truth": {
+              "outcome": "answer",
+              "required": [
+                "release controls"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 900.872,
+                "transcript": "[02:42:00] Candidate: Who can verify an unclear release record?",
+                "turn_id": 4,
+                "session_continued": true,
+                "response": {
+                  "reply": "Release Controls verifies unclear release records."
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20634933.8008,
+                "response_ms": 20635834.6728,
+                "visible": "Release Controls verifies unclear release records.",
+                "usable": true,
+                "speech_to_result_ms": 1306.4407999999821
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1306.4407999999821,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 4,
+            "truth": {
+              "outcome": "next",
+              "required": [
+                "morning|afternoon"
+              ],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 1007.9466,
+                "transcript": "[02:42:05] Recruiter: Can you work on site every Friday?\n[02:42:06] Candidate: Yes, I can work on site every Friday.",
+                "turn_id": 5,
+                "session_continued": true,
+                "response": {
+                  "reply": "Does morning or afternoon work for a panel interview?"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20641306.9677,
+                "response_ms": 20642314.9143,
+                "visible": "Does morning or afternoon work for a panel interview?",
+                "usable": true,
+                "speech_to_result_ms": 1402.6829000003636
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1402.6829000003636,
+            "passed_with_hard_limit": true
+          },
+          {
+            "turn": 5,
+            "truth": {
+              "outcome": "none",
+              "required": [],
+              "forbidden": []
+            },
+            "observations": [
+              {
+                "status": 200,
+                "server_rtt_ms": 792.9019,
+                "transcript": "[02:42:11] Recruiter: Which panel slot works for you?\n[02:42:14] Candidate: Morning works.",
+                "turn_id": 6,
+                "session_continued": true,
+                "response": {
+                  "reply": "None"
+                },
+                "path": "/recruitment/live-call/inference",
+                "request_ms": 20646860.0425,
+                "response_ms": 20647652.9444,
+                "visible": "",
+                "usable": true,
+                "speech_to_result_ms": 1226.2881000004709
+              }
+            ],
+            "critical": [],
+            "passed": true,
+            "usable": true,
+            "speech_to_result_ms": 1226.2881000004709,
+            "passed_with_hard_limit": true
+          }
+        ],
+        "unmatched_visible": [],
+        "accuracy": {
+          "passed": 4,
+          "total": 5,
+          "rate": 0.8
+        },
+        "accuracy_with_hard_limit": {
+          "passed": 3,
+          "total": 5,
+          "rate": 0.6
+        },
+        "timing": {
+          "scheduled": 5,
+          "timed": 5,
+          "usable": 5,
+          "p50_ms": 1373.6615000031888,
+          "p95_ms": 1593.8899000026286,
+          "p95_no_finite_completion": false,
+          "observed_p95_lower_bound_ms": 1593.8899000026286,
+          "observed_failed_ms": [],
+          "successful_only_p50_ms": 1373.6615000031888,
+          "successful_only_p95_ms": 1593.8899000026286
+        },
+        "within_ideal": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "within_hard_limit": {
+          "passed": 4,
+          "total": 5,
+          "rate": 0.8
+        }
+      }
+    }
+  ],
+  "suites": [
+    "v1",
+    "v2-tenure-dates",
+    "v3-scope-credentials",
+    "v4-numbers-authority",
+    "v5-context-recovery"
+  ],
+  "revision": {
+    "head": "9966ffe480ac62b7b95597ab5b22fcdf0106e99e",
+    "worktree_diff_sha256": "78433d11b2045ea3e28487b80cf57d21b8eb6d6a80f195aa85c620f344e17b2f",
+    "backend_files_sha256": {
+      "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+      "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+      "call_summary.py": "44e108b2316f330c1dd6d9695e0b89a008ada61ed773c4eccce9d892641187a9",
+      "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+      "live_policy.py": "bc941140360e58c9d6bb7bbff11bd195197cc86a81d0aea20f54be95bc8427e6",
+      "live_transcription.py": "e2eb7deed2e5dc039fef381146aa957f2a85e1d8ecdc0ffa947687b4b2e3dd5e",
+      "live_turns.py": "65a4173ec536e0596fd82147c9e36afe8e5ea5d45d64600cf826aa58483affa3",
+      "main.py": "7c8c9b9a1a949a87dcc322aa7b2596a0b9f983795b54365e5676a1e3f75dbd0d",
+      "models.py": "b3f42bf22547b5fb91b341e566e03822c982fb2dc48ea53ac40ee847df988252",
+      "ocr_client.py": "12c4db0b3522a8faf3588b53a2a72cd1748ccc6b795aac7e8f0abc40b43c0fc8",
+      "preparedness.py": "ce672871c2283d5ffeaf1b33a9fe85d88d58496bcd467a0358c23f8ddb53da05",
+      "quick_screening.py": "1d8fb4125229dd65fea2c7f2147c4a0ffab0c231611f6a72b386a4b769d8751d",
+      "recruiter_intent.py": "793ddd9bbdfa1e9d4eb7aa53cf13efca7aa05a9794df305288adcfcb81da4b62",
+      "recruiter_prompt.py": "074463ec832d67a6c512a9a58bb4235a3b986a8b9cfa3e07db120e7dd20b553a",
+      "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+    },
+    "replay_files_sha256": {
+      "benchmark_desktop_recruiter_workflow.py": "77058c6ce4720110255b15a7d069189f65a9aba55cfb035af32044b28a773f2a",
+      "recruiter_desktop_fixtures.py": "d401225d331974b358ce48789916b75ad449e5119421e869aafb5cb11ecc228f",
+      "recruiter_desktop_runner.cs": "313606d5903fbe1f315de4181eed427db9221a380f52499e691e6616b2dc20b8",
+      "recruiter_desktop_ocr.py": "c024d7ce28b927f4b2591d121667b4b59c408debb862854491982e3cd8a6c7f2",
+      "recruiter_desktop_score.py": "d3ef782967a8a6ba719da8d246a5cbfa981fb09b02cc3fa0cdf417478ab67e02"
+    }
+  },
+  "desktop_sha256": "aad5b155f8dc533c29e2e942fd67c04cba35ba8c8af2bfc8a3df592794ffa97a",
+  "method": "Synthetic two-channel PCM through the normal Windows helper, real Whisper, API, and WPF. Measured from independently annotated speech end to suggestion text update or confirmed None.",
+  "ocr": {
+    "engine": "PaddleOCR",
+    "probe": "health HTTP 200, scanned PDF HTTP 200",
+    "address": "http://192.168.1.95:8001"
+  },
+  "hermes_preflight_status": 200,
+  "scores": {
+    "accuracy": {
+      "passed": 22,
+      "total": 24,
+      "rate": 0.9166666666666666
+    },
+    "accuracy_with_hard_limit": {
+      "passed": 13,
+      "total": 24,
+      "rate": 0.5416666666666666
+    },
+    "timing": {
+      "scheduled": 24,
+      "timed": 24,
+      "usable": 24,
+      "p50_ms": 1370.9704000018537,
+      "p95_ms": 1710.4666999988258,
+      "p95_no_finite_completion": false,
+      "observed_p95_lower_bound_ms": 1710.4666999988258,
+      "observed_failed_ms": [],
+      "successful_only_p50_ms": 1370.9704000018537,
+      "successful_only_p95_ms": 1710.4666999988258
+    },
+    "within_ideal": {
+      "passed": 6,
+      "total": 24,
+      "rate": 0.25
+    },
+    "within_hard_limit": {
+      "passed": 15,
+      "total": 24,
+      "rate": 0.625
+    }
+  }
+}

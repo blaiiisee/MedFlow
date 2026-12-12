@@ -50,6 +50,116 @@ def turn(client, session, number, transcript=QUESTION, **extra):
     })
 
 
+def test_direct_answers_defer_context_until_hermes_needs_it(monkeypatch):
+    requests = []
+
+    def respond(request):
+        requests.append(prompt_of(request))
+        return reply_to(request, "READY" if len(requests) == 1 else "I’ll check that for you.")
+
+    listen(monkeypatch, respond)
+    packet = DOCUMENTS | {"job_listing": "Compensation\n$28/hour"}
+    question = "[10:14:10] Candidate: Is the base pay $27 an hour?"
+    follow_up = "[10:14:15] Candidate: Does this include parking?"
+    with TestClient(app) as client:
+        prepared = client.post("/recruitment/prepare-ai-tool", json=packet)
+        session = prepared.json()["session_id"]
+        result = turn(client, session, 1, question, prefer_document_answers=True)
+        retry = turn(client, session, 1, question, prefer_document_answers=True)
+        assert result.json() == retry.json() == {"reply": "The base pay is $28 per hour.", "session_id": session}
+        assert len(requests) == 1
+        assert turn(client, session, 2, follow_up, prefer_document_answers=True).status_code == 200
+    assert requests[1].count(question) == 1
+    assert follow_up in requests[1]
+
+
+def test_published_base_answer_avoids_blocking_on_hermes_in_desktop_mode(monkeypatch):
+    requests = []
+
+    def respond(request):
+        requests.append(prompt_of(request))
+        return reply_to(request, "READY" if len(requests) == 1 else "I’ll check that.")
+
+    listen(monkeypatch, respond)
+    documents = DOCUMENTS | {
+        "job_listing": "[Job Listing, page 1]\nBase\nApproved annual base is $88,000 to $107,000 USD.",
+    }
+    question = "[10:14:10] Candidate: What is the approved annual base range?"
+    with TestClient(app) as client:
+        prepared = client.post("/recruitment/prepare-ai-tool", json=documents).json()
+        session = prepared["session_id"]
+        result = turn(client, session, 1, question, prefer_document_answers=True)
+        assert result.json()["reply"] == "USD $88k to $107k annual base."
+        assert len(requests) == 1
+        turn(client, session, 2, "[10:14:15] Candidate: Is parking covered?", prefer_document_answers=True)
+    assert requests[1].count(question) == 1
+
+
+def test_published_interviewer_and_duration_avoid_hermes_and_defer_context(monkeypatch):
+    requests = []
+
+    def respond(request):
+        requests.append(prompt_of(request))
+        return reply_to(request, "READY" if len(requests) == 1 else "I’ll check that.")
+
+    listen(monkeypatch, respond)
+    documents = DOCUMENTS | {
+        "job_listing": "[Job Listing, page 1]\nStage 2\nThe Access Director leads a 30-minute interview on Google Meet.",
+    }
+    questions = [
+        ("Who leads the next interview?", "You’ll meet the Access Director."),
+        ("And how long.", "The interview lasts 30 minutes."),
+        ("Who runs the next interview and how long is it?", "You’ll meet the Access Director for 30 minutes."),
+    ]
+    with TestClient(app) as client:
+        session = client.post("/recruitment/prepare-ai-tool", json=documents).json()["session_id"]
+        for number, (question, reply) in enumerate(questions, 1):
+            candidate = f"[10:14:1{number}] Candidate: {question}"
+            assert turn(client, session, number, candidate, prefer_document_answers=True).json()["reply"] == reply
+        assert len(requests) == 1
+        assert turn(client, session, 4, "[10:14:14] Candidate: And how long?", prefer_document_answers=True).status_code == 200
+    for question, _ in questions:
+        assert requests[1].count(question) == 1
+
+
+def test_conflicting_published_interviews_require_hermes(monkeypatch):
+    requests = []
+
+    def respond(request):
+        requests.append(prompt_of(request))
+        return reply_to(request, "READY" if len(requests) == 1 else "I’ll verify who leads the interview.")
+
+    listen(monkeypatch, respond)
+    documents = DOCUMENTS | {
+        "job_listing": "[Job Listing, page 1]\nStage 2\nThe Access Director leads a 30-minute interview on Google Meet.",
+        "recruitment_flow": "Microsoft Teams with the Panel Coordinator for 45 minutes.",
+    }
+    with TestClient(app) as client:
+        session = client.post("/recruitment/prepare-ai-tool", json=documents).json()["session_id"]
+        result = turn(client, session, 1, "[10:14:11] Candidate: Who leads the next interview?", prefer_document_answers=True)
+    assert result.json()["reply"] == "I’ll verify who leads the interview."
+    assert len(requests) == 2
+
+
+def test_link_request_does_not_promise_immediate_delivery(monkeypatch):
+    listen(monkeypatch, lambda request: reply_to(request, "I’ll send the link right away for your scheduled interview."))
+    with TestClient(app) as client:
+        session = prepare(client)
+        response = turn(client, session, 1, "[10:14:10] Candidate: Please send me the interview link.")
+    assert response.json()["reply"] == "I’ve noted your request for the interview link."
+
+
+@pytest.mark.parametrize(("model_reply", "spoken"), [
+    ("Are you available Tuesday and Thursday?\nNext action: Confirm onsite days.", "Are you available Tuesday and Thursday?"),
+    ("None\nNext action: None", "None"),
+])
+def test_live_reply_excludes_action_label(monkeypatch, model_reply, spoken):
+    listen(monkeypatch, lambda request: reply_to(request, model_reply))
+    with TestClient(app) as client:
+        session = prepare(client)
+        response = turn(client, session, 1, "[10:14:10] Candidate: I scheduled outpatient visits for three years.")
+    assert response.json()["reply"] == spoken
+
 def test_statement_suggestions_keep_the_same_session_and_one_request_per_turn(monkeypatch):
     samples = [
         ("[10:14:01] Recruiter: Can you work Thursdays onsite?\n"

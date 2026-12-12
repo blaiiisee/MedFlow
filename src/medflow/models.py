@@ -72,6 +72,10 @@ class LiveCallInferenceRequest(BaseModel):
         default=False,
         description="Mark the new recruiter lines as provisional when the caller detects a material transcription ambiguity.",
     )
+    prefer_document_answers: bool = Field(
+        default=False,
+        description="Allow the desktop to receive source-backed answers before invoking Hermes.",
+    )
     turn_id: int | None = Field(
         default=None,
         ge=1,

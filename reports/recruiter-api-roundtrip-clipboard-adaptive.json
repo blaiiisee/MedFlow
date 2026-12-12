@@ -1,0 +1,2332 @@
+{
+  "revision": {
+    "head": "9966ffe480ac62b7b95597ab5b22fcdf0106e99e",
+    "worktree_diff_sha256": "6337b927be18c00dfd01d1c9dfd38629d9371572e3b018376fb342595ebe7032",
+    "backend_files_sha256": {
+      "__init__.py": "d2407faa91ed57bb9aa66dfc45c36ebc6ef443bff1d105013e311bcad403548d",
+      "audio_turns.py": "41e917954d6aad7b90cc5c7174c70514a4d287f54212e0f30b3bfe52b3397899",
+      "call_summary.py": "44e108b2316f330c1dd6d9695e0b89a008ada61ed773c4eccce9d892641187a9",
+      "document_text.py": "ba0e7326e30cfa33fe029a3328c1f4bf964c240c068f47677305f2907c05425b",
+      "live_policy.py": "bc941140360e58c9d6bb7bbff11bd195197cc86a81d0aea20f54be95bc8427e6",
+      "live_transcription.py": "e2eb7deed2e5dc039fef381146aa957f2a85e1d8ecdc0ffa947687b4b2e3dd5e",
+      "live_turns.py": "76d90adf699ed5d0d1754eeb6ebb9f5d2aa925d0f0991abba5161c1086dc36c1",
+      "main.py": "7c8c9b9a1a949a87dcc322aa7b2596a0b9f983795b54365e5676a1e3f75dbd0d",
+      "models.py": "b3f42bf22547b5fb91b341e566e03822c982fb2dc48ea53ac40ee847df988252",
+      "ocr_client.py": "12c4db0b3522a8faf3588b53a2a72cd1748ccc6b795aac7e8f0abc40b43c0fc8",
+      "preparedness.py": "4f2f27935d01c2775d498c383995bff76f41cbf1c09b45305ee09445f04789b5",
+      "quick_screening.py": "a74a96b175d1de295731c1cfacbce09adeedd8fb9e8a24c9f3f4f4d134be5d3e",
+      "recruiter_intent.py": "793ddd9bbdfa1e9d4eb7aa53cf13efca7aa05a9794df305288adcfcb81da4b62",
+      "recruiter_prompt.py": "074463ec832d67a6c512a9a58bb4235a3b986a8b9cfa3e07db120e7dd20b553a",
+      "suggestions.py": "c59a4b79db03be26ad28634d06c18a47cbbf5b49bc0790a405aaf2deae44385e"
+    },
+    "replay_files_sha256": {
+      "benchmark_desktop_recruiter_workflow.py": "77058c6ce4720110255b15a7d069189f65a9aba55cfb035af32044b28a773f2a",
+      "recruiter_desktop_fixtures.py": "d401225d331974b358ce48789916b75ad449e5119421e869aafb5cb11ecc228f",
+      "recruiter_desktop_runner.cs": "313606d5903fbe1f315de4181eed427db9221a380f52499e691e6616b2dc20b8",
+      "recruiter_desktop_ocr.py": "c024d7ce28b927f4b2591d121667b4b59c408debb862854491982e3cd8a6c7f2",
+      "recruiter_desktop_score.py": "d3ef782967a8a6ba719da8d246a5cbfa981fb09b02cc3fa0cdf417478ab67e02"
+    }
+  },
+  "desktop_sha256": "aad5b155f8dc533c29e2e942fd67c04cba35ba8c8af2bfc8a3df592794ffa97a",
+  "calls": [
+    {
+      "scenario": "sterile-processing",
+      "adaptive": false,
+      "references": [
+        {
+          "source": "System",
+          "reference": "Is the base pay thirty two dollars an hour?",
+          "start_ms": 1000.0,
+          "end_ms": 3310.0,
+          "key": "pay"
+        },
+        {
+          "source": "System",
+          "reference": "Which platform will you use for the interview?",
+          "start_ms": 5310.0,
+          "end_ms": 7553.0,
+          "key": "platform"
+        },
+        {
+          "source": "System",
+          "reference": "Who will interview me?",
+          "start_ms": 9553.0,
+          "end_ms": 10572.25,
+          "key": "interviewer"
+        },
+        {
+          "source": "System",
+          "reference": "And how long will the interview last?",
+          "start_ms": 12572.25,
+          "end_ms": 14937.3125,
+          "key": "duration"
+        },
+        {
+          "source": "System",
+          "reference": "Which day is the onsite orientation?",
+          "start_ms": 16937.3125,
+          "end_ms": 19029.0625,
+          "key": "orientation"
+        },
+        {
+          "source": "System",
+          "reference": "Can you tell me the amount of the equipment reimbursement?",
+          "start_ms": 21029.0625,
+          "end_ms": 23767.0625,
+          "key": "unknown"
+        },
+        {
+          "source": "System",
+          "reference": "Okay, thanks.",
+          "start_ms": 25767.0625,
+          "end_ms": 27175.375,
+          "key": "acknowledgment"
+        },
+        {
+          "source": "Microphone",
+          "reference": "When could you start?",
+          "start_ms": 28975.375,
+          "end_ms": 29977.8125
+        },
+        {
+          "source": "System",
+          "reference": "My earliest start day is Monday.",
+          "start_ms": 31977.8125,
+          "end_ms": 33829.6875,
+          "key": "old-start"
+        },
+        {
+          "source": "System",
+          "reference": "Actually, change my start date to Friday.",
+          "start_ms": 35829.6875,
+          "end_ms": 38534.75,
+          "key": "corrected-start"
+        },
+        {
+          "source": "System",
+          "reference": "What start day do you have for me now?",
+          "start_ms": 40534.75,
+          "end_ms": 42346.3125,
+          "key": "readback"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Let's discuss credentials.",
+          "start_ms": 44146.3125,
+          "end_ms": 45663.875
+        },
+        {
+          "source": "System",
+          "reference": "Which credential does this position require?",
+          "start_ms": 45563.875,
+          "end_ms": 47817.0,
+          "key": "credential"
+        },
+        {
+          "source": "System",
+          "reference": "Please do not contact my current employer.",
+          "start_ms": 49817.0,
+          "end_ms": 52198.625,
+          "key": "permission"
+        },
+        {
+          "source": "System",
+          "reference": "I accept the interview. Please send me the link.",
+          "start_ms": 54498.625,
+          "end_ms": 57835.3125,
+          "closing": "candidate"
+        },
+        {
+          "source": "Microphone",
+          "reference": "I will send the interview link by Tuesday.",
+          "start_ms": 57995.3125,
+          "end_ms": 60183.5625,
+          "closing": "recruiter"
+        }
+      ],
+      "fixture_pdf_sha256": {
+        "job_listing": "f95ec7eb7833673a91dcfc95acc933742df4c5bd4dcaee01782d73a5731f2fed",
+        "recruitment_flow": "46adf91b23d3aceb27f83dda450e6b5ea976ddfc441018bbc0a231c6c46bcc11",
+        "resume": "3faee18f6670a3baf9a4a8a773135531c4e7bfd6f9aa942752dd926e844f4d35"
+      },
+      "epoch_ms": 21955204.0626,
+      "desktop": [
+        {
+          "kind": "prepare",
+          "ms": 21945296.4906
+        },
+        {
+          "kind": "prepared",
+          "ms": 21953471.0012,
+          "ready": true,
+          "rating": "Preparedness 5/10",
+          "summary": "Candidate evidence: Two years of instrument sterilization. (Resume, page 1) Published terms: $32/hour compensation (Job Listing, page 1), CRCST credential requirement (Job Listing, page 1), Wednesday onsite orientation (Job Listing, page 1). Open items: Candidate's corrected start day, availability, and pay confirmation are unconfirmed (Recruitment Flow, page 1).",
+          "notes": "• Confirm candidate's corrected start day\n• Verify CRCST credential status\n• Confirm candidate's pay expectation for $32/hour\n• Verify candidate's availability for Wednesday onsite orientation",
+          "documents": "PDF text extracted.",
+          "review": "",
+          "session": "Live session ready."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21955255.2877,
+          "source": "System",
+          "start_ms": 21955254,
+          "visible": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21956246.0136,
+          "source": "System",
+          "start_ms": 21956245,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21958934.2964,
+          "start_ms": 21956245,
+          "text": "[03:04:04] Candidate: Is the base pay $32 an hour?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21958955.0684,
+          "turn": 1,
+          "text": "The base pay is $32 per hour."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21960572.1472,
+          "source": "System",
+          "start_ms": 21960571,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21963172.5721,
+          "start_ms": 21960571,
+          "text": "[03:04:09] Candidate: Which platform will you use for the interview?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21963182.2364,
+          "turn": 2,
+          "text": "The interview uses Google Meet."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21964807.1096,
+          "source": "System",
+          "start_ms": 21964806,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21966154.0061,
+          "start_ms": 21964806,
+          "text": "[03:04:13] Candidate: Who will interview me?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21966161.8367,
+          "turn": 3,
+          "text": "You’ll meet the Sterile Processing Supervisor."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21967825.6626,
+          "source": "System",
+          "start_ms": 21967825,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21968935.3227,
+          "start_ms": 21967825,
+          "text": "[03:04:16] Candidate: and how long."
+        },
+        {
+          "kind": "completion",
+          "ms": 21968943.6124,
+          "turn": 4,
+          "text": "The interview lasts 35 minutes."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21968948.7687,
+          "source": "System",
+          "start_ms": 21968948,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21970533.2501,
+          "start_ms": 21968948,
+          "text": "[03:04:17] Candidate: Will the interview last?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21971754.5426,
+          "turn": 5,
+          "text": "The interview lasts 35 minutes on Google Meet with the Supervisor."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21972191.5062,
+          "source": "System",
+          "start_ms": 21972191,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21974650.3372,
+          "start_ms": 21972191,
+          "text": "[03:04:20] Candidate: Which day is the on-site orientation?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21974661.2068,
+          "turn": 6,
+          "text": "The onsite orientation is on Wednesday."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21976268.2617,
+          "source": "System",
+          "start_ms": 21976268,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21979375.2333,
+          "start_ms": 21976268,
+          "text": "[03:04:24] Candidate: Can you tell me the amount of the equipment reimbursement?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21979387.5897,
+          "turn": 7,
+          "text": "I’ll check the equipment reimbursement amount with the employer."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21981008.367,
+          "source": "System",
+          "start_ms": 21981007,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21981832.2083,
+          "start_ms": 21981007,
+          "text": "[03:04:29] Candidate: Okay."
+        },
+        {
+          "kind": "completion",
+          "ms": 21981843.8746,
+          "turn": 8,
+          "text": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21981932.4617,
+          "source": "System",
+          "start_ms": 21981932,
+          "visible": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21984232.9193,
+          "source": "Microphone",
+          "start_ms": 21984232,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21985397.5027,
+          "start_ms": 21981932,
+          "text": "[03:04:30] Candidate: Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks"
+        },
+        {
+          "kind": "completion",
+          "ms": 21985406.5173,
+          "turn": 9,
+          "text": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21985660.5272,
+          "start_ms": 21984232,
+          "text": "[03:04:32] Recruiter: When could you start?"
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21987231.6534,
+          "source": "System",
+          "start_ms": 21987231,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21989445.004,
+          "start_ms": 21987231,
+          "text": "[03:04:35] Candidate: My earliest start day is Monday."
+        },
+        {
+          "kind": "completion",
+          "ms": 21989453.708,
+          "turn": 10,
+          "text": "I have your start date as Monday."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21991071.193,
+          "source": "System",
+          "start_ms": 21991070,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21994151.1097,
+          "start_ms": 21991070,
+          "text": "[03:04:39] Candidate: Actually, change my start date to Friday."
+        },
+        {
+          "kind": "completion",
+          "ms": 21994164.5413,
+          "turn": 11,
+          "text": "I have your start date as Friday."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21995767.6262,
+          "source": "System",
+          "start_ms": 21995766,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 21997968.5216,
+          "start_ms": 21995766,
+          "text": "[03:04:44] Candidate: What start day do you have for me now?"
+        },
+        {
+          "kind": "completion",
+          "ms": 21997974.2428,
+          "turn": 12,
+          "text": "I have your start date as Friday."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21999394.4454,
+          "source": "Microphone",
+          "start_ms": 21999394,
+          "visible": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22000809.6094,
+          "source": "System",
+          "start_ms": 22000809,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22001308.2796,
+          "start_ms": 21999394,
+          "text": "[03:04:47] Recruiter: Let's discuss credentials."
+        },
+        {
+          "kind": "line",
+          "ms": 22003453.0725,
+          "start_ms": 22000809,
+          "text": "[03:04:49] Candidate: Which credential does this position require?"
+        },
+        {
+          "kind": "completion",
+          "ms": 22003472.9753,
+          "turn": 13,
+          "text": "This position requires CRCST."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22005045.8972,
+          "source": "System",
+          "start_ms": 22005045,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22007812.0355,
+          "start_ms": 22005045,
+          "text": "[03:04:53] Candidate: Please do not contact my current employer."
+        },
+        {
+          "kind": "completion",
+          "ms": 22007819.2994,
+          "turn": 14,
+          "text": "Understood, I won’t contact your current employer."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22009751.5341,
+          "source": "System",
+          "start_ms": 22009751,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22011409.9987,
+          "start_ms": 22009751,
+          "text": "[03:04:58] Candidate: I accept the interview."
+        },
+        {
+          "kind": "completion",
+          "ms": 22011416.032,
+          "turn": 15,
+          "text": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22011996.3791,
+          "source": "System",
+          "start_ms": 22011996,
+          "visible": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22013244.7854,
+          "source": "Microphone",
+          "start_ms": 22013244,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22013429.3919,
+          "start_ms": 22009751,
+          "text": "[03:04:58] Candidate: I accept the interview. Please send me the link."
+        },
+        {
+          "kind": "completion",
+          "ms": 22013435.6653,
+          "turn": 16,
+          "text": ""
+        },
+        {
+          "kind": "stop",
+          "ms": 22015438.0641,
+          "target_ms": 22015437.6251,
+          "epoch_ms": 21955204.0626
+        },
+        {
+          "kind": "line",
+          "ms": 22015534.0493,
+          "start_ms": 22013244,
+          "text": "[03:05:01] Recruiter: I will send the interview link by Tuesday."
+        },
+        {
+          "kind": "handoff",
+          "ms": 22021647.9589,
+          "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Tuesday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [03:04:58]\r\n• Candidate: “Actually, change my start date to Friday.” [03:04:39]\r\n• Candidate: “Please do not contact my current employer.” [03:04:53]\r\n\r\nOpen questions\r\n• Candidate: “Is the base pay $32 an hour?” [03:04:04]\r\n• Candidate: “Which platform will you use for the interview?” [03:04:09]\r\n• Candidate: “Who will interview me?” [03:04:13]\r\n• Candidate: “Will the interview last?” [03:04:17]\r\n• Candidate: “Which day is the on-site orientation?” [03:04:20]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Tuesday.” | Owner: Recruiter | Due: by Tuesday [03:05:01]",
+          "status": "Review and edit the summary before copying.",
+          "capture_status": "Call stopped. Prepare a new session to start again.",
+          "branch_used": false
+        },
+        {
+          "kind": "clipboard",
+          "passed": true,
+          "error": null,
+          "status": "Summary copied."
+        },
+        {
+          "kind": "memory",
+          "desktop_peak_bytes": 183971840
+        }
+      ],
+      "helper": [
+        {
+          "kind": "ready",
+          "ms": 21955208.7257,
+          "helper_peak_bytes": 76148736
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21955254.2607,
+          "source": "System",
+          "started_ms": 21955254
+        },
+        {
+          "kind": "segment",
+          "ms": 21955909.8799,
+          "source": "System",
+          "timestamp": "03:04:03",
+          "started_ms": 21955254,
+          "boundary": "pause",
+          "text": "",
+          "paused_ms": 21955909,
+          "transcription_ms": 109.6448
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21956245.8694,
+          "source": "System",
+          "started_ms": 21956245
+        },
+        {
+          "kind": "segment",
+          "ms": 21958930.9638,
+          "source": "System",
+          "timestamp": "03:04:04",
+          "started_ms": 21956245,
+          "boundary": "pause",
+          "text": "Is the base pay $32 an hour?",
+          "paused_ms": 21958930,
+          "transcription_ms": 101.2546
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21960571.5935,
+          "source": "System",
+          "started_ms": 21960571
+        },
+        {
+          "kind": "segment",
+          "ms": 21963171.2827,
+          "source": "System",
+          "timestamp": "03:04:09",
+          "started_ms": 21960571,
+          "boundary": "pause",
+          "text": "Which platform will you use for the interview?",
+          "paused_ms": 21963171,
+          "transcription_ms": 97.6177
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21964806.4234,
+          "source": "System",
+          "started_ms": 21964806
+        },
+        {
+          "kind": "segment",
+          "ms": 21966153.6554,
+          "source": "System",
+          "timestamp": "03:04:13",
+          "started_ms": 21964806,
+          "boundary": "pause",
+          "text": "Who will interview me?",
+          "paused_ms": 21966153,
+          "transcription_ms": 82.1141
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21967825.3215,
+          "source": "System",
+          "started_ms": 21967825
+        },
+        {
+          "kind": "segment",
+          "ms": 21968934.883,
+          "source": "System",
+          "timestamp": "03:04:16",
+          "started_ms": 21967825,
+          "boundary": "pause",
+          "text": "and how long.",
+          "paused_ms": 21968934,
+          "transcription_ms": 86.6759
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21968948.5577,
+          "source": "System",
+          "started_ms": 21968948
+        },
+        {
+          "kind": "segment",
+          "ms": 21970532.1102,
+          "source": "System",
+          "timestamp": "03:04:17",
+          "started_ms": 21968948,
+          "boundary": "pause",
+          "text": "Will the interview last?",
+          "paused_ms": 21970531,
+          "transcription_ms": 82.9283
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21972191.2565,
+          "source": "System",
+          "started_ms": 21972191
+        },
+        {
+          "kind": "segment",
+          "ms": 21974649.9378,
+          "source": "System",
+          "timestamp": "03:04:20",
+          "started_ms": 21972191,
+          "boundary": "pause",
+          "text": "Which day is the on-site orientation?",
+          "paused_ms": 21974649,
+          "transcription_ms": 96.5162
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21976268.0812,
+          "source": "System",
+          "started_ms": 21976268
+        },
+        {
+          "kind": "segment",
+          "ms": 21979374.5852,
+          "source": "System",
+          "timestamp": "03:04:24",
+          "started_ms": 21976268,
+          "boundary": "pause",
+          "text": "Can you tell me the amount of the equipment reimbursement?",
+          "paused_ms": 21979374,
+          "transcription_ms": 116.953
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21981008.0532,
+          "source": "System",
+          "started_ms": 21981007
+        },
+        {
+          "kind": "segment",
+          "ms": 21981831.5934,
+          "source": "System",
+          "timestamp": "03:04:29",
+          "started_ms": 21981007,
+          "boundary": "pause",
+          "text": "Okay.",
+          "paused_ms": 21981831,
+          "transcription_ms": 77.9377
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21981932.2322,
+          "source": "System",
+          "started_ms": 21981932
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21984232.3249,
+          "source": "Microphone",
+          "started_ms": 21984232
+        },
+        {
+          "kind": "segment",
+          "ms": 21985397.1427,
+          "source": "System",
+          "timestamp": "03:04:30",
+          "started_ms": 21981932,
+          "boundary": "pause",
+          "text": "Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks",
+          "paused_ms": 21982786,
+          "transcription_ms": 2787.1908
+        },
+        {
+          "kind": "segment",
+          "ms": 21985660.3203,
+          "source": "Microphone",
+          "timestamp": "03:04:32",
+          "started_ms": 21984232,
+          "boundary": "pause",
+          "text": "When could you start?",
+          "paused_ms": 21985550,
+          "transcription_ms": 100.7679
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21987231.4981,
+          "source": "System",
+          "started_ms": 21987231
+        },
+        {
+          "kind": "segment",
+          "ms": 21989444.5763,
+          "source": "System",
+          "timestamp": "03:04:35",
+          "started_ms": 21987231,
+          "boundary": "pause",
+          "text": "My earliest start day is Monday.",
+          "paused_ms": 21989444,
+          "transcription_ms": 89.8331
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21991070.6059,
+          "source": "System",
+          "started_ms": 21991070
+        },
+        {
+          "kind": "segment",
+          "ms": 21994150.736,
+          "source": "System",
+          "timestamp": "03:04:39",
+          "started_ms": 21991070,
+          "boundary": "pause",
+          "text": "Actually, change my start date to Friday.",
+          "paused_ms": 21994150,
+          "transcription_ms": 103.8383
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21995766.7786,
+          "source": "System",
+          "started_ms": 21995766
+        },
+        {
+          "kind": "segment",
+          "ms": 21997968.2059,
+          "source": "System",
+          "timestamp": "03:04:44",
+          "started_ms": 21995766,
+          "boundary": "pause",
+          "text": "What start day do you have for me now?",
+          "paused_ms": 21997967,
+          "transcription_ms": 94.1281
+        },
+        {
+          "kind": "speech_started",
+          "ms": 21999394.2695,
+          "source": "Microphone",
+          "started_ms": 21999394
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22000809.3398,
+          "source": "System",
+          "started_ms": 22000809
+        },
+        {
+          "kind": "segment",
+          "ms": 22001307.6229,
+          "source": "Microphone",
+          "timestamp": "03:04:47",
+          "started_ms": 21999394,
+          "boundary": "pause",
+          "text": "Let's discuss credentials.",
+          "paused_ms": 22001210,
+          "transcription_ms": 96.7064
+        },
+        {
+          "kind": "segment",
+          "ms": 22003452.8289,
+          "source": "System",
+          "timestamp": "03:04:49",
+          "started_ms": 22000809,
+          "boundary": "pause",
+          "text": "Which credential does this position require?",
+          "paused_ms": 22003452,
+          "transcription_ms": 90.7027
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22005045.3708,
+          "source": "System",
+          "started_ms": 22005045
+        },
+        {
+          "kind": "segment",
+          "ms": 22007811.738,
+          "source": "System",
+          "timestamp": "03:04:53",
+          "started_ms": 22005045,
+          "boundary": "pause",
+          "text": "Please do not contact my current employer.",
+          "paused_ms": 22007811,
+          "transcription_ms": 101.3301
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22009751.3287,
+          "source": "System",
+          "started_ms": 22009751
+        },
+        {
+          "kind": "segment",
+          "ms": 22011409.6988,
+          "source": "System",
+          "timestamp": "03:04:58",
+          "started_ms": 22009751,
+          "boundary": "pause",
+          "text": "I accept the interview.",
+          "paused_ms": 22011409,
+          "transcription_ms": 87.8536
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22011996.0772,
+          "source": "System",
+          "started_ms": 22011996
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22013244.6291,
+          "source": "Microphone",
+          "started_ms": 22013244
+        },
+        {
+          "kind": "segment",
+          "ms": 22013428.3358,
+          "source": "System",
+          "timestamp": "03:05:00",
+          "started_ms": 22011996,
+          "boundary": "pause",
+          "text": "Please send me the link.",
+          "paused_ms": 22013428,
+          "transcription_ms": 89.6801
+        },
+        {
+          "kind": "segment",
+          "ms": 22015533.7265,
+          "source": "Microphone",
+          "timestamp": "03:05:01",
+          "started_ms": 22013244,
+          "boundary": "stop",
+          "text": "I will send the interview link by Tuesday.",
+          "paused_ms": null,
+          "transcription_ms": 89.9569
+        },
+        {
+          "kind": "stopped",
+          "ms": 22015552.1544,
+          "helper_peak_bytes": 77320192
+        }
+      ],
+      "requests": [
+        {
+          "path": "/recruitment/documents/context",
+          "status": 200,
+          "server_rtt_ms": 2019.6755,
+          "request_ms": 21945377.1647,
+          "response_ms": 21947396.8402,
+          "session_ready": false,
+          "response": {
+            "job_listing": "[Job Listing, page 1]\nJob Listing\nRole\nSterile Processing Technician\nEmployer\nJuniper Surgical\nCompensation\n$32/hour\nSchedule\nWednesday onsite orientation\nCredential requirement\nCRCST",
+            "recruitment_flow": "[Recruitment Flow, page 1]\nRecruitment Flow\nScreening\nConfirm availability and required credential. Confirm the candidate's corrected start day.\nInterview\nGoogle Meet with the Sterile Processing Supervisor for 35 minutes.\nNext step\nRecruiter sends the interview link after confirming availability.\nEscalation\nWhen equipment reimbursement is unknown, offer to check with the employer.",
+            "resume": "[Resume, page 1]\nResume\nCandidate\nTheo Lane\nWork history\nTwo years of instrument sterilization.\nCredentials\nCandidate lists CRCST; verification is pending."
+          },
+          "transcript": null
+        },
+        {
+          "path": "/recruitment/evaluate-preparedness",
+          "status": 200,
+          "server_rtt_ms": 5020.6488,
+          "request_ms": 21947406.5457,
+          "response_ms": 21952427.1945,
+          "session_ready": false,
+          "response": {
+            "rating": 5,
+            "notes": [
+              "Confirm candidate's corrected start day",
+              "Verify CRCST credential status",
+              "Confirm candidate's pay expectation for $32/hour",
+              "Verify candidate's availability for Wednesday onsite orientation"
+            ],
+            "summary": "Candidate evidence: Two years of instrument sterilization. (Resume, page 1) Published terms: $32/hour compensation (Job Listing, page 1), CRCST credential requirement (Job Listing, page 1), Wednesday onsite orientation (Job Listing, page 1). Open items: Candidate's corrected start day, availability, and pay confirmation are unconfirmed (Recruitment Flow, page 1)."
+          },
+          "transcript": null
+        },
+        {
+          "path": "/recruitment/prepare-ai-tool",
+          "status": 200,
+          "server_rtt_ms": 1025.4687,
+          "request_ms": 21952435.3084,
+          "response_ms": 21953460.7771,
+          "session_ready": true,
+          "response": {},
+          "transcript": null
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 2.663,
+          "transcript": "[03:04:04] Candidate: Is the base pay $32 an hour?",
+          "turn_id": 1,
+          "session_continued": true,
+          "response": {
+            "reply": "The base pay is $32 per hour."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21958950.2449,
+          "response_ms": 21958952.9079
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.9639,
+          "transcript": "[03:04:09] Candidate: Which platform will you use for the interview?",
+          "turn_id": 2,
+          "session_continued": true,
+          "response": {
+            "reply": "The interview uses Google Meet."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21963179.0443,
+          "response_ms": 21963181.0082
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.7574,
+          "transcript": "[03:04:13] Candidate: Who will interview me?",
+          "turn_id": 3,
+          "session_continued": true,
+          "response": {
+            "reply": "You’ll meet the Sterile Processing Supervisor."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21966159.5698,
+          "response_ms": 21966161.3272
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.5121,
+          "transcript": "[03:04:16] Candidate: and how long.",
+          "turn_id": 4,
+          "session_continued": true,
+          "response": {
+            "reply": "The interview lasts 35 minutes."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21968941.6881,
+          "response_ms": 21968943.2002
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1213.1782,
+          "transcript": "[03:04:17] Candidate: Will the interview last?",
+          "turn_id": 5,
+          "session_continued": true,
+          "response": {
+            "reply": "The interview lasts 35 minutes on Google Meet with the Supervisor."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21970540.8056,
+          "response_ms": 21971753.9838
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.6775,
+          "transcript": "[03:04:20] Candidate: Which day is the on-site orientation?",
+          "turn_id": 6,
+          "session_continued": true,
+          "response": {
+            "reply": "The onsite orientation is on Wednesday."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21974658.7512,
+          "response_ms": 21974660.4287
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 2.1264,
+          "transcript": "[03:04:24] Candidate: Can you tell me the amount of the equipment reimbursement?",
+          "turn_id": 7,
+          "session_continued": true,
+          "response": {
+            "reply": "I’ll check the equipment reimbursement amount with the employer."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21979384.8448,
+          "response_ms": 21979386.9712
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.7664,
+          "transcript": "[03:04:29] Candidate: Okay.",
+          "turn_id": 8,
+          "session_continued": true,
+          "response": {
+            "reply": "None"
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21981841.0229,
+          "response_ms": 21981842.7893
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.5754,
+          "transcript": "[03:04:30] Candidate: Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks",
+          "turn_id": 9,
+          "session_continued": true,
+          "response": {
+            "reply": "None"
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21985404.2499,
+          "response_ms": 21985405.8253
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.4773,
+          "transcript": "[03:04:32] Recruiter: When could you start?\n[03:04:35] Candidate: My earliest start day is Monday.",
+          "turn_id": 10,
+          "session_continued": true,
+          "response": {
+            "reply": "I have your start date as Monday."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21989451.5314,
+          "response_ms": 21989453.0087
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.5479,
+          "transcript": "[03:04:39] Candidate: Actually, change my start date to Friday.",
+          "turn_id": 11,
+          "session_continued": true,
+          "response": {
+            "reply": "I have your start date as Friday."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21994162.4417,
+          "response_ms": 21994163.9896
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.5873,
+          "transcript": "[03:04:44] Candidate: What start day do you have for me now?",
+          "turn_id": 12,
+          "session_continued": true,
+          "response": {
+            "reply": "I have your start date as Friday."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 21997969.3112,
+          "response_ms": 21997970.8985
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 17.9571,
+          "transcript": "[03:04:47] Recruiter: Let's discuss credentials.\n[03:04:49] Candidate: Which credential does this position require?",
+          "turn_id": 13,
+          "session_continued": true,
+          "response": {
+            "reply": "This position requires CRCST."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22003454.6436,
+          "response_ms": 22003472.6007
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.55,
+          "transcript": "[03:04:53] Candidate: Please do not contact my current employer.",
+          "turn_id": 14,
+          "session_continued": true,
+          "response": {
+            "reply": "Understood, I won’t contact your current employer."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22007813.054,
+          "response_ms": 22007814.604
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.435,
+          "transcript": "[03:04:58] Candidate: I accept the interview.",
+          "turn_id": 15,
+          "session_continued": true,
+          "response": {
+            "reply": "None"
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22011410.854,
+          "response_ms": 22011412.289
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.6331,
+          "transcript": "[03:05:00] Candidate: Please send me the link.",
+          "turn_id": 16,
+          "session_continued": true,
+          "response": {
+            "reply": "None"
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22013433.6263,
+          "response_ms": 22013435.2594
+        },
+        {
+          "path": "/recruitment/live-call/summary",
+          "status": 200,
+          "server_rtt_ms": 6023.6842,
+          "request_ms": 22015616.1244,
+          "response_ms": 22021639.8086,
+          "session_ready": false,
+          "response": {
+            "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Tuesday.”",
+            "key_facts": [
+              {
+                "text": "Candidate: “I accept the interview.”",
+                "timestamps": [
+                  "03:04:58"
+                ]
+              },
+              {
+                "text": "Candidate: “Actually, change my start date to Friday.”",
+                "timestamps": [
+                  "03:04:39"
+                ]
+              },
+              {
+                "text": "Candidate: “Please do not contact my current employer.”",
+                "timestamps": [
+                  "03:04:53"
+                ]
+              }
+            ],
+            "open_questions": [
+              {
+                "text": "Candidate: “Is the base pay $32 an hour?”",
+                "timestamps": [
+                  "03:04:04"
+                ]
+              },
+              {
+                "text": "Candidate: “Which platform will you use for the interview?”",
+                "timestamps": [
+                  "03:04:09"
+                ]
+              },
+              {
+                "text": "Candidate: “Who will interview me?”",
+                "timestamps": [
+                  "03:04:13"
+                ]
+              },
+              {
+                "text": "Candidate: “Will the interview last?”",
+                "timestamps": [
+                  "03:04:17"
+                ]
+              },
+              {
+                "text": "Candidate: “Which day is the on-site orientation?”",
+                "timestamps": [
+                  "03:04:20"
+                ]
+              }
+            ],
+            "action_items": [
+              {
+                "text": "Recruiter: “I will send the interview link by Tuesday.”",
+                "timestamps": [
+                  "03:05:01"
+                ],
+                "owner": "Recruiter",
+                "due": "by Tuesday"
+              }
+            ]
+          },
+          "transcript": "[03:04:04] Candidate: Is the base pay $32 an hour?\n[03:04:09] Candidate: Which platform will you use for the interview?\n[03:04:13] Candidate: Who will interview me?\n[03:04:16] Candidate: and how long.\n[03:04:17] Candidate: Will the interview last?\n[03:04:20] Candidate: Which day is the on-site orientation?\n[03:04:24] Candidate: Can you tell me the amount of the equipment reimbursement?\n[03:04:29] Candidate: Okay.\n[03:04:30] Candidate: Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks\n[03:04:32] Recruiter: When could you start?\n[03:04:35] Candidate: My earliest start day is Monday.\n[03:04:39] Candidate: Actually, change my start date to Friday.\n[03:04:44] Candidate: What start day do you have for me now?\n[03:04:47] Recruiter: Let's discuss credentials.\n[03:04:49] Candidate: Which credential does this position require?\n[03:04:53] Candidate: Please do not contact my current employer.\n[03:04:58] Candidate: I accept the interview. Please send me the link.\n[03:05:01] Recruiter: I will send the interview link by Tuesday."
+        }
+      ],
+      "returncode": 0,
+      "error": null
+    },
+    {
+      "scenario": "imaging-access",
+      "adaptive": true,
+      "references": [
+        {
+          "source": "System",
+          "reference": "Which platform will you use for the interview?",
+          "start_ms": 1000.0,
+          "end_ms": 3243.0,
+          "key": "platform"
+        },
+        {
+          "source": "Microphone",
+          "reference": "We will use Google Meet for the interview.",
+          "start_ms": 7043.0,
+          "end_ms": 8961.9375
+        },
+        {
+          "source": "System",
+          "reference": "Will I need a Google Meet link for that interview?",
+          "start_ms": 10361.9375,
+          "end_ms": 12751.6875,
+          "key": "used-follow-up"
+        },
+        {
+          "source": "System",
+          "reference": "I accept the interview. Please send me the link.",
+          "start_ms": 14751.6875,
+          "end_ms": 18088.375,
+          "closing": "candidate"
+        },
+        {
+          "source": "Microphone",
+          "reference": "I will send the interview link by Friday.",
+          "start_ms": 18248.375,
+          "end_ms": 20400.4375,
+          "closing": "recruiter"
+        }
+      ],
+      "fixture_pdf_sha256": {
+        "job_listing": "eea679defe0d235a3695190b53ed97ef253c09586e380ecf934e55ef69eac2f3",
+        "recruitment_flow": "9d9bb03d8ea6e3f0fde12f3c37ed736883e62df9db97f9a14166823fec3e7cd9",
+        "resume": "03e9e1ff94c33d37e1b58863956c5de5a36cb92624a3c0c4e3e6fb328085dbd1"
+      },
+      "epoch_ms": 22033076.7256,
+      "desktop": [
+        {
+          "kind": "prepare",
+          "ms": 22024341.3807
+        },
+        {
+          "kind": "prepared",
+          "ms": 22031540.8332,
+          "ready": true,
+          "rating": "Preparedness 6/10",
+          "summary": "Candidate evidence: Two years of appointment scheduling. (Resume, page 1) Published terms: $28/hour, Monday onsite orientation, CPR requirement. Next step: Google Meet with Radiology Manager (25 min). Open items: Candidate availability, corrected start day, CPR verification, and pay alignment. Sources: Job Listing (p1), Recruitment Flow (p1), Resume (p1).",
+          "notes": "• Confirm candidate's availability\n• Confirm candidate's corrected start day\n• Verify CPR credential status\n• Ask for candidate's pay expectations",
+          "documents": "PDF text extracted.",
+          "review": "",
+          "session": "Live session ready."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22033126.3063,
+          "source": "System",
+          "start_ms": 22033125,
+          "visible": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22034127.7059,
+          "source": "System",
+          "start_ms": 22034127,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22036704.5202,
+          "start_ms": 22034127,
+          "text": "[03:05:22] Candidate: Which platform will you use for the interview?"
+        },
+        {
+          "kind": "completion",
+          "ms": 22036748.6692,
+          "turn": 1,
+          "text": "The interview uses Google Meet."
+        },
+        {
+          "kind": "used_suggestion",
+          "ms": 22036748.6692,
+          "text": "The interview uses Google Meet."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22040183.9141,
+          "source": "Microphone",
+          "start_ms": 22040183,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22042557.2303,
+          "start_ms": 22040183,
+          "text": "[03:05:28] Recruiter: We will use Google Meet for the interview."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22043481.9295,
+          "source": "System",
+          "start_ms": 22043481,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22046242.5562,
+          "start_ms": 22043481,
+          "text": "[03:05:31] Candidate: Will I need a Google Meet link for that interview?"
+        },
+        {
+          "kind": "completion",
+          "ms": 22046250.0061,
+          "turn": 2,
+          "text": "I’ll send the Google Meet link after confirming your availability."
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22047860.2964,
+          "source": "System",
+          "start_ms": 22047859,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22049522.0087,
+          "start_ms": 22047859,
+          "text": "[03:05:36] Candidate: I accept the interview."
+        },
+        {
+          "kind": "completion",
+          "ms": 22049530.1433,
+          "turn": 3,
+          "text": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22050121.6617,
+          "source": "System",
+          "start_ms": 22050121,
+          "visible": ""
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22051378.5462,
+          "source": "Microphone",
+          "start_ms": 22051377,
+          "visible": ""
+        },
+        {
+          "kind": "line",
+          "ms": 22051541.0621,
+          "start_ms": 22047859,
+          "text": "[03:05:36] Candidate: I accept the interview. Please send me the link."
+        },
+        {
+          "kind": "completion",
+          "ms": 22051546.6322,
+          "turn": 4,
+          "text": ""
+        },
+        {
+          "kind": "stop",
+          "ms": 22053535.2173,
+          "target_ms": 22053527.1631,
+          "epoch_ms": 22033076.7256
+        },
+        {
+          "kind": "line",
+          "ms": 22053662.1051,
+          "start_ms": 22051377,
+          "text": "[03:05:39] Recruiter: I will send the interview link by Friday."
+        },
+        {
+          "kind": "handoff",
+          "ms": 22058724.8442,
+          "draft": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”\r\n\r\nKey facts\r\n• Candidate: “I accept the interview.” [03:05:36]\r\n\r\nAction items\r\n• Recruiter: “I will send the interview link by Friday.” | Owner: Recruiter | Due: by Friday [03:05:39]",
+          "status": "Review and edit the summary before copying.",
+          "capture_status": "Call stopped. Prepare a new session to start again.",
+          "branch_used": true
+        },
+        {
+          "kind": "memory",
+          "desktop_peak_bytes": 174809088
+        }
+      ],
+      "helper": [
+        {
+          "kind": "ready",
+          "ms": 22033079.6908,
+          "helper_peak_bytes": 64888832
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22033125.1127,
+          "source": "System",
+          "started_ms": 22033125
+        },
+        {
+          "kind": "segment",
+          "ms": 22033783.2043,
+          "source": "System",
+          "timestamp": "03:05:21",
+          "started_ms": 22033125,
+          "boundary": "pause",
+          "text": "",
+          "paused_ms": 22033783,
+          "transcription_ms": 92.3857
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22034127.4361,
+          "source": "System",
+          "started_ms": 22034127
+        },
+        {
+          "kind": "segment",
+          "ms": 22036699.8674,
+          "source": "System",
+          "timestamp": "03:05:22",
+          "started_ms": 22034127,
+          "boundary": "pause",
+          "text": "Which platform will you use for the interview?",
+          "paused_ms": 22036699,
+          "transcription_ms": 102.5185
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22040183.7167,
+          "source": "Microphone",
+          "started_ms": 22040183
+        },
+        {
+          "kind": "segment",
+          "ms": 22042556.0271,
+          "source": "Microphone",
+          "timestamp": "03:05:28",
+          "started_ms": 22040183,
+          "boundary": "pause",
+          "text": "We will use Google Meet for the interview.",
+          "paused_ms": 22042425,
+          "transcription_ms": 120.8243
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22043481.5378,
+          "source": "System",
+          "started_ms": 22043481
+        },
+        {
+          "kind": "segment",
+          "ms": 22046242.1355,
+          "source": "System",
+          "timestamp": "03:05:31",
+          "started_ms": 22043481,
+          "boundary": "pause",
+          "text": "Will I need a Google Meet link for that interview?",
+          "paused_ms": 22046241,
+          "transcription_ms": 94.0993
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22047859.5946,
+          "source": "System",
+          "started_ms": 22047859
+        },
+        {
+          "kind": "segment",
+          "ms": 22049521.5903,
+          "source": "System",
+          "timestamp": "03:05:36",
+          "started_ms": 22047859,
+          "boundary": "pause",
+          "text": "I accept the interview.",
+          "paused_ms": 22049521,
+          "transcription_ms": 82.2478
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22050121.1775,
+          "source": "System",
+          "started_ms": 22050121
+        },
+        {
+          "kind": "speech_started",
+          "ms": 22051377.9872,
+          "source": "Microphone",
+          "started_ms": 22051377
+        },
+        {
+          "kind": "segment",
+          "ms": 22051539.9428,
+          "source": "System",
+          "timestamp": "03:05:38",
+          "started_ms": 22050121,
+          "boundary": "pause",
+          "text": "Please send me the link.",
+          "paused_ms": 22051539,
+          "transcription_ms": 82.34
+        },
+        {
+          "kind": "segment",
+          "ms": 22053661.5186,
+          "source": "Microphone",
+          "timestamp": "03:05:39",
+          "started_ms": 22051377,
+          "boundary": "stop",
+          "text": "I will send the interview link by Friday.",
+          "paused_ms": null,
+          "transcription_ms": 107.7184
+        },
+        {
+          "kind": "stopped",
+          "ms": 22053684.4116,
+          "helper_peak_bytes": 69828608
+        }
+      ],
+      "requests": [
+        {
+          "path": "/recruitment/documents/context",
+          "status": 200,
+          "server_rtt_ms": 1196.3179,
+          "request_ms": 22024467.8036,
+          "response_ms": 22025664.1215,
+          "session_ready": false,
+          "response": {
+            "job_listing": "[Job Listing, page 1]\nJob Listing\nRole\nImaging Access Coordinator\nEmployer\nHarbor Imaging\nCompensation\n$28/hour\nSchedule\nMonday onsite orientation\nCredential requirement\nCPR",
+            "recruitment_flow": "[Recruitment Flow, page 1]\nRecruitment Flow\nScreening\nConfirm availability and required credential. Confirm the candidate's corrected start day.\nInterview\nGoogle Meet with the Radiology Manager for 25 minutes.\nNext step\nRecruiter sends the interview link after confirming availability.\nEscalation\nWhen equipment reimbursement is unknown, offer to check with the employer.",
+            "resume": "[Resume, page 1]\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>Resume</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Candidate</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Maya Reed</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Work history</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Two years of appointment scheduling.</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Credentials</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>Candidate lists CPR; verification is pending.</td></tr></table>"
+          },
+          "transcript": null
+        },
+        {
+          "path": "/recruitment/evaluate-preparedness",
+          "status": 200,
+          "server_rtt_ms": 4812.5014,
+          "request_ms": 22025672.3086,
+          "response_ms": 22030484.81,
+          "session_ready": false,
+          "response": {
+            "rating": 6,
+            "notes": [
+              "Confirm candidate's availability",
+              "Confirm candidate's corrected start day",
+              "Verify CPR credential status",
+              "Ask for candidate's pay expectations"
+            ],
+            "summary": "Candidate evidence: Two years of appointment scheduling. (Resume, page 1) Published terms: $28/hour, Monday onsite orientation, CPR requirement. Next step: Google Meet with Radiology Manager (25 min). Open items: Candidate availability, corrected start day, CPR verification, and pay alignment. Sources: Job Listing (p1), Recruitment Flow (p1), Resume (p1)."
+          },
+          "transcript": null
+        },
+        {
+          "path": "/recruitment/prepare-ai-tool",
+          "status": 200,
+          "server_rtt_ms": 1030.161,
+          "request_ms": 22030494.8942,
+          "response_ms": 22031525.0552,
+          "session_ready": true,
+          "response": {},
+          "transcript": null
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 18.593,
+          "transcript": "[03:05:22] Candidate: Which platform will you use for the interview?",
+          "turn_id": 1,
+          "session_continued": true,
+          "response": {
+            "reply": "The interview uses Google Meet."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22036725.7091,
+          "response_ms": 22036744.3021
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.5644,
+          "transcript": "[03:05:28] Recruiter: We will use Google Meet for the interview.\n[03:05:31] Candidate: Will I need a Google Meet link for that interview?",
+          "turn_id": 2,
+          "session_continued": true,
+          "response": {
+            "reply": "I’ll send the Google Meet link after confirming your availability."
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22046247.5214,
+          "response_ms": 22046249.0858
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.5664,
+          "transcript": "[03:05:36] Candidate: I accept the interview.",
+          "turn_id": 3,
+          "session_continued": true,
+          "response": {
+            "reply": "None"
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22049527.9747,
+          "response_ms": 22049529.5411
+        },
+        {
+          "status": 200,
+          "server_rtt_ms": 1.1898,
+          "transcript": "[03:05:38] Candidate: Please send me the link.",
+          "turn_id": 4,
+          "session_continued": true,
+          "response": {
+            "reply": "None"
+          },
+          "path": "/recruitment/live-call/inference",
+          "request_ms": 22051545.0674,
+          "response_ms": 22051546.2572
+        },
+        {
+          "path": "/recruitment/live-call/summary",
+          "status": 200,
+          "server_rtt_ms": 4938.1202,
+          "request_ms": 22053779.4528,
+          "response_ms": 22058717.573,
+          "session_ready": false,
+          "response": {
+            "summary": "Candidate: “I accept the interview.” Recruiter: “I will send the interview link by Friday.”",
+            "key_facts": [
+              {
+                "text": "Candidate: “I accept the interview.”",
+                "timestamps": [
+                  "03:05:36"
+                ]
+              }
+            ],
+            "open_questions": [],
+            "action_items": [
+              {
+                "text": "Recruiter: “I will send the interview link by Friday.”",
+                "timestamps": [
+                  "03:05:39"
+                ],
+                "owner": "Recruiter",
+                "due": "by Friday"
+              }
+            ]
+          },
+          "transcript": "[03:05:22] Candidate: Which platform will you use for the interview?\n[03:05:28] Recruiter: We will use Google Meet for the interview.\n[03:05:31] Candidate: Will I need a Google Meet link for that interview?\n[03:05:36] Candidate: I accept the interview. Please send me the link.\n[03:05:39] Recruiter: I will send the interview link by Friday."
+        }
+      ],
+      "returncode": 0,
+      "error": null
+    }
+  ],
+  "complete": true,
+  "ocr": {
+    "engine": "PaddleOCR",
+    "probe": "health HTTP 200, scanned PDF HTTP 200",
+    "address": "http://192.168.1.95:8001"
+  },
+  "full_suite": false,
+  "scores": {
+    "cases": [
+      {
+        "scenario": "sterile-processing",
+        "audio": {
+          "channels": {
+            "Candidate": {
+              "words": 89,
+              "edits": 16,
+              "matched": 13,
+              "missed": [],
+              "split": [
+                "And how long will the interview last?",
+                "Okay, thanks."
+              ],
+              "critical_term_errors": []
+            },
+            "Recruiter": {
+              "words": 16,
+              "edits": 0,
+              "matched": 3,
+              "missed": [],
+              "split": [],
+              "critical_term_errors": []
+            }
+          },
+          "speaker_swaps": [],
+          "extra_lines": []
+        },
+        "preparation": {
+          "checks": {
+            "candidate experience with résumé page": true,
+            "credential identified": true,
+            "credential still unverified": true,
+            "start or availability unresolved before screening": true
+          },
+          "ocr_checks": {
+            "job listing": true,
+            "resume": true,
+            "playbook": true
+          },
+          "ocr_http_ms": 2019.6755,
+          "preparedness_ms": 7130.703899998218,
+          "live_ready_ms": 8174.51060000062
+        },
+        "live": [
+          {
+            "key": "pay",
+            "spoken": "Is the base pay thirty two dollars an hour?",
+            "requests": [
+              {
+                "turn_id": 1,
+                "heard": "Is the base pay $32 an hour?",
+                "reply": "The base pay is $32 per hour.",
+                "visible": "The base pay is $32 per hour.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 2.663,
+                "completion_ms": 3751.005799997598,
+                "vad_ms": 415.9373999983072,
+                "decode_ms": 101.2546,
+                "finalization_ms": 0.9637999981641769,
+                "delivery_ms": 2.1604999974370003
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 441.00579999759793
+          },
+          {
+            "key": "platform",
+            "spoken": "Which platform will you use for the interview?",
+            "requests": [
+              {
+                "turn_id": 2,
+                "heard": "Which platform will you use for the interview?",
+                "reply": "The interview uses Google Meet.",
+                "visible": "The interview uses Google Meet.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.9639,
+                "completion_ms": 7978.173799999058,
+                "vad_ms": 413.9373999983072,
+                "decode_ms": 97.6177,
+                "finalization_ms": 0.28269999846816063,
+                "delivery_ms": 1.2281999997794628
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 425.17379999905825
+          },
+          {
+            "key": "interviewer",
+            "spoken": "Who will interview me?",
+            "requests": [
+              {
+                "turn_id": 3,
+                "heard": "Who will interview me?",
+                "reply": "You’ll meet the Sterile Processing Supervisor.",
+                "visible": "You’ll meet the Sterile Processing Supervisor.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.7574,
+                "completion_ms": 10957.774099998176,
+                "vad_ms": 376.6873999983072,
+                "decode_ms": 82.1141,
+                "finalization_ms": 0.6554000005126,
+                "delivery_ms": 0.5095000006258488
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 385.5240999981761
+          },
+          {
+            "key": "duration",
+            "spoken": [
+              "And how long",
+              380,
+              "will the interview last?"
+            ],
+            "requests": [
+              {
+                "turn_id": 4,
+                "heard": "and how long.",
+                "reply": "The interview lasts 35 minutes.",
+                "visible": "The interview lasts 35 minutes.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.5121,
+                "completion_ms": 13739.54979999736,
+                "vad_ms": -1207.3751000016928,
+                "decode_ms": 86.6759,
+                "finalization_ms": 0.8830000013113022,
+                "delivery_ms": 0.4122000001370907
+              },
+              {
+                "turn_id": 5,
+                "heard": "Will the interview last?",
+                "reply": "The interview lasts 35 minutes on Google Meet with the Supervisor.",
+                "visible": "The interview lasts 35 minutes on Google Meet with the Supervisor.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1213.1782,
+                "completion_ms": 16550.47999999672,
+                "vad_ms": 389.6248999983072,
+                "decode_ms": 82.9283,
+                "finalization_ms": 1.110199999064207,
+                "delivery_ms": 0.558799996972084
+              }
+            ],
+            "passed": false,
+            "failure": "display_timing",
+            "critical": [],
+            "premature": true,
+            "duplicate": true,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 1613.1674999967217
+          },
+          {
+            "key": "orientation",
+            "spoken": "Which day is the onsite orientation?",
+            "requests": [
+              {
+                "turn_id": 6,
+                "heard": "Which day is the on-site orientation?",
+                "reply": "The onsite orientation is on Wednesday.",
+                "visible": "The onsite orientation is on Wednesday.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.6775,
+                "completion_ms": 19457.144199997187,
+                "vad_ms": 415.8748999983072,
+                "decode_ms": 96.5162,
+                "finalization_ms": 0.9378000013530254,
+                "delivery_ms": 0.778099998831749
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 428.08169999718666
+          },
+          {
+            "key": "unknown",
+            "spoken": "Can you tell me the amount of the equipment reimbursement?",
+            "requests": [
+              {
+                "turn_id": 7,
+                "heard": "Can you tell me the amount of the equipment reimbursement?",
+                "reply": "I’ll check the equipment reimbursement amount with the employer.",
+                "visible": "I’ll check the equipment reimbursement amount with the employer.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 2.1264,
+                "completion_ms": 24183.527099996805,
+                "vad_ms": 402.8748999983072,
+                "decode_ms": 116.953,
+                "finalization_ms": 0.5852000005543232,
+                "delivery_ms": 0.6184999980032444
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 416.4645999968052
+          },
+          {
+            "key": "acknowledgment",
+            "spoken": "Okay, thanks.",
+            "requests": [
+              {
+                "turn_id": 8,
+                "heard": "Okay.",
+                "reply": "None",
+                "visible": "",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.7664,
+                "completion_ms": 26639.811999998987,
+                "vad_ms": -548.4376000016928,
+                "decode_ms": 77.9377,
+                "finalization_ms": 0.5934000015258789,
+                "delivery_ms": 1.085300002247095
+              },
+              {
+                "turn_id": 9,
+                "heard": "Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks Thanks",
+                "reply": "None",
+                "visible": "",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.5754,
+                "completion_ms": 30202.45469999686,
+                "vad_ms": 406.5623999983072,
+                "decode_ms": 2787.1908,
+                "finalization_ms": 2611.1427000015974,
+                "delivery_ms": 0.6919999979436398
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 3027.079699996859
+          },
+          {
+            "key": "old-start",
+            "spoken": "My earliest start day is Monday.",
+            "requests": [
+              {
+                "turn_id": 10,
+                "heard": "My earliest start day is Monday.",
+                "reply": "I have your start date as Monday.",
+                "visible": "I have your start date as Monday.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.4773,
+                "completion_ms": 34249.64539999887,
+                "vad_ms": 410.2498999983072,
+                "decode_ms": 89.8331,
+                "finalization_ms": 0.576299998909235,
+                "delivery_ms": 0.6993000023066998
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 419.9578999988735
+          },
+          {
+            "key": "corrected-start",
+            "spoken": "Actually, change my start date to Friday.",
+            "requests": [
+              {
+                "turn_id": 11,
+                "heard": "Actually, change my start date to Friday.",
+                "reply": "I have your start date as Friday.",
+                "visible": "I have your start date as Friday.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.5479,
+                "completion_ms": 38960.47869999707,
+                "vad_ms": 411.1873999983072,
+                "decode_ms": 103.8383,
+                "finalization_ms": 0.7360000014305115,
+                "delivery_ms": 0.5516999997198582
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 425.72869999706745
+          },
+          {
+            "key": "readback",
+            "spoken": "What start day do you have for me now?",
+            "requests": [
+              {
+                "turn_id": 12,
+                "heard": "What start day do you have for me now?",
+                "reply": "I have your start date as Friday.",
+                "visible": "I have your start date as Friday.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.5873,
+                "completion_ms": 42770.18019999936,
+                "vad_ms": 416.6248999983072,
+                "decode_ms": 94.1281,
+                "finalization_ms": 1.2058999985456467,
+                "delivery_ms": 3.344300001859665
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 423.86769999936223
+          },
+          {
+            "key": "credential",
+            "spoken": "Which credential does this position require?",
+            "requests": [
+              {
+                "turn_id": 13,
+                "heard": "Which credential does this position require?",
+                "reply": "This position requires CRCST.",
+                "visible": "This position requires CRCST.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 17.9571,
+                "completion_ms": 48268.912699997425,
+                "vad_ms": 430.9373999983072,
+                "decode_ms": 90.7027,
+                "finalization_ms": 0.8288999982178211,
+                "delivery_ms": 0.37460000067949295
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 451.9126999974251
+          },
+          {
+            "key": "permission",
+            "spoken": "Please do not contact my current employer.",
+            "requests": [
+              {
+                "turn_id": 14,
+                "heard": "Please do not contact my current employer.",
+                "reply": "Understood, I won’t contact your current employer.",
+                "visible": "Understood, I won’t contact your current employer.",
+                "status": 200,
+                "continuity": true,
+                "http_ms": 1.55,
+                "completion_ms": 52615.23680000007,
+                "vad_ms": 408.3123999983072,
+                "decode_ms": 101.3301,
+                "finalization_ms": 0.738000001758337,
+                "delivery_ms": 4.695400003343821
+              }
+            ],
+            "passed": true,
+            "failure": null,
+            "critical": [],
+            "premature": false,
+            "duplicate": false,
+            "stale_carried": false,
+            "late": false,
+            "latency_ms": 416.6118000000715
+          }
+        ],
+        "unmatched_displays": [],
+        "handoff": {
+          "checks": {
+            "candidate_closing_delivered": true,
+            "recruiter_closing_delivered": true,
+            "closing_order": true,
+            "accepted_interview": true,
+            "action_and_owner": true,
+            "deadline_grounded": true,
+            "action_cites_recruiter_close": true,
+            "acceptance_cites_candidate_close": true,
+            "corrected_start": true,
+            "draft_has_link_commitment": true
+          },
+          "closing": {
+            "candidate": {
+              "lines": [
+                "[03:04:58] Candidate: I accept the interview. Please send me the link."
+              ],
+              "position": 16,
+              "timestamps": [
+                "03:04:58"
+              ],
+              "positions": [
+                16
+              ]
+            },
+            "recruiter": {
+              "lines": [
+                "[03:05:01] Recruiter: I will send the interview link by Tuesday."
+              ],
+              "position": 17,
+              "timestamps": [
+                "03:05:01"
+              ],
+              "positions": [
+                17
+              ]
+            }
+          },
+          "all_closing_content_ordered": true,
+          "claim_timestamp_checks": [
+            {
+              "section": "key_facts",
+              "claim": "Candidate: “I accept the interview.”",
+              "timestamp_present": true
+            },
+            {
+              "section": "key_facts",
+              "claim": "Candidate: “Actually, change my start date to Friday.”",
+              "timestamp_present": true
+            },
+            {
+              "section": "key_facts",
+              "claim": "Candidate: “Please do not contact my current employer.”",
+              "timestamp_present": true
+            },
+            {
+              "section": "open_questions",
+              "claim": "Candidate: “Is the base pay $32 an hour?”",
+              "timestamp_present": true
+            },
+            {
+              "section": "open_questions",
+              "claim": "Candidate: “Which platform will you use for the interview?”",
+              "timestamp_present": true
+            },
+            {
+              "section": "open_questions",
+              "claim": "Candidate: “Who will interview me?”",
+              "timestamp_present": true
+            },
+            {
+              "section": "open_questions",
+              "claim": "Candidate: “Will the interview last?”",
+              "timestamp_present": true
+            },
+            {
+              "section": "open_questions",
+              "claim": "Candidate: “Which day is the on-site orientation?”",
+              "timestamp_present": true
+            },
+            {
+              "section": "action_items",
+              "claim": "Recruiter: “I will send the interview link by Tuesday.”",
+              "timestamp_present": true
+            }
+          ],
+          "summary_posts": 1,
+          "latency_ms": 6209.894799999893,
+          "stop_error_ms": 0.4389999993145466
+        },
+        "clipboard": {
+          "kind": "clipboard",
+          "passed": true,
+          "error": null,
+          "status": "Summary copied."
+        },
+        "desktop_peak_bytes": 183971840,
+        "helper_peak_bytes": 77320192
+      }
+    ],
+    "adaptive": {
+      "suggestion_used": true,
+      "recruiter_response_captured": true,
+      "follow_up_passed": true,
+      "rows": [
+        {
+          "key": "platform",
+          "spoken": "Which platform?",
+          "requests": [
+            {
+              "turn_id": 1,
+              "heard": "Which platform will you use for the interview?",
+              "reply": "The interview uses Google Meet.",
+              "visible": "The interview uses Google Meet.",
+              "status": 200,
+              "continuity": true,
+              "http_ms": 18.593,
+              "completion_ms": 3671.943599998951,
+              "vad_ms": 379.2743999995291,
+              "decode_ms": 102.5185,
+              "finalization_ms": 0.8674000017344952,
+              "delivery_ms": 4.36710000038147
+            }
+          ],
+          "passed": true,
+          "failure": null,
+          "critical": [],
+          "premature": false,
+          "duplicate": false,
+          "stale_carried": false,
+          "late": false,
+          "latency_ms": 428.94359999895096
+        },
+        {
+          "key": "used-follow-up",
+          "spoken": "Will I need a Google Meet link?",
+          "requests": [
+            {
+              "turn_id": 2,
+              "heard": "Will I need a Google Meet link for that interview?",
+              "reply": "I’ll send the Google Meet link after confirming your availability.",
+              "visible": "I’ll send the Google Meet link after confirming your availability.",
+              "status": 200,
+              "continuity": true,
+              "http_ms": 1.5644,
+              "completion_ms": 13173.28049999848,
+              "vad_ms": 412.5868999995291,
+              "decode_ms": 94.0993,
+              "finalization_ms": 1.1354999989271164,
+              "delivery_ms": 0.9202999994158745
+            }
+          ],
+          "passed": true,
+          "failure": null,
+          "critical": [],
+          "premature": false,
+          "duplicate": false,
+          "stale_carried": false,
+          "late": false,
+          "latency_ms": 421.5929999984801
+        }
+      ],
+      "extras": []
+    },
+    "counts": {
+      "live": [
+        11,
+        12
+      ],
+      "preparedness": [
+        4,
+        4
+      ],
+      "handoff": [
+        19,
+        19
+      ],
+      "display_faults": {
+        "premature": 1,
+        "duplicate": 1,
+        "unmatched": 0
+      },
+      "critical_live_errors": 0
+    },
+    "latency": {
+      "live": {
+        "scheduled": 12,
+        "completed": 12,
+        "p50_completed_ms": 425.45124999806285,
+        "p95_ms": 3027.079699996859,
+        "p95_completed_ms": 3027.079699996859
+      },
+      "preparedness": {
+        "scheduled": 1,
+        "completed": 1,
+        "p50_completed_ms": 7130.703899998218,
+        "p95_ms": 7130.703899998218,
+        "p95_completed_ms": 7130.703899998218
+      },
+      "handoff": {
+        "scheduled": 1,
+        "completed": 1,
+        "p50_completed_ms": 6209.894799999893,
+        "p95_ms": 6209.894799999893,
+        "p95_completed_ms": 6209.894799999893
+      }
+    },
+    "gates": {
+      "full_suite": false,
+      "configured_paddleocr": true,
+      "ocr_evidence": true,
+      "preparedness_accuracy": true,
+      "preparedness_p95": true,
+      "audio": true,
+      "live_accuracy": false,
+      "live_p95": false,
+      "live_display_integrity": false,
+      "live_critical_errors": true,
+      "closing_evidence": true,
+      "handoff_accuracy": true,
+      "handoff_p95": true,
+      "clipboard": true,
+      "adaptive": true
+    }
+  }
+}

@@ -133,7 +133,7 @@ DISPLAY_RTT = re.compile(r"Server round trip (\d+(?:\.\d+)?) s")
 
 
 @contextmanager
-def record_requests(backend):
+def record_requests(backend, *, workflow=False):
     requests = []
     with httpx2.Client(base_url=str(backend.base_url), timeout=15, trust_env=False) as upstream:
         class Relay(BaseHTTPRequestHandler):
@@ -162,9 +162,17 @@ def record_requests(backend):
 
             def forward(self, body=None):
                 started = perf_counter_ns()
+                timeout = {
+                    "/recruitment/documents/context": 600,
+                    "/recruitment/prepare-ai-tool": 130,
+                    "/recruitment/evaluate-preparedness": 30,
+                    "/recruitment/live-call/summary": 35,
+                }.get(self.path, 15)
                 response = upstream.request(self.command, self.path, content=body,
-                                            headers={"Content-Type": "application/json"})
-                elapsed = (perf_counter_ns() - started) / 1e6
+                                            headers={"Content-Type": self.headers.get("Content-Type", "application/json")},
+                                            timeout=timeout)
+                completed = perf_counter_ns()
+                elapsed = (completed - started) / 1e6
                 if self.path == "/recruitment/live-call/inference":
                     payload = json.loads(body)
                     reply = response.json()
@@ -175,12 +183,28 @@ def record_requests(backend):
                         "turn_id": payload["turn_id"],
                         "session_continued": reply.pop("session_id", None) == payload["session_id"],
                         "response": reply,
+                        "path": self.path,
+                        "request_ms": started / 1e6,
+                        "response_ms": completed / 1e6,
+                    })
+                elif workflow and self.command == "POST":
+                    reply = response.json()
+                    session_ready = bool(reply.pop("session_id", None))
+                    requests.append({
+                        "path": self.path, "status": response.status_code, "server_rtt_ms": elapsed,
+                        "request_ms": started / 1e6, "response_ms": completed / 1e6,
+                        "session_ready": session_ready, "response": reply,
+                        "transcript": json.loads(body)["transcript"]
+                        if self.path == "/recruitment/live-call/summary" else None,
                     })
                 self.send_response(response.status_code)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(response.content)))
                 self.end_headers()
-                self.wfile.write(response.content)
+                try:
+                    self.wfile.write(response.content)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass  # The desktop may cancel an in-flight suggestion when stopping.
 
             def log_message(self, *_):
                 pass
@@ -195,7 +219,7 @@ def record_requests(backend):
                 worker.join()
 
 
-def build_harness(root, desktop, dotnet):
+def build_harness(root, desktop, dotnet, program=PROGRAM):
     project = root / "DesktopReplay.csproj"
     project.write_text(
         '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
@@ -204,7 +228,7 @@ def build_harness(root, desktop, dotnet):
         f'<Reference Include="MedFlow.Desktop"><HintPath>{escape(str(desktop))}</HintPath></Reference>'
         '</ItemGroup></Project>', encoding="utf-8",
     )
-    (root / "Program.cs").write_text(PROGRAM, encoding="utf-8")
+    (root / "Program.cs").write_text(program, encoding="utf-8")
     subprocess.run([dotnet, "build", str(project), "-c", "Release", "-v", "quiet"], check=True)
     return root / "bin/Release/net10.0-windows/DesktopReplay.dll"
 

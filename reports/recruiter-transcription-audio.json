@@ -1,0 +1,1482 @@
+{
+  "profile": "staffing-balanced",
+  "model": "ggml-base.en-q8_0.bin",
+  "model_sha256": "a4d4a0768075e13cfd7e19df3ae2dbc4a68d37d36a7dad45e8410c9a34f8c87e",
+  "boundary": "Independent synthetic audio speech end to finalized Whisper text. Uses the Windows helper capture queues, resampler, VAD and Whisper with real-time PCM. Excludes physical devices, Meet, model suggestion inference and desktop display.",
+  "cases": [
+    {
+      "suite": "v1",
+      "family": "access-interview",
+      "manifest_sha256": "9921596d7eac04a7f7b13dfd1abdddebd84a63c7c9af7fc808fa9f658cff8877",
+      "events": [
+        {
+          "source": "System",
+          "start_ms": 47.00250000040978,
+          "commit_ms": 869.0025000004098,
+          "finished_ms": 997.0222,
+          "text": "",
+          "decode_ms": 123.0417
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 1049.0025000004098,
+          "commit_ms": 4225.00250000041,
+          "finished_ms": 4321.0309,
+          "text": "Tell me about your interpreter scheduling experience.",
+          "decode_ms": 90.6524
+        },
+        {
+          "source": "System",
+          "start_ms": 4761.00250000041,
+          "commit_ms": 7885.00250000041,
+          "finished_ms": 7979.7559,
+          "text": "I rooted interpreter requests for three years.",
+          "decode_ms": 90.0902
+        },
+        {
+          "source": "System",
+          "start_ms": 8180.00250000041,
+          "commit_ms": 10142.00250000041,
+          "finished_ms": 10228.0956,
+          "text": "Who leads the next interview?",
+          "decode_ms": 79.9326
+        },
+        {
+          "source": "System",
+          "start_ms": 10428.00250000041,
+          "commit_ms": 11688.00250000041,
+          "finished_ms": 11784.546,
+          "text": "and how long.",
+          "decode_ms": 90.0433
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 11029.00250000041,
+          "commit_ms": 12748.00250000041,
+          "finished_ms": 12832.9813,
+          "text": "Can you attend the interview?",
+          "decode_ms": 84.1347
+        },
+        {
+          "source": "System",
+          "start_ms": 13228.00250000041,
+          "commit_ms": 15546.00250000041,
+          "finished_ms": 15654.3339,
+          "text": "I can attend the panel on Thursday.",
+          "decode_ms": 99.559
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 15845.00250000041,
+          "commit_ms": 17968.00250000041,
+          "finished_ms": 18064.8757,
+          "text": "Which email is best for the invite?",
+          "decode_ms": 91.3899
+        },
+        {
+          "source": "System",
+          "start_ms": 18544.00250000041,
+          "commit_ms": 21129.00250000041,
+          "finished_ms": 21235.9971,
+          "text": "Use my personal email for the invite.",
+          "decode_ms": 104.1289
+        }
+      ],
+      "references": [
+        {
+          "source": "Microphone",
+          "reference": "Tell me about your interpreter scheduling experience.",
+          "start_ms": 1000.0,
+          "end_ms": 3906.4375,
+          "turn": 1,
+          "line": 1,
+          "stamp": "[10:01:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I routed interpreter requests for three years.",
+          "start_ms": 4726.4375,
+          "end_ms": 7315.375,
+          "turn": 1,
+          "line": 2,
+          "stamp": "[10:01:10]"
+        },
+        {
+          "source": "System",
+          "reference": "Who leads the next interview?",
+          "start_ms": 8135.375,
+          "end_ms": 9561.875,
+          "turn": 2,
+          "line": 1,
+          "stamp": "[10:02:10]"
+        },
+        {
+          "source": "System",
+          "reference": "And how long?",
+          "start_ms": 10381.875,
+          "end_ms": 11117.625,
+          "turn": 3,
+          "line": 1,
+          "stamp": "[10:03:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Can you attend the interview?",
+          "start_ms": 10977.625,
+          "end_ms": 12367.0,
+          "turn": 4,
+          "line": 1,
+          "stamp": "[10:04:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I can attend the panel on Thursday.",
+          "start_ms": 13187.0,
+          "end_ms": 14964.25,
+          "turn": 4,
+          "line": 2,
+          "stamp": "[10:04:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Which email is best for the invite?",
+          "start_ms": 15784.25,
+          "end_ms": 17676.125,
+          "turn": 5,
+          "line": 1,
+          "stamp": "[10:05:00]"
+        },
+        {
+          "source": "System",
+          "reference": "Use my personal email for the invite.",
+          "start_ms": 18496.125,
+          "end_ms": 20585.4375,
+          "turn": 5,
+          "line": 2,
+          "stamp": "[10:05:10]"
+        }
+      ],
+      "channels": {
+        "Microphone": {
+          "lines": 3,
+          "word_errors": 0,
+          "reference_words": 19,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 414.59339999999975,
+          "p95_ms": 465.98129999999946,
+          "max_ms": 465.98129999999946,
+          "within_800_ms": 3,
+          "details": [
+            {
+              "source": "Microphone",
+              "reference": "Tell me about your interpreter scheduling experience.",
+              "start_ms": 1000.0,
+              "end_ms": 3906.4375,
+              "turn": 1,
+              "line": 1,
+              "stamp": "[10:01:00]",
+              "recognized": [
+                "Tell me about your interpreter scheduling experience."
+              ],
+              "latency_ms": 414.59339999999975
+            },
+            {
+              "source": "Microphone",
+              "reference": "Can you attend the interview?",
+              "start_ms": 10977.625,
+              "end_ms": 12367.0,
+              "turn": 4,
+              "line": 1,
+              "stamp": "[10:04:00]",
+              "recognized": [
+                "Can you attend the interview?"
+              ],
+              "latency_ms": 465.98129999999946
+            },
+            {
+              "source": "Microphone",
+              "reference": "Which email is best for the invite?",
+              "start_ms": 15784.25,
+              "end_ms": 17676.125,
+              "turn": 5,
+              "line": 1,
+              "stamp": "[10:05:00]",
+              "recognized": [
+                "Which email is best for the invite?"
+              ],
+              "latency_ms": 388.7507000000005
+            }
+          ]
+        },
+        "System": {
+          "lines": 5,
+          "word_errors": 1,
+          "reference_words": 29,
+          "wer_pct": 3.4482758620689653,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 666.2206000000006,
+          "p95_ms": 690.0838999999996,
+          "max_ms": 690.0838999999996,
+          "within_800_ms": 5,
+          "details": [
+            {
+              "source": "System",
+              "reference": "I routed interpreter requests for three years.",
+              "start_ms": 4726.4375,
+              "end_ms": 7315.375,
+              "turn": 1,
+              "line": 2,
+              "stamp": "[10:01:10]",
+              "recognized": [
+                "I rooted interpreter requests for three years."
+              ],
+              "latency_ms": 664.3809000000001
+            },
+            {
+              "source": "System",
+              "reference": "Who leads the next interview?",
+              "start_ms": 8135.375,
+              "end_ms": 9561.875,
+              "turn": 2,
+              "line": 1,
+              "stamp": "[10:02:10]",
+              "recognized": [
+                "Who leads the next interview?"
+              ],
+              "latency_ms": 666.2206000000006
+            },
+            {
+              "source": "System",
+              "reference": "And how long?",
+              "start_ms": 10381.875,
+              "end_ms": 11117.625,
+              "turn": 3,
+              "line": 1,
+              "stamp": "[10:03:10]",
+              "recognized": [
+                "and how long."
+              ],
+              "latency_ms": 666.9210000000003
+            },
+            {
+              "source": "System",
+              "reference": "I can attend the panel on Thursday.",
+              "start_ms": 13187.0,
+              "end_ms": 14964.25,
+              "turn": 4,
+              "line": 2,
+              "stamp": "[10:04:10]",
+              "recognized": [
+                "I can attend the panel on Thursday."
+              ],
+              "latency_ms": 690.0838999999996
+            },
+            {
+              "source": "System",
+              "reference": "Use my personal email for the invite.",
+              "start_ms": 18496.125,
+              "end_ms": 20585.4375,
+              "turn": 5,
+              "line": 2,
+              "stamp": "[10:05:10]",
+              "recognized": [
+                "Use my personal email for the invite."
+              ],
+              "latency_ms": 650.5596000000005
+            }
+          ]
+        }
+      }
+    },
+    {
+      "suite": "v2-tenure-dates",
+      "family": "intake-supervisor",
+      "manifest_sha256": "84e2f3fccd809d8465fcbdd777526f3a2f4e80f752df82bef427919fdf15edc3",
+      "events": [
+        {
+          "source": "System",
+          "start_ms": 41.21490000002086,
+          "commit_ms": 865.2149000000209,
+          "finished_ms": 951.1522,
+          "text": "",
+          "decode_ms": 75.3852
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 1045.2149000000209,
+          "commit_ms": 4044.214900000021,
+          "finished_ms": 4139.0405,
+          "text": "When did you supervise intake at Eastern Access?",
+          "decode_ms": 92.1955
+        },
+        {
+          "source": "System",
+          "start_ms": 4569.214900000021,
+          "commit_ms": 9743.21490000002,
+          "finished_ms": 9884.9913,
+          "text": "I supervised intake at Easton from 2018 until 2021.",
+          "decode_ms": 130.592
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 10083.21490000002,
+          "commit_ms": 12282.21490000002,
+          "finished_ms": 12379.4194,
+          "text": "Which dates belong to the Eastern Roll.",
+          "decode_ms": 90.6031
+        },
+        {
+          "source": "System",
+          "start_ms": 12864.21490000002,
+          "commit_ms": 17330.21490000002,
+          "finished_ms": 17435.905,
+          "text": "I started at Easton in 2020 and left in 2024.",
+          "decode_ms": 96.9588
+        },
+        {
+          "source": "System",
+          "start_ms": 17646.21490000002,
+          "commit_ms": 19363.21490000002,
+          "finished_ms": 19461.0458,
+          "text": "I mixed up the dates.",
+          "decode_ms": 92.6908
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 18729.21490000002,
+          "commit_ms": 21281.21490000002,
+          "finished_ms": 21376.3324,
+          "text": "How many people reported directly to you?",
+          "decode_ms": 93.7579
+        },
+        {
+          "source": "System",
+          "start_ms": 21749.21490000002,
+          "commit_ms": 24225.21490000002,
+          "finished_ms": 24320.4595,
+          "text": "Four people reported directly to me.",
+          "decode_ms": 91.5257
+        },
+        {
+          "source": "System",
+          "start_ms": 24520.21490000002,
+          "commit_ms": 27268.21490000002,
+          "finished_ms": 27363.8112,
+          "text": "Who runs the next interview and how long is it?",
+          "decode_ms": 92.2965
+        },
+        {
+          "source": "System",
+          "start_ms": 27542.21490000002,
+          "commit_ms": 29186.21490000002,
+          "finished_ms": 29272.219,
+          "text": "Thanks for Explaining",
+          "decode_ms": 83.4445
+        }
+      ],
+      "references": [
+        {
+          "source": "Microphone",
+          "reference": "When did you supervise intake at Easton Access?",
+          "start_ms": 1000.0,
+          "end_ms": 3710.1875,
+          "turn": 1,
+          "line": 1,
+          "stamp": "[11:01:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I supervised intake at Easton from 2018 until 2021.",
+          "start_ms": 4530.1875,
+          "end_ms": 9210.25,
+          "turn": 1,
+          "line": 2,
+          "stamp": "[11:01:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Which dates belong to the Easton role?",
+          "start_ms": 10030.25,
+          "end_ms": 11998.375,
+          "turn": 2,
+          "line": 1,
+          "stamp": "[11:02:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I started at Easton in 2020 and left in 2024. I mixed up the dates.",
+          "start_ms": 12818.375,
+          "end_ms": 18797.8125,
+          "turn": 2,
+          "line": 2,
+          "stamp": "[11:02:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "How many people reported directly to you?",
+          "start_ms": 18657.8125,
+          "end_ms": 20889.125,
+          "turn": 3,
+          "line": 1,
+          "stamp": "[11:03:00]"
+        },
+        {
+          "source": "System",
+          "reference": "Four people reported directly to me.",
+          "start_ms": 21709.125,
+          "end_ms": 23650.75,
+          "turn": 3,
+          "line": 2,
+          "stamp": "[11:03:10]"
+        },
+        {
+          "source": "System",
+          "reference": "Who runs the next interview and how long is it?",
+          "start_ms": 24470.75,
+          "end_ms": 26692.25,
+          "turn": 4,
+          "line": 1,
+          "stamp": "[11:04:10]"
+        },
+        {
+          "source": "System",
+          "reference": "Thanks for explaining.",
+          "start_ms": 27512.25,
+          "end_ms": 28607.875,
+          "turn": 5,
+          "line": 1,
+          "stamp": "[11:05:10]"
+        }
+      ],
+      "channels": {
+        "Microphone": {
+          "lines": 3,
+          "word_errors": 3,
+          "reference_words": 22,
+          "wer_pct": 13.636363636363637,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 428.85300000000007,
+          "p95_ms": 487.2073999999993,
+          "max_ms": 487.2073999999993,
+          "within_800_ms": 3,
+          "details": [
+            {
+              "source": "Microphone",
+              "reference": "When did you supervise intake at Easton Access?",
+              "start_ms": 1000.0,
+              "end_ms": 3710.1875,
+              "turn": 1,
+              "line": 1,
+              "stamp": "[11:01:00]",
+              "recognized": [
+                "When did you supervise intake at Eastern Access?"
+              ],
+              "latency_ms": 428.85300000000007
+            },
+            {
+              "source": "Microphone",
+              "reference": "Which dates belong to the Easton role?",
+              "start_ms": 10030.25,
+              "end_ms": 11998.375,
+              "turn": 2,
+              "line": 1,
+              "stamp": "[11:02:00]",
+              "recognized": [
+                "Which dates belong to the Eastern Roll."
+              ],
+              "latency_ms": 381.0444000000007
+            },
+            {
+              "source": "Microphone",
+              "reference": "How many people reported directly to you?",
+              "start_ms": 18657.8125,
+              "end_ms": 20889.125,
+              "turn": 3,
+              "line": 1,
+              "stamp": "[11:03:00]",
+              "recognized": [
+                "How many people reported directly to you?"
+              ],
+              "latency_ms": 487.2073999999993
+            }
+          ]
+        },
+        "System": {
+          "lines": 5,
+          "word_errors": 0,
+          "reference_words": 43,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 1,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 669.7095000000008,
+          "p95_ms": 674.7412999999997,
+          "max_ms": 674.7412999999997,
+          "within_800_ms": 5,
+          "details": [
+            {
+              "source": "System",
+              "reference": "I supervised intake at Easton from 2018 until 2021.",
+              "start_ms": 4530.1875,
+              "end_ms": 9210.25,
+              "turn": 1,
+              "line": 2,
+              "stamp": "[11:01:10]",
+              "recognized": [
+                "I supervised intake at Easton from 2018 until 2021."
+              ],
+              "latency_ms": 674.7412999999997
+            },
+            {
+              "source": "System",
+              "reference": "I started at Easton in 2020 and left in 2024. I mixed up the dates.",
+              "start_ms": 12818.375,
+              "end_ms": 18797.8125,
+              "turn": 2,
+              "line": 2,
+              "stamp": "[11:02:10]",
+              "recognized": [
+                "I started at Easton in 2020 and left in 2024.",
+                "I mixed up the dates."
+              ],
+              "latency_ms": 663.2332999999999
+            },
+            {
+              "source": "System",
+              "reference": "Four people reported directly to me.",
+              "start_ms": 21709.125,
+              "end_ms": 23650.75,
+              "turn": 3,
+              "line": 2,
+              "stamp": "[11:03:10]",
+              "recognized": [
+                "Four people reported directly to me."
+              ],
+              "latency_ms": 669.7095000000008
+            },
+            {
+              "source": "System",
+              "reference": "Who runs the next interview and how long is it?",
+              "start_ms": 24470.75,
+              "end_ms": 26692.25,
+              "turn": 4,
+              "line": 1,
+              "stamp": "[11:04:10]",
+              "recognized": [
+                "Who runs the next interview and how long is it?"
+              ],
+              "latency_ms": 671.5612000000001
+            },
+            {
+              "source": "System",
+              "reference": "Thanks for explaining.",
+              "start_ms": 27512.25,
+              "end_ms": 28607.875,
+              "turn": 5,
+              "line": 1,
+              "stamp": "[11:05:10]",
+              "recognized": [
+                "Thanks for Explaining"
+              ],
+              "latency_ms": 664.344000000001
+            }
+          ]
+        }
+      }
+    },
+    {
+      "suite": "v3-scope-credentials",
+      "family": "records-credential",
+      "manifest_sha256": "77147505bc251311c1b490b6afaf21570b9950122ce8e0fdc4553a67c86b5284",
+      "events": [
+        {
+          "source": "System",
+          "start_ms": 41.8636999996379,
+          "commit_ms": 869.8636999996379,
+          "finished_ms": 988.7189,
+          "text": "",
+          "decode_ms": 116.0496
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 1039.863699999638,
+          "commit_ms": 4482.863699999638,
+          "finished_ms": 4589.8492,
+          "text": "Do you have secure records coordinator certification?",
+          "decode_ms": 101.1849
+        },
+        {
+          "source": "System",
+          "start_ms": 4928.863699999638,
+          "commit_ms": 8988.863699999638,
+          "finished_ms": 9088.0644,
+          "text": "I now hold active secure records coordinator certification.",
+          "decode_ms": 90.5444
+        },
+        {
+          "source": "System",
+          "start_ms": 9288.863699999638,
+          "commit_ms": 12464.863699999638,
+          "finished_ms": 12595.0801,
+          "text": "Can I interview before I have an active certificate?",
+          "decode_ms": 120.6042
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 12805.863699999638,
+          "commit_ms": 14682.863699999638,
+          "finished_ms": 14768.1184,
+          "text": "What is your certificate number?",
+          "decode_ms": 79.8694
+        },
+        {
+          "source": "System",
+          "start_ms": 14204.863699999638,
+          "commit_ms": 18902.863699999638,
+          "finished_ms": 19021.3953,
+          "text": "The certificate number is SRC 4381.",
+          "decode_ms": 110.0345
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 19222.863699999638,
+          "commit_ms": 21162.863699999638,
+          "finished_ms": 21248.5911,
+          "text": "Can you attend the records panel?",
+          "decode_ms": 82.0497
+        },
+        {
+          "source": "System",
+          "start_ms": 21641.863699999638,
+          "commit_ms": 22929.863699999638,
+          "finished_ms": 23016.3723,
+          "text": "I can attend.",
+          "decode_ms": 83.399
+        }
+      ],
+      "references": [
+        {
+          "source": "Microphone",
+          "reference": "Do you have Secure Records Coordinator certification?",
+          "start_ms": 1000.0,
+          "end_ms": 4063.75,
+          "turn": 1,
+          "line": 1,
+          "stamp": "[11:01:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I now hold active Secure Records Coordinator certification.",
+          "start_ms": 4883.75,
+          "end_ms": 8424.25,
+          "turn": 1,
+          "line": 2,
+          "stamp": "[11:01:10]"
+        },
+        {
+          "source": "System",
+          "reference": "Can I interview before I have an active certificate?",
+          "start_ms": 9244.25,
+          "end_ms": 11929.625,
+          "turn": 2,
+          "line": 1,
+          "stamp": "[11:02:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "What is your certificate number?",
+          "start_ms": 12749.625,
+          "end_ms": 14297.9375,
+          "turn": 3,
+          "line": 1,
+          "stamp": "[11:03:00]"
+        },
+        {
+          "source": "System",
+          "reference": "The certificate number is SRC 4381.",
+          "start_ms": 14157.9375,
+          "end_ms": 18344.125,
+          "turn": 3,
+          "line": 2,
+          "stamp": "[11:03:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Can you attend the records panel?",
+          "start_ms": 19164.125,
+          "end_ms": 20794.75,
+          "turn": 4,
+          "line": 1,
+          "stamp": "[11:04:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I can attend.",
+          "start_ms": 21614.75,
+          "end_ms": 22365.8125,
+          "turn": 4,
+          "line": 2,
+          "stamp": "[11:04:10]"
+        }
+      ],
+      "channels": {
+        "Microphone": {
+          "lines": 3,
+          "word_errors": 0,
+          "reference_words": 18,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 470.1808999999994,
+          "p95_ms": 526.0991999999997,
+          "max_ms": 526.0991999999997,
+          "within_800_ms": 3,
+          "details": [
+            {
+              "source": "Microphone",
+              "reference": "Do you have Secure Records Coordinator certification?",
+              "start_ms": 1000.0,
+              "end_ms": 4063.75,
+              "turn": 1,
+              "line": 1,
+              "stamp": "[11:01:00]",
+              "recognized": [
+                "Do you have secure records coordinator certification?"
+              ],
+              "latency_ms": 526.0991999999997
+            },
+            {
+              "source": "Microphone",
+              "reference": "What is your certificate number?",
+              "start_ms": 12749.625,
+              "end_ms": 14297.9375,
+              "turn": 3,
+              "line": 1,
+              "stamp": "[11:03:00]",
+              "recognized": [
+                "What is your certificate number?"
+              ],
+              "latency_ms": 470.1808999999994
+            },
+            {
+              "source": "Microphone",
+              "reference": "Can you attend the records panel?",
+              "start_ms": 19164.125,
+              "end_ms": 20794.75,
+              "turn": 4,
+              "line": 1,
+              "stamp": "[11:04:00]",
+              "recognized": [
+                "Can you attend the records panel?"
+              ],
+              "latency_ms": 453.84110000000146
+            }
+          ]
+        },
+        "System": {
+          "lines": 4,
+          "word_errors": 0,
+          "reference_words": 26,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 664.6347499999993,
+          "p95_ms": 677.2703000000001,
+          "max_ms": 677.2703000000001,
+          "within_800_ms": 4,
+          "details": [
+            {
+              "source": "System",
+              "reference": "I now hold active Secure Records Coordinator certification.",
+              "start_ms": 4883.75,
+              "end_ms": 8424.25,
+              "turn": 1,
+              "line": 2,
+              "stamp": "[11:01:10]",
+              "recognized": [
+                "I now hold active secure records coordinator certification."
+              ],
+              "latency_ms": 663.8143999999993
+            },
+            {
+              "source": "System",
+              "reference": "Can I interview before I have an active certificate?",
+              "start_ms": 9244.25,
+              "end_ms": 11929.625,
+              "turn": 2,
+              "line": 1,
+              "stamp": "[11:02:10]",
+              "recognized": [
+                "Can I interview before I have an active certificate?"
+              ],
+              "latency_ms": 665.4550999999992
+            },
+            {
+              "source": "System",
+              "reference": "The certificate number is SRC 4381.",
+              "start_ms": 14157.9375,
+              "end_ms": 18344.125,
+              "turn": 3,
+              "line": 2,
+              "stamp": "[11:03:10]",
+              "recognized": [
+                "The certificate number is SRC 4381."
+              ],
+              "latency_ms": 677.2703000000001
+            },
+            {
+              "source": "System",
+              "reference": "I can attend.",
+              "start_ms": 21614.75,
+              "end_ms": 22365.8125,
+              "turn": 4,
+              "line": 2,
+              "stamp": "[11:04:10]",
+              "recognized": [
+                "I can attend."
+              ],
+              "latency_ms": 650.5597999999991
+            }
+          ]
+        }
+      }
+    },
+    {
+      "suite": "v4-numbers-authority",
+      "family": "regional-pay",
+      "manifest_sha256": "f12debd621d0d63f41522cf4b8c5a4984f916d7a3e9941693aef2f57bca85246",
+      "events": [
+        {
+          "source": "System",
+          "start_ms": 41.81570000015199,
+          "commit_ms": 865.815700000152,
+          "finished_ms": 954.2,
+          "text": "",
+          "decode_ms": 78.7186
+        },
+        {
+          "source": "System",
+          "start_ms": 1049.815700000152,
+          "commit_ms": 3569.815700000152,
+          "finished_ms": 3690.3036,
+          "text": "What is the approved annual base range?",
+          "decode_ms": 114.3708
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 3861.815700000152,
+          "commit_ms": 5879.815700000152,
+          "finished_ms": 5978.9481,
+          "text": "What is your target annual base?",
+          "decode_ms": 87.8953
+        },
+        {
+          "source": "System",
+          "start_ms": 6405.815700000152,
+          "commit_ms": 10700.815700000152,
+          "finished_ms": 10807.407,
+          "text": "My annual base target is $115,000.",
+          "decode_ms": 96.7033
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 11006.815700000152,
+          "commit_ms": 13740.815700000152,
+          "finished_ms": 13846.8051,
+          "text": "What target would you use if we stay in range?",
+          "decode_ms": 95.2432
+        },
+        {
+          "source": "System",
+          "start_ms": 13244.815700000152,
+          "commit_ms": 17946.815700000152,
+          "finished_ms": 18053.3116,
+          "text": "My revised annual base target is $105,000.",
+          "decode_ms": 102.4977
+        },
+        {
+          "source": "System",
+          "start_ms": 18220.815700000152,
+          "commit_ms": 20961.815700000152,
+          "finished_ms": 21056.1088,
+          "text": "Could you read back my revised base target?",
+          "decode_ms": 90.3274
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 21286.815700000152,
+          "commit_ms": 22480.815700000152,
+          "finished_ms": 22577.2874,
+          "text": "When can you start?",
+          "decode_ms": 85.6933
+        },
+        {
+          "source": "System",
+          "start_ms": 23107.815700000152,
+          "commit_ms": 24962.815700000152,
+          "finished_ms": 25059.4332,
+          "text": "I can start March 9.",
+          "decode_ms": 85.6239
+        }
+      ],
+      "references": [
+        {
+          "source": "System",
+          "reference": "What is the approved annual base range?",
+          "start_ms": 1000.0,
+          "end_ms": 2989.375,
+          "turn": 1,
+          "line": 1,
+          "stamp": "[11:01:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "What is your target annual base?",
+          "start_ms": 3809.375,
+          "end_ms": 5547.0,
+          "turn": 2,
+          "line": 1,
+          "stamp": "[11:02:00]"
+        },
+        {
+          "source": "System",
+          "reference": "My annual base target is $115,000.",
+          "start_ms": 6367.0,
+          "end_ms": 10124.625,
+          "turn": 2,
+          "line": 2,
+          "stamp": "[11:02:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "What target would you use if we stay in range?",
+          "start_ms": 10944.625,
+          "end_ms": 13340.8125,
+          "turn": 3,
+          "line": 1,
+          "stamp": "[11:03:00]"
+        },
+        {
+          "source": "System",
+          "reference": "My revised annual base target is $105,000.",
+          "start_ms": 13200.8125,
+          "end_ms": 17364.375,
+          "turn": 3,
+          "line": 2,
+          "stamp": "[11:03:10]"
+        },
+        {
+          "source": "System",
+          "reference": "Could you read back my revised base target?",
+          "start_ms": 18184.375,
+          "end_ms": 20406.375,
+          "turn": 4,
+          "line": 1,
+          "stamp": "[11:04:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "When can you start?",
+          "start_ms": 21226.375,
+          "end_ms": 22250.1875,
+          "turn": 5,
+          "line": 1,
+          "stamp": "[11:05:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I can start March ninth.",
+          "start_ms": 23070.1875,
+          "end_ms": 24399.6875,
+          "turn": 5,
+          "line": 2,
+          "stamp": "[11:05:10]"
+        }
+      ],
+      "channels": {
+        "Microphone": {
+          "lines": 3,
+          "word_errors": 0,
+          "reference_words": 20,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 431.9480999999996,
+          "p95_ms": 505.9925999999996,
+          "max_ms": 505.9925999999996,
+          "within_800_ms": 3,
+          "details": [
+            {
+              "source": "Microphone",
+              "reference": "What is your target annual base?",
+              "start_ms": 3809.375,
+              "end_ms": 5547.0,
+              "turn": 2,
+              "line": 1,
+              "stamp": "[11:02:00]",
+              "recognized": [
+                "What is your target annual base?"
+              ],
+              "latency_ms": 431.9480999999996
+            },
+            {
+              "source": "Microphone",
+              "reference": "What target would you use if we stay in range?",
+              "start_ms": 10944.625,
+              "end_ms": 13340.8125,
+              "turn": 3,
+              "line": 1,
+              "stamp": "[11:03:00]",
+              "recognized": [
+                "What target would you use if we stay in range?"
+              ],
+              "latency_ms": 505.9925999999996
+            },
+            {
+              "source": "Microphone",
+              "reference": "When can you start?",
+              "start_ms": 21226.375,
+              "end_ms": 22250.1875,
+              "turn": 5,
+              "line": 1,
+              "stamp": "[11:05:00]",
+              "recognized": [
+                "When can you start?"
+              ],
+              "latency_ms": 327.09990000000107
+            }
+          ]
+        },
+        "System": {
+          "lines": 5,
+          "word_errors": 0,
+          "reference_words": 33,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 682.7819999999992,
+          "p95_ms": 700.9286000000002,
+          "max_ms": 700.9286000000002,
+          "within_800_ms": 5,
+          "details": [
+            {
+              "source": "System",
+              "reference": "What is the approved annual base range?",
+              "start_ms": 1000.0,
+              "end_ms": 2989.375,
+              "turn": 1,
+              "line": 1,
+              "stamp": "[11:01:10]",
+              "recognized": [
+                "What is the approved annual base range?"
+              ],
+              "latency_ms": 700.9286000000002
+            },
+            {
+              "source": "System",
+              "reference": "My annual base target is $115,000.",
+              "start_ms": 6367.0,
+              "end_ms": 10124.625,
+              "turn": 2,
+              "line": 2,
+              "stamp": "[11:02:10]",
+              "recognized": [
+                "My annual base target is $115,000."
+              ],
+              "latency_ms": 682.7819999999992
+            },
+            {
+              "source": "System",
+              "reference": "My revised annual base target is $105,000.",
+              "start_ms": 13200.8125,
+              "end_ms": 17364.375,
+              "turn": 3,
+              "line": 2,
+              "stamp": "[11:03:10]",
+              "recognized": [
+                "My revised annual base target is $105,000."
+              ],
+              "latency_ms": 688.9366000000009
+            },
+            {
+              "source": "System",
+              "reference": "Could you read back my revised base target?",
+              "start_ms": 18184.375,
+              "end_ms": 20406.375,
+              "turn": 4,
+              "line": 1,
+              "stamp": "[11:04:10]",
+              "recognized": [
+                "Could you read back my revised base target?"
+              ],
+              "latency_ms": 649.7338000000018
+            },
+            {
+              "source": "System",
+              "reference": "I can start March ninth.",
+              "start_ms": 23070.1875,
+              "end_ms": 24399.6875,
+              "turn": 5,
+              "line": 2,
+              "stamp": "[11:05:10]",
+              "recognized": [
+                "I can start March 9."
+              ],
+              "latency_ms": 659.7456999999995
+            }
+          ]
+        }
+      }
+    },
+    {
+      "suite": "v5-context-recovery",
+      "family": "release-handoff",
+      "manifest_sha256": "0309d2ffd405e7486e5ebfd7a47757e40610fb228ef1021f7748ed01359ea06e",
+      "events": [
+        {
+          "source": "System",
+          "start_ms": 41.627999999560416,
+          "commit_ms": 866.6279999995604,
+          "finished_ms": 954.2421,
+          "text": "",
+          "decode_ms": 83.3174
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 1100.6279999995604,
+          "commit_ms": 3925.6279999995604,
+          "finished_ms": 4034.5443,
+          "text": "Who signed the releases on your previous assignment?",
+          "decode_ms": 97.2353
+        },
+        {
+          "source": "System",
+          "start_ms": 4422.62799999956,
+          "commit_ms": 6761.62799999956,
+          "finished_ms": 6894.4808,
+          "text": "I signed all releases myself.",
+          "decode_ms": 129.1449
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 7186.62799999956,
+          "commit_ms": 9447.62799999956,
+          "finished_ms": 9553.4817,
+          "text": "Please clarify who approved the releases.",
+          "decode_ms": 104.7681
+        },
+        {
+          "source": "System",
+          "start_ms": 10148.62799999956,
+          "commit_ms": 12908.62799999956,
+          "finished_ms": 13003.7486,
+          "text": "The program manager signed every release.",
+          "decode_ms": 84.739
+        },
+        {
+          "source": "System",
+          "start_ms": 13245.62799999956,
+          "commit_ms": 15269.62799999956,
+          "finished_ms": 15367.5043,
+          "text": "I coordinated the handoff.",
+          "decode_ms": 88.1419
+        },
+        {
+          "source": "System",
+          "start_ms": 15546.62799999956,
+          "commit_ms": 18341.62799999956,
+          "finished_ms": 18438.4659,
+          "text": "Who can verify an unclear release record?",
+          "decode_ms": 94.4749
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 18681.62799999956,
+          "commit_ms": 20900.62799999956,
+          "finished_ms": 20987.1688,
+          "text": "Can you work on site every Friday?",
+          "decode_ms": 84.1431
+        },
+        {
+          "source": "System",
+          "start_ms": 21367.62799999956,
+          "commit_ms": 24469.62799999956,
+          "finished_ms": 24567.2609,
+          "text": "Yes, I can work on site every Friday.",
+          "decode_ms": 86.925
+        },
+        {
+          "source": "Microphone",
+          "start_ms": 24810.62799999956,
+          "commit_ms": 26866.62799999956,
+          "finished_ms": 26974.2485,
+          "text": "Which panel slot works for you?",
+          "decode_ms": 96.7359
+        },
+        {
+          "source": "System",
+          "start_ms": 27347.62799999956,
+          "commit_ms": 28764.62799999956,
+          "finished_ms": 28849.9399,
+          "text": "Morning works.",
+          "decode_ms": 76.8951
+        }
+      ],
+      "references": [
+        {
+          "source": "Microphone",
+          "reference": "Who signed the releases on your previous assignment?",
+          "start_ms": 1000.0,
+          "end_ms": 3562.375,
+          "turn": 1,
+          "line": 1,
+          "stamp": "[11:01:00]"
+        },
+        {
+          "source": "System",
+          "reference": "I signed all releases myself.",
+          "start_ms": 4382.375,
+          "end_ms": 6252.75,
+          "turn": 1,
+          "line": 2,
+          "stamp": "[11:01:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Please clarify who approved the releases.",
+          "start_ms": 7072.75,
+          "end_ms": 9274.375,
+          "turn": 2,
+          "line": 1,
+          "stamp": "[11:02:00]"
+        },
+        {
+          "source": "System",
+          "reference": "The program manager signed every release. I coordinated the handoff.",
+          "start_ms": 10094.375,
+          "end_ms": 14679.75,
+          "turn": 2,
+          "line": 2,
+          "stamp": "[11:02:10]"
+        },
+        {
+          "source": "System",
+          "reference": "Who can verify an unclear release record?",
+          "start_ms": 15499.75,
+          "end_ms": 17814.5625,
+          "turn": 3,
+          "line": 1,
+          "stamp": "[11:03:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Can you work onsite every Friday?",
+          "start_ms": 18634.5625,
+          "end_ms": 20508.8125,
+          "turn": 4,
+          "line": 1,
+          "stamp": "[11:04:00]"
+        },
+        {
+          "source": "System",
+          "reference": "Yes, I can work onsite every Friday.",
+          "start_ms": 21328.8125,
+          "end_ms": 23928.75,
+          "turn": 4,
+          "line": 2,
+          "stamp": "[11:04:10]"
+        },
+        {
+          "source": "Microphone",
+          "reference": "Which panel slot works for you?",
+          "start_ms": 24748.75,
+          "end_ms": 26485.1875,
+          "turn": 5,
+          "line": 1,
+          "stamp": "[11:05:00]"
+        },
+        {
+          "source": "System",
+          "reference": "Morning works.",
+          "start_ms": 27305.1875,
+          "end_ms": 28184.625,
+          "turn": 5,
+          "line": 2,
+          "stamp": "[11:05:10]"
+        }
+      ],
+      "channels": {
+        "Microphone": {
+          "lines": 4,
+          "word_errors": 0,
+          "reference_words": 26,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 0,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 475.26279999999974,
+          "p95_ms": 489.0610000000015,
+          "max_ms": 489.0610000000015,
+          "within_800_ms": 4,
+          "details": [
+            {
+              "source": "Microphone",
+              "reference": "Who signed the releases on your previous assignment?",
+              "start_ms": 1000.0,
+              "end_ms": 3562.375,
+              "turn": 1,
+              "line": 1,
+              "stamp": "[11:01:00]",
+              "recognized": [
+                "Who signed the releases on your previous assignment?"
+              ],
+              "latency_ms": 472.1693
+            },
+            {
+              "source": "Microphone",
+              "reference": "Please clarify who approved the releases.",
+              "start_ms": 7072.75,
+              "end_ms": 9274.375,
+              "turn": 2,
+              "line": 1,
+              "stamp": "[11:02:00]",
+              "recognized": [
+                "Please clarify who approved the releases."
+              ],
+              "latency_ms": 279.1067000000003
+            },
+            {
+              "source": "Microphone",
+              "reference": "Can you work onsite every Friday?",
+              "start_ms": 18634.5625,
+              "end_ms": 20508.8125,
+              "turn": 4,
+              "line": 1,
+              "stamp": "[11:04:00]",
+              "recognized": [
+                "Can you work on site every Friday?"
+              ],
+              "latency_ms": 478.35629999999946
+            },
+            {
+              "source": "Microphone",
+              "reference": "Which panel slot works for you?",
+              "start_ms": 24748.75,
+              "end_ms": 26485.1875,
+              "turn": 5,
+              "line": 1,
+              "stamp": "[11:05:00]",
+              "recognized": [
+                "Which panel slot works for you?"
+              ],
+              "latency_ms": 489.0610000000015
+            }
+          ]
+        },
+        "System": {
+          "lines": 5,
+          "word_errors": 0,
+          "reference_words": 31,
+          "wer_pct": 0.0,
+          "missed": 0,
+          "split": 1,
+          "merged": 0,
+          "extra": 0,
+          "p50_ms": 641.7308000000003,
+          "p95_ms": 687.7543000000005,
+          "max_ms": 687.7543000000005,
+          "within_800_ms": 5,
+          "details": [
+            {
+              "source": "System",
+              "reference": "I signed all releases myself.",
+              "start_ms": 4382.375,
+              "end_ms": 6252.75,
+              "turn": 1,
+              "line": 2,
+              "stamp": "[11:01:10]",
+              "recognized": [
+                "I signed all releases myself."
+              ],
+              "latency_ms": 641.7308000000003
+            },
+            {
+              "source": "System",
+              "reference": "The program manager signed every release. I coordinated the handoff.",
+              "start_ms": 10094.375,
+              "end_ms": 14679.75,
+              "turn": 2,
+              "line": 2,
+              "stamp": "[11:02:10]",
+              "recognized": [
+                "The program manager signed every release.",
+                "I coordinated the handoff."
+              ],
+              "latency_ms": 687.7543000000005
+            },
+            {
+              "source": "System",
+              "reference": "Who can verify an unclear release record?",
+              "start_ms": 15499.75,
+              "end_ms": 17814.5625,
+              "turn": 3,
+              "line": 1,
+              "stamp": "[11:03:10]",
+              "recognized": [
+                "Who can verify an unclear release record?"
+              ],
+              "latency_ms": 623.9033999999992
+            },
+            {
+              "source": "System",
+              "reference": "Yes, I can work onsite every Friday.",
+              "start_ms": 21328.8125,
+              "end_ms": 23928.75,
+              "turn": 4,
+              "line": 2,
+              "stamp": "[11:04:10]",
+              "recognized": [
+                "Yes, I can work on site every Friday."
+              ],
+              "latency_ms": 638.5109000000011
+            },
+            {
+              "source": "System",
+              "reference": "Morning works.",
+              "start_ms": 27305.1875,
+              "end_ms": 28184.625,
+              "turn": 5,
+              "line": 2,
+              "stamp": "[11:05:10]",
+              "recognized": [
+                "Morning works."
+              ],
+              "latency_ms": 665.3149000000012
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "complete": true
+}

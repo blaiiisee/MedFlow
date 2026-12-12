@@ -34,7 +34,10 @@ DEFAULT_SYSTEM_SILENCE_MS = 480
 DEFAULT_THREADS = min(6, os.cpu_count() or 1)
 STAFFING_PROFILE = "staffing-balanced"
 STAFFING_MIC_SILENCE_MS = 370
-STAFFING_SYSTEM_SILENCE_MS = 460
+STAFFING_SYSTEM_SILENCE_MS = 300
+STAFFING_SPECULATE_MS = 120
+STAFFING_BRIEF_TURN_MS = 900
+STAFFING_BRIEF_SILENCE_MS = 460
 STAFFING_THREADS = min(8, os.cpu_count() or 1)
 STAFFING_VOCABULARY = (
     "Healthcare staffing interview: work history, job role, referral queue, shift coverage, "
@@ -78,14 +81,18 @@ class TranscriptJob:
 
 
 class SpeechBuffer:
-    """Keep provisional text separate from audio finalized by a pause."""
+    """Buffer each speaker's audio for previews and final segments."""
 
-    def __init__(self, source, is_speech, silence_ms, partial_ms, *, preserve_pauses=False):
+    def __init__(self, source, is_speech, silence_ms, partial_ms, *, preserve_pauses=False, speculate_ms=None,
+                 brief_silence_ms=None):
         self.source = source
         self.is_speech = is_speech
         self.silence_frames = silence_ms // FRAME_MS
         self.partial_frames = partial_ms // FRAME_MS
-        self.pause = PauseScheduler(self.silence_frames)
+        self.speculation_frames = speculate_ms // FRAME_MS if speculate_ms and speculate_ms < silence_ms else None
+        self.brief_silence_frames = brief_silence_ms // FRAME_MS if brief_silence_ms else None
+        self.voiced_frames = 0
+        self.pause = PauseScheduler(self.silence_frames, self.speculation_frames)
         self.preroll = deque(maxlen=200 // FRAME_MS)
         self.frames = []
         self.turn = 0
@@ -93,14 +100,23 @@ class SpeechBuffer:
         self.started_ms = 0
         self.preserve_pauses = preserve_pauses
         self.chunk_has_speech = False
+        self.on_start = None
 
     def observe(self, frame):
         speech = self.is_speech(frame)
+        if speech and self.brief_silence_frames is not None:
+            if not self.pause.active:
+                self.voiced_frames = 0
+            self.voiced_frames += 1
+            brief = self.voiced_frames * FRAME_MS <= STAFFING_BRIEF_TURN_MS
+            self.pause.silence_frames = self.brief_silence_frames if brief else self.silence_frames
         event = self.pause.observe(speech)
         if event == "speech_started":
             self.turn += 1
             self.timestamp = datetime.now().strftime("%H:%M:%S")
             self.started_ms = monotonic_ns() // 1_000_000
+            if self.on_start is not None:
+                self.on_start(self.source, self.started_ms)
             self.frames.extend(self.preroll)
             self.preroll.clear()
         elif not self.frames and not self.pause.active and event != "commit":
@@ -111,14 +127,18 @@ class SpeechBuffer:
         self.chunk_has_speech |= speech
         reached_limit = len(self.frames) == MAX_TURN_FRAMES
         if event == "commit" or reached_limit:
-            trailing = self.silence_frames - 100 // FRAME_MS if event == "commit" else 0
+            trailing = self.pause.silence_frames - 100 // FRAME_MS if event == "commit" else 0
             boundary = "pause" if event == "commit" else "limit"
             job = self.job(final=True, trim_frames=max(0, trailing), boundary=boundary)
             self.frames.clear()
             self.chunk_has_speech = False
             if not self.preserve_pauses:
-                self.pause = PauseScheduler(self.silence_frames)
+                self.pause = PauseScheduler(self.silence_frames, self.speculation_frames)
             return job
+        if event == "speculate" and self.chunk_has_speech:
+            # The eventual pause keeps 100 ms of quiet. Decode that exact snapshot early.
+            return self.job(final=False, trim_frames=max(0, self.pause.quiet_frames - 100 // FRAME_MS),
+                            boundary="speculate")
         if speech and self.partial_frames and len(self.frames) % self.partial_frames == 0:
             return self.job(final=False)
         return None
@@ -130,6 +150,15 @@ class SpeechBuffer:
             frames = []
         return TranscriptJob(self.source, self.turn, self.timestamp, b"".join(frames), final,
                              self.started_ms, boundary, paused_ms)
+
+    def finish(self):
+        if not self.pause.active:
+            return None
+        job = self.job(final=True, boundary="stop")
+        self.frames.clear()
+        self.chunk_has_speech = False
+        self.pause = PauseScheduler(self.silence_frames, self.speculation_frames)
+        return job
 
 
 class WindowsAudioInput:
@@ -157,8 +186,11 @@ class WindowsAudioInput:
         else:
             default_silence = DEFAULT_SYSTEM_SILENCE_MS if is_system else DEFAULT_MIC_SILENCE_MS
         detector = speech_detector(webrtcvad.Vad(2), mic_floor)
+        speculate = STAFFING_SPECULATE_MS if is_system and options.json_lines and options.profile == STAFFING_PROFILE else None
+        brief_silence = STAFFING_BRIEF_SILENCE_MS if speculate and options.silence_ms is None else None
         self.speech = SpeechBuffer(source, detector, options.silence_ms or default_silence, options.partial_ms,
-                                   preserve_pauses=options.json_lines)
+                                   preserve_pauses=options.json_lines, speculate_ms=speculate,
+                                   brief_silence_ms=brief_silence)
 
     def open(self):
         return self.audio.open(format=self.pa.paInt16, channels=self.channels, rate=self.rate,
@@ -184,10 +216,10 @@ class WindowsAudioInput:
             if job := self.speech.observe(frame):
                 yield job
 
-    def read_jobs(self):
+    def read_chunks(self, limit):
         if self.overflow.is_set():
             raise RuntimeError(f"{self.speech.source} capture overflowed. Restart transcription.")
-        for _ in range(10):
+        for _ in range(limit):
             try:
                 data = self.chunks.get_nowait()
             except Empty:
@@ -197,19 +229,31 @@ class WindowsAudioInput:
             mono = samples.mean(axis=1, dtype=self.np.float32).astype(self.np.int16)
             self.pcm.extend(self.resampler.resample_chunk(mono).tobytes())
 
+    def flush_resampler(self):
+        tail = self.resampler.resample_chunk(self.np.empty(0, dtype=self.np.int16), last=True)
+        self.pcm.extend(tail.tobytes())
+        self.resampler.clear()
+        self.pcm.extend(bytes(-len(self.pcm) % FRAME_BYTES))
+
+    def read_jobs(self):
+        self.read_chunks(10)
         yield from self.consume_frames()
 
         # Some render endpoints stop delivering packets when playback goes idle.
-        idle_limit = self.speech.silence_frames * FRAME_MS / 1_000 + 0.15
+        idle_limit = self.speech.pause.silence_frames * FRAME_MS / 1_000 + 0.15
         if self.speech.pause.active and monotonic() - self.last_chunk >= idle_limit:
-            tail = self.resampler.resample_chunk(self.np.empty(0, dtype=self.np.int16), last=True)
-            self.pcm.extend(tail.tobytes())
-            self.resampler.clear()
-            self.pcm.extend(bytes(-len(self.pcm) % FRAME_BYTES))
+            self.flush_resampler()
             yield from self.consume_frames()
             while self.speech.pause.active:
                 if job := self.speech.observe(SILENCE):
                     yield job
+
+    def finish_jobs(self):
+        self.read_chunks(self.chunks.maxsize)
+        self.flush_resampler()
+        yield from self.consume_frames()
+        if job := self.speech.finish():
+            yield job
 
 
 @contextmanager
@@ -288,50 +332,81 @@ def transcribe_job(client, job, *, prompt=None):
     return text, (monotonic_ns() - started) / 1_000_000
 
 
-def listen(client, inputs, streams, stop, *, json_lines, profile="default"):
+def emit_segment(job, text, transcription_ms):
+    emit_event("segment", source=job.source, timestamp=job.timestamp, started_ms=job.started_ms,
+               boundary=job.boundary, text=text, paused_ms=job.paused_ms, transcription_ms=transcription_ms)
+
+
+def listen(client, inputs, streams, stop, *, json_lines, profile="default", finish_requested=None):
     finals = deque()
     partials = {}  # One pending preview per source, superseded by its next preview or final.
     last_preview = {}
+    speculative = {}
     pending = None
+    draining = False
     with ThreadPoolExecutor(max_workers=1) as worker:
-        while not stop.is_set():
-            for source, stream in zip(inputs, streams, strict=True):
-                for job in source.read_jobs():
-                    if job.final:
-                        partials.pop(job.source, None)
-                        finals.append(job)
-                    else:
-                        partials[job.source] = (job, source.speech)
-                if not stream.is_active():
-                    raise RuntimeError(f"{source.speech.source} capture stopped. Check the audio device and restart.")
-            if len(finals) > 16:
-                raise RuntimeError("Transcription fell behind. Try a faster model or disable previews with --partial-ms 0.")
+        while True:
+            if not draining and stop.is_set():
+                if finish_requested is None or not finish_requested.is_set():
+                    return
+                for stream in streams:
+                    stream.stop_stream()
+                partials.clear()
+                for source in inputs:
+                    finals.extend(source.finish_jobs())
+                draining = True
+
+            if not draining:
+                for source, stream in zip(inputs, streams, strict=True):
+                    for job in source.read_jobs():
+                        if job.final:
+                            partials.pop(job.source, None)
+                            finals.append(job)
+                        elif job.boundary != "speculate" or source.speech.pause.active:
+                            partials[job.source] = (job, source.speech)
+                    if not stream.is_active():
+                        raise RuntimeError(f"{source.speech.source} capture stopped. Check the audio device and restart.")
+                if len(finals) > 16:
+                    raise RuntimeError("Transcription fell behind. Try a faster model or disable previews with --partial-ms 0.")
 
             if pending is not None and pending[0].done():
                 future, job, speech = pending
-                text, transcription_ms = future.result()
-                current_preview = speech is not None and speech.pause.active and speech.turn == job.turn
-                if json_lines:
-                    emit_event("segment", source=job.source, timestamp=job.timestamp, started_ms=job.started_ms,
-                               boundary=job.boundary, text=text, paused_ms=job.paused_ms,
-                               transcription_ms=transcription_ms)
-                elif text and (job.final or (current_preview and last_preview.get(job.source) != (job.turn, text))):
-                    label = job.source if job.final else f"{job.source} (partial)"
-                    print(f"[{job.timestamp}] {label}: {text}", flush=True)
-                    last_preview[job.source] = (job.turn, text)
+                if job.boundary == "speculate":
+                    # A provisional decode failure must not fail a call. Final decoding still runs.
+                    if future.exception() is None:
+                        speculative[job.source] = (job, future.result())
+                else:
+                    text, transcription_ms = future.result()
+                    current_preview = speech is not None and speech.pause.active and speech.turn == job.turn
+                    if json_lines:
+                        emit_segment(job, text, transcription_ms)
+                    elif text and (job.final or (current_preview and last_preview.get(job.source) != (job.turn, text))):
+                        label = job.source if job.final else f"{job.source} (partial)"
+                        print(f"[{job.timestamp}] {label}: {text}", flush=True)
+                        last_preview[job.source] = (job.turn, text)
                 pending = None
 
             if pending is None and (finals or partials):
                 if finals:
                     job, speech = finals.popleft(), None
+                    cached = speculative.pop(job.source, None)
+                    if (cached and job.boundary == "pause" and cached[0].turn == job.turn
+                            and cached[0].pcm == job.pcm):
+                        emit_segment(job, *cached[1])
+                        continue
                 else:
                     source = next(iter(partials))
                     job, speech = partials.pop(source)
+                    if job.boundary == "speculate" and (not speech.pause.active or speech.turn != job.turn
+                                                       or speech.pause.quiet_frames < speech.speculation_frames):
+                        continue
                 if profile == STAFFING_PROFILE:
                     future = worker.submit(transcribe_job, client, job, prompt=STAFFING_VOCABULARY)
                 else:
                     future = worker.submit(transcribe_job, client, job)
                 pending = future, job, speech
+            if draining and pending is None:
+                return
             sleep(0.01)
 
 
@@ -342,7 +417,9 @@ def main():
     parser.add_argument("--system-device", type=int, help="WASAPI loopback input index")
     parser.add_argument("--mic-device", type=int, help="WASAPI microphone input index")
     parser.add_argument("--list-devices", action="store_true")
-    parser.add_argument("--json-lines", action="store_true", help="Emit final segments as JSON and stop on stdin EOF.")
+    parser.add_argument("--json-lines", action="store_true",
+                        help="Emit final segments as JSON. Send S on stdin to finish, or close stdin to abort.")
+    parser.add_argument("--speech-events", action="store_true", help="Include speech-start events in JSON output.")
     parser.add_argument("--whisper-server", type=Path, default=install / "bin" / "Release" / "whisper-server.exe")
     parser.add_argument("--model", type=Path, default=install / "models" / "ggml-base.en-q8_0.bin")
     parser.add_argument("--language", default="en")
@@ -368,11 +445,15 @@ def main():
         parser.error("The microphone floor must be at least -90 dBFS and below 0 dBFS.")
     if options.json_lines and options.partial_ms:
         parser.error("JSON output supports final segments only.")
+    if options.speech_events and not options.json_lines:
+        parser.error("Speech events require JSON output.")
     stop = Event()
+    finish_requested = Event()
 
     def stop_on_input():
         try:
-            os.read(sys.stdin.fileno(), 1)
+            if os.read(sys.stdin.fileno(), 1) == b"S":
+                finish_requested.set()
         finally:
             stop.set()
     try:
@@ -411,7 +492,10 @@ def main():
                 device = devices.get(index)
                 if device is None or device["isLoopbackDevice"] != (kind == "system"):
                     raise RuntimeError(f"Select a WASAPI {kind} input from --list-devices.")
-                sources.append(WindowsAudioInput(audio, device, label, options))
+                source = WindowsAudioInput(audio, device, label, options)
+                if options.speech_events:
+                    source.speech.on_start = lambda label, started: emit_event("speech_started", source=label, started_ms=started)
+                sources.append(source)
 
             client = stack.enter_context(whisper_server(executable, model, options.language, options.threads))
             streams = [stack.enter_context(source.open()) for source in sources]
@@ -421,7 +505,10 @@ def main():
             if options.json_lines:
                 emit_event("ready")
                 Thread(target=stop_on_input, daemon=True).start()
-            listen(client, sources, streams, stop, json_lines=options.json_lines, profile=options.profile)
+            listen(client, sources, streams, stop, json_lines=options.json_lines, profile=options.profile,
+                   finish_requested=finish_requested)
+        if finish_requested.is_set():
+            emit_event("stopped")
     except KeyboardInterrupt:
         return 0
     except ImportError:

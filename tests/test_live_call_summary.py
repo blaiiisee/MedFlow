@@ -55,6 +55,26 @@ def evidence_reply(request: httpx2.Request, draft: dict) -> httpx2.Response:
     return hermes_reply(json.dumps(draft))
 
 
+@mark.parametrize(("closing", "expected"), [
+    ("I accept the interview.", True),
+    ("I accept the interview if it can be moved.", False),
+    ("I accept the interview. I need to cancel the interview.", False),
+])
+def test_handoff_keeps_only_explicit_current_acceptance(monkeypatch, closing, expected):
+    mock_hermes(monkeypatch, lambda request: evidence_reply(request, EMPTY_DRAFT))
+    transcript = (
+        f"[10:10:05] Candidate: {closing}\n"
+        "[10:10:08] Recruiter: I will send the interview link by Friday."
+    )
+    with TestClient(app) as client:
+        response = client.post(SUMMARY_PATH, json={"transcript": transcript})
+    assert response.status_code == 200
+    handoff = response.json()
+    assert any("I accept the interview." in item["text"] and item["timestamps"] == ["10:10:05"]
+               for item in handoff["key_facts"]) is expected
+    assert handoff["action_items"][0]["due"] == "by Friday"
+
+
 def test_summary_sends_the_entire_call_in_a_fresh_session(monkeypatch: MonkeyPatch) -> None:
     session_ids: list[str] = []
 

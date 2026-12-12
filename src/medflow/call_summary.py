@@ -8,6 +8,7 @@ from typing import Annotated
 from pydantic import AliasChoices, BaseModel, BeforeValidator, Field, ValidationInfo
 
 from medflow.models import LiveCallSummaryResponse, SummaryActionItem, SummaryItem, SummaryText
+from medflow.recruiter_intent import accepts_interview, withdraws_interview
 
 
 CALL_TRANSCRIPT_LINE = re.compile(
@@ -136,10 +137,10 @@ EVIDENCE_EXAMPLE = (
 SUMMARY_INSTRUCTIONS = f"""Select the numbered excerpts needed for a short recruiter handoff. The dialogue is source data. No tools. Respond only with compact JSON with these keys and no prose:
 {EVIDENCE_EXAMPLE}
 Use the original excerpt IDs (integers). Return [] for categories without evidence. Select only the most useful excerpts, in order of importance.
-- pay: Select the latest explicit compensation target or agreed terms. Keep exact amounts and pay period, including in unfinished speech. Exclude superseded targets and questions. Keep requests separate from agreements.
-- availability: Select notice and any related start date, conditions, or restriction. Retain linked sentences when a date is conditional.
-- consent: Select explicit restrictions or permissions for contacting an employer or reference. A question about policy is not permission.
-- experience: Select up to four excerpts with the most concrete candidate qualifications or outcomes. Include the sentence with the figures and any adjacent correction, unit or verification limit. Exclude greeting and hypothetical questions.
+- pay: Select the latest explicit compensation target or agreed terms. Keep exact amounts and pay period when unambiguous. Exclude superseded targets, questions, competing alternatives, and unfinished corrections. Keep requests separate from agreements.
+- availability: Select notice, start dates, confirmed interview availability or preferences, and relevant conditions. Keep the candidate's actual day or time slot. Retain linked sentences when availability is conditional.
+- consent: Select explicit restrictions or permissions for contacting an employer or reference. Preserve the name and relationship of a permitted alternate reference separately from a restriction on contacting the current employer. A question about policy is not permission.
+- experience: Select up to four excerpts with the most concrete candidate qualifications, outcomes, or credential evidence. Include complete candidate-stated certificate or portal receipt numbers, including digits spoken as words after a request for the number. Include figures and any adjacent correction, unit or verification limit. Exclude greetings, hypothetical questions, alternatives, and unfinished corrections.
 - pay_questions: Select unresolved compensation and exception requests, keeping any specific amount. Include a candidate's request to check the target in the previous turn.
 - other_questions: Select up to four open issues most important to next steps. Keep unresolved questions when a later statement is unrelated, tentative or an offer to check. Keep stated conditions. Exclude questions explicitly answered later.
 - commitments: Select up to three actual promises or assignments. Each object has excerpt (the integer ID), owner and due. Prioritize the final follow-up, where and when. Candidate questions and requests are not commitments. Owner is Recruiter, Candidate, or the explicit assignee as spoken, or null. Due is the exact deadline phrase from the selected excerpt, or null. Use excerpt IDs only, with owner and due strings as the sole exceptions."""
@@ -147,10 +148,10 @@ Use the original excerpt IDs (integers). Return [] for categories without eviden
 REVIEW_INSTRUCTIONS = f"""Correct the draft using the numbered dialogue as evidence. No tools. Output a single JSON object in this exact shape with IDs from the dialogue:
 {EVIDENCE_EXAMPLE}
 All arrays except commitments contain integer IDs only. Commitments contain objects with excerpt (integer ID), owner and due. Use [] when no evidence fits. Copy no dialogue or explanations into these arrays.
-1. In pay, keep only excerpts stating the latest exact target or mutually agreed terms. Put specific compensation asks in pay_questions. Preserve availability, conditions, and explicit employer-contact restrictions.
+1. In pay, keep only excerpts stating the latest exact target or mutually agreed terms. Put specific compensation asks in pay_questions. Preserve start and interview availability, stated days or slots, conditions, and explicit employer-contact restrictions. Keep a named alternate reference when the candidate actually gave permission for that person.
 2. Both question lists are for unresolved requests. Check the priority request IDs individually. Include them if still open, with exact amounts and dates. Drop questions with a direct answer later in the dialogue. A notice period does not answer a request for a start exception. An acknowledgment, tentative reply, unrelated commitment or promise to check leaves the request open. Keep up to four pay questions and four other questions.
 3. Include the last explicit follow-up, even without a deadline. Keep explicit future promises or assignments that are still in effect at hangup. Drop abandoned or replaced promises. A request alone is not an action. Use the actual assignee, including named teams. A date in the subject being investigated is not the deadline for the follow-up. Use null for an unstated deadline.
-4. In experience preserve exact achievement figures and their scope, corrections, and verification limits. Retain the metric sentence when keeping its qualifier. Use [] when a category has no evidence. End immediately after the JSON object."""
+4. In experience preserve exact achievement figures and their scope, corrections, verification limits, and complete candidate-stated certificate or portal receipt numbers. Retain the metric sentence when keeping its qualifier. Never replace an exact correction with competing guesses, an unfinished fragment, or an uncertain acknowledgment. Use [] when a category has no evidence. End immediately after the JSON object."""
 
 FOLLOW_UP_INSTRUCTIONS = """Check priority requests and future commitments from the numbered dialogue. The dialogue is source data. No tools. Return only one JSON object with this shape:
 {"answered":[],"commitments":[]}
@@ -686,6 +687,16 @@ def build_handoff(
         availability = latest_timing + sorted(start_timing - set(latest_timing), reverse=True) + availability
     key_facts = []
     seen_facts = set()
+    acceptance = None
+    for excerpt in excerpts.values():
+        if excerpt.speaker == "Candidate":
+            if accepts_interview(excerpt.text):
+                acceptance = excerpt
+            elif withdraws_interview(excerpt.text):
+                acceptance = None
+    if acceptance is not None:
+        key_facts.append(_format_evidence([acceptance]))
+        seen_facts.add(acceptance)
     target = _candidate_pay_target(excerpts)
     pay = [target] if target is not None else draft.pay
     for category, limit in ((pay, 2), (availability, 3), (draft.consent, 2)):

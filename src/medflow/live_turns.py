@@ -10,10 +10,20 @@ from fastapi import HTTPException
 
 from medflow.live_policy import PayHistory, PreparedPolicies
 from medflow.models import HermesResponse, LiveCallInferenceRequest
-from medflow.recruiter_prompt import latest_candidate_text, update_provisional_topics
+from medflow.quick_screening import INTERVIEWER_QUESTION, START_DAY, ScreeningFacts
+from medflow.recruiter_intent import accepts_interview
+from medflow.recruiter_prompt import (
+    detail_topics,
+    is_personal_pay_readback,
+    is_record_only_turn,
+    latest_candidate_text,
+    needs_provisional_readback,
+    update_provisional_topics,
+)
 
 
 SESSION_TTL_SECONDS = 2 * 60 * 60
+DEFERRED_CONTEXT_LIMIT = 12_000
 
 
 @dataclass
@@ -33,10 +43,15 @@ class LiveSession:
     latest: LiveTurn | None = None
     provisional_topics: frozenset[str] = frozenset()
     pay_history: PayHistory = field(default_factory=PayHistory)
+    screening: ScreeningFacts = field(default_factory=ScreeningFacts)
+    start_day: str | None = None
+    accepted_interview: bool = False
+    deferred_transcript: str = ""
+    answered_interviewer: bool = False
 
 
 class LiveTurnLedger:
-    """Keep recent turn outcomes in the local API process without retaining transcript text."""
+    """Deduplicate recent turns and hold bounded unsent context in memory."""
 
     def __init__(self) -> None:
         self._sessions: dict[str, LiveSession] = {}
@@ -44,6 +59,7 @@ class LiveTurnLedger:
     def register(
         self, session_id: str, policies: PreparedPolicies | None = None,
         provisional_topics: frozenset[str] = frozenset(), pay_history: PayHistory | None = None,
+        screening: ScreeningFacts | None = None,
     ) -> None:
         cutoff = monotonic() - SESSION_TTL_SECONDS
         self._sessions = {key: value for key, value in self._sessions.items() if value.touched_at >= cutoff}
@@ -52,6 +68,7 @@ class LiveTurnLedger:
             raise HTTPException(502, "Hermes reused a prepared session ID. Prepare the call again.")
         self._sessions[session_id] = LiveSession(
             session_id, policies or PreparedPolicies(), provisional_topics=provisional_topics, pay_history=pay_history or PayHistory(),
+            screening=screening or ScreeningFacts(),
         )
 
     def policies_for(self, session_id: str) -> PreparedPolicies:
@@ -70,6 +87,10 @@ class LiveTurnLedger:
     def base_target_for(self, session_id: str) -> str | None:
         session = self._sessions.get(session_id)
         return session.pay_history.target if session and not session.needs_recovery else None
+
+    def deferred_transcript_for(self, session_id: str) -> str:
+        session = self._sessions.get(session_id)
+        return session.deferred_transcript if session else ""
 
     async def submit(
         self, request: LiveCallInferenceRequest, cue: str,
@@ -110,7 +131,35 @@ class LiveTurnLedger:
             request.transcript, text, cue, uncertain=request.transcript_uncertain, approved_base=session.policies.base,
         )
         try:
-            result = await infer(session.provisional_topics, uncertain)
+            answer = None
+            answered_interviewer = False
+            if (request.prefer_document_answers and request.reasoning_effort == "none" and not uncertain
+                    and not request.recruiter_transcript_uncertain
+                    and request.transcript.count("] Candidate:") == 1
+                    and len(session.deferred_transcript) + len(request.transcript) < DEFERRED_CONTEXT_LIMIT):
+                start = None if session.provisional_topics & {"start", "detail"} else session.start_day
+                answer = session.screening.answer(
+                    text, cue, start=start, accepted=session.accepted_interview,
+                    follows_interviewer=session.answered_interviewer and "] Recruiter:" not in request.transcript,
+                )
+                answered_interviewer = bool(answer and INTERVIEWER_QUESTION.fullmatch(text.strip().rstrip("?.!").casefold()))
+                if answer is None and is_record_only_turn(text, cue):
+                    answer = "None"
+                if answer is None and not needs_provisional_readback(text, cue, session.provisional_topics):
+                    if cue == "question":
+                        target = session.pay_history.target
+                        if target and not session.provisional_topics & {"pay", "detail"} and is_personal_pay_readback(text):
+                            answer = f"You stated a base target of {target}."
+                        else:
+                            answer = session.policies.answer(text)
+                    elif cue == "unspecified":
+                        answer = session.policies.employment_date_followup(text)
+            if answer is None:
+                result = await infer(session.provisional_topics, uncertain)
+                session.deferred_transcript = ""
+            else:
+                result = HermesResponse(reply=answer, session_id=session.session_id)
+                session.deferred_transcript += request.transcript.strip() + "\n"
         except HTTPException as error:
             if error.status_code == 503:
                 # This status represents local missing configuration. The upstream turn was never sent.
@@ -127,6 +176,11 @@ class LiveTurnLedger:
         session.session_id = result.session_id
         session.provisional_topics = update_provisional_topics(session.provisional_topics, text, cue, uncertain=uncertain)
         session.pay_history = pay_history
+        if cue != "question" and "start" in detail_topics(text):
+            start = None if uncertain else START_DAY.fullmatch(text)
+            session.start_day = start[1].title() if start else None
+        session.accepted_interview = not uncertain and accepts_interview(text)
+        session.answered_interviewer = answered_interviewer
         self._sessions[result.session_id] = session
         return result
 

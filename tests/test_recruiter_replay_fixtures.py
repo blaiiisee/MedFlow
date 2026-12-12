@@ -51,3 +51,22 @@ def test_two_sided_whisper_replay_has_one_expectation_per_dispatch(suite):
                 outcomes.add(expected["outcome"])
     assert flags == {"transcript_uncertain", "recruiter_transcript_uncertain"}
     assert {"answer", "next", "clarify", "none"} <= outcomes <= {"answer", "next", "objection", "clarify", "none"}
+
+
+def test_recruiter_replay_scores_word_limit_and_deadline_inclusively(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from recruiter_transcription_workflow import measure
+
+    rows = [
+        {"status": 200, "latency_ms": elapsed, "session_returned": True,
+         "response": {"reply": " ".join(["word"] * words)}, "checks": [{"passed": True}]}
+        for words, elapsed in ((15, 1500), (16, 1200), (12, 1500.001))
+    ]
+    rows.append({"status": 504, "latency_ms": None, "response": {}, "checks": [{"passed": False}]})
+
+    scored = measure(rows, "live_call")
+    assert scored["strict_accuracy"] == {"passed": 2, "total": 4, "rate": .5}
+    assert scored["deadline"]["within_ideal"]["passed"] == 1
+    assert scored["deadline"]["within_hard_limit"] == {"passed": 2, "total": 4, "rate": .5}
+    assert scored["accuracy_with_deadline"] == {"passed": 1, "total": 4, "rate": .25}
+    assert scored["timing"]["p95_no_finite_completion"]

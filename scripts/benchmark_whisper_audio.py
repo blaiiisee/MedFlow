@@ -179,7 +179,8 @@ def mix(dialogue, *, seed, gap_ms=None):
         level = (-37 if index % 4 == 2 else -24) if source == "Microphone" else -22
         clip *= 10 ** (level / 20) / np.sqrt(np.mean(clip**2))
         # Include interruptions, quick handoffs, and routine conversational gaps.
-        gap = gap_ms if gap_ms is not None else [-170, 80, 180, 330, 130][index % 5]
+        gap = (gap_ms[index] if isinstance(gap_ms, list) else gap_ms
+               if gap_ms is not None else [-170, 80, 180, 330, 130][index % 5])
         start = end + (gap if index else 0) * RATE // 1_000
         end = start + len(clip)
         placements.append((source, " ".join(pieces(utterance)), start, end, clip))
@@ -206,11 +207,11 @@ def mix(dialogue, *, seed, gap_ms=None):
     return {"System": stereo.tobytes(), "Microphone": pcm["Microphone"].tobytes()}, references
 
 
-def make_input(source, profile, *, production=False):
+def make_input(source, profile, *, production=False, profile_name="default"):
     is_system = source == "System"
     options = SimpleNamespace(
         silence_ms=None if production else (profile.system_ms if is_system else profile.mic_ms), partial_ms=0,
-        mic_min_dbfs=profile.floor, json_lines=True, profile="default",
+        mic_min_dbfs=profile.floor, json_lines=True, profile=profile_name,
     )
     fake_device = {"defaultSampleRate": DEVICE_RATE, "maxInputChannels": 2 if is_system else 1,
                    "isLoopbackDevice": is_system}
@@ -277,10 +278,13 @@ class ReplayInput:
             self.offset += self.chunk_bytes
         yield from self.input.read_jobs()
 
+    def finish_jobs(self):
+        yield from self.input.finish_jobs()
 
-def realtime(client, pcm, references, profile, *, production=False):
+
+def realtime(client, pcm, references, profile, *, production=False, profile_name="default"):
     epoch = monotonic_ns()
-    inputs = [ReplayInput(make_input(source, profile, production=production), pcm[source], epoch)
+    inputs = [ReplayInput(make_input(source, profile, production=production, profile_name=profile_name), pcm[source], epoch)
               for source in reversed(SOURCES)]
     streams = [SimpleNamespace(is_active=lambda: True) for _ in inputs]
     events = []
@@ -295,7 +299,7 @@ def realtime(client, pcm, references, profile, *, production=False):
     stop = SimpleNamespace(is_set=lambda: monotonic_ns() - epoch >= finish_at)
     decoder = live.transcribe_job if production else lambda client, job: decode(client, job, profile)
     with patch.object(live, "emit_event", collect), patch.object(live, "transcribe_job", decoder):
-        live.listen(client, inputs, streams, stop, json_lines=True)
+        live.listen(client, inputs, streams, stop, json_lines=True, profile=profile_name)
     return events
 
 
