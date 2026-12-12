@@ -25,13 +25,11 @@ from recruiter_release_capture import document_payload, read_json, sha256
 
 
 PROGRAM = """
-using System.ComponentModel;
 using System.Collections.Specialized;
 using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 using MedFlow.Desktop.Views;
 
 internal static class Runner
@@ -75,17 +73,19 @@ internal static class Runner
                             }));
                     }
                 };
-                var change = DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty, typeof(TextBlock));
-                change.AddValueChanged(latency, (_, _) =>
+                // Silent turns complete without changing either text block.
+                var roundTrip = type.GetProperty("LastInferenceMs", member)!;
+                Action<int, string> completed = (turn, text) =>
                 {
-                    var timing = latency.Text;
-                    if (timing.Length > 0)
-                        window.Dispatcher.BeginInvoke(() => Console.WriteLine(JsonSerializer.Serialize(new
-                        {
-                            timing,
-                            suggestion = suggestion.Text,
-                        })), DispatcherPriority.Send);
-                });
+                    Console.WriteLine(JsonSerializer.Serialize(new
+                    {
+                        turn,
+                        timing = text.Length == 0 ? "" : latency.Text,
+                        suggestion = text.Length == 0 ? "" : suggestion.Text,
+                        desktop_rtt_ms = roundTrip.GetValue(window),
+                    }));
+                };
+                type.GetEvent("LiveTurnDisplayed", member)!.GetAddMethod(true)!.Invoke(window, new object[] { completed });
                 window.Show();
                 type.GetField("_sessionId", member)!.SetValue(window, args[0]);
                 type.GetMethod("OnStartCall", member)!.Invoke(window, new object[] { window, new RoutedEventArgs() });
@@ -129,7 +129,6 @@ POLICY_MISHEARS = {
     ("release-handoff", 2): "I think Finance Controls handles unclear release records.",
 }
 SPEAKER_LINE = re.compile(r"^\[\d\d:\d\d:\d\d\] (Recruiter|Candidate): (.+)$")
-DISPLAY_RTT = re.compile(r"Server round trip (\d+(?:\.\d+)?) s")
 
 
 @contextmanager
@@ -264,7 +263,7 @@ def replay(dialogue, family, key, root, backend, harness, dotnet):
     if result.returncode:
         raise RuntimeError(f"The desktop call failed: {result.stderr.strip()}")
     events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
-    ui = [event for event in events if "timing" in event]
+    ui = {event["turn"]: event for event in events if "turn" in event}
     starts = [event["candidate_started_ms"] for event in events if "candidate_started_ms" in event]
     epoch_ms = int((directory / "epoch.txt").read_text()) / 1e6
     candidate_references = [line for line in references if line["source"] == "System"]
@@ -272,7 +271,7 @@ def replay(dialogue, family, key, root, backend, harness, dotnet):
     rows = []
     for index in range(max(len(starts), len(recorded), len(ui))):
         request = recorded[index] if index < len(recorded) else {}
-        display = ui[index] if index < len(ui) else {}
+        display = ui.get(index + 1, {})
         start = starts[index] - epoch_ms if index < len(starts) else -1000
         reference = next((i for i, expected in enumerate(candidate_references)
                           if expected["start_ms"] - 100 <= start <= expected["end_ms"] + 100), None)
@@ -282,11 +281,10 @@ def replay(dialogue, family, key, root, backend, harness, dotnet):
         correct, flags = check_reply(grading, request) if grading else (False, [])
         expected_text = request.get("response", {}).get("reply", "").strip()
         displayed = display.get("suggestion") == ("" if expected_text == "None" else expected_text)
-        rtt = DISPLAY_RTT.search(display.get("timing", ""))
         rows.append({
             **request, **display, "expected": grading, "passed": correct and displayed,
             "critical_flags": flags, "reference_turn": reference + 1 if reference is not None else None,
-            "desktop_rtt_ms": float(rtt[1]) * 1000 if rtt else None,
+            "desktop_rtt_ms": display.get("desktop_rtt_ms"),
         })
     for reference, expected in enumerate(key):
         if reference not in matched:

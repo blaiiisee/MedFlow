@@ -70,7 +70,8 @@ internal static class Runner
         Action<int, string> observed = (turn, text) =>
         {
             var ms = Now();
-            Emit(new { kind = "completion", ms, turn, text });
+            Emit(new { kind = "completion", ms, turn, text,
+                       visible = Text("SuggestionText"), timing = Text("LatencyText") });
             if (adaptive && !accepted && turn == 1 && epoch is { } start
                 && ms < start + inputs.GetProperty("branch_deadline_ms").GetDouble()
                 && Regex.IsMatch(text, inputs.GetProperty("branch_pattern").GetString()!, RegexOptions.IgnoreCase))
@@ -83,7 +84,7 @@ internal static class Runner
         type.GetEvent("LiveTurnDisplayed", Private)!.GetAddMethod(true)!.Invoke(window, new object[] { observed });
         Action<string, long> speech = (source, start) => Emit(new {
             kind = "speech_started", ms = Now(), source, start_ms = start,
-            visible = Text("SuggestionText"),
+            visible = Text("SuggestionText"), timing = Text("LatencyText"),
         });
         type.GetEvent("LiveSpeechStarted", Private)!.GetAddMethod(true)!.Invoke(window, new object[] { speech });
 

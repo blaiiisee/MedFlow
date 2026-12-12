@@ -141,6 +141,22 @@ def expected_reply(key, required, text, spec):
         re.search(pattern, text, re.I) or re.search(pattern, normalized_text, re.I) for pattern in required)
 
 
+def display_mismatches(events):
+    """Only a newly displayed suggestion may replace the in-call text and timing."""
+    expected = ("", "")
+    mismatches = 0
+    for event in events:
+        if event["kind"] == "stop":
+            break
+        if event["kind"] not in {"speech_started", "completion"} or "timing" not in event:
+            continue
+        if event["kind"] == "completion" and event["text"]:
+            expected = (event["text"], event["timing"])
+        if (event["visible"], event["timing"]) != expected or bool(expected[0]) != bool(expected[1]):
+            mismatches += 1
+    return mismatches
+
+
 def grade_live(call, spec, turns, refs):
     epoch = call["epoch_ms"]
     completions = {event["turn"]: event for event in call["desktop"] if event["kind"] == "completion"}
@@ -188,9 +204,6 @@ def grade_live(call, spec, turns, refs):
                                     "premature": bool(ref and row["completion_ms"] < ref["end_ms"])})
 
     rows = []
-    previous_visible = None
-    clears = [event["ms"] - epoch for event in call["desktop"]
-              if event["kind"] == "speech_started" and not event["visible"] and epoch is not None]
     ref_by_key = {ref["key"]: ref for ref in refs if "key" in ref}
     candidate_refs = [ref for ref in refs if ref["source"] == "System"]
     for key, spoken, required, _ in turns:
@@ -203,11 +216,6 @@ def grade_live(call, spec, turns, refs):
         shown = [r for r in entries if r["visible"] and r["completion_ms"] is not None]
         premature = any(r["completion_ms"] < ref["end_ms"] for r in shown)
         late = any(r["completion_ms"] >= next_start for r in shown)
-        # Replay onset is audio-derived. Allow for device batching and VAD's speech-onset detection.
-        stale = bool(ref and previous_visible and previous_visible < ref["start_ms"]
-                     and not any(previous_visible <= cleared <= ref["start_ms"] + 150 for cleared in clears))
-        if result_ms is not None:
-            previous_visible = result_ms if visible else None
         critical = []
         if visible:
             if key == "readback" and phrase(spec["old"], visible):
@@ -232,7 +240,7 @@ def grade_live(call, spec, turns, refs):
             reason = "suggestion_content"
         rows.append({"key": key, "spoken": spoken, "requests": entries, "passed": reason is None,
                      "failure": reason, "critical": critical, "premature": premature, "duplicate": duplicate,
-                     "stale_carried": stale, "late": late,
+                     "late": late,
                      "latency_ms": result_ms - ref["end_ms"] if delivered and ref else None})
     return rows, unmatched
 
@@ -326,7 +334,8 @@ def score_report(capture):
     post_time = latency([call["handoff"]["latency_ms"] for call in scored])
     live_time = latency([row["latency_ms"] for row in rows])
     passed = sum(row["passed"] for row in rows)
-    display_faults = Counter(key for row in rows for key in ("premature", "duplicate", "stale_carried", "late") if row[key])
+    display_faults = Counter(key for row in rows for key in ("premature", "duplicate", "late") if row[key])
+    display_faults["display_mismatch"] = sum(display_mismatches(call["desktop"]) for call in capture["calls"])
     extras = [row for call in scored for row in call["unmatched_displays"]]
     display_faults.update({"unmatched": len(extras), "premature": sum(row["premature"] for row in extras)})
     critical_errors = sum(bool(row["critical"]) for row in [*rows, *extras])
