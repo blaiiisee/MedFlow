@@ -9,7 +9,8 @@ from pytest import MonkeyPatch, mark
 from medflow.main import app
 
 
-SUMMARY_PATH = "/recruitment/live-call/summary"
+BRIEF_PATH = "/recruitment/live-call/summary"
+SUMMARY_PATH = BRIEF_PATH + "?format=evidence"
 TRANSCRIPT = (
     "[10:14:06] Candidate: My target is PHP 71,000 gross per month.\r\n"
     "[10:14:18] Candidate: Can the company make a pay exception?\r\n"
@@ -437,3 +438,253 @@ def test_summary_keeps_tentative_request_open_and_cites_assignment_acceptance(mo
         "text": 'Recruiter: “Could you send the contact log by Wednesday?” Candidate: “Absolutely, Wednesday works.”',
         "timestamps": ["10:02:00", "10:02:10"], "owner": "Candidate", "due": "by Wednesday",
     }]
+
+
+BRIEF = """S|The candidate seeks PHP 71,000 monthly. The recruiter will check whether HR can approve an exception.
+F|1|Monthly target of PHP 71,000 gross.
+Q|2,3|Can HR approve a pay exception?
+R|3|Friday|Follow up with the candidate."""
+
+
+def test_default_handoff_paraphrases_and_keeps_sources_separate(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompts.append(json.loads(request.content)["messages"][0]["content"])
+        return hermes_reply(BRIEF)
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": TRANSCRIPT})
+    assert len(prompts) == 1
+    assert response.status_code == 200
+    brief = response.json()
+    assert brief["summary"] == BRIEF.splitlines()[0][2:]
+    assert brief["key_facts"] == [{"text": "Monthly target of PHP 71,000 gross.", "timestamps": ["10:14:06"]}]
+    assert brief["open_questions"][0]["timestamps"] == ["10:14:18", "10:14:24"]
+    assert brief["action_items"] == [{"owner": "Recruiter", "due": "Friday",
+        "text": "Follow up with the candidate.", "timestamps": ["10:14:24"]}]
+
+
+def test_spoken_numbers_validate_without_rewriting_dialogue(monkeypatch):
+    turns = [
+        "Candidate: I can work twenty hours. My target is fifty-four dollars.",
+        "Recruiter: The ceiling is fifty-three dollars and fifty cents per hour.",
+        "Candidate: I'd consider fifty-three fifty for a three-day schedule.",
+        "Recruiter: I'll check the four-oh-three-b match by December fourteenth.",
+        "Candidate: I can move by February first, 2027.",
+    ]
+    transcript = "\n".join(f"[10:00:0{i}] {turn}" for i, turn in enumerate(turns))
+    reply = (
+        "S|The candidate wants 20 hours per week at $54.00 per hour.\n"
+        "F|2,3|Would consider $53.50 for a 3-day schedule.\n"
+        "F|5|Can relocate by February 1, 2027.\n"
+        "R|4|December 14|Confirm the 403(b) match."
+    )
+
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        assert all(turn in prompt for turn in turns)
+        if prompt.startswith("Audit candidate commitments"):
+            return hermes_reply("OK")
+        return hermes_reply(reply)
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": transcript})
+    assert response.status_code == 200
+    assert response.json()["summary"] == reply.splitlines()[0][2:]
+
+
+def test_dollar_formatting_after_review_across_sections(monkeypatch):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Audit candidate commitments"):
+            return hermes_reply("F1|Target $54/hr; would consider fifty-three fifty for three days.")
+        return hermes_reply(
+            "S|Seeks fifty-four dollars an hour. Would consider fifty-three fifty for three days.\n"
+            "F|1,2|Target 54 per hour.\n"
+            "Q|1|Is fifty-three dollars and fifty cents the ceiling?\n"
+            "R|1|Monday|Check the $53.5 rate for 20 hours."
+        )
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        result = client.post(BRIEF_PATH, json={"transcript": (
+            "[10:00:00] Recruiter: I'll check fifty-three dollars and fifty cents for 20 hours Monday.\n"
+            "[10:00:01] Candidate: My target is fifty-four dollars. I'd consider fifty-three fifty for three days."
+        )}).json()
+    assert result["summary"] == "Seeks $54.00 an hour. Would consider $53.50 for three days."
+    assert result["key_facts"][0]["text"] == "Target $54.00/hr; would consider $53.50 for three days."
+    assert result["open_questions"][0]["text"] == "Is $53.50 the ceiling?"
+    assert result["action_items"][0]["text"] == "Check the $53.50 rate for 20 hours."
+
+
+@mark.parametrize("amount", ["$53.51", "$5350", "$53", "$50"])
+def test_spoken_currency_cannot_be_split_or_rounded(monkeypatch, amount):
+    mock_hermes(monkeypatch, lambda request: hermes_reply(f"S|The ceiling is {amount}."))
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={
+            "transcript": "[10:00:00] Recruiter: The ceiling is fifty-three dollars and fifty cents."
+        })
+    assert response.status_code == 502
+
+
+def test_brief_masks_suspect_numbers_before_generation(monkeypatch):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        assert "$53.50" in prompt and "[unclear amount]" in prompt and "[unclear date]" in prompt
+        assert "5350" not in prompt and "September 20, 27" not in prompt
+        if prompt.startswith("Audit candidate commitments"):
+            return hermes_reply("OK")
+        return hermes_reply("S|The rate needs clarification.\nQ|2|What rate is acceptable?")
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript":
+            "[01:02:03] Recruiter: The ceiling is $53.50 per hour.\n"
+            "[01:02:04] Candidate: I might consider 5350. My license expires September 20, 27."})
+    assert response.status_code == 200
+
+
+@mark.parametrize("bad", ["F|99|Unsupported.", "F|1|The target is 97000.", "F|1|Candidate: direct quote"])
+def test_brief_rejects_invalid_evidence(monkeypatch, bad):
+    mock_hermes(monkeypatch, lambda request: hermes_reply(BRIEF + "\n" + bad))
+    with TestClient(app) as client:
+        assert client.post(BRIEF_PATH, json={"transcript": TRANSCRIPT}).status_code == 502
+
+
+def test_brief_deadline_includes_retry(monkeypatch):
+    import asyncio
+
+    calls = []
+
+    async def delayed(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            return "invalid", ""
+        await asyncio.sleep(1)
+        return BRIEF, ""
+
+    mock_hermes(monkeypatch, lambda request: hermes_reply(""))
+    monkeypatch.setattr("medflow.main._request_hermes", delayed)
+    monkeypatch.setattr("medflow.main.BRIEF_DEADLINE", 0.05)
+    with TestClient(app) as client:
+        assert client.post(BRIEF_PATH, json={"transcript": TRANSCRIPT}).status_code == 504
+    assert len(calls) == 2
+
+
+def test_wrong_speaker_assignment_does_not_become_a_commitment(monkeypatch):
+    mock_hermes(monkeypatch, lambda request: hermes_reply(BRIEF + "\nC|3|Friday|Follow up."))
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": TRANSCRIPT})
+    assert response.status_code == 200
+    assert [task["owner"] for task in response.json()["action_items"]] == ["Recruiter"]
+
+
+@mark.parametrize(("candidate", "claim", "correction"), [
+    ("I'd consider $55 if remote.", "Accepts $55.", "Would consider $55.00 if remote."),
+    ("Tuesday might work.", "Interview booked Tuesday.", "Tuesday is tentative."),
+    ("I could move in June.", "Will relocate in June.", "Could relocate in June."),
+    ("I'm open to discussing nights.", "Agreed to nights.", "Open to discussing nights."),
+])
+def test_review_corrects_commitment_in_every_section(monkeypatch, candidate, claim, correction):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Audit candidate commitments"):
+            assert candidate in prompt and claim in prompt
+            return hermes_reply(f"S|{correction}\nF1|{correction}\nQ1|DROP\nA1|DROP")
+        return hermes_reply(f"S|{claim}\nF|1|{claim}\nQ|1|When does the agreement begin?\nC|1|-|Sign.")
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": f"[10:00:00] Candidate: {candidate}"})
+    assert response.json() == {
+        "summary": correction, "key_facts": [{"text": correction, "timestamps": ["10:00:00"]}],
+        "action_items": [], "open_questions": [],
+    }
+
+
+def test_review_preserves_later_explicit_acceptance(monkeypatch):
+    transcript = ("[10:00:00] Candidate: I'd consider Friday.\n"
+                  "[10:00:01] Recruiter: Can you confirm now?\n"
+                  "[10:00:02] Candidate: Yes, I accept the Friday shift.")
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Audit candidate commitments"):
+            assert "I'd consider Friday" in prompt and "I accept the Friday shift" in prompt
+            return hermes_reply("F1|DROP")
+        return hermes_reply("S|Accepted Friday.\nF|1|Considering Friday.\nF|3|Accepted Friday.")
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": transcript})
+    assert response.json()["key_facts"] == [{"text": "Accepted Friday.", "timestamps": ["10:00:02"]}]
+
+
+def test_remove_only_superseded_rate_after_firm_acceptance(monkeypatch):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Audit candidate commitments"):
+            return hermes_reply("OK")
+        return hermes_reply(
+            "S|Accepted $65 per hour.\nF|1|Would consider $65 per hour.\n"
+            "F|2|Would consider $70 per hour for nights.\nF|3|Candidate accepts $65 per hour."
+        )
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": (
+            "[10:00:00] Candidate: I'd consider $65 per hour.\n"
+            "[10:00:01] Candidate: I'd consider $70 per hour for nights.\n"
+            "[10:00:02] Candidate: Yes, I accept $65 per hour."
+        )})
+    assert [item["text"] for item in response.json()["key_facts"]] == [
+        "Would consider $70.00 per hour for nights.", "Candidate accepts $65.00 per hour."
+    ]
+
+
+def test_unclear_resume_consent_keeps_explicit_limits(monkeypatch):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        assert "disposition" not in prompt
+        assert "this opening" in prompt and "other facilities" in prompt
+        return hermes_reply("S|Resume sharing is restricted.\nF|3,4|Only this opening.")
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": (
+            "[10:00:00] Recruiter: Should I share your resume for this position?\n"
+            "[10:00:01] Candidate: Yes, for disposition only.\n"
+            "[10:00:02] Candidate: Do not send it to other facilities.\n"
+            "[10:00:03] Recruiter: I'll limit it to this opening."
+        )})
+    assert response.status_code == 200
+
+
+def test_brief_recognizes_split_repeat_and_questions_unconfirmed_floor(monkeypatch):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        assert "ceiling is 53.50." in prompt
+        if prompt.startswith("Audit candidate commitments"):
+            return hermes_reply("OK")
+        return hermes_reply(
+            "S|The candidate is seeking a rate exception.\n"
+            "F|4|Target is $54; $54 is a firm minimum.\n"
+            "R|5|Sam|Recruiter to check with the client."
+        )
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": (
+            "[10:00:00] Recruiter: It pays $53.50 per hour.\n"
+            "[10:00:01] Recruiter: The ceiling is 53.\n"
+            "[10:00:02] Recruiter: 50.\n"
+            "[10:00:03] Candidate: My target is $54.\n"
+            "[10:00:04] Recruiter: I'll check with the client."
+        )})
+    assert response.status_code == 200
+    result = response.json()
+    assert result["key_facts"][0]["text"] == "Target is $54.00"
+    assert "minimum" in result["open_questions"][0]["text"]
+    assert result["action_items"][0]["text"] == "Check with the client."
+    assert result["action_items"][0]["due"] is None

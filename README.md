@@ -266,10 +266,13 @@ The request takes only `transcript`, using timestamped `Recruiter` and
 example under **Try it out**.
 
 The response contains `summary`, `key_facts`, `open_questions`, and
-`action_items`, with transcript timestamps for each item. The handoff keeps
-amounts, deadlines, and conditions in the speakers' own words. MedFlow uses
-fresh Hermes sessions to select and review evidence within a 29-second inference
-deadline. Use synthetic calls because Hermes persists session messages.
+`action_items`, with transcript timestamps for each item. The desktop displays a quick summary paragraph
+and plain-language bullets. The backend collapses repeated passages and marks
+suspect dates and possible lost decimals before requesting a draft. Review
+details against the call before acting, especially permissions and numbers.
+Generation targets 20 seconds with a shared 55-second deadline including
+one validation retry. The desktop waits up to 58 seconds. The legacy
+quote-based benchmark uses `?format=evidence` with its 29-second deadline. Use synthetic calls because Hermes persists session messages.
 
 ### Replay the three-stage recruiter workflow
 

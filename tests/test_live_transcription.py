@@ -313,3 +313,8 @@ def test_stop_drains_queued_pcm_and_partial_resampler_frame_on_both_inputs(monke
     assert [(item["text"], item["boundary"]) for item in segments] == [
         ("Opening", "pause"), ("Microphone closing", "stop"), ("System closing", "stop"),
     ]
+
+
+def test_repeated_two_sentence_loop_preserves_following_speech():
+    block = "Yes, I am interested. How will they get my resume? "
+    assert filter_transcript(block * 8 + "Please ask first.") == block + "Please ask first."

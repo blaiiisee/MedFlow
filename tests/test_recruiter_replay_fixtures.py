@@ -53,6 +53,29 @@ def test_two_sided_whisper_replay_has_one_expectation_per_dispatch(suite):
     assert {"answer", "next", "clarify", "none"} <= outcomes <= {"answer", "next", "objection", "clarify", "none"}
 
 
+def test_saved_replay_preserves_caption_errors_and_counts_only_visible_replies(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import replay_recruiter_transcript as runner
+
+    raw = "[09:04:00] Recruiter: Which date?\n[09:04:02] Candidate: May nerd."
+    turns = list(runner.candidate_turns(raw + "\n[09:04:05] Candidate: Third.\n[09:04:06] Candidate: Tuesday."))
+    assert turns == [raw, "[09:04:05] Candidate: Third.", "[09:04:06] Candidate: Tuesday."]
+    calls = []
+    responses = iter([(200, "READY"), (200, " None "), (504, ""), (200, "READY"), (200, "What time?")])
+
+    def request(client, route, body):
+        calls.append(json.loads(json.dumps(body)))
+        status, reply = next(responses)
+        return {"status": status, "response": {"reply": reply}, "latency_ms": 3000 if status == 504 else 900}, "s"
+
+    monkeypatch.setattr(runner, "request", request)
+    result = runner.summarize(list(runner.replay(None, {}, turns)))
+    assert calls[1]["transcript"] == raw and calls[4]["turn_id"] == 1
+    assert calls[3]["accepted_turns"] == [{"transcript": raw}]
+    assert result == {"shown": 1, "silent": 1, "error": 1, "shown_p95_ms": 900, "all_p95_ms": 3000,
+                      "all_at_or_above_1200_ms": 1, "shown_at_or_above_1200_ms": 0}
+
+
 def test_recruiter_replay_scores_word_limit_and_deadline_inclusively(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     from recruiter_transcription_workflow import measure

@@ -17,6 +17,11 @@ INTERVIEWER_QUESTION = re.compile(r"who (?:will interview me|is the interviewer|
 INTERVIEW_LENGTH_FOLLOWUP = re.compile(r"(?:and|also)[, ]+how long(?: (?:is it|will it last))?")
 INTERVIEW_MEDIUM = r"Google Meet|Microsoft Teams|Teams|Zoom"
 INTERVIEWER = r"[\w'’-]+(?: [\w'’-]+){0,5}?"
+INDEPENDENCE = re.compile(r"\b(?:independent(?:ly)?|unsupervised|alone|on my own|without (?:help|support|supervision))\b", re.I)
+SHIFT_DUTY = re.compile(
+    r"\b(?:I|we)\b[^?]{0,55}\b(open|clos)(?:e|ing)?\b\s+(?:the |a |this )?"
+    r"(?:office|clinic|store|center|facility|site|department|practice|branch|unit|building|lab|pharmacy|shop)$", re.I,
+)
 LISTED_INTERVIEW = re.compile(
     rf"(?:^|(?<=[.!?]) )The (?P<owner>{INTERVIEWER}) leads (?:a|an) (?P<duration>[1-9]\d*)"
     rf"[- ]minute interview on (?P<platform>{INTERVIEW_MEDIUM})(?=\.|$)", re.I,
@@ -36,6 +41,8 @@ class ScreeningFacts:
     credential: str | None = None
     link_after_availability: bool = False
     equipment_escalation: bool = False
+    independence_unspecified: bool = False
+    shift: str | None = None
 
     @classmethod
     def from_references(cls, references: dict[str, str]) -> "ScreeningFacts":
@@ -52,7 +59,15 @@ class ScreeningFacts:
                 interviews.update(match.group("platform", "owner", "duration") for match in LISTED_INTERVIEW.finditer(body))
         orientation = _one(rf"^({DAY})\s+on[- ]?site orientation\.?[ \t]*$", listing)
         credential = _one(r"^(?:credential requirement|required credential)\s*\n\s*([A-Z][A-Z0-9 -]{1,20})\.?[ \t]*$", listing)
+        shift = _one(r"^(?:schedule|shift)\s*[:\n]\s*(day|evening|night) shift\b", listing)
         return cls(
+            independence_unspecified=bool(listing.strip()) and not (
+                INDEPENDENCE.search(listing) or re.search(r"\b(?:autonom\w*|solo|supervised|oversight)\b", listing, re.I)
+            ),
+            shift=shift[0].lower() if shift and not re.search(
+                r"\b(?:opening|closing|rotating|varying|variable|alternating)\b|\b(?:or|and) (?:night|evening|day)\b",
+                listing, re.I,
+            ) else None,
             hourly=hourly[0] if hourly else None,
             interview=next(iter(interviews)) if len(interviews) == 1 else None,
             orientation=orientation[0].title() if orientation else None,
@@ -77,6 +92,15 @@ class ScreeningFacts:
         if cue != "question":
             return None
         q = text.strip().rstrip("?.!").casefold()
+        # A general duty or facility hours alone do not establish these extra obligations.
+        if text.count("?") <= 1 and not re.search(r"\b(?:and|or)\s+(?:how|who|what|which|can|when|will|do|would)\b", q):
+            if (self.independence_unspecified and INDEPENDENCE.search(q)
+                    and re.search(r"\b(?:i|we)\b[^.?!]*\b(?:expected|required|have to|need to|responsible for)\b"
+                                  r"[^.?!]*\b(?:independently|alone|unsupervised|on my own|without (?:help|support|supervision))$", q)):
+                return "I'll confirm whether you'd need to do that independently."
+            if self.shift and (duty := SHIFT_DUTY.search(q)):
+                task = "opening" if duty[1] == "open" else "closing"
+                return f"The listing says {self.shift} shift. I'll confirm any {task} duties."
         if self.hourly and re.fullmatch(r"(?:is|what is) the base (?:pay|rate)(?: \$?\d[\d,.]* (?:an|per) hour)?", q):
             return f"The base pay is {self.hourly} per hour."
         if self.interview:

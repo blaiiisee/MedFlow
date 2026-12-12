@@ -63,12 +63,14 @@ def filter_transcript(text: str) -> str:
     if not any(char.isalnum() for char in text) or NON_SPEECH.fullmatch(text) or ISOLATED_FILLER.fullmatch(text):
         return ""
 
-    # Only collapse adjacent, identical sentences. Keep short emphatic replies and corrections.
+    # Whisper can loop over several sentences. Match whole blocks within one decode.
     sentences = []
     for sentence in SENTENCE_BREAK.split(text):
-        if sentences and sentence == sentences[-1] and len(sentence.split()) >= 3:
-            continue
         sentences.append(sentence)
+        for size in range(1, min(8, len(sentences) // 2) + 1):
+            if sentences[-size:] == sentences[-2 * size:-size] and (size > 1 or len(sentence.split()) >= 3):
+                del sentences[-size:]
+                break
     return " ".join(sentences)
 
 

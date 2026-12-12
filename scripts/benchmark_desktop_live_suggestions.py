@@ -165,7 +165,7 @@ def record_requests(backend, *, workflow=False):
                     "/recruitment/documents/context": 600,
                     "/recruitment/prepare-ai-tool": 130,
                     "/recruitment/evaluate-preparedness": 30,
-                    "/recruitment/live-call/summary": 35,
+                    "/recruitment/live-call/summary": 58,
                 }.get(self.path, 15)
                 response = upstream.request(self.command, self.path, content=body,
                                             headers={"Content-Type": self.headers.get("Content-Type", "application/json")},

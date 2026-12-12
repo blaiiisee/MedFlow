@@ -25,7 +25,7 @@ BASE_RANGE = re.compile(
     rf"(?P<first_currency>{CURRENCY})\s*(?P<low>{AMOUNT})\s*(?:to|[-–—])\s*"
     rf"(?P<second_currency>{CURRENCY})?\s*(?P<high>{AMOUNT})", re.I,
 )
-CADENCE = re.compile(r"\b(?:per month|monthly|per year|annually|annual)\b", re.I)
+CADENCE = re.compile(r"\b(?:per month|monthly|per year|annually|annual|hourly|(?:an|per) hour)\b", re.I)
 COMMISSION = re.compile(r"\bno (?:placement |collecting )?commission\b", re.I)
 INCENTIVE = re.compile(
     r"\b(?P<target>\d+\s*%)\s+target\b.{0,28}\b(?P<maximum>\d+\s*%)\s+(?:maximum|max)\b", re.I,
@@ -67,7 +67,7 @@ DIRECT_REPORTS = re.compile(
 )
 INDIRECT_REPORTS = re.compile(r"\bleads oversee (?P<roles>\d+ [A-Za-z -]+?)(?:\.| and )", re.I)
 OWN_PAY_TARGET = re.compile(
-    r"\bmy (?:current |latest |new |corrected |revised |final )?(?:annual |monthly |gross )?(?:base(?: pay)? |salary |pay )?target (?:is|will be)\b"
+    r"\bmy (?:current |latest |new |corrected |revised |final )?(?:annual |monthly |hourly |gross )?(?:base(?: pay)? |salary |pay |rate )?target (?:is|will be)\b"
     r"|\bplease (?:record|note|use)\b.{0,70}\bas my\b.{0,40}\b(?:base|salary|pay|target)\b"
     r"|\b(?:correct|revise|change) my (?:annual |monthly |gross )?(?:base |salary |pay )?target to\b", re.I,
 )
@@ -87,6 +87,10 @@ PROVISIONAL_PAY_LANGUAGE = re.compile(
     r"\b(?:not|never|if|unless|depending|subject to|around|roughly|about|between|range|at least|at most|maximum|minimum)\b", re.I,
 )
 EXPLICIT_PAY_CONFIRMATION = re.compile(r"^(?:yes[,. ]+)?(?:I confirm|I am confirming|to confirm)\b", re.I)
+ALTERNATIVE_AMOUNT = re.compile(
+    r"\b(?:consider|accept|take|settle for|agree to|go (?:down )?to)\s+\$?(\d{3,5})"
+    r"(?=\s*(?:[.!?]?$|(?:if|provided|assuming|an hour|per hour|hourly)\b))", re.I,
+)
 
 
 def _unique(values):
@@ -116,8 +120,7 @@ def stated_base_target(candidate: str, cue: str) -> str | None:
             or PROVISIONAL_PAY_LANGUAGE.search(candidate)):
         return None
     amounts = list(STATED_AMOUNT.finditer(candidate))
-    periods = {"monthly" if match[0].casefold() in {"monthly", "per month"} else "annually"
-               for match in CADENCE.finditer(candidate)}
+    periods = {_period(match[0]) for match in CADENCE.finditer(candidate)}
     if len(amounts) != 1 or len(periods) != 1:
         return None
     amount = amounts[0]
@@ -148,10 +151,16 @@ def _pay_amount(amount: re.Match[str]) -> tuple[str, Decimal]:
     return currency, value
 
 
+def _period(unit: str) -> str:
+    if "hour" in unit.lower():
+        return "per hour"
+    return "monthly" if "month" in unit.lower() else "annually"
+
+
 def _pay_period(text: str) -> str | None:
     unit = CADENCE.search(text)
     if unit:
-        return "monthly" if unit[0].casefold() in {"monthly", "per month"} else "annually"
+        return _period(unit[0])
     return None
 
 
@@ -178,6 +187,17 @@ def _requires_pay_confirmation(anchor: str | None, approved_base: str | None, re
 class PayHistory:
     target: str | None = None
     last_reliable: str | None = None
+
+    def ambiguous_alternative(self, text: str, cue: str) -> bool:
+        """A missing decimal in a fallback offer must never silently change the target."""
+        if cue != "unspecified" or not self.target or _pay_period(self.target) != "per hour":
+            return False
+        amount = STATED_AMOUNT.search(self.target)
+        offer = ALTERNATIVE_AMOUNT.search(text)
+        if not amount or not offer or SEPARATE_PAY_COMPONENT.search(text):
+            return False
+        _, rate = _pay_amount(amount)
+        return 50 * rate <= int(offer[1]) <= 150 * rate
 
     def observe(
         self, transcript: str, candidate: str, cue: str, *, uncertain: bool, approved_base: str | None = None,
@@ -215,6 +235,7 @@ class PreparedPolicies:
     indirect_reports: str | None = None
     contact_condition: str | None = None
     recruitment_flow_missing: bool = False
+    flow_reminder: str = ""
     resume_periods: tuple[tuple[str, int, int], ...] = ()
 
     def employment_date_followup(self, candidate: str) -> str | None:
@@ -294,6 +315,18 @@ class PreparedPolicies:
         return None
 
 
+def _flow_reminder(references: dict[str, str]) -> str:
+    """Keep short checklists near the new turn without truncating a policy mid-condition."""
+    flow = references.get("recruitment_flow", "").strip()
+    if not flow or len(flow) > 360:
+        return ""
+    listing = references.get("job_listing", "").strip()
+    reminder = f"Playbook (reference): {flow}"
+    if listing and len(flow) + len(listing) <= 480:
+        reminder += f"\nTerms (reference): {listing}"
+    return reminder
+
+
 def prepare_policies(references: dict[str, str]) -> PreparedPolicies:
     blocks = [(header, body) for section in live_material_terms(references) for header, body in [section.split("\n", 1)]]
     listing = [(header.split(" | ", 1)[-1].casefold(), body) for header, body in blocks if header.startswith("Job Listing")]
@@ -306,7 +339,9 @@ def prepare_policies(references: dict[str, str]) -> PreparedPolicies:
                 clause = body[start:end] if end >= 0 else body[start:]
                 unit = CADENCE.search(clause)
                 if unit and (not bands["second_currency"] or bands["second_currency"] == bands["first_currency"]):
-                    period = "monthly" if unit[0].casefold() in {"per month", "monthly"} else "annual"
+                    period = _period(unit[0])
+                    if period == "annually":
+                        period = "annual"
                     gross = " gross" if re.search(r"\bgross\b", clause, re.I) else ""
                     unit_prefix = "USD " if "USD" in clause and bands["first_currency"] == "$" else ""
                     base.append(f"{unit_prefix}{_money(bands['first_currency'], bands['low'])} to "
@@ -362,6 +397,7 @@ def prepare_policies(references: dict[str, str]) -> PreparedPolicies:
         headcount=_unique(scope), direct_reports=_unique(directs), indirect_reports=_unique(indirect),
         contact_condition=_unique(contact),
         recruitment_flow_missing=not references.get("recruitment_flow", "").strip(),
+        flow_reminder=_flow_reminder(references),
         resume_periods=tuple(
             (match["employer"], int(match["first"]), int(match["last"]))
             for match in EMPLOYMENT_PERIOD.finditer(references.get("resume", ""))

@@ -13,6 +13,8 @@ from medflow.live_policy import PayHistory, prepare_policies, stated_base_target
 from medflow.live_turns import LiveTurnLedger
 from medflow.main import app
 from medflow.models import HermesResponse, LiveCallInferenceRequest
+from medflow.quick_screening import ScreeningFacts
+from medflow.recruiter_prompt import DialogueContext, candidate_cue, is_personal_pay_readback
 
 
 DOCUMENTS = {"resume": "Candidate resume", "job_listing": "Job listing", "recruitment_flow": "Recruiter procedure"}
@@ -48,6 +50,107 @@ def turn(client, session, number, transcript=QUESTION, **extra):
     return client.post("/recruitment/live-call/inference", json={
         "session_id": session, "turn_id": number, "transcript": transcript, "reasoning_effort": "none", **extra,
     })
+
+
+def test_followups_retain_speaker_context_across_noise_and_recovery(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompts.append(prompt_of(request))
+        return reply_to(request, "READY" if "Recruiting references:" in prompts[-1] else "When could you start?")
+
+    listen(monkeypatch, respond)
+    history = [
+        {"transcript": "[08:12:10] Recruiter: What shift would work?\n[08:12:15] Candidate: Weekends."},
+        {"transcript": "[08:12:16] Candidate: (typing)"},
+    ]
+    with TestClient(app) as client:
+        session = client.post("/recruitment/prepare-ai-tool", json=DOCUMENTS | {"accepted_turns": history}).json()["session_id"]
+        answer = turn(client, session, 1, "[08:12:20] Candidate: Both days.", prefer_document_answers=True)
+        assert answer.json()["reply"] == "When could you start?"
+        assert "Last recruiter speech: What shift would work?" in prompts[-1]
+        assert "Previous candidate fragment: Weekends." in prompts[-1]
+        noise = turn(client, session, 2, "[08:12:23] Candidate: [noise]", prefer_document_answers=True)
+        assert noise.json()["reply"] == "None" and len(prompts) == 2
+        assert turn(client, session, 3, "[08:12:25] Candidate: Mornings.").json()["reply"] == "None"
+        assert "Previous candidate fragment: Both days." in prompts[-1]
+        assert turn(client, session, 4, "[08:12:28] Candidate: What comes next?").json()["reply"] == "When could you start?"
+        assert "Previous candidate fragment: Mornings." in prompts[-1]
+
+
+def test_uncertain_lines_cannot_become_reliable_anchors():
+    context = DialogueContext()
+    context.observe("[11:00:00] Recruiter: Can you do Friday?\n[11:00:01] Candidate: Yes.",
+                    uncertain=True, recruiter_uncertain=True)
+    assert not context.guidance("[11:00:02] Candidate: How late?", "question")
+    assert context.clarification("[11:00:02] Recruiter: Which days work?\n[11:00:03] Candidate: No.", "unspecified")
+    assert not context.clarification("[11:00:02] Recruiter: Can you work nights?\n[11:00:03] Candidate: No.", "unspecified")
+    assert context.clarification("[11:00:04] Candidate: It expires in May 20, 29.", "unspecified")
+    assert not context.clarification("[11:00:04] Candidate: It expires on May 20, 2029.", "unspecified")
+    assert candidate_cue("[11:00:05] Candidate: After I give notice,") == "unfinished"
+
+
+def test_hourly_readback_survives_a_conditional_alternative_and_recovery(monkeypatch):
+    prompts = []
+
+    def respond(request):
+        prompts.append(prompt_of(request))
+        return reply_to(request, "READY")
+
+    listen(monkeypatch, respond)
+    history = [{"transcript": "[08:00:01] Candidate: My hourly target is $38.25."}]
+    alternative = "[08:00:02] Candidate: I'd accept 3700 if evenings are optional."
+    with TestClient(app) as client:
+        session = client.post("/recruitment/prepare-ai-tool", json=DOCUMENTS | {"accepted_turns": history}).json()["session_id"]
+        answer = turn(client, session, 1, alternative, prefer_document_answers=True)
+        assert "confirm" in answer.json()["reply"] and "3700" not in answer.json()["reply"]
+        turn(client, session, 2, "[08:00:03] Candidate: Can I ask something?")
+        assert "Next candidate line is ambiguous" in prompts[-1] and prompts[-1].count(alternative) == 1
+        session = client.post("/recruitment/prepare-ai-tool", json=DOCUMENTS | {
+            "accepted_turns": [*history, {"transcript": alternative}],
+        }).json()["session_id"]
+        recovered = json.loads(prompts[-1].split("Accepted call transcript (JSON): ")[-1])
+        assert recovered[1]["transcript_uncertain"] and not recovered[0]["transcript_uncertain"]
+        result = turn(client, session, 1, "[08:00:04] Candidate: What rate will you record on my profile?",
+                      prefer_document_answers=True)
+        assert "$38.25 per hour" in result.json()["reply"]
+    assert not is_personal_pay_readback("What rate of turnover did I mention?")
+    assert not PayHistory("$38 per hour").ambiguous_alternative("I'd take a $3800 bonus.", "unspecified")
+    assert not PayHistory("$38 per hour").ambiguous_alternative("I'd take 3800 monthly.", "unspecified")
+    assert not PayHistory("$3800 monthly").ambiguous_alternative("I'd take 3800.", "unspecified")
+
+
+def test_repeated_followup_keeps_numbers_negations_and_new_speaker_turns():
+    context = DialogueContext(suggestion="Are the 12 shifts workable?")
+    assert context.repeated_follow_up("Are 12 shifts workable?", "unspecified", HEARD)
+    assert not context.repeated_follow_up("Are 10 shifts workable?", "unspecified", HEARD)
+    assert not context.repeated_follow_up("Are 12 shifts not workable?", "unspecified", HEARD)
+    assert not context.repeated_follow_up("Are 12 shifts workable?", "question", QUESTION)
+    assert not context.repeated_follow_up("Are 12 shifts workable?", "unspecified",
+                                          "[10:14:00] Recruiter: Let's discuss coverage.\n" + HEARD)
+
+
+def test_obligations_are_distinct_from_listed_duties_and_hours():
+    def answer(listing, text):
+        facts = ScreeningFacts.from_references(DOCUMENTS | {"job_listing": listing})
+        return facts.answer(text, "question", start=None, accepted=False)
+
+    duty = "Would I be required to run the lab alone?"
+    assert "confirm" in answer("Duties include running a lab.", duty)
+    assert answer("You run the lab independently.", duty) is None
+    assert answer("Work under supervision.", duty + " Who trains me?") is None
+    shift = "Schedule: Evening shift. The branch operates 24 hours."
+    assert "evening shift" in answer(shift, "Will I be opening the branch?")
+    assert answer(shift, "Will I be opening an account?") is None
+    assert answer(shift + " Opening duties required.", "Will I be opening the branch?") is None
+
+
+def test_candidate_preference_never_creates_an_interview_booking(monkeypatch):
+    listen(monkeypatch, lambda request: reply_to(request, "I've booked your afternoon interview."))
+    with TestClient(app) as client:
+        session = prepare(client)
+        answer = turn(client, session, 1, "[09:42:00] Candidate: Afternoons work for me. I prefer Friday.")
+        assert answer.json()["reply"] == "I'll verify availability before confirming the interview."
 
 
 def test_direct_answers_defer_context_until_hermes_needs_it(monkeypatch):

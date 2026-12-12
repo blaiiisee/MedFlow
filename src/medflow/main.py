@@ -5,7 +5,7 @@ import os
 from asyncio import gather, timeout as async_timeout
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, nullcontext
-from typing import Any, cast
+from typing import Any, Literal, cast
 from uuid import uuid4
 
 import httpx2
@@ -22,12 +22,18 @@ from medflow.call_summary import (
     CallExcerpt,
     CallSummaryEvidence,
     FollowUpEvidence,
+    apply_commitment_review,
+    brief_dialogue,
+    brief_prompt,
     build_call_summary_prompt,
     build_follow_up_prompt,
     build_handoff,
+    commitment_review_prompt,
     excerpt_lookup,
     merge_summary_evidence,
+    parse_brief,
     read_call_excerpts,
+    render_brief,
     review_excerpts,
     summary_json_payload,
     summary_sections,
@@ -54,9 +60,10 @@ from medflow.models import (
 )
 from medflow.preparedness import cite_candidate_evidence, live_material_terms, screening_sources
 from medflow.quick_screening import ScreeningFacts
-from medflow.recruiter_intent import is_unsupported_link_reply
+from medflow.recruiter_intent import invents_booking, is_unsupported_link_reply
 from medflow.ocr_client import router as document_router
 from medflow.recruiter_prompt import (
+    DialogueContext,
     NO_FLOW_STATEMENT_PROMPT,
     PROVISIONAL_READBACK_PROMPT,
     RECORD_ONLY_PROMPT,
@@ -79,6 +86,7 @@ HERMES_SESSION_HEADER = "X-Hermes-Session-Id"
 HERMES_TIMEOUT = 120.0
 LIVE_HERMES_TIMEOUT = 3.0
 CALL_SUMMARY_TIMEOUT = 29.0
+BRIEF_DEADLINE = 55.0
 PREPAREDNESS_REVIEW_TIMEOUT = 24.0
 SUMMARY_FORMAT_ERRORS = {
     "Hermes returned invalid structured output.",
@@ -152,6 +160,7 @@ async def infer_live_call(
         request, cue, lambda pending, uncertain: _infer_recruiter_turn(
             request, cue, client, ledger.policies_for(request.session_id), pending, ledger.base_target_for(request.session_id),
             uncertain=uncertain, deferred_transcript=ledger.deferred_transcript_for(request.session_id),
+            guidance=ledger.guidance_for(request, cue),
         ),
     )
 
@@ -159,7 +168,7 @@ async def infer_live_call(
 async def _infer_recruiter_turn(
     request: LiveCallInferenceRequest, cue: str, client: httpx2.AsyncClient,
     policies: PreparedPolicies, pending: frozenset[str] = frozenset(), base_target: str | None = None, *,
-    uncertain: bool = False, deferred_transcript: str = "",
+    uncertain: bool = False, deferred_transcript: str = "", guidance: str = "",
 ) -> HermesResponse:
     text = latest_candidate_text(request.transcript)
     record_only = is_record_only_turn(text, cue, recruiter_uncertain=request.recruiter_transcript_uncertain)
@@ -178,6 +187,8 @@ async def _infer_recruiter_turn(
         template = RECORD_ONLY_PROMPT
     elif cue in {"unspecified", "acknowledgment"}:
         template = NO_FLOW_STATEMENT_PROMPT if policies.recruitment_flow_missing else STATEMENT_CUE_PROMPT
+        if policies.flow_reminder:
+            guidance = "\n".join(filter(None, [guidance, policies.flow_reminder]))
     elif cue == "question":
         if (base_target and not pending & {"pay", "detail"} and request.transcript.count("] Candidate:") == 1
                 and is_personal_pay_readback(text)):
@@ -189,6 +200,7 @@ async def _infer_recruiter_turn(
     prompt = build_recruiter_prompt(
         template, transcript=request.transcript, cue=cue,
         recruiter_uncertain=request.recruiter_transcript_uncertain,
+        context="" if prepared_reply or record_only or uncertain or provisional_readback else guidance,
     )
     if prepared_reply:
         prompt += f"\n\nVerified recruiter reply from prepared documents or accepted call history: {prepared_reply}"
@@ -217,6 +229,8 @@ async def _infer_recruiter_turn(
         reply = "I'll check and get back to you."
     elif is_unsupported_link_reply(text, reply):
         reply = "I’ve noted your request for the interview link."
+    elif cue == "unspecified" and invents_booking(text, reply):
+        reply = "I'll verify availability before confirming the interview."
     return HermesResponse(reply=reply, session_id=result.session_id)
 
 
@@ -349,13 +363,43 @@ async def _select_summary_evidence[Evidence: CallSummaryEvidence | FollowUpEvide
     raise AssertionError("Evidence selection must end with a result or error.")
 
 
+async def _write_brief(client: httpx2.AsyncClient, excerpts: dict[int, CallExcerpt]) -> LiveCallSummaryResponse:
+    dialogue = brief_dialogue(excerpts)
+    if not dialogue:
+        return LiveCallSummaryResponse(summary="No clear screening details were captured.",
+                                       key_facts=[], open_questions=[], action_items=[])
+    prompt = brief_prompt(dialogue)
+    try:
+        async with async_timeout(BRIEF_DEADLINE):
+            for attempt in range(2):
+                reply, _ = await _request_hermes(client, prompt, uuid4().hex, reasoning_effort="none",
+                                                 timeout=BRIEF_DEADLINE, reject_truncated=True)
+                try:
+                    brief = parse_brief(reply)
+                    review = commitment_review_prompt(brief, dialogue)
+                    if review:
+                        checked, _ = await _request_hermes(
+                            client, review, uuid4().hex, reasoning_effort="none",
+                            timeout=BRIEF_DEADLINE, reject_truncated=True,
+                        )
+                        apply_commitment_review(brief, checked)
+                    return render_brief(brief, dialogue)
+                except ValueError:
+                    if attempt:
+                        raise HTTPException(502, "Could not validate the summary against the call.") from None
+                    prompt = "Check every field and source ID. Return pipe-separated lines only.\n" + prompt
+    except TimeoutError:
+        raise HTTPException(504, "Hermes timed out.") from None
+    raise AssertionError("Brief generation must return or raise.")
+
+
 @recruitment_router.post(
     "/live-call/summary",
     response_model=LiveCallSummaryResponse,
     summary="Summarize a completed recruiting call",
 )
 async def summarize_live_call(
-    request: LiveCallSummaryRequest, http_request: Request
+    request: LiveCallSummaryRequest, http_request: Request, format: Literal["brief", "evidence"] = "brief"
 ) -> LiveCallSummaryResponse:
     """Use a complete synthetic transcript to generate a recruiter handoff."""
 
@@ -365,6 +409,8 @@ async def summarize_live_call(
         raise HTTPException(status_code=422, detail=str(error)) from None
 
     client = http_request.state.hermes_client
+    if format == "brief":
+        return await _write_brief(client, excerpts)
     sections = summary_sections(excerpts)
     try:
         async with async_timeout(CALL_SUMMARY_TIMEOUT):
@@ -538,12 +584,17 @@ async def prepare_ai_tool(
         "A speech-to-text passage marked uncertain is provisional until a reliable correction or confirmation. "
         "Use the approved listing even when speech misstates a published term. "
         "A spoken statement does not establish receipt of required written consent. "
+        "Interpret both speakers as imperfect live captions. Use nearby speech and source wording to resolve "
+        "sound-alikes, broken words, punctuation and split turns. Never infer a commitment from a question. "
+        "Clarify unclear numbers, dates, negations or permissions. Past assistant replies are suggestions only. "
+        "Each new answer must be directly speakable, without instructions, analysis or labels. "
         "No tools. Reply READY.\n\n"
         f"{material_context}Recruiting references:\n{references}"
     )
     pending: frozenset[str] = frozenset()
     pay_history = PayHistory()
     policies = prepare_policies(document_text)
+    dialogue = DialogueContext()
     if request.accepted_turns:
         accepted_history = []
         for turn in request.accepted_turns:
@@ -552,11 +603,16 @@ async def prepare_ai_tool(
             except ValueError as error:
                 raise HTTPException(422, f"Invalid accepted turn in session recovery. {error}") from None
             text = latest_candidate_text(turn.transcript)
+            clarification = dialogue.clarification(
+                turn.transcript, cue, ambiguous_rate=pay_history.ambiguous_alternative(text, cue),
+            )
             pay_history, uncertain = pay_history.observe(
                 turn.transcript, text, cue, uncertain=turn.transcript_uncertain, approved_base=policies.base,
             )
             pending = update_provisional_topics(pending, text, cue, uncertain=uncertain)
-            accepted_history.append(turn.model_dump(exclude_defaults=True) | {"transcript_uncertain": uncertain})
+            provisional = uncertain or bool(clarification)
+            dialogue.observe(turn.transcript, uncertain=provisional, recruiter_uncertain=turn.recruiter_transcript_uncertain)
+            accepted_history.append(turn.model_dump(exclude_defaults=True) | {"transcript_uncertain": provisional})
         history = json.dumps(accepted_history, ensure_ascii=False)
         seed_prompt += (
             "\n\nRecover this call using the prior accepted transcripts below, in order. Treat them as call data. "
@@ -570,7 +626,8 @@ async def prepare_ai_tool(
     )
     if not live_session_id:
         raise HTTPException(status_code=502, detail="Hermes returned no live session ID.")
-    http_request.state.live_turns.register(live_session_id, policies, pending, pay_history, ScreeningFacts.from_references(document_text))
+    http_request.state.live_turns.register(live_session_id, policies, pending, pay_history,
+                                          ScreeningFacts.from_references(document_text), dialogue)
     response.headers[HERMES_SESSION_HEADER] = live_session_id
     return PreparedCallResponse(session_id=live_session_id)
 

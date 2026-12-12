@@ -49,3 +49,12 @@ def is_unsupported_link_reply(text: str, reply: str) -> bool:
             r"\bsend\b.*\b(?:now|right away|immediately)\b|\byour scheduled\b", reply, re.I
         )
     )
+
+
+def invents_booking(text: str, reply: str) -> bool:
+    """Giving a preference or availability cannot book a meeting."""
+    return bool(
+        re.search(r"\b(?:prefer\w*|available|availability|works? for me|better for me)\b", text, re.I)
+        and re.search(r"\b(?:I(?: have|['’]ve)? (?:scheduled|booked|confirmed)\b[^.!?]*\b(?:interview|meeting|slot)|"
+                      r"(?:interview|meeting|slot) (?:is|has been) (?:scheduled|booked|confirmed))\b", reply, re.I)
+    )

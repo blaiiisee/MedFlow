@@ -13,6 +13,7 @@ from medflow.models import HermesResponse, LiveCallInferenceRequest
 from medflow.quick_screening import INTERVIEWER_QUESTION, START_DAY, ScreeningFacts
 from medflow.recruiter_intent import accepts_interview
 from medflow.recruiter_prompt import (
+    DialogueContext,
     detail_topics,
     is_personal_pay_readback,
     is_record_only_turn,
@@ -48,6 +49,7 @@ class LiveSession:
     accepted_interview: bool = False
     deferred_transcript: str = ""
     answered_interviewer: bool = False
+    dialogue: DialogueContext = field(default_factory=DialogueContext)
 
 
 class LiveTurnLedger:
@@ -59,7 +61,7 @@ class LiveTurnLedger:
     def register(
         self, session_id: str, policies: PreparedPolicies | None = None,
         provisional_topics: frozenset[str] = frozenset(), pay_history: PayHistory | None = None,
-        screening: ScreeningFacts | None = None,
+        screening: ScreeningFacts | None = None, dialogue: DialogueContext | None = None,
     ) -> None:
         cutoff = monotonic() - SESSION_TTL_SECONDS
         self._sessions = {key: value for key, value in self._sessions.items() if value.touched_at >= cutoff}
@@ -68,7 +70,7 @@ class LiveTurnLedger:
             raise HTTPException(502, "Hermes reused a prepared session ID. Prepare the call again.")
         self._sessions[session_id] = LiveSession(
             session_id, policies or PreparedPolicies(), provisional_topics=provisional_topics, pay_history=pay_history or PayHistory(),
-            screening=screening or ScreeningFacts(),
+            screening=screening or ScreeningFacts(), dialogue=dialogue or DialogueContext(),
         )
 
     def policies_for(self, session_id: str) -> PreparedPolicies:
@@ -91,6 +93,10 @@ class LiveTurnLedger:
     def deferred_transcript_for(self, session_id: str) -> str:
         session = self._sessions.get(session_id)
         return session.deferred_transcript if session else ""
+
+    def guidance_for(self, request: LiveCallInferenceRequest, cue: str) -> str:
+        session = self._sessions[request.session_id]
+        return session.dialogue.guidance(request.transcript, cue, deferred=session.deferred_transcript)
 
     async def submit(
         self, request: LiveCallInferenceRequest, cue: str,
@@ -132,6 +138,7 @@ class LiveTurnLedger:
         )
         try:
             answer = None
+            clarification = None
             answered_interviewer = False
             if (request.prefer_document_answers and request.reasoning_effort == "none" and not uncertain
                     and not request.recruiter_transcript_uncertain
@@ -145,6 +152,11 @@ class LiveTurnLedger:
                 answered_interviewer = bool(answer and INTERVIEWER_QUESTION.fullmatch(text.strip().rstrip("?.!").casefold()))
                 if answer is None and is_record_only_turn(text, cue):
                     answer = "None"
+                if answer is None:
+                    clarification = session.dialogue.clarification(
+                        request.transcript, cue, ambiguous_rate=session.pay_history.ambiguous_alternative(text, cue),
+                    )
+                    answer = clarification
                 if answer is None and not needs_provisional_readback(text, cue, session.provisional_topics):
                     if cue == "question":
                         target = session.pay_history.target
@@ -159,6 +171,8 @@ class LiveTurnLedger:
                 session.deferred_transcript = ""
             else:
                 result = HermesResponse(reply=answer, session_id=session.session_id)
+                if clarification:
+                    session.deferred_transcript += "Next candidate line is ambiguous. Keep prior confirmed facts.\n"
                 session.deferred_transcript += request.transcript.strip() + "\n"
         except HTTPException as error:
             if error.status_code == 503:
@@ -174,6 +188,12 @@ class LiveTurnLedger:
             existing.needs_recovery = True
             return HTTPException(502, "Hermes returned another prepared call's session ID.")
         session.session_id = result.session_id
+        if session.dialogue.repeated_follow_up(result.reply, cue, request.transcript):
+            result = HermesResponse(reply="None", session_id=result.session_id)
+        session.dialogue.observe(request.transcript, uncertain=uncertain or bool(clarification),
+                                 recruiter_uncertain=request.recruiter_transcript_uncertain)
+        if result.reply != "None":
+            session.dialogue.suggestion = result.reply[:200]
         session.provisional_topics = update_provisional_topics(session.provisional_topics, text, cue, uncertain=uncertain)
         session.pay_history = pay_history
         if cue != "question" and "start" in detail_topics(text):

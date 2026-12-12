@@ -122,7 +122,7 @@ def run(client, slug, save, result):
         if not live["passed"]:
             print(f"{slug} live miss {turn['name']}: {live['reply'] or live.get('error')}", flush=True)
         save()
-    _, handoff = timed_request(client, "/recruitment/live-call/summary", {"transcript": transcript})
+    _, handoff = timed_request(client, "/recruitment/live-call/summary?format=evidence", {"transcript": transcript})
     handoff["checks"] = grade_checks(rubric["post_call"], handoff)
     handoff["checks"].append({
         "name": "Quoted evidence, timestamps and action fields are transcript-grounded",
