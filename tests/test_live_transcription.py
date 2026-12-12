@@ -9,7 +9,7 @@ import pytest
 from medflow.live_transcription import (
     DEFAULT_MIC_MIN_DBFS, DEFAULT_MIC_SILENCE_MS, DEFAULT_SYSTEM_SILENCE_MS, FRAME_BYTES, FRAME_MS, RATE,
     SILENCE, STAFFING_BRIEF_TURN_MS, STAFFING_VOCABULARY, SpeechBuffer, TranscriptJob, WindowsAudioInput, dialogue_audio_context,
-    listen, speech_detector, transcribe_job,
+    filter_transcript, listen, speech_detector, transcribe_job,
 )
 
 
@@ -171,10 +171,11 @@ def test_encoder_context_covers_whole_live_chunk_plus_padding():
 
 @pytest.mark.parametrize(("decoded", "expected"), [
     ("[beep]", ""), ("[dog barking]", ""), ("(dog barking)", ""),
+    ("[keyboard clicking]", ""), ("you", ""), ("I work days. I work days.", "I work days."),
     ("[dog barking] Oh.", "[dog barking] Oh."), ("Oh.", "Oh."),
 ])
 @pytest.mark.parametrize("prompt", [None, STAFFING_VOCABULARY])
-def test_live_decode_uses_clip_context_and_drops_only_non_speech_markers(decoded, expected, prompt):
+def test_live_decode_uses_clip_context_and_filters_transcript(decoded, expected, prompt):
     class Client:
         def post(self, route, *, files, data, timeout):
             assert route == "inference"
@@ -186,6 +187,32 @@ def test_live_decode_uses_clip_context_and_drops_only_non_speech_markers(decoded
 
     job = TranscriptJob("System", 1, "09:00:00", SILENCE, True, 0, "pause", 500)
     assert transcribe_job(Client(), job, prompt=prompt)[0] == expected
+
+
+@pytest.mark.parametrize("text", [
+    "(mouse clicking)", "[keyboard clicking]", "[click click click click]", "(typing)", "(buzzer)",
+    "[sound of paper rustling]", "(audio fades)", "[TAKE VO]", "(The Board of Trustees Meeting)",
+    ".", "[", "...", "you", "And", "So,", "Um.",
+])
+def test_filter_drops_only_standalone_noise_and_fragments(text):
+    assert filter_transcript(text) == ""
+
+
+@pytest.mark.parametrize("text", [
+    "Yes.", "Nope.", "No. No.", "You?", "And?", "And Friday.", "ER", "RN", "Monday.", "$54", "5350",
+    "Please use $54 as an...", "I said $52. I said $54.", "[click] Don't contact them.", "(No.)",
+    "What percentage do they match?",
+])
+def test_filter_keeps_short_answers_questions_and_corrections(text):
+    assert filter_transcript(text) == text
+
+
+def test_filter_collapses_only_consecutive_sentence_repetitions_in_one_decode():
+    sentence = "I saw something about virtual visits."
+    assert filter_transcript(f"{sentence} {sentence} {sentence} Does that cover family?") == (
+        f"{sentence} Does that cover family?"
+    )
+    assert filter_transcript(f"Yes. {sentence} {sentence}") == f"Yes. {sentence}"
 
 
 def test_structured_decoder_limit_does_not_split_the_pause(monkeypatch):

@@ -49,9 +49,27 @@ MAX_TURN_FRAMES = 20_000 // FRAME_MS
 SILENCE = bytes(FRAME_BYTES)
 DEFAULT_MIC_MIN_DBFS = -42.0
 NON_SPEECH = re.compile(
-    r"[\[(]\s*(?:blank_audio|silence|beep(?:ing)?|music|noise|background noise|inaudible|dog barking)\s*[\])]",
+    r"[\[(]\s*(?:blank_audio|silence|beep(?:ing)?|music|noise|background noise|inaudible|dog barking"
+    r"|audio fades|buzzer|typing|(?:mouse |keyboard )?click(?:ing)?(?: click)*"
+    r"|(?:sound of )?paper rustling|take vo|the board of trustees meeting)\s*[\])][.,!]*",
     re.I,
 )
+ISOLATED_FILLER = re.compile(r"(?:u+h+|u+m+|erm+|and|so|you)[.,…]*", re.I)
+SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+")
+
+
+def filter_transcript(text: str) -> str:
+    """Clean one whitespace-normalized Whisper decode, never across speaker turns."""
+    if not any(char.isalnum() for char in text) or NON_SPEECH.fullmatch(text) or ISOLATED_FILLER.fullmatch(text):
+        return ""
+
+    # Only collapse adjacent, identical sentences. Keep short emphatic replies and corrections.
+    sentences = []
+    for sentence in SENTENCE_BREAK.split(text):
+        if sentences and sentence == sentences[-1] and len(sentence.split()) >= 3:
+            continue
+        sentences.append(sentence)
+    return " ".join(sentences)
 
 
 def speech_detector(vad, min_dbfs=None):
@@ -308,9 +326,9 @@ def transcribe(client, pcm, *, audio_context=None, filter_noise=False, suppress_
                            data=options, timeout=10)
     response.raise_for_status()
     text = " ".join(response.json()["text"].split())
-    if text in {"[BLANK_AUDIO]", "[ Silence ]"} or (filter_noise and NON_SPEECH.fullmatch(text)):
+    if text in {"[BLANK_AUDIO]", "[ Silence ]"}:
         return ""
-    return text
+    return filter_transcript(text) if filter_noise else text
 
 
 def emit_event(kind, **fields):
