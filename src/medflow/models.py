@@ -167,11 +167,15 @@ class PreparednessReview(BaseModel):
 
 class PreparednessResponse(PreparednessReview):
     summary: str = Field(pattern=r"\S")
+    candidate_name: str | None = None
+    job_title: str | None = None
+    facility_name: str | None = None
 
 
-class PreparednessDraft(PreparednessResponse):
+class PreparednessDraft(PreparednessReview):
     """Review text and excerpts to check against the résumé before returning it."""
 
+    summary: str = Field(pattern=r"\S")
     outcome_quotes: list[str]
 
 

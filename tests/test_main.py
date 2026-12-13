@@ -336,6 +336,7 @@ def test_live_session_can_be_used_before_evaluation(
         review = running_app.post("/recruitment/evaluate-preparedness", json=documents)
         assert review.status_code == 200
         assert review.json() == evaluation | {
+            "candidate_name": None, "job_title": None, "facility_name": None,
             "summary": evaluation["summary"] + "\n\nCandidate outcomes (Resume)\nCompleted 11 verified checks."
         }
         assert "X-Hermes-Session-Id" not in review.headers
@@ -375,6 +376,47 @@ def test_invalid_summary_does_not_seed_a_live_session(monkeypatch: MonkeyPatch) 
     assert len(requests) == 1
 
 
+@mark.parametrize("has_document_identity", [True, False])
+def test_draft_preparedness_uses_document_identity_only(
+    monkeypatch: MonkeyPatch, has_document_identity: bool,
+) -> None:
+    monkeypatch.setenv("HERMES_API_URL", "https://hermes.example")
+    monkeypatch.setenv("HERMES_API_KEY", "test-key")
+    documents = {
+        "resume": ("[Resume, page 1]\nElena Marlowe, MSN, PMHNP-BC\nPsychiatric mental health nurse practitioner"
+                   if has_document_identity else "[Resume, page 1]\n[No readable text on this page]"),
+        "job_listing": ("[Job Listing, page 1]\nNurse Practitioner\nBerks County, PA 19601 | Part-time | In person\n"
+                        "Position\nLevel is recruiting an experienced nurse practitioner for a client\n"
+                        "counseling center in Berks County." if has_document_identity else ""),
+        "recruitment_flow": "Sample candidate: Example Applicant",
+    }
+    expected_identity = {
+        "candidate_name": "Elena Marlowe" if has_document_identity else None,
+        "job_title": "Nurse Practitioner" if has_document_identity else None,
+        "facility_name": None,
+    }
+    draft = {"rating": 8, "notes": ["Confirm availability."], "summary": "Elena Marlowe is ready for a screen."}
+    requests = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        requests.append(request)
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        assert json.loads(prompt.split("Documents (JSON): ", 1)[1]) == documents
+        return httpx2.Response(200, json={"choices": [{"message": {
+            "content": json.dumps(draft | {"outcome_quotes": []}),
+        }}]})
+
+    async_client = httpx2.AsyncClient
+    monkeypatch.setattr(httpx2, "AsyncClient", lambda **settings: async_client(
+        transport=httpx2.MockTransport(respond), **settings,
+    ))
+    with TestClient(app) as app_client:
+        response = app_client.post("/recruitment/evaluate-preparedness", json=documents)
+    assert response.status_code == 200
+    assert response.json() == draft | expected_identity
+    assert len(requests) == 1
+
+
 @mark.parametrize("review_behavior", ["reply", "cancel-once", "timeout"])
 def test_structured_preparedness_keeps_source_qualifiers(
     monkeypatch: MonkeyPatch, review_behavior: str
@@ -383,10 +425,11 @@ def test_structured_preparedness_keeps_source_qualifiers(
     monkeypatch.setenv("HERMES_API_KEY", "test-key")
     documents = {
         "resume": (
-            "Example Company\nOperations Manager March 2023 - Present\n"
+            "Candidate: Ari Cruz\nExample Company\nOperations Manager March 2023 - Present\n"
             "• Reduced first response from 41 to 23 minutes. Support owned closure and did not verify savings."
         ),
         "job_listing": (
+            "[Job Listing, page 1]\nClinical Operations Director | Suncrest Valley Health\n"
             "[Job Listing, page 2]\nBase and annual incentive\nAnnual base is $120,000 to $145,000.\n"
             "Onsite and remote eligibility\nThe first 32 calendar days are onsite. "
             "Remote work requires written approval.\n"
@@ -419,8 +462,12 @@ def test_structured_preparedness_keeps_source_qualifiers(
         response = app_client.post("/recruitment/evaluate-preparedness", json=documents)
 
     assert response.status_code == 200
-    assert len(set(sessions)) == 1 + (review_behavior == "cancel-once")
-    summary = response.json()["summary"]
+    assert len(sessions) == len(set(sessions)) == 1 + (review_behavior == "cancel-once")
+    review = response.json()
+    assert review["candidate_name"] == "Ari Cruz"
+    assert review["job_title"] == "Clinical Operations Director"
+    assert review["facility_name"] == "Suncrest Valley Health"
+    summary = review["summary"]
     if review_behavior == "timeout":
         assert response.json()["rating"] == 6
         assert "Readiness rating based on available document coverage." in summary

@@ -125,7 +125,7 @@ desktop's round trip, and the exact request received by the server. Selected
 synthetic recruiter lines contain incorrect terms to exercise source conflicts.
 
 ```powershell
-$desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows/MedFlow.Desktop.dll'
+$desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows10.0.19041.0/MedFlow.Desktop.dll'
 $results = Join-Path $env:TEMP ('medflow-live-' + [guid]::NewGuid() + '.json')
 uv run --extra windows-audio python scripts/benchmark_desktop_live_suggestions.py --desktop $desktop --output $results
 ```
@@ -137,7 +137,7 @@ Hermes service, the Windows audio extra, the local Whisper model, and Poppler
 on PATH, run:
 
 ```powershell
-$desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows/MedFlow.Desktop.dll'
+$desktop = '../MedFlow Frontend/MedFlow.Desktop/bin/Release/net10.0-windows10.0.19041.0/MedFlow.Desktop.dll'
 $results = Join-Path $env:TEMP ('medflow-recruiter-workflow-' + [guid]::NewGuid() + '.json')
 uv run --no-sync --extra windows-audio --with reportlab --with pillow --with rapidocr-onnxruntime python scripts/benchmark_desktop_recruiter_workflow.py --desktop $desktop --paddle-url http://192.168.1.95:8001 --output $results
 ```
@@ -202,8 +202,10 @@ string for a missing document.
   `X-Hermes-Session-Id` in the response headers. Live inference can begin as
   soon as this request completes.
 - `POST /recruitment/evaluate-preparedness` independently returns `rating`, `notes`, and
-  a source-attributed `summary`. The recruiter can request it before or after
-  session initialization.
+  a source-attributed `summary`. It also returns nullable `candidate_name`,
+  `job_title`, and `facility_name` fields from the résumé and listing. Missing
+  or ambiguous fields stay null. The recruiter can request the review before
+  or after session initialization.
 
 After the caller's VAD detects a candidate pause, send the new timestamped
 transcript to `POST /recruitment/live-call/inference` once using the prepared session ID.
@@ -268,7 +270,10 @@ example under **Try it out**.
 The response contains `summary`, `key_facts`, `open_questions`, and
 `action_items`, with transcript timestamps for each item. The desktop displays a quick summary paragraph
 and plain-language bullets. The backend collapses repeated passages and marks
-suspect dates and possible lost decimals before requesting a draft. Review
+suspect dates and possible lost decimals before requesting a draft. When an
+hourly rate is unclear, the brief adds a timestamped recruiter verification
+question and replaces unsupported dollar figures with `[rate to verify]`.
+Clear targets and schedule conditions remain visible. Review
 details against the call before acting, especially permissions and numbers.
 Generation targets 20 seconds with a shared 55-second deadline including
 one validation retry. The desktop waits up to 58 seconds. The legacy

@@ -129,7 +129,7 @@ def capture_desktop_call(root, backend, harness, dotnet, helper, directory, scen
         }), encoding="utf-8")
         result = subprocess.run(
             [dotnet, harness, control_path],
-            env=os.environ | {"PYTHONPATH": os.pathsep.join([str(root), str(SCRIPTS)]),
+            env=os.environ | {"DOTNET_ROOT": str(dotnet.resolve().parent), "PYTHONPATH": os.pathsep.join([str(root), str(SCRIPTS)]),
                               "MEDFLOW_STAFFING_REPLAY": str(directory)},
             capture_output=True, encoding="utf-8", errors="replace", timeout=750,
         )

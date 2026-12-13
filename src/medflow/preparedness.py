@@ -1,6 +1,8 @@
 """Extract dated resume evidence and exact terms for a recruiter screen."""
 
 import re
+import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from medflow.document_text import UNREADABLE_PAGE
@@ -49,6 +51,290 @@ NOTE_QUANTITY = re.compile(
     r"(?:(?:calendar|business|scheduled|consecutive)\s+)?(?:days?|weeks?|months?|years?|shifts?|minutes?)\b",
     re.I,
 )
+
+
+IDENTITY_DELIMITERS = str.maketrans({"：": ":", "｜": "|", "¦": "|", "，": ","})
+IDENTITY_PUNCTUATION = str.maketrans("’‘‐‑–—", "''----")
+RESUME_BANNER = r"(?:candidate )?(?:r[eé]sum[eé]|curriculum vitae|cv)(?: synthetic sample)?"
+LISTING_BANNER = (r"(?:candidate-facing )?job (?:listing|posting)(?: synthetic sample)?|"
+                  r"(?:published )?requisition(?:\s*[:#]\s*|\s+)[\w-]+(?:, revision \d+)?")
+NAME_LABEL = r"candidate(?: name)?|full name|name"
+TITLE_LABEL = r"job title|position(?: title)?|role"
+FACILITY_LABEL = r"(?:hiring )?(?:facility(?: name)?|employer|organization)|company(?: name)?"
+MISSING_IDENTITY = re.compile(
+    r"(?:unknown|not (?:available|disclosed|listed|provided|specified|named|yet determined)|"
+    r"unavailable|undisclosed|confidential(?: (?:client|employer|facility))?|anonymous|private|"
+    r"client (?:confidential|undisclosed)|n\s*/?\s*a|none|tbd|[-–—]+)", re.I,
+)
+RESUME_SECTION = re.compile(
+    r"(?:professional |work |relevant |clinical )?experience|(?:professional |career )?summary|"
+    r"employment(?: history)?|work history|education|qualifications|credentials|certifications|"
+    r"(?:technical |professional |key )?skills|(?:professional |personal )?profile|career highlights|"
+    r"contact(?: information| details)?|personal information", re.I,
+)
+LISTING_SECTION = re.compile(
+    rf"(?:{TITLE_LABEL}|{FACILITY_LABEL}|job description|about (?:the |us\b)?(?:company|role|position)?|"
+    r"(?:position |role |job )?(?:overview|summary|requirements|qualifications|responsibilities)(?: (?:of|for) .+)?|"
+    r"benefits|compensation|base(?: pay| and .+)?|schedule|location|operating scope|how to apply|"
+    r"(?:minimum|required) and preferred experience|(?:next interview|stage \d+)(?:\s*\|.*)?)", re.I,
+)
+ORGANIZATION = re.compile(
+    r"\b(?:hospital|health(?:care)?|clinics?|cent(?:er|re)s?|institut(?:e|ion)|university|college|"
+    r"associates|group|network|system|services|solutions|partners|agency|school|foundation|association|"
+    r"authority|council|department|staffing|recruitment|"
+    r"recruiting|corp(?:oration)?|inc|llc|ltd|pllc)\.?$|^(?:university|college) of\b", re.I,
+)
+CONTACT = re.compile(r"[^\s@|]+@[^\s@|]+\.[^\s@|]+|(?:\+\d{1,3}[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b")
+LOCATION_LABEL = re.compile(r"(?:work |job )?location\s*:\s*(.+)", re.I)
+LOCATION = re.compile(
+    r"\b(?:\d{5}(?:-\d{4})?|[A-Z]\d[A-Z] ?\d[A-Z]\d)$|^\d+\s+\S|\bcounty$|,\s*[A-Z]{2}$", re.I,
+)
+REGION_CODES = frozenset((
+    "AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY "
+    "OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY AB BC MB NB NL NS NT NU ON PE QC SK YT"
+).split())
+WORK_METADATA = re.compile(
+    r"(?:work (?:mode|arrangement)|(?:employment|job) type|schedule|department)\s*:.*|"
+    r"part[ -]?time|full[ -]?time|per diem|prn|temporary|permanent|contract(?:[ -]to[ -]hire)?|"
+    r"hybrid|(?:fully )?remote|work from home|on[ -]?(?:site|premises)|in[ -]person|weekends?|"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:day|night|evening|rotating) shifts?", re.I,
+)
+DEPARTMENT = re.compile(r"team|department|.+ (?:team|department)|department\s*:\s*.+", re.I)
+CREDENTIAL = re.compile(
+    r"(?:,\s*|\s+)(?:R\.?N\.?|LPN|LVN|CNA|BSN|M\.?S\.?N\.?|DNP|APRN|CRNA|ACNP|WHNP|"
+    r"ANP|PNP|(?:PMH|F|AGAC|AGPC)?NP(?:\s*[-‐‑–—]\s*(?:BC|C))?|PA\s*[-‐‑–—]\s*C|"
+    r"M\.?D\.?|D\.?O\.?|Ph\.?D\.?|LCSW|LICSW|LPC|PT|DPT|OTR\s*/\s*L)\s*$", re.I,
+)
+NAME_SUFFIX = re.compile(r"(?:,\s*|\s+)(Jr\.?|Sr\.?|II|III|IV|V)$", re.I)
+NAME_PARTICLES = frozenset("al bin da de del della den der di dos du el la le van von y".split())
+AGENCY_FIELD = r"posted by|recruit(?:ing|ment) agency"
+AGENCY_LABEL = re.compile(rf"(?:(?:{AGENCY_FIELD})\s*(?::\s*|\s+)|recruiter\s*:\s*)(.+)", re.I)
+AGENCY_PROSE = re.compile(
+    r"^(?P<agency>[^:|]{2,100}?)\s+(?:(?:is|are)\s+)?(?:recruiting|hiring)\b.*"
+    r"\b(?:on behalf of|for (?:an?|our|the) (?:undisclosed |confidential )?client)\b", re.I,
+)
+PROSE = re.compile(r"\b(?:is|are|will|must|should|has|have|seeking|recruiting for)\b", re.I)
+DESCRIPTION = re.compile(r"^(?:we|you|they|this|the|our|a|an)\s", re.I)
+ROLE_PHRASE = re.compile(r"\b(?:director|head|manager|chief|coordinator|supervisor|lead|president)\s+of\b", re.I)
+ROLE_LEVEL = re.compile(r"\b(?:director|manager|chief|coordinator|supervisor|lead|president)$", re.I)
+
+
+def _identity_lines(text: str) -> list[str]:
+    lines = []
+    for raw in text.splitlines():
+        line = unicodedata.normalize("NFC", raw).translate(IDENTITY_DELIMITERS).strip()
+        line = re.sub(r"^#{1,6}\s*|\s+#{1,6}$", "", line)
+        line = re.sub(r"(\*\*|__|\*)(?=\S)(.+?)(?<=\S)\1", r"\2", line)
+        if line := " ".join(line.split()):
+            lines.append(line)
+    return lines
+
+
+def _first_heading(lines: list[str], banner: str) -> list[str]:
+    for index, line in enumerate(lines):
+        page = PAGE.fullmatch(line)
+        if (page and page[1] != "1") or line == UNREADABLE_PAGE:
+            return []
+        if page or re.fullmatch(banner, line, re.I):
+            continue
+        header = []
+        for heading_line in lines[index:index + 4]:
+            if PAGE.fullmatch(heading_line) or heading_line == UNREADABLE_PAGE:
+                break
+            header.append(heading_line)
+        return header
+    return []
+
+
+def _field_pattern(label: str) -> re.Pattern[str]:
+    return re.compile(rf"(?P<label>{label})(?:\s*(?P<separator>:| [-–—])\s*(?P<value>.*))?", re.I)
+
+
+def _labeled_values(
+    lines: list[str], label: str, weak_labels: tuple[str, ...] = (),
+) -> tuple[list[str], list[str]]:
+    pattern = _field_pattern(label)
+    fields, weak_fields = [], []
+    for index, line in enumerate(lines):
+        if not (match := pattern.fullmatch(line)):
+            continue
+        value = match["value"] or (lines[index + 1] if index + 1 < len(lines) else "")
+        if not value or PAGE.fullmatch(value) or value == UNREADABLE_PAGE:
+            continue
+        if not match["separator"] and match["label"].casefold() in weak_labels:
+            weak_fields.append(value)
+        else:
+            fields.append(value)
+    return fields, weak_fields
+
+
+def _identity_key(value: str) -> str:
+    return value.casefold().translate(IDENTITY_PUNCTUATION).rstrip(".")
+
+
+def _labeled_value(
+    fields: list[str], validate: Callable[[str], str | None], fallback: list[str] | None = None,
+) -> str | None:
+    for candidates in (fields, fallback or []):
+        values = {}
+        for value in candidates:
+            if MISSING_IDENTITY.fullmatch(value.strip("[]() ")):
+                return None
+            if parsed := validate(value):
+                values.setdefault(_identity_key(parsed), parsed)
+        if values:
+            return next(iter(values.values())) if len(values) == 1 else None
+    return None
+
+
+def _is_location(value: str, *, unpunctuated: bool = False) -> bool:
+    place, _, region = value.rpartition(" ")
+    return bool(LOCATION_LABEL.fullmatch(value) or LOCATION.search(value) or (
+        unpunctuated and place and region in REGION_CODES and not ORGANIZATION.search(place)
+    ) or (
+        not ORGANIZATION.search(value) and re.fullmatch(r"[^,]+,\s*[^\W\d_][^\d,]{2,45}", value)
+    ))
+
+
+def _strip_credentials(value: str) -> str:
+    while match := CREDENTIAL.search(value):
+        base = value[:match.start()]
+        if not match[0].startswith(","):
+            if len(base.split()) == 1 and any(character.isupper() or character.islower() for character in base):
+                break
+            if match[0].strip() == "Do":
+                break
+        value = base
+    return value
+
+
+def _name(value: str) -> str | None:
+    value = _strip_credentials(value)
+    suffix = NAME_SUFFIX.search(value)
+    base = value[:suffix.start()] if suffix else value
+    if (len(value) > 120 or not base or RESUME_SECTION.fullmatch(base) or ORGANIZATION.search(base)
+            or LISTING_SECTION.fullmatch(base) or PROSE.search(base) or ROLE_PHRASE.search(base) or _is_location(base)
+            or re.search(r"\b(?:and|candidate|name|resume|résumé)\b", base, re.I)):
+        return None
+    for word in base.split():
+        if re.fullmatch(r"(?:[^\W\d_]\.){1,4}|St[e]?\.", word, re.I):
+            continue
+        parts = re.split(r"['’‘\-‐‑–—]", word)
+        if not all(part and part[0].isalpha() and all(
+            character.isalpha() or unicodedata.category(character).startswith("M") for character in part
+        ) for part in parts):
+            return None
+    return f"{base} {suffix[1]}" if suffix else base
+
+
+def _title(value: str) -> str | None:
+    if (not re.fullmatch(r"[\w& /,'’().+‐‑–—-]{2,120}", value) or not any(c.isalpha() for c in value)
+            or value.endswith(".") or PROSE.search(value) or DESCRIPTION.search(value)
+            or (ORGANIZATION.search(value) and not ROLE_PHRASE.search(value))
+            or LISTING_SECTION.fullmatch(value) or RESUME_SECTION.fullmatch(value)
+            or MISSING_IDENTITY.fullmatch(value) or WORK_METADATA.fullmatch(value) or _is_location(value)):
+        return None
+    return value
+
+
+def _looks_like_name(value: str) -> bool:
+    words = value.split()
+    return (len(words) >= 2 and not ROLE_LEVEL.search(value)
+            and all(not word[0].islower() or word.casefold() in NAME_PARTICLES for word in words))
+
+
+def _resume_heading(top: list[str]) -> list[str]:
+    if not top:
+        return []
+    body = next((i for i, line in enumerate(top) if RESUME_SECTION.fullmatch(line.rstrip(":"))), len(top))
+    headers = [[part.strip() for part in line.split("|")] for line in top[:body]]
+    if not headers:
+        return []
+    names = []
+    for heading, *metadata in headers:
+        if name := _name(heading):
+            if _strip_credentials(heading) != heading or (
+                _looks_like_name(name) and any(
+                    CONTACT.search(item) or _is_location(item, unpunctuated=True) for item in metadata
+                )
+            ):
+                names.append(heading)
+    if names:
+        return names
+
+    heading = headers[0][0]
+    name = _name(heading)
+    if not name or not _looks_like_name(name):
+        return []
+    nearby = top[1:body]
+    if nearby:
+        subtitle = headers[1][0]
+        if (other_name := _name(subtitle)) and _looks_like_name(other_name):
+            return []
+        if any(CONTACT.search(line) or _is_location(line, unpunctuated=True) for line in nearby):
+            return [heading]
+        # A distinct professional subtitle followed by a résumé section supports the first line.
+        if body < len(top) and _title(subtitle):
+            return [heading]
+    return []
+
+
+def _facility(value: str, excluded: set[str]) -> str | None:
+    if (not re.fullmatch(r"[\w& .,'’()‐‑–—-]{2,120}", value) or not any(c.isalpha() for c in value)
+            or _identity_key(value) in excluded or PROSE.search(value) or DESCRIPTION.search(value)
+            or _is_location(value, unpunctuated=True)
+            or WORK_METADATA.fullmatch(value) or LISTING_SECTION.fullmatch(value)
+            or re.match(r"(?:(?:an?|the|our) )?(?:(?:unnamed|undisclosed|confidential) |client\b)", value, re.I)
+            or re.fullmatch(r"(?:counseling )?(?:center|centre)|(?:healthcare )?(?:facility|organization)|"
+                            r"clinic|hospital|employer|staffing agency", value, re.I)):
+        return None
+    return value
+
+
+def _listing_heading(top: list[str]) -> tuple[list[str], list[str]]:
+    if not top:
+        return [], []
+    first, *following = top
+    if field := _field_pattern(TITLE_LABEL).fullmatch(first):
+        if field["value"]:
+            first = field["value"]
+        elif following:
+            first, *following = following
+        else:
+            return [], []
+    if _field_pattern(FACILITY_LABEL).fullmatch(first) or AGENCY_LABEL.match(first):
+        return [], []
+    heading, *metadata = (part.strip() for part in first.split("|"))
+    if not (title := _title(heading)):
+        return [], []
+    if following and not metadata:
+        metadata = [part.strip() for part in following[0].split("|")]
+    organizations = [part for part in metadata if ORGANIZATION.search(part) and not DEPARTMENT.fullmatch(part)]
+    if not organizations and any(DEPARTMENT.fullmatch(part) for part in metadata[1:]):
+        organizations = metadata[:1]
+    return [title], organizations
+
+
+def interview_identity(documents: CallContext) -> dict[str, str | None]:
+    """Read pre-call identity from the résumé and the advertised listing."""
+    resume = _identity_lines(documents.resume)
+    listing = _identity_lines(documents.job_listing)
+    names, _ = _labeled_values(resume, NAME_LABEL)
+    titles, weak_titles = _labeled_values(listing, TITLE_LABEL, ("position", "role"))
+    facilities, _ = _labeled_values(listing, FACILITY_LABEL)
+    heading_names = _resume_heading(_first_heading(resume, RESUME_BANNER))
+    heading_titles, heading_facilities = _listing_heading(_first_heading(listing, LISTING_BANNER))
+    agencies, _ = _labeled_values(listing, AGENCY_FIELD)
+    excluded = {_identity_key(agency) for agency in agencies}
+    for line in listing:
+        for pattern in (AGENCY_LABEL, AGENCY_PROSE, LOCATION_LABEL):
+            if match := pattern.match(line):
+                excluded.add(_identity_key(match[1].strip(" .")))
+    return {
+        "candidate_name": _labeled_value(names + heading_names, _name),
+        "job_title": _labeled_value(titles + heading_titles, _title, weak_titles),
+        "facility_name": _labeled_value(facilities + heading_facilities, lambda value: _facility(value, excluded)),
+    }
 
 
 @dataclass(frozen=True)

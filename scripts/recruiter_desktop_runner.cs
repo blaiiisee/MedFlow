@@ -90,11 +90,24 @@ internal static class Runner
 
         app.MainWindow = window;
         window.Show();
-        // Seed the three selections at the file-picker boundary to avoid native dialogs during replay.
-        var files = (Dictionary<string, string>)Field("_files")!;
+        var welcome = Find<WelcomeView>("Welcome");
+        var modes = Find<ModeSelectionView>("Modes");
+        ((Button)welcome.FindName("ContinueButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ((Button)modes.FindName("RecruitButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (((Button)modes.FindName("BillButton")).IsEnabled || ((Button)modes.FindName("BusinessButton")).IsEnabled)
+            throw new InvalidOperationException("Unimplemented modes must be disabled.");
+        // Enter just after the native picker, including file validation and local thumbnail rendering.
         foreach (var file in inputs.GetProperty("files").EnumerateObject())
-            files.Add(file.Name, file.Value.GetString()!);
-        type.GetMethod("UpdateControls", Private)!.Invoke(window, null);
+        {
+            var tile = Find<PdfTile>(file.Name switch
+            {
+                "resume" => "ResumeFile", "job_listing" => "JobListingFile",
+                "recruitment_flow" => "PlaybookFile", _ => throw new InvalidDataException(file.Name)
+            });
+            await (Task)type.GetMethod("SelectPdfAsync", Private)!.Invoke(window, [tile, file.Value.GetString()])!;
+            if (((Image)tile.FindName("Thumbnail")).Source is null)
+                throw new InvalidOperationException($"Missing first page preview for {file.Name}.");
+        }
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(700));
         Emit(new { kind = "prepare", ms = Now() });
         Click("PrepareButton");

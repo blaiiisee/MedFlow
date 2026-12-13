@@ -10,7 +10,8 @@ from pydantic import AliasChoices, BaseModel, BeforeValidator, Field, Validation
 
 from medflow.models import LiveCallSummaryResponse, SummaryActionItem, SummaryItem, SummaryText
 from medflow.live_transcription import filter_transcript
-from medflow.recruiter_intent import accepts_interview, withdraws_interview
+from medflow.quick_screening import DAY, START_DAY
+from medflow.recruiter_intent import accepts_interview, is_interview_closing, withdraws_interview
 
 
 CALL_TRANSCRIPT_LINE = re.compile(
@@ -254,7 +255,8 @@ only what was recapped. Honor later changes and withdrawals. Report only the lat
 Permission to submit a resume does not mean it has been submitted. If nobody promised a task, omit it.
 For schedules separate the required number of days from preferred weekdays and possible substitutions.
 Describe swaps in words, not as alternative calendars. Ask about employer approval only if still pending.
-Include the pay target and any conditional alternative in both the paragraph and facts when discussed.
+Include clear pay targets and conditional alternatives in the paragraph and facts. Never reconstruct
+[unclear amount] from another rate. Keep any conditions and omit the uncertain figure.
 Write dollar amounts with a dollar sign, digits and exactly two decimal places throughout."""
 
 
@@ -294,6 +296,14 @@ BROKEN_DATE = re.compile(
     r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, \d{2}\b", re.I
 )
 
+# An hourly amount can lose its decimal even when the earlier quote was misheard too.
+_HOURLY_CONTEXT = re.compile(r"\b(?:per hour|an hour|hourly)\b|/hr\b", re.I)
+_COMPACT_RATE = re.compile(
+    r"(?P<label>\b(?:consider|ceiling|target|rate|pay|offer|accept)(?: is| of| at)?\s+)"
+    r"\$?(?!19\d\d\b|20\d\d\b)\d{4,5}\b(?![.,]\d|\s+(?:per month|monthly|annually|per year)\b)",
+    re.I,
+)
+
 
 def brief_dialogue(excerpts: dict[int, CallExcerpt]) -> dict[int, CallExcerpt]:
     # Clean each original turn independently so repeated answers on different turns survive.
@@ -302,6 +312,7 @@ def brief_dialogue(excerpts: dict[int, CallExcerpt]) -> dict[int, CallExcerpt]:
         turns.setdefault(excerpt.turn, []).append(excerpt)
     dialogue = {}
     hourly_digits = {}
+    last_hourly_turn = -16
     for turn, parts in turns.items():
         speech = filter_transcript(" ".join(part.text for part in parts))
         # Mask a homophone only in the context of a resume-sharing question.
@@ -319,6 +330,10 @@ def brief_dialogue(excerpts: dict[int, CallExcerpt]) -> dict[int, CallExcerpt]:
                 )
                 continue
         speech = BROKEN_DATE.sub("[unclear date]", speech)
+        if _HOURLY_CONTEXT.search(speech):
+            last_hourly_turn = turn
+        if turn - last_hourly_turn <= 15:
+            speech = _COMPACT_RATE.sub(r"\g<label>[unclear amount]", speech)
         if re.search(r"\b(?:hour|hourly|hr)\b", speech, re.I):
             for whole, cents in re.findall(r"\b(\d{2,3})\.(\d\d)\b", speech):
                 hourly_digits[whole + cents] = turn
@@ -522,8 +537,40 @@ def _remove_superseded_rates(brief: RecruiterBrief, dialogue: dict[int, CallExce
             brief.key_facts.remove(fact)
 
 
+def _apply_start_correction(brief: RecruiterBrief, dialogue: dict[int, CallExcerpt]) -> None:
+    """Ground a standalone weekday correction in its own candidate turn."""
+    for turn, line in reversed(dialogue.items()):
+        if line.speaker != "Candidate" or line.text.endswith("?"):
+            continue
+        if not re.search(r"\bstart\b", line.text, re.I):
+            continue
+        correction = START_DAY.fullmatch(line.text)
+        previous = dialogue.get(turn - 1)
+        if (not correction or not re.match(r"^(?:actually[, ]+)?(?:change|update) my start\b", line.text, re.I)
+                or not previous or previous.speaker != "Candidate" or not START_DAY.fullmatch(previous.text)):
+            return
+        day = correction[1].title()
+        # Replace only single-topic facts. Preserve other dates, such as interview slots.
+        start_fact = re.compile(
+            rf"(?:(?:the )?candidate(?:'s)? )?(?:my )?(?:earliest )?start(?: day| date)?(?: is|:| on)? "
+            rf"(?:{DAY})[.!]?", re.I,
+        )
+        brief.key_facts[:] = [f for f in brief.key_facts
+                              if not (set(f.ids) & {turn - 1, turn} and start_fact.fullmatch(f.text))]
+        if not any(turn in f.ids and re.search(r"\bstart\b", f.text, re.I) and day.lower() in f.text.lower()
+                   for f in brief.key_facts):
+            brief.key_facts.append(BriefItem(text=f"Requested start day: {day}.", ids=[turn]))
+        return
+
+
 def render_brief(brief: RecruiterBrief, dialogue: dict[int, CallExcerpt]) -> LiveCallSummaryResponse:
     _remove_superseded_rates(brief, dialogue)
+    _apply_start_correction(brief, dialogue)
+    # A prose recap has no timestamps. Keep a source for an explicit final acceptance.
+    closing = next((line for line in reversed(dialogue.values()) if line.speaker == "Candidate"), None)
+    if (closing and is_interview_closing(closing.text, accepted=False)
+            and not any(closing.turn in fact.ids and "interview" in fact.text.lower() for fact in brief.key_facts)):
+        brief.key_facts.append(BriefItem(text="Candidate accepted the interview.", ids=[closing.turn]))
     source = " ".join(turn.text for turn in dialogue.values())
     candidate = " ".join(turn.text for turn in dialogue.values() if turn.speaker == "Candidate")
     # A recruiter asking about a floor or a misheard company name cannot
@@ -559,9 +606,27 @@ def render_brief(brief: RecruiterBrief, dialogue: dict[int, CallExcerpt]) -> Liv
         allowed.update(_numbers(turn.text, include_words=True))
         quoted = _format_dollars(turn.text, set())
         known_dollars.update(re.findall(r"\$[\d,]+\.\d{2}\b", quoted))
-    brief.summary = _format_dollars(brief.summary, known_dollars)
+    unclear = [i for i, turn in dialogue.items() if "[unclear amount]" in turn.text]
+
+    def format_pay(text: str) -> str:
+        formatted = _format_dollars(text, known_dollars)
+        if not unclear:
+            return formatted
+        # Keep supported rates and conditions in the same sentence as a model guess.
+        return re.sub(
+            r"\$[\d,]+\.\d{2}\b",
+            lambda m: "[rate to verify]" if _numbers(m[0]) - allowed else m[0],
+            formatted,
+        )
+
+    brief.summary = format_pay(brief.summary)
     for item in [*brief.key_facts, *brief.open_questions, *brief.action_items]:
-        item.text = _format_dollars(item.text, known_dollars)
+        item.text = format_pay(item.text)
+    if unclear:
+        brief.open_questions.append(BriefItem(
+            text="Recruiter verification needed: What hourly rate was discussed? Confirm the unclear amount before use.",
+            ids=unclear,
+        ))
     texts = [brief.summary]
     texts.extend(item.text for item in brief.key_facts + brief.open_questions)
     texts.extend(f"{item.text} {item.due or ''}" for item in brief.action_items)

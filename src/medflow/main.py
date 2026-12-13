@@ -58,7 +58,7 @@ from medflow.models import (
     Suggestion,
     TranscriptTurn,
 )
-from medflow.preparedness import cite_candidate_evidence, live_material_terms, screening_sources
+from medflow.preparedness import cite_candidate_evidence, interview_identity, live_material_terms, screening_sources
 from medflow.quick_screening import ScreeningFacts
 from medflow.recruiter_intent import invents_booking, is_unsupported_link_reply
 from medflow.ocr_client import router as document_router
@@ -477,6 +477,7 @@ async def evaluate_preparedness(
     request: CallContext, http_request: Request
 ) -> PreparednessResponse:
     """Assess readiness for a recruiter screen."""
+    identity = interview_identity(request)
     if sources := screening_sources(request):
         prompt = (
             "Rate readiness for a recruiter screen from these reference documents. No tools. "
@@ -501,7 +502,7 @@ async def evaluate_preparedness(
             readiness_basis = "\n\nReadiness rating based on available document coverage."
         notes = sources.screening_notes(review.notes)
         summary = cite_candidate_evidence(sources.summary(notes), request.resume)
-        return PreparednessResponse(rating=review.rating, notes=notes, summary=summary + readiness_basis)
+        return PreparednessResponse(rating=review.rating, notes=notes, summary=summary + readiness_basis, **identity)
 
     prompt = (
         "Evaluate the recruiter's readiness for this screen from the supplied documents. "
@@ -548,7 +549,7 @@ async def evaluate_preparedness(
     summary = cite_candidate_evidence(draft.summary, request.resume)
     if outcomes:
         summary = summary.rstrip() + "\n\nCandidate outcomes (Resume)\n" + "\n".join(outcomes)
-    return PreparednessResponse(rating=draft.rating, notes=draft.notes, summary=summary)
+    return PreparednessResponse(rating=draft.rating, notes=draft.notes, summary=summary, **identity)
 
 
 @recruitment_router.post(

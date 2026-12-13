@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -87,6 +88,10 @@ internal static class Runner
                 };
                 type.GetEvent("LiveTurnDisplayed", member)!.GetAddMethod(true)!.Invoke(window, new object[] { completed });
                 window.Show();
+                var welcome = (WelcomeView)window.FindName("Welcome");
+                var modes = (ModeSelectionView)window.FindName("Modes");
+                ((Button)welcome.FindName("ContinueButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ((Button)modes.FindName("RecruitButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 type.GetField("_sessionId", member)!.SetValue(window, args[0]);
                 type.GetMethod("OnStartCall", member)!.Invoke(window, new object[] { window, new RoutedEventArgs() });
                 var call = (Task)type.GetField("_callTask", member)!.GetValue(window)!;
@@ -222,14 +227,19 @@ def build_harness(root, desktop, dotnet, program=PROGRAM):
     project = root / "DesktopReplay.csproj"
     project.write_text(
         '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
-        '<TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>'
+        '<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework><UseWPF>true</UseWPF>'
         '<ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup>'
         f'<Reference Include="MedFlow.Desktop"><HintPath>{escape(str(desktop))}</HintPath></Reference>'
         '</ItemGroup></Project>', encoding="utf-8",
     )
     (root / "Program.cs").write_text(program, encoding="utf-8")
     subprocess.run([dotnet, "build", str(project), "-c", "Release", "-v", "quiet"], check=True)
-    return root / "bin/Release/net10.0-windows/DesktopReplay.dll"
+    harness = root / "bin/Release/net10.0-windows10.0.19041.0/DesktopReplay.dll"
+    # The PDF tile runs a bounded renderer process with the same desktop apphost.
+    for suffix in (".exe", ".runtimeconfig.json", ".deps.json"):
+        dependency = desktop.with_suffix(suffix)
+        shutil.copy2(dependency, harness.parent / dependency.name)
+    return harness
 
 
 def replay(dialogue, family, key, root, backend, harness, dotnet):

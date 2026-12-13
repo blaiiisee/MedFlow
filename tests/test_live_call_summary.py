@@ -4,8 +4,9 @@ from uuid import UUID
 
 import httpx2
 from fastapi.testclient import TestClient
-from pytest import MonkeyPatch, mark
+from pytest import MonkeyPatch, mark, raises
 
+from medflow.call_summary import brief_dialogue, parse_brief, read_call_excerpts, render_brief
 from medflow.main import app
 
 
@@ -27,6 +28,38 @@ DRAFT = EMPTY_DRAFT | {
 PAY_TARGET = 'Candidate: “My target is PHP 71,000 gross per month.”'
 PAY_QUESTION = 'Candidate: “Can the company make a pay exception?”'
 FOLLOW_UP = "Recruiter: “I'll check with HR and follow up on Friday.”"
+
+
+def test_brief_keeps_only_explicit_replacement_of_standalone_start_day():
+    transcript = (
+        "[09:00:01] Candidate: My earliest start day is Tuesday.\n"
+        "[09:00:03] Candidate: Actually, change my start date to Thursday.\n"
+        "[09:00:06] Candidate: What start day do you have for me now?"
+    )
+    excerpts = read_call_excerpts(transcript)
+    evidence = brief_dialogue(excerpts)
+    draft = "S|The candidate requested an interview.\nF|1|Earliest start day is Tuesday."
+    facts = render_brief(parse_brief(draft), evidence).key_facts
+    assert [(f.text, f.timestamps) for f in facts] == [("Requested start day: Thursday.", ["09:00:03"])]
+    assert "Tuesday" in next(iter(excerpts.values())).text
+    for alternative in ("Recruiter: Change my start date to Thursday.", "Candidate: I can start on Thursday."):
+        other = transcript.replace("Candidate: Actually, change my start date to Thursday.", alternative)
+        facts = render_brief(parse_brief(draft), brief_dialogue(read_call_excerpts(other))).key_facts
+        assert facts[0].text == "Earliest start day is Tuesday."
+
+
+@mark.parametrize(("closing", "expected"), [
+    ("I accept the interview. Please send me the link.", True),
+    ("I accept the interview if it can be moved.", False),
+    ("I accept the interview. I need to cancel the interview.", False),
+])
+def test_brief_cites_explicit_interview_acceptance(closing, expected):
+    dialogue = brief_dialogue(read_call_excerpts(
+        f"[09:00:01] Candidate: {closing}\n[09:00:04] Recruiter: I will follow up."
+    ))
+    draft = parse_brief("S|The recruiter will follow up.")
+    facts = render_brief(draft, dialogue).key_facts
+    assert any(f.timestamps == ["09:00:01"] and "accepted" in f.text for f in facts) == expected
 
 
 def mock_hermes(
@@ -544,6 +577,49 @@ def test_brief_masks_suspect_numbers_before_generation(monkeypatch):
             "[01:02:03] Recruiter: The ceiling is $53.50 per hour.\n"
             "[01:02:04] Candidate: I might consider 5350. My license expires September 20, 27."})
     assert response.status_code == 200
+
+
+UNCLEAR_RATE_CALL = (
+    "[15:26:26] Recruiter: The ceiling is $53.55.\n"
+    "[15:26:43] Candidate: Please use $54 an hour as my target.\n"
+    "[15:26:52] Recruiter: 54 is above the posted ceiling of 5350.\n"
+    "[15:27:01] Candidate: No, I'd consider 5350 if they can do the three-day schedule.\n"
+    "[15:27:11] Recruiter: I'll check with the center on Monday."
+)
+
+
+def test_unclear_hourly_rate_keeps_supported_handoff_and_flags_sources(monkeypatch):
+    def respond(request):
+        prompt = json.loads(request.content)["messages"][0]["content"]
+        if prompt.startswith("Audit candidate commitments"):
+            return hermes_reply("OK")
+        assert "5350" not in prompt
+        return hermes_reply(
+            "S|Target $54/hr. Would consider $53.50 for a three-day week.\n"
+            "F|2,4|Target $54; would consider $53.50 for three days.\n"
+            "Q|3|Is $53.50 the ceiling?\n"
+            "R|5|Monday|Check the $53.50 rate with the center."
+        )
+
+    mock_hermes(monkeypatch, respond)
+    with TestClient(app) as client:
+        response = client.post(BRIEF_PATH, json={"transcript": UNCLEAR_RATE_CALL})
+    assert response.status_code == 200
+    assert "$53.50" not in response.text and "5350" not in response.text
+    result = response.json()
+    assert "$54.00" in result["summary"] and "three-day week" in result["summary"]
+    assert "$54.00" in result["key_facts"][0]["text"]
+    assert result["action_items"][0]["due"] == "Monday"
+    flags = [q for q in result["open_questions"] if "Recruiter verification" in q["text"]]
+    assert len(flags) == 1
+    assert flags[0]["timestamps"] == ["15:26:52", "15:27:01"]
+
+
+@mark.parametrize("bad", ["F|99|Check $53.50.", "F|2|Worked 97 years.", "F|2|Candidate: $53.50"])
+def test_unclear_pay_does_not_bypass_other_validation(bad):
+    dialogue = brief_dialogue(read_call_excerpts(UNCLEAR_RATE_CALL))
+    with raises(ValueError):
+        render_brief(parse_brief("S|Target $54.\n" + bad), dialogue)
 
 
 @mark.parametrize("bad", ["F|99|Unsupported.", "F|1|The target is 97000.", "F|1|Candidate: direct quote"])
