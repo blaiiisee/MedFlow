@@ -62,6 +62,24 @@ def test_berks_county_ocr_headers():
     ("[Resume, page 1]\nName:\n[Resume, page 2]\nDana Brown, RN", None),
     ("[Resume, page 1]\n[No readable text on this page]\n[Resume, page 2]\nDana Brown, RN", None),
     ("Jane Roe\nExperience", None),
+    ("Nora Salcedo, MHA, CRCR\nPROFESSIONAL EXPERIENCE", "Nora Salcedo"),
+    ("Maya Ellison, MSN, RN, NEA-BC", "Maya Ellison"),
+    ("Ana María Pérez III, M.H.A., NE – BC", "Ana María Pérez III"),
+    ("CV-208 / CANDIDATE RESUME\nRafael de Vera\nCredentialing associate / May 2023 to present",
+     "Rafael de Vera"),
+    ("Lina Mercado\nPatient access associate / March 2023 to present", "Lina Mercado"),
+    ("Ava Lang\nProgram coordinator | 2021/04 – Present", "Ava Lang"),
+    ("Ava Lang\nProgram coordinator / pending", None),
+    ("Ava Lang\n[Resume, page 2]\nProgram coordinator / May 2023 to present", None),
+    ("Oak Regional Hospital\nProgram coordinator / May 2023 to present", None),
+    ("Ava Lang\nProgram coordinator / May 2023 to present\nName: Cara Hill", None),
+    ("[Resume, page 1]\nDelia Shah\nProfessional Experience\nGrey Alder Infusion Network\n"
+     "Prior Authorization Workflow Supervisor | 2020/09 - Present", "Delia Shah"),
+    ("Ana Silva\nWork History:\nWest Valley Clinic\nCoordinator | May 2021 – Present", "Ana Silva"),
+    ("Ana Silva\nProfessional Experience\nWest Valley Clinic\n[Resume, page 2]\n"
+     "Coordinator | May 2021 – Present", None),
+    ("North Hill Alliance\nProfessional Experience\nWest Valley Clinic\nCoordinator | May 2021 – Present", None),
+    ("Ana Silva\nProfessional Experience\nAnother Person\nCoordinator | May 2021 – Present", None),
     ("Professional Summary\njo@example.org", None),
     ("Name: Contact Details", None),
     ("Candidate: West Valley University", None),
@@ -86,6 +104,7 @@ def test_resume_name_evidence(resume, expected):
     ("Nurse Practitioner\nRole\nClinical Manager", "Nurse Practitioner"),
     ("Nurse Practitioner\nJob title: Clinical Manager", None),
     ("Job Title: Director of Nursing Services", "Director of Nursing Services"),
+    ("Job Title: Director of Pharmacy", "Director of Pharmacy"),
     ("Job Title: Emergency Medicine PA", "Emergency Medicine PA"),
     ("Position: Berks County, PA 19601", None),
     ("Position: Full-time", None),
@@ -101,6 +120,28 @@ def test_listing_title_evidence(listing, expected):
 
 @mark.parametrize(("listing", "expected"), [
     ("Scheduler ｜ Suncrest Valley Health", "Suncrest Valley Health"),
+    ("Rehabilitation Transport Dispatch Director | Valley Cedar Rehabilitation", "Valley Cedar Rehabilitation"),
+    ("Clinical Education Logistics Manager | Seabrook Training Collaborative", "Seabrook Training Collaborative"),
+    ("Medication Access Queue Manager | Southbridge Access Support", "Southbridge Access Support"),
+    ("Care Lead\nBeacon Home Care | Portland, Maine", "Beacon Home Care"),
+    ("Manager | RIDGEVIEW DIAGNOSTICS | Full-time", "RIDGEVIEW DIAGNOSTICS"),
+    ("Scheduler | Patient Support", None),
+    ("Technician | Physical Therapy", None),
+    ("Director of Rehabilitation\nRemote", None),
+    ("Scheduler | Valley Cedar Rehabilitation\nPosted by: Valley Cedar Rehabilitation", None),
+    ("Scheduler | Pine Rehab\nFacility: River Imaging", None),
+    ("Imaging Access Center Manager\nCopper Finch Diagnostic Alliance | Tucson, Arizona",
+     "Copper Finch Diagnostic Alliance"),
+    ("Coding Operations Quality Supervisor\nMossbank Outpatient Cooperative | Toledo, Ohio",
+     "Mossbank Outpatient Cooperative"),
+    ("Scheduler | Valley Alliance\nPosted by: Valley Alliance", None),
+    ("Scheduler | Cooperative", None),
+    ("Pharmacy Revenue Integrity Team Lead\nPale Birch Specialty Pharmacy | Omaha, Nebraska",
+     "Pale Birch Specialty Pharmacy"),
+    ("Technician | Pine Street Pharmacy", "Pine Street Pharmacy"),
+    ("Technician | Specialty Pharmacy", None),
+    ("Technician\nFacility: Pharmacy", None),
+    ("Technician | Pine Street Pharmacy\nPosted by: Pine Street Pharmacy", None),
     ("Scheduler | Reading, PA | Suncrest Valley Health", "Suncrest Valley Health"),
     ("Scheduler\nSuncrest Valley Health", "Suncrest Valley Health"),
     ("Job Title: Scheduler\nSuncrest Valley Health | Team", "Suncrest Valley Health"),
@@ -129,6 +170,32 @@ def test_listing_title_evidence(listing, expected):
 ])
 def test_listing_facility_evidence(listing, expected):
     assert identity("Candidate: An Lee\nEmployer: Old Clinic", listing)["facility_name"] == expected
+
+
+@mark.parametrize(("listing", "title", "facility"), [
+    ("CV-208 / CEDAR VALE MEDICAL STAFFING\nCredentialing Operations Specialist\nRole scope",
+     "Credentialing Operations Specialist", "CEDAR VALE MEDICAL STAFFING"),
+    ("NJ-NC-214 / HARBOR FEN SURGERY PAVILION\nCertified Registered Nurse Anesthetist\n"
+     "Edison, New Jersey | Full-time | Ambulatory surgery",
+     "Certified Registered Nurse Anesthetist", "HARBOR FEN SURGERY PAVILION"),
+    ("ALDER PEAK HEALTH NETWORK RC-CO-274\nJob Listing / Aurora, Colorado\n"
+     "Regional Director, Revenue Cycle\nOperations", "Regional Director, Revenue Cycle Operations",
+     "ALDER PEAK HEALTH NETWORK"),
+    ("CANDIDATE-FACING JOB LISTING ND-NJ-417\nNursing Director, Adult Inpatient Services\n"
+     "Northglass Regional Medical Center | Morristown, New Jersey | ND-NJ-417",
+     "Nursing Director, Adult Inpatient Services", "Northglass Regional Medical Center"),
+    ("Senior Manager, Clinical Staffing Operations\nRole, operating scope and decisions",
+     "Senior Manager, Clinical Staffing Operations", None),
+    ("ALDER PEAK HEALTH NETWORK\nRegional Director, Revenue Cycle Operations\nRole, scope and authority",
+     "Regional Director, Revenue Cycle Operations", "ALDER PEAK HEALTH NETWORK"),
+    ("Scheduling Lead\nRiver Valley Health Authority", "Scheduling Lead", "River Valley Health Authority"),
+    ("Director,\nClinical Operations\nPosition\nWe are hiring.", "Director, Clinical Operations", None),
+    ("XY–321 | Elm Hospital\nScheduling Lead\nEmployer: Oak Health", "Scheduling Lead", None),
+    ("XY-321 / Elm Staffing\nScheduling Lead\nPosted by: Elm Staffing", "Scheduling Lead", None),
+    ("Elm Hospital\nScheduling Lead\nEmployer: Confidential", "Scheduling Lead", None),
+])
+def test_listing_mastheads_and_department_titles(listing, title, facility):
+    assert identity("", listing) == {"candidate_name": None, "job_title": title, "facility_name": facility}
 
 
 def test_identity_from_existing_synthetic_packet():

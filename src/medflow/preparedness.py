@@ -55,8 +55,10 @@ NOTE_QUANTITY = re.compile(
 
 IDENTITY_DELIMITERS = str.maketrans({"：": ":", "｜": "|", "¦": "|", "，": ","})
 IDENTITY_PUNCTUATION = str.maketrans("’‘‐‑–—", "''----")
-RESUME_BANNER = r"(?:candidate )?(?:r[eé]sum[eé]|curriculum vitae|cv)(?: synthetic sample)?"
-LISTING_BANNER = (r"(?:candidate-facing )?job (?:listing|posting)(?: synthetic sample)?|"
+REQUISITION_CODE = r"[A-Z]{1,8}(?:[-‐‑–—][A-Z]{1,8}){0,3}[-‐‑–—]\d{2,8}"
+RESUME_BANNER = (rf"(?:{REQUISITION_CODE}\s*[/|:–—]\s*)?"
+                 r"(?:candidate )?(?:r[eé]sum[eé]|curriculum vitae|cv)(?: synthetic sample)?")
+LISTING_BANNER = (rf"(?:candidate-facing )?job (?:listing|posting)(?: synthetic sample)?(?: {REQUISITION_CODE})?|"
                   r"(?:published )?requisition(?:\s*[:#]\s*|\s+)[\w-]+(?:, revision \d+)?")
 NAME_LABEL = r"candidate(?: name)?|full name|name"
 TITLE_LABEL = r"job title|position(?: title)?|role"
@@ -66,14 +68,19 @@ MISSING_IDENTITY = re.compile(
     r"unavailable|undisclosed|confidential(?: (?:client|employer|facility))?|anonymous|private|"
     r"client (?:confidential|undisclosed)|n\s*/?\s*a|none|tbd|[-–—]+)", re.I,
 )
+EMPLOYMENT_SECTION = re.compile(
+    r"(?:professional |work |relevant |clinical )?experience|employment(?: history)?|work history", re.I,
+)
 RESUME_SECTION = re.compile(
-    r"(?:professional |work |relevant |clinical )?experience|(?:professional |career )?summary|"
-    r"employment(?: history)?|work history|education|qualifications|credentials|certifications|"
+    rf"{EMPLOYMENT_SECTION.pattern}|(?:professional |career )?summary|"
+    r"education|qualifications|credentials|certifications|"
     r"(?:technical |professional |key )?skills|(?:professional |personal )?profile|career highlights|"
     r"contact(?: information| details)?|personal information", re.I,
 )
 LISTING_SECTION = re.compile(
     rf"(?:{TITLE_LABEL}|{FACILITY_LABEL}|job description|about (?:the |us\b)?(?:company|role|position)?|"
+    r"(?:role|position|job)(?:, .+| (?:at a glance|scope|authority|responsibilities)\b.*)|"
+    r"(?:scope|decision|budget|reporting) (?:and |of )?.*authority|"
     r"(?:position |role |job )?(?:overview|summary|requirements|qualifications|responsibilities)(?: (?:of|for) .+)?|"
     r"benefits|compensation|base(?: pay| and .+)?|schedule|location|operating scope|how to apply|"
     r"(?:minimum|required) and preferred experience|(?:next interview|stage \d+)(?:\s*\|.*)?)", re.I,
@@ -81,7 +88,7 @@ LISTING_SECTION = re.compile(
 ORGANIZATION = re.compile(
     r"\b(?:hospital|health(?:care)?|clinics?|cent(?:er|re)s?|institut(?:e|ion)|university|college|"
     r"associates|group|network|system|services|solutions|partners|agency|school|foundation|association|"
-    r"authority|council|department|staffing|recruitment|"
+    r"authority|council|department|staffing|recruitment|alliance|cooperative|pavilion|"
     r"recruiting|corp(?:oration)?|inc|llc|ltd|pllc)\.?$|^(?:university|college) of\b", re.I,
 )
 CONTACT = re.compile(r"[^\s@|]+@[^\s@|]+\.[^\s@|]+|(?:\+\d{1,3}[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b")
@@ -100,8 +107,14 @@ WORK_METADATA = re.compile(
     r"(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:day|night|evening|rotating) shifts?", re.I,
 )
 DEPARTMENT = re.compile(r"team|department|.+ (?:team|department)|department\s*:\s*.+", re.I)
+# These terms can describe a service or a role as well as an organization.
+FACILITY_SERVICE = re.compile(
+    r"\s(?:pharmacy|rehab(?:ilitation)?|collaborative|support|diagnostics|therapy|hospice|outreach|"
+    r"imaging|counseling|assisted living|home care)$", re.I,
+)
 CREDENTIAL = re.compile(
-    r"(?:,\s*|\s+)(?:R\.?N\.?|LPN|LVN|CNA|BSN|M\.?S\.?N\.?|DNP|APRN|CRNA|ACNP|WHNP|"
+    r"(?:,\s*|\s+)(?:M\.?H\.?A\.?|CRCR|NEA?\s*[-‐‑–—]\s*BC|"
+    r"R\.?N\.?|LPN|LVN|CNA|BSN|M\.?S\.?N\.?|DNP|APRN|CRNA|ACNP|WHNP|"
     r"ANP|PNP|(?:PMH|F|AGAC|AGPC)?NP(?:\s*[-‐‑–—]\s*(?:BC|C))?|PA\s*[-‐‑–—]\s*C|"
     r"M\.?D\.?|D\.?O\.?|Ph\.?D\.?|LCSW|LICSW|LPC|PT|DPT|OTR\s*/\s*L)\s*$", re.I,
 )
@@ -117,6 +130,10 @@ PROSE = re.compile(r"\b(?:is|are|will|must|should|has|have|seeking|recruiting fo
 DESCRIPTION = re.compile(r"^(?:we|you|they|this|the|our|a|an)\s", re.I)
 ROLE_PHRASE = re.compile(r"\b(?:director|head|manager|chief|coordinator|supervisor|lead|president)\s+of\b", re.I)
 ROLE_LEVEL = re.compile(r"\b(?:director|manager|chief|coordinator|supervisor|lead|president)$", re.I)
+DATED_ROLE = re.compile(
+    r"(.{2,100}?)\s*(?:[/|–—]|\s-\s)\s*(?:[a-z]{3,9}\.?\s+|\d{1,2}/)?\d{4}"
+    r"(?:[-/]\d{1,2})?\s*(?:to\b|[-–—])\s*\S", re.I,
+)
 
 
 def _identity_lines(text: str) -> list[str]:
@@ -228,11 +245,16 @@ def _name(value: str) -> str | None:
 
 
 def _title(value: str) -> str | None:
+    # A leadership title can end in a department name, e.g. "Director, Clinical Services".
+    role, comma, department = value.partition(",")
+    department_title = bool(comma and ROLE_LEVEL.search(role) and len(department.strip()) > 2
+                            and not LOCATION.search(value))
     if (not re.fullmatch(r"[\w& /,'’().+‐‑–—-]{2,120}", value) or not any(c.isalpha() for c in value)
             or value.endswith(".") or PROSE.search(value) or DESCRIPTION.search(value)
-            or (ORGANIZATION.search(value) and not ROLE_PHRASE.search(value))
             or LISTING_SECTION.fullmatch(value) or RESUME_SECTION.fullmatch(value)
-            or MISSING_IDENTITY.fullmatch(value) or WORK_METADATA.fullmatch(value) or _is_location(value)):
+            or MISSING_IDENTITY.fullmatch(value) or WORK_METADATA.fullmatch(value)):
+        return None
+    if not department_title and (_is_location(value) or (ORGANIZATION.search(value) and not ROLE_PHRASE.search(value))):
         return None
     return value
 
@@ -266,8 +288,16 @@ def _resume_heading(top: list[str]) -> list[str]:
     name = _name(heading)
     if not name or not _looks_like_name(name):
         return []
+    # OCR may omit the contact line. Require a complete employment entry below the lone heading.
+    if (body == 1 and len(headers[0]) == 1 and len(top) >= 4
+            and EMPLOYMENT_SECTION.fullmatch(top[1].rstrip(":"))
+            and ORGANIZATION.search(top[2]) and EMPLOYMENT_DATES.search(top[3])):
+        return [heading]
     nearby = top[1:body]
     if nearby:
+        # Some résumés open directly with a role and its date range.
+        if len(headers[0]) == 1 and (dated := DATED_ROLE.match(nearby[0])) and _title(dated[1].strip()):
+            return [heading]
         subtitle = headers[1][0]
         if (other_name := _name(subtitle)) and _looks_like_name(other_name):
             return []
@@ -286,33 +316,75 @@ def _facility(value: str, excluded: set[str]) -> str | None:
             or WORK_METADATA.fullmatch(value) or LISTING_SECTION.fullmatch(value)
             or re.match(r"(?:(?:an?|the|our) )?(?:(?:unnamed|undisclosed|confidential) |client\b)", value, re.I)
             or re.fullmatch(r"(?:counseling )?(?:center|centre)|(?:healthcare )?(?:facility|organization)|"
-                            r"clinic|hospital|employer|staffing agency", value, re.I)):
+                            r"(?:specialty |retail |outpatient |inpatient )?pharmacy|"
+                            r"clinic|hospital|employer|staffing agency|alliance|cooperative", value, re.I)):
         return None
     return value
+
+
+def listing_header_organization(line: str) -> str | None:
+    """Recognize a named organization in a listing masthead with an optional requisition ID."""
+    company = re.sub(rf"^{REQUISITION_CODE}\s*[/|:–—]\s*|\s+(?:[|/]\s*)?{REQUISITION_CODE}$",
+                     "", line.strip(), flags=re.I)
+    if (" " in company and ORGANIZATION.search(company) and not _title(company)
+            and not DEPARTMENT.fullmatch(company)):
+        return _facility(company, set())
+    return None
+
+
+def _named_service(value: str) -> bool:
+    """Require a distinctive name before a service in listing metadata."""
+    suffix = FACILITY_SERVICE.search(value)
+    if not suffix:
+        return False
+    prefix = value[:suffix.start()]
+    if prefix.casefold() in {"clinical", "patient", "technical", "customer", "administrative",
+                             "specialty", "retail", "outpatient", "inpatient", "physical", "occupational"}:
+        return False
+    return any(word[0].isupper() for word in prefix.split())
 
 
 def _listing_heading(top: list[str]) -> tuple[list[str], list[str]]:
     if not top:
         return [], []
     first, *following = top
+    companies = []
+    while company := listing_header_organization(first):
+        companies.append(company)
+        if not following:
+            return [], companies
+        first, *following = following
+    location_banner = re.match(r"^job (?:listing|posting)\s*[/|:]", first, re.I)
+    if location_banner and following:
+        first, *following = following
     if field := _field_pattern(TITLE_LABEL).fullmatch(first):
         if field["value"]:
             first = field["value"]
         elif following:
             first, *following = following
         else:
-            return [], []
+            return [], companies
     if _field_pattern(FACILITY_LABEL).fullmatch(first) or AGENCY_LABEL.match(first):
-        return [], []
+        return [], companies
     heading, *metadata = (part.strip() for part in first.split("|"))
+    # PDF text may wrap the department onto a second line. Avoid joining section headings.
+    if (following and not metadata and ROLE_LEVEL.search(heading.partition(",")[0])
+            and (heading.endswith(",") or (location_banner and "," in heading))
+            and re.fullmatch(r"[\w& -]+", following[0]) and not re.match(r"(?:role|job|position)\b", following[0], re.I)
+            and _title(following[0])):
+        heading += " " + following.pop(0)
     if not (title := _title(heading)):
-        return [], []
+        return [], companies
     if following and not metadata:
         metadata = [part.strip() for part in following[0].split("|")]
-    organizations = [part for part in metadata if ORGANIZATION.search(part) and not DEPARTMENT.fullmatch(part)]
+    organizations = [
+        part for part in metadata
+        if (ORGANIZATION.search(part) or _named_service(part))
+        and not DEPARTMENT.fullmatch(part)
+    ]
     if not organizations and any(DEPARTMENT.fullmatch(part) for part in metadata[1:]):
         organizations = metadata[:1]
-    return [title], organizations
+    return [title], companies + organizations
 
 
 def interview_identity(documents: CallContext) -> dict[str, str | None]:

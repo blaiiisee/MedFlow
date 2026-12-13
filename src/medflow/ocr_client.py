@@ -1,5 +1,6 @@
 """Prepare the existing CallContext from files uploaded to the office backend."""
 
+import asyncio
 import os
 import re
 from ipaddress import ip_address, ip_network
@@ -10,8 +11,9 @@ from dotenv import dotenv_values
 from fastapi import APIRouter, HTTPException, Request
 from starlette.datastructures import UploadFile
 
-from medflow.document_text import UNREADABLE_PAGE
+from medflow.document_text import UNREADABLE_PAGE, uploaded_pdf_pages
 from medflow.models import CallContext
+from medflow.preparedness import listing_header_organization
 
 router = APIRouter()
 LABELS = {"job_listing": "Job Listing", "recruitment_flow": "Recruitment Flow", "resume": "Resume"}
@@ -35,6 +37,44 @@ def connection_settings():
         raise HTTPException(503, "Configure the private OCR endpoint, key and timeout on MedFlow.") from None
 
 
+def _listing_headers(page: dict, lines: list[str]) -> list[str]:
+    """Paddle can exclude running headers from its Markdown even on page one."""
+    result = page.get("result")
+    blocks = result.get("parsing_res_list") if isinstance(result, dict) else None
+    if not lines or not isinstance(blocks, list):
+        return []
+    headers = []
+    for block in blocks:
+        if not isinstance(block, dict) or block.get("block_label") != "header":
+            continue
+        content = block.get("block_content")
+        if not isinstance(content, str):
+            continue
+        for line in content.splitlines():
+            line = " ".join(line.split())
+            if (len(line) <= 160 and line not in headers and line not in lines
+                    and listing_header_organization(line)):
+                headers.append(line)
+    return headers
+
+
+def _playbook_page(ocr: list[str], native: str) -> list[str]:
+    """Repair omissions only when the text layer preserves the OCR words in order."""
+    if "\ufffd" in native or "\x00" in native:
+        return ocr
+    lines = [line.strip() for line in native.splitlines() if line.strip()]
+    # Compare whole words and amounts so a partial number cannot match a different term.
+    pattern = r"\d+(?:[.,]\d+)*|\w+|[$%€£₱]"
+    words = re.findall(pattern, " ".join(ocr).casefold())
+    source = re.findall(pattern, " ".join(lines).casefold())
+    if len(source) <= len(words):
+        return ocr
+    remaining = iter(source)
+    if all(word in remaining for word in words):
+        return lines
+    return ocr
+
+
 async def extract_source(client, url, upload, label):
     try:
         response = await client.post(f"{url}/extract", files={
@@ -54,6 +94,10 @@ async def extract_source(client, url, upload, label):
         pages = data["pages"]
         if data["status"] != "ok" or not pages or len(pages) != data["page_count"]:
             raise ValueError
+        native = []
+        if label == LABELS["recruitment_flow"]:
+            await upload.seek(0)
+            native = await asyncio.to_thread(uploaded_pdf_pages, await upload.read(), len(pages))
         sections = []
         for number, page in enumerate(pages, 1):
             if page["page"] != number or not isinstance(page["markdown"], str):
@@ -61,6 +105,10 @@ async def extract_source(client, url, upload, label):
             # Existing preparedness rules look for plain headings and adjacent evidence lines.
             lines = [re.sub(r"^#{1,6}\s+", "", line.strip())
                      for line in page["markdown"].splitlines() if line.strip()]
+            if number == 1 and label == LABELS["job_listing"]:
+                lines = _listing_headers(page, lines) + lines
+            if native:
+                lines = _playbook_page(lines, native[number - 1])
             content = "\n".join(lines) or UNREADABLE_PAGE
             sections.append(f"[{label}, page {number}]\n{content}")
         return "\n\n".join(sections)
