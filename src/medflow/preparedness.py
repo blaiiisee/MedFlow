@@ -120,6 +120,33 @@ CREDENTIAL = re.compile(
 )
 NAME_SUFFIX = re.compile(r"(?:,\s*|\s+)(Jr\.?|Sr\.?|II|III|IV|V)$", re.I)
 NAME_PARTICLES = frozenset("al bin da de del della den der di dos du el la le van von y".split())
+# Match occupational phrases, never an isolated surname such as Baker, Nurse or Dean.
+OCCUPATION = re.compile(
+    r"\b(?:(?:senior|junior|lead|staff|chief|regional|certified|licensed|registered|practical|"
+    r"clinical|health\s*care|medical|physician|nurse|nursing|dental|radiology|surgical|pharmacy|"
+    r"administrative|executive|office|operations|insurance|verification|patient|access|billing|"
+    r"coding|revenue|cycle|claims|account|sales|client|relations|customer|service|support|"
+    r"business|development|talent|acquisition|human|resources|recruitment|recruiting|staffing|"
+    r"research|care|case|practice|program|project|financial|technical|marketing|intake|"
+    r"primary|family|mental|health|psychiatric|anesthesia|emergency|room|critical|travel|"
+    r"occupational|physical|respiratory|behavioral|oncology|pediatric|cardiac|intensive|"
+    r"quality|assurance|compliance|enrollment|records|credentialing|authorization|"
+    r"prior|referral|laboratory|imaging|outreach|placement|sourcing|scheduling|"
+    r"specialty|unit|manager|assistant|associate|general|outpatient|inpatient)\s+){1,6}"
+    r"(?:recruiter|specialist|partner|representative|coordinator|nurse|associate|analyst|"
+    r"assistant|practitioner|director|accountant|technician|officer|manager|supervisor|lead|"
+    r"therapist|administrator|consultant|executive|liaison|physician|anesthetist|agent|"
+    r"engineer|scheduler|clerk|coder|biller|aide|technologist|sourcer|strategist|educator|"
+    r"auditor|scientist|receptionist|advisor|trainer|planner)\b", re.I,
+)
+OTHER_PERSON = re.compile(
+    r"(?:(?:professional |personal )?references?|(?:previous |former |current )?"
+    r"(?:supervisor|manager)|recruiter|emergency contact)\s*:?", re.I,
+)
+QUALIFICATION_INTRO = re.compile(
+    r"^(.{3,120}?) (?:has )?(?:completed|earned|obtained|holds|received) "
+    r"[^.!?]{1,160}\b(?:training|course|degree|diploma|certification|license|certificate)\b", re.I,
+)
 AGENCY_FIELD = r"posted by|recruit(?:ing|ment) agency"
 AGENCY_LABEL = re.compile(rf"(?:(?:{AGENCY_FIELD})\s*(?::\s*|\s+)|recruiter\s*:\s*)(.+)", re.I)
 AGENCY_PROSE = re.compile(
@@ -230,6 +257,7 @@ def _name(value: str) -> str | None:
     suffix = NAME_SUFFIX.search(value)
     base = value[:suffix.start()] if suffix else value
     if (len(value) > 120 or not base or RESUME_SECTION.fullmatch(base) or ORGANIZATION.search(base)
+            or OCCUPATION.fullmatch(base) or OTHER_PERSON.fullmatch(base) or base.casefold().endswith(" city")
             or LISTING_SECTION.fullmatch(base) or PROSE.search(base) or ROLE_PHRASE.search(base) or _is_location(base)
             or re.search(r"\b(?:and|candidate|name|resume|résumé)\b", base, re.I)):
         return None
@@ -265,23 +293,85 @@ def _looks_like_name(value: str) -> bool:
             and all(not word[0].islower() or word.casefold() in NAME_PARTICLES for word in words))
 
 
+def _name_fragment(line: str) -> str:
+    """Separate contact details and OCR-joined subtitles from a potential name."""
+    prefix = CONTACT.split(line.partition("|")[0][:256], maxsplit=1)[0].strip(" \t–—•")
+    if role := OCCUPATION.search(prefix):
+        before = prefix[:role.start()].strip(" ,–—-")
+        if not before:
+            return ""
+        if _looks_like_name(before) and _name(before):
+            return before
+    return prefix
+
+
+def _matches_email(name: str, lines: list[str]) -> bool:
+    def letters(text: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if c.isalpha())
+
+    words = name.split()
+    first, last = letters(words[0]), letters(words[-1])
+    return any(letters(match[0].split("@")[0]) in {first + last, last + first, first[:1] + last}
+               for line in lines for match in CONTACT.finditer(line) if "@" in match[0])
+
+
+def resume_header_identity(headers: list[str], lines: list[str]) -> list[str]:
+    """Recover an omitted name/contact pair only when OCR starts directly at a section."""
+    if len(headers) != 2 or not lines or not RESUME_SECTION.fullmatch(lines[0].rstrip(":")):
+        return []
+    name = _name(headers[0])
+    if (name and _looks_like_name(name) and _matches_email(name, headers[1:])
+            and not any(line in lines for line in headers)):
+        return headers
+    return []
+
+
 def _resume_heading(top: list[str]) -> list[str]:
     if not top:
         return []
+    # A short narrative résumé may introduce its subject with a qualification
+    # instead of a heading. Never mine names from the rest of the narrative.
+    if intro := QUALIFICATION_INTRO.match(top[0]):
+        subject = intro[1]
+        if (_looks_like_name(subject) and _name(subject)
+                and not re.match(r"(?:supervisor|manager|recruiter|reference|instructor|dr\.?) ", subject, re.I)):
+            return [subject]
     body = next((i for i, line in enumerate(top) if RESUME_SECTION.fullmatch(line.rstrip(":"))), len(top))
-    headers = [[part.strip() for part in line.split("|")] for line in top[:body]]
+    # A leading contact or profession is not a candidate. Keep contact evidence
+    # for the following line without looking into the employment history.
+    start = 0
+    while start < body and (CONTACT.fullmatch(top[start]) or OCCUPATION.fullmatch(top[start])):
+        start += 1
+    headers = []
+    for line in top[start:body]:
+        parts = [part.strip() for part in line.split("|")]
+        # A reversed title/name layout needs independent support for the name.
+        if (len(parts) > 1 and OCCUPATION.fullmatch(parts[0]) and _name(parts[1])
+                and _looks_like_name(parts[1]) and _matches_email(parts[1], top[:body])):
+            parts.pop(0)
+        headers.append([_name_fragment(parts[0]), *parts[1:]])
     if not headers:
         return []
+    # Reassemble two isolated words only when corroborated by the email.
+    if len(headers) >= 2 and all(len(h[0].split()) == 1 and _name(h[0]) for h in headers[:2]):
+        joined = headers[0][0] + " " + headers[1][0]
+        if _name(joined) and _looks_like_name(joined) and _matches_email(joined, top[:body]):
+            return [joined]
     names = []
-    for heading, *metadata in headers:
+    for index, (heading, *metadata) in enumerate(headers):
         if name := _name(heading):
             if _strip_credentials(heading) != heading or (
-                _looks_like_name(name) and any(
-                    CONTACT.search(item) or _is_location(item, unpunctuated=True) for item in metadata
+                _looks_like_name(name) and (
+                    any(_is_location(item, unpunctuated=True) for item in metadata)
+                    or CONTACT.search(top[start + index]) or _matches_email(name, top[:body])
                 )
             ):
                 names.append(heading)
+    # Email and location support identification but cannot break a tie between people.
     if names:
+        for heading, *_ in headers[:2]:
+            if heading not in names and (name := _name(heading)) and _looks_like_name(name):
+                names.append(heading)
         return names
 
     heading = headers[0][0]
@@ -293,7 +383,7 @@ def _resume_heading(top: list[str]) -> list[str]:
             and EMPLOYMENT_SECTION.fullmatch(top[1].rstrip(":"))
             and ORGANIZATION.search(top[2]) and EMPLOYMENT_DATES.search(top[3])):
         return [heading]
-    nearby = top[1:body]
+    nearby = top[start + 1:body]
     if nearby:
         # Some résumés open directly with a role and its date range.
         if len(headers[0]) == 1 and (dated := DATED_ROLE.match(nearby[0])) and _title(dated[1].strip()):
@@ -304,8 +394,10 @@ def _resume_heading(top: list[str]) -> list[str]:
         if any(CONTACT.search(line) or _is_location(line, unpunctuated=True) for line in nearby):
             return [heading]
         # A distinct professional subtitle followed by a résumé section supports the first line.
-        if body < len(top) and _title(subtitle):
+        if OCCUPATION.fullmatch(nearby[0]) or (body < len(top) and _title(subtitle)):
             return [heading]
+    if start and any(CONTACT.fullmatch(line) for line in top[:start]):
+        return [heading]
     return []
 
 
@@ -391,7 +483,17 @@ def interview_identity(documents: CallContext) -> dict[str, str | None]:
     """Read pre-call identity from the résumé and the advertised listing."""
     resume = _identity_lines(documents.resume)
     listing = _identity_lines(documents.job_listing)
+    for i, line in enumerate(resume):
+        if not OTHER_PERSON.fullmatch(line):
+            continue
+        # A job title between the name and contact details is not a reference section.
+        if (i and i + 1 < len(resume) and line.casefold() in {"recruiter", "manager", "supervisor"}
+                and (CONTACT.search(resume[i + 1]) or _is_location(resume[i + 1]))):
+            continue
+        resume = resume[:i]
+        break
     names, _ = _labeled_values(resume, NAME_LABEL)
+    names = [_name_fragment(value) for value in names]
     titles, weak_titles = _labeled_values(listing, TITLE_LABEL, ("position", "role"))
     facilities, _ = _labeled_values(listing, FACILITY_LABEL)
     heading_names = _resume_heading(_first_heading(resume, RESUME_BANNER))

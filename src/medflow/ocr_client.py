@@ -13,7 +13,7 @@ from starlette.datastructures import UploadFile
 
 from medflow.document_text import UNREADABLE_PAGE, uploaded_pdf_pages
 from medflow.models import CallContext
-from medflow.preparedness import listing_header_organization
+from medflow.preparedness import listing_header_organization, resume_header_identity
 
 router = APIRouter()
 LABELS = {"job_listing": "Job Listing", "recruitment_flow": "Recruitment Flow", "resume": "Resume"}
@@ -37,11 +37,11 @@ def connection_settings():
         raise HTTPException(503, "Configure the private OCR endpoint, key and timeout on MedFlow.") from None
 
 
-def _listing_headers(page: dict, lines: list[str]) -> list[str]:
+def _page_headers(page: dict) -> list[str]:
     """Paddle can exclude running headers from its Markdown even on page one."""
     result = page.get("result")
     blocks = result.get("parsing_res_list") if isinstance(result, dict) else None
-    if not lines or not isinstance(blocks, list):
+    if not isinstance(blocks, list):
         return []
     headers = []
     for block in blocks:
@@ -52,10 +52,13 @@ def _listing_headers(page: dict, lines: list[str]) -> list[str]:
             continue
         for line in content.splitlines():
             line = " ".join(line.split())
-            if (len(line) <= 160 and line not in headers and line not in lines
-                    and listing_header_organization(line)):
+            if line and len(line) <= 160 and line not in headers:
                 headers.append(line)
     return headers
+
+
+def _listing_headers(page: dict, lines: list[str]) -> list[str]:
+    return [h for h in _page_headers(page) if lines and h not in lines and listing_header_organization(h)]
 
 
 def _playbook_page(ocr: list[str], native: str) -> list[str]:
@@ -107,6 +110,8 @@ async def extract_source(client, url, upload, label):
                      for line in page["markdown"].splitlines() if line.strip()]
             if number == 1 and label == LABELS["job_listing"]:
                 lines = _listing_headers(page, lines) + lines
+            if number == 1 and label == LABELS["resume"]:
+                lines = resume_header_identity(_page_headers(page), lines) + lines
             if native:
                 lines = _playbook_page(lines, native[number - 1])
             content = "\n".join(lines) or UNREADABLE_PAGE

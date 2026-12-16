@@ -1,0 +1,319 @@
+{
+  "baseline": "81d645ed1ed904f4332dd8cf27112d533cc07d59",
+  "method": "One-sided 95% exact binomial bounds, conditional on the synthetic designs. Repeated layouts limit independence.",
+  "sample": {
+    "before": {
+      "candidate_name": "Healthcare Recruiter",
+      "job_title": "Healthcare Recruitment Associate",
+      "facility_name": "Harbor Vale Clinician Placement"
+    },
+    "after": {
+      "candidate_name": "Mara Villanueva",
+      "job_title": "Healthcare Recruitment Associate",
+      "facility_name": "Harbor Vale Clinician Placement"
+    },
+    "live": {
+      "id": "sample",
+      "expected": "Mara Villanueva",
+      "stage": "evaluate",
+      "deadline": 24,
+      "timeout": true,
+      "error": "HTTP 504 {\"detail\":\"Hermes timed out.\"}",
+      "seconds": 24.046
+    },
+    "controlled": "Mara Villanueva",
+    "unscored_live_recheck": {
+      "status": 200,
+      "seconds": 10.192,
+      "candidate_name": "Mara Villanueva",
+      "job_title": "Healthcare Recruitment Associate",
+      "facility_name": "Harbor Vale Clinician Placement"
+    }
+  },
+  "verification": {
+    "backend_tests_passed": 400,
+    "wpf_views": ["Recruiter Workspace", "Interview Summary"],
+    "eligible_pdf_responses_verified_in_both": 499,
+    "original_sample_live_recheck_verified_in_both": true,
+    "production_timeout_changes": 0
+  },
+  "stress": {
+    "sha256": "af72fdeb12177c329f6fb2933fdbe11b09088377d4c10daa11504baedbdf458e",
+    "before": {
+      "n": 4750,
+      "correct": 3079,
+      "accuracy": 0.6482105263157895,
+      "lower95": 0.6366432495632263
+    },
+    "after": {
+      "n": 4750,
+      "correct": 4750,
+      "accuracy": 1.0,
+      "lower95": 0.9993695183584848
+    },
+    "regressions": [],
+    "categories": {
+      "standard": {
+        "n": 500,
+        "before": 500,
+        "after": 500
+      },
+      "subtitle": {
+        "n": 750,
+        "before": 79,
+        "after": 750
+      },
+      "contact": {
+        "n": 500,
+        "before": 500,
+        "after": 500
+      },
+      "credentials": {
+        "n": 500,
+        "before": 413,
+        "after": 500
+      },
+      "international": {
+        "n": 750,
+        "before": 750,
+        "after": 750
+      },
+      "ocr": {
+        "n": 750,
+        "before": 153,
+        "after": 750
+      },
+      "distractors": {
+        "n": 500,
+        "before": 375,
+        "after": 500
+      },
+      "unconventional": {
+        "n": 500,
+        "before": 309,
+        "after": 500
+      },
+      "ambiguous": {
+        "n": 250,
+        "before": 156,
+        "after": 250
+      }
+    }
+  },
+  "holdout": {
+    "sha256": "4578b5b62d3e0f8d926ee5aa2cf351a702500ddf66f6aef3eb5553541d3e802f",
+    "before": {
+      "n": 1200,
+      "correct": 500,
+      "accuracy": 0.4166666666666667,
+      "lower95": 0.3930107525729184
+    },
+    "after": {
+      "n": 1200,
+      "correct": 1200,
+      "accuracy": 1.0,
+      "lower95": 0.9975066699624797
+    },
+    "regressions": [],
+    "categories": {
+      "layout-0": {
+        "n": 100,
+        "before": 100,
+        "after": 100
+      },
+      "layout-1": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      },
+      "layout-2": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      },
+      "layout-3": {
+        "n": 100,
+        "before": 100,
+        "after": 100
+      },
+      "layout-4": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      },
+      "layout-5": {
+        "n": 100,
+        "before": 100,
+        "after": 100
+      },
+      "layout-6": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      },
+      "layout-7": {
+        "n": 100,
+        "before": 100,
+        "after": 100
+      },
+      "layout-8": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      },
+      "layout-9": {
+        "n": 100,
+        "before": 100,
+        "after": 100
+      },
+      "layout-10": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      },
+      "layout-11": {
+        "n": 100,
+        "before": 0,
+        "after": 100
+      }
+    }
+  },
+  "fixtures": {
+    "before": {
+      "n": 59,
+      "correct": 55,
+      "accuracy": 0.9322033898305084,
+      "lower95": 0.8515363985328441
+    },
+    "after": {
+      "n": 59,
+      "correct": 59,
+      "accuracy": 1.0,
+      "lower95": 0.9504923901117728
+    },
+    "unavailable": {
+      "n": 13,
+      "correct": 13,
+      "accuracy": 1.0,
+      "lower95": 0.7941833348134466
+    },
+    "changes": [
+      {
+        "id": "tests/fixtures/inputs/recruiter-whisper-replay/v3-scope-credentials/records-credential/resume.txt",
+        "expected": "Maya Patel",
+        "before": null,
+        "after": "Maya Patel",
+        "correct": true
+      },
+      {
+        "id": "tests/fixtures/inputs/recruiter-precall-holdout/v1/documents/d04.pdf",
+        "expected": "Celina Ong",
+        "before": "Quezon City",
+        "after": "Celina Ong",
+        "correct": true
+      },
+      {
+        "id": "tests/fixtures/inputs/recruiter-precall-holdout/v2/documents/d16.pdf",
+        "expected": "Adriana Mercer",
+        "before": null,
+        "after": "Adriana Mercer",
+        "correct": true
+      },
+      {
+        "id": "public/resume-sample.pdf",
+        "expected": "Mara Villanueva",
+        "before": "Healthcare Recruiter",
+        "after": "Mara Villanueva",
+        "correct": true
+      }
+    ],
+    "title_and_facility_differences": 0
+  },
+  "pdf": {
+    "attempted": 500,
+    "timeouts": [
+      {
+        "id": "pdf000",
+        "expected": "Abel Bauer",
+        "scan": false,
+        "layout": 0,
+        "stage": "evaluate",
+        "deadline": 24.0,
+        "timeout": true,
+        "seconds": 24.029,
+        "error": "Hermes timed out."
+      }
+    ],
+    "api": {
+      "n": 499,
+      "correct": 499,
+      "accuracy": 1.0,
+      "lower95": 0.9940145133364133
+    },
+    "replay": {
+      "n": 499,
+      "correct": 499,
+      "accuracy": 1.0,
+      "lower95": 0.9940145133364133
+    },
+    "by_format": {
+      "text": {
+        "n": 249,
+        "correct": 249,
+        "accuracy": 1.0,
+        "lower95": 0.9880410304436502
+      },
+      "image": {
+        "n": 250,
+        "correct": 250,
+        "accuracy": 1.0,
+        "lower95": 0.9880885802850159
+      }
+    },
+    "by_layout": {
+      "0": {
+        "n": 99,
+        "correct": 99,
+        "accuracy": 1.0,
+        "lower95": 0.9701933262266458
+      },
+      "1": {
+        "n": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "lower95": 0.9704869503929565
+      },
+      "2": {
+        "n": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "lower95": 0.9704869503929565
+      },
+      "3": {
+        "n": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "lower95": 0.9704869503929565
+      },
+      "4": {
+        "n": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "lower95": 0.9704869503929565
+      }
+    },
+    "title_correct": 499,
+    "facility_correct": 499,
+    "failures": [],
+    "replay_differences": [],
+    "before": {
+      "n": 499,
+      "correct": 300,
+      "accuracy": 0.6012024048096193,
+      "lower95": 0.5637675994877851
+    },
+    "regressions": [],
+    "listing_changes": [],
+    "timeout_rate": 0.002
+  }
+}

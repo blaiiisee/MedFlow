@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pypdf import PdfReader
 from pytest import mark
 
 from medflow.models import CallContext
@@ -24,6 +25,52 @@ def test_identity_from_standard_pdf_headings():
                     "[Job Listing, page 1]\nREQUISITION HC-241\nRecruitment Associate\nHarbor Vale | Team") == {
         "candidate_name": "Mara Villanueva", "job_title": "Recruitment Associate", "facility_name": "Harbor Vale",
     }
+
+
+def test_identity_from_public_resume_pdf():
+    path = Path(__file__).parents[1] / "public" / "resume-sample.pdf"
+    resume = PdfReader(path).pages[0].extract_text()
+    listing = "[Job Listing, page 1]\nREQUISITION HC-241\nHealthcare Recruitment Associate\n" \
+              "Harbor Vale Clinician Placement | Permanent Placement team"
+    assert identity(resume, listing) == {
+        "candidate_name": "Mara Villanueva", "job_title": "Healthcare Recruitment Associate",
+        "facility_name": "Harbor Vale Clinician Placement",
+    }
+
+
+@mark.parametrize(("resume", "expected"), [
+    ("[Resume, page 1]\nMara Villanueva\nHealthcare Recruiter | Mandaluyong City, Philippines\n"
+     "mara.villanueva@example.com", "Mara Villanueva"),
+    ("Dara Wong\nSenior Talent Acquisition Partner | Denver, CO", "Dara Wong"),
+    ("Yasmin Da Costa\nMedical Billing Specialist | yasmin@example.org", "Yasmin Da Costa"),
+    ("Celina Ong\nQuezon City  |  celina.ong@example.com\nPROFESSIONAL EXPERIENCE", "Celina Ong"),
+    ("Salt Lake City | contact@example.com", None),
+    ("Adrian Rose\nRecruiter\nadrian.rose@example.org", "Adrian Rose"),
+    ("Physical Therapist | Kia Nguyen | kia.nguyen@example.org", "Kia Nguyen"),
+    ("Clinical Director | East Boston | contact@example.org", None),
+    ("Maya Patel completed Records Fundamentals training. The résumé lists no certificate.", "Maya Patel"),
+    ("Vic Lee earned a nursing degree in 2019.", "Vic Lee"),
+    ("Supervisor Sam Dale completed safety training.", None),
+    ("Reference\nSasha Lin | sasha.lin@example.com", None),
+    ("Kai Lewis\nClinical Research Associate\nClinical Experience", "Kai Lewis"),
+    ("Mei Baker\nBusiness Development Executive | Calgary, AB", "Mei Baker"),
+    ("Andre Nurse\nRegistered Nurse | Boise, ID", "Andre Nurse"),
+    ("Name: Helen Dean | 212-555-0137\nRecruiter: John Howard", "Helen Dean"),
+    ("Dani Park RN\nReferences:\nName: James Kelly", "Dani Park"),
+    ("Renée\nO’Malley\nrenee.omalley@example.com", "Renée O’Malley"),
+    ("Name: Ana María Pérez, BSN | Miami, FL", "Ana María Pérez"),
+    ("CAMERON TRAN Medical Billing Specialist | Portland, OR\ncam.tran@example.org", "CAMERON TRAN"),
+    ("Candidate Name： Asher Green ｜ Denver, CO", "Asher Green"),
+    ("Clinical Research Associate | Tampa, FL\nExperience", None),
+    ("Professional References\nName: Aaron West", None),
+    ("Previous Supervisor:\nName: Nora Holmes", None),
+    ("Jen Collins\nKara Shaw | Detroit, MI\njen.collins@example.org", None),
+    ("Full Name: Margo Lane\nCandidate: Lucy Moore", None),
+    ("Old City Hospital\nRegistered Nurse | Boston, MA", None),
+    ("Healthcare Recruiter | Portland, OR\nfirst.last@example.org", None),
+])
+def test_candidate_identity_evidence(resume, expected):
+    assert identity(resume, "Recruiter: Leo Pierce")["candidate_name"] == expected
 
 
 def test_conflicting_and_missing_values():

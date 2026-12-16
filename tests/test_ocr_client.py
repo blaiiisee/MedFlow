@@ -4,7 +4,7 @@ from pytest import mark
 from medflow.main import app
 from medflow.ocr_client import LABELS, _listing_headers, _playbook_page
 from medflow.models import CallContext
-from medflow.preparedness import interview_identity
+from medflow.preparedness import interview_identity, resume_header_identity
 
 
 @mark.parametrize("path", ["/recruitment/documents/context", "/documents/context"])
@@ -85,6 +85,43 @@ def test_ocr_header_does_not_duplicate_markdown_or_replace_empty_page():
     page = {"result": {"parsing_res_list": [{"block_label": "header", "block_content": "Oak Health"}]}}
     assert _listing_headers(page, ["Oak Health", "Scheduling Lead"]) == []
     assert _listing_headers(page, []) == []
+
+
+def test_resume_recovers_missing_first_page_contact_pair(monkeypatch):
+    import httpx2
+
+    monkeypatch.setenv("PADDLEOCR_BASE_URL", "http://127.0.0.1:8001")
+    monkeypatch.setenv("PADDLEOCR_API_KEY", "synthetic-key")
+    blocks = [{"block_label": "header", "block_content": text}
+              for text in ("Adriana Mercer", "Madison, Wisconsin | adriana.mercer@example.org")]
+
+    async def post(client, url, *, files):
+        pages = [{"page": i, "markdown": "# Professional Experience",
+                  "result": {"parsing_res_list": blocks}} for i in (1, 2)]
+        return httpx2.Response(200, request=httpx2.Request("POST", url), json={
+            "status": "ok", "page_count": 2, "pages": pages,
+        })
+
+    monkeypatch.setattr(httpx2.AsyncClient, "post", post)
+    with TestClient(app) as client:
+        response = client.post("/recruitment/documents/context", files={
+            field: ("sample.pdf", b"synthetic") for field in LABELS
+        })
+    context = CallContext(**response.json())
+    assert context.resume.count("Adriana Mercer") == 1
+    assert "Adriana" not in context.job_listing + context.recruitment_flow
+    assert interview_identity(context)["candidate_name"] == "Adriana Mercer"
+
+
+@mark.parametrize(("headers", "lines"), [
+    (["Dana Lee", "other.person@example.com"], ["Experience"]),
+    (["Dana Lee", "dana.lee@example.com"], ["Mina Lim", "Experience"]),
+    (["Dana Lee", "Mina Lim", "dana.lee@example.com"], ["Work History"]),
+    (["Dana Lee", "dana.lee@example.com"], []),
+    (["Healthcare Recruiter", "healthcare.recruiter@example.org"], ["Experience"]),
+])
+def test_ignore_unsupported_resume_headers(headers, lines):
+    assert resume_header_identity(headers, lines) == []
 
 
 @mark.parametrize(("ocr", "native"), [
