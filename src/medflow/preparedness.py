@@ -114,9 +114,9 @@ FACILITY_SERVICE = re.compile(
 )
 CREDENTIAL = re.compile(
     r"(?:,\s*|\s+)(?:M\.?H\.?A\.?|CRCR|NEA?\s*[-‐‑–—]\s*BC|"
-    r"R\.?N\.?|LPN|LVN|CNA|BSN|M\.?S\.?N\.?|DNP|APRN|CRNA|ACNP|WHNP|"
+    r"R\.?N\.?|LPN|LVN|CNA|BSN|M\.?S\.?N\.?|DNP|APRN|CRNP|CARN-AP|CRNA|ACNP|WHNP|"
     r"ANP|PNP|(?:PMH|F|AGAC|AGPC)?NP(?:\s*[-‐‑–—]\s*(?:BC|C))?|PA\s*[-‐‑–—]\s*C|"
-    r"M\.?D\.?|D\.?O\.?|Ph\.?D\.?|LCSW|LICSW|LPC|PT|DPT|OTR\s*/\s*L)\s*$", re.I,
+    r"M\.?D\.?|D\.?O\.?|(?:Ph|Ed|Psy)\.?D\.?|LCSW|LICSW|LPC|PT|DPT|OTR\s*/\s*L)\s*$", re.I,
 )
 NAME_SUFFIX = re.compile(r"(?:,\s*|\s+)(Jr\.?|Sr\.?|II|III|IV|V)$", re.I)
 NAME_PARTICLES = frozenset("al bin da de del della den der di dos du el la le van von y".split())
@@ -181,6 +181,12 @@ def _first_heading(lines: list[str], banner: str) -> list[str]:
             return []
         if page or re.fullmatch(banner, line, re.I):
             continue
+        if banner == RESUME_BANNER and (line == "1" or (
+                re.match(r"^(?:university|college|school)\b", line, re.I) and
+                any(re.fullmatch(RESUME_BANNER, item, re.I) for item in lines[index + 1:index + 3])) or (
+                ORGANIZATION.search(line) and index + 1 < len(lines)
+                and re.fullmatch(RESUME_BANNER, lines[index + 1], re.I))):
+            continue
         header = []
         for heading_line in lines[index:index + 4]:
             if PAGE.fullmatch(heading_line) or heading_line == UNREADABLE_PAGE:
@@ -240,7 +246,43 @@ def _is_location(value: str, *, unpunctuated: bool = False) -> bool:
     ))
 
 
+# Parenthesized pronoun sets and comma-separated postnominals occur across professions.
+PRONOUN_SET = re.compile(r"\s*\((?:pronouns:\s*)?(?:[a-z]+(?:\s*/\s*[a-z]+){1,3})\)", re.I)
+POSTNOMINAL = re.compile(r"[A-Z][A-Z.]{1,9}(?:[-‐‑–—][A-Z0-9]{1,6})*\.?")
+
+
+def _credential_fields(fields: list[str]) -> bool:
+    """Allow unfamiliar abbreviations in a list anchored by a recognized qualification."""
+    recognized = False
+    for field in fields:
+        abbreviation = re.sub(r"\s+(?:candidate|student)$", "", field, flags=re.I)
+        if " " in abbreviation and all(POSTNOMINAL.fullmatch(word) or CREDENTIAL.fullmatch(", " + word)
+                                       for word in abbreviation.split()):
+            if not CREDENTIAL.fullmatch(", " + abbreviation.split()[0]):
+                return False
+            recognized = True
+        elif CREDENTIAL.fullmatch(", " + abbreviation):
+            recognized = True
+        elif not POSTNOMINAL.fullmatch(abbreviation):
+            return False
+    return recognized
+
+
 def _strip_credentials(value: str) -> str:
+    value = PRONOUN_SET.sub("", value).strip()
+    # Running dates and abbreviated signatures may share a credential line after PDF extraction.
+    tail = re.search(r"\s+(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+                     r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+                     r"\s+\d{4}|\((?:Dr\.\s+)?(?:[A-Z]\.\s+)+([^\W\d_]+)\))$", value, re.I)
+    if tail and (not tail[1] or value.partition(",")[0].casefold().endswith(" " + tail[1].casefold())):
+        prefix = value[:tail.start()]
+        if _credential_fields([field.strip() for field in prefix.split(",")[1:]]):
+            value = prefix
+    fields = [part.strip() for part in value.split(",")]
+    if len(fields) > 1:
+        start = 2 if NAME_SUFFIX.fullmatch(" " + fields[1]) else 1
+        if _credential_fields(fields[start:]):
+            value = ", ".join(fields[:start])
     while match := CREDENTIAL.search(value):
         base = value[:match.start()]
         if not match[0].startswith(","):
@@ -253,22 +295,31 @@ def _strip_credentials(value: str) -> str:
 
 
 def _name(value: str) -> str | None:
+    if _credential_fields([part.strip() for part in value.split(",")]):
+        return None
     value = _strip_credentials(value)
+    value = re.sub(r"^Dr\.\s+", "", value, flags=re.I)
     suffix = NAME_SUFFIX.search(value)
     base = value[:suffix.start()] if suffix else value
     if (len(value) > 120 or not base or RESUME_SECTION.fullmatch(base) or ORGANIZATION.search(base)
-            or OCCUPATION.fullmatch(base) or OTHER_PERSON.fullmatch(base) or base.casefold().endswith(" city")
+            or OCCUPATION.fullmatch(base) or PROFESSION.fullmatch(base) or OTHER_PERSON.fullmatch(base) or base.casefold() == "about me" or base.casefold().endswith(" city")
+            or re.fullmatch(RESUME_BANNER, base, re.I) or re.search(r"\baddress$", base, re.I)
             or LISTING_SECTION.fullmatch(base) or PROSE.search(base) or ROLE_PHRASE.search(base) or _is_location(base)
             or re.search(r"\b(?:and|candidate|name|resume|résumé)\b", base, re.I)):
         return None
+    base = re.sub(r'(?<=\s)["“]([^"“”\s]+)["”](?=\s)', r'“\1”', base)
     for word in base.split():
+        if word.startswith("“") and word.endswith("”") and word[1:-1].isalpha():
+            continue
         if re.fullmatch(r"(?:[^\W\d_]\.){1,4}|St[e]?\.", word, re.I):
             continue
-        parts = re.split(r"['’‘\-‐‑–—]", word)
+        parts = re.split(r"['’‘\-‐‑–—]", word.rstrip("'’"))
         if not all(part and part[0].isalpha() and all(
             character.isalpha() or unicodedata.category(character).startswith("M") for character in part
         ) for part in parts):
             return None
+    if base.isupper():
+        base = base.title()
     return f"{base} {suffix[1]}" if suffix else base
 
 
@@ -293,10 +344,31 @@ def _looks_like_name(value: str) -> bool:
             and all(not word[0].islower() or word.casefold() in NAME_PARTICLES for word in words))
 
 
+# Some OCR renderers concatenate a subtitle to the preceding name.
+PROFESSION = re.compile(
+    r"\b(?:(?:senior|junior|lead|principal|staff|freelance|embedded|software|industrial|product|"
+    r"lighting|sound|graphic|mechanical|electrical|audio|visual|digital|data|security|game|web|"
+    r"mobile|application|front[ -]?end|back[ -]?end|full[ -]?stack|ux|ui|systems?|stage|production|"
+    r"machine learning|android|python|research|cloud|platform|creative|autonomous|&)\s+){1,5}"
+    r"(?:design(?:er)?|developer|engineer|analyst|scientist|manager|director|researcher)\b", re.I,
+)
+NON_NAME = re.compile(
+    r"\b(?:skills?|portfolio|resume|education|contact|experience|projects?|developer|engineer|"
+    r"design(?:er)?|management|professional|profile|summary|curriculum|vitae|employment|"
+    r"references?|technical|objective|work|history|university|school|college|certifications?|"
+    r"degree|linkedin|github|about|address|career|training|awards?|qualifications|selected|proficiency)\b", re.I,
+)
+
+
 def _name_fragment(line: str) -> str:
     """Separate contact details and OCR-joined subtitles from a potential name."""
     prefix = CONTACT.split(line.partition("|")[0][:256], maxsplit=1)[0].strip(" \t–—•")
-    if role := OCCUPATION.search(prefix):
+    # A font change can join the surname and the first word of the subtitle.
+    for boundary in re.finditer(r"(?<=[a-z])(?=[A-Z])", prefix):
+        if PROFESSION.match(prefix[boundary.start():]):
+            prefix = prefix[:boundary.start()] + " " + prefix[boundary.start():]
+            break
+    if role := OCCUPATION.search(prefix) or PROFESSION.search(prefix):
         before = prefix[:role.start()].strip(" ,–—-")
         if not before:
             return ""
@@ -362,7 +434,9 @@ def _resume_heading(top: list[str]) -> list[str]:
         if name := _name(heading):
             if _strip_credentials(heading) != heading or (
                 _looks_like_name(name) and (
-                    any(_is_location(item, unpunctuated=True) for item in metadata)
+                    (index + 1 < len(headers) and
+                     _credential_fields([part.strip() for part in top[start + index + 1].split(",")]))
+                    or any(_is_location(item, unpunctuated=True) for item in metadata)
                     or CONTACT.search(top[start + index]) or _matches_email(name, top[:body])
                 )
             ):
@@ -477,6 +551,36 @@ def _listing_heading(top: list[str]) -> tuple[list[str], list[str]]:
     if not organizations and any(DEPARTMENT.fullmatch(part) for part in metadata[1:]):
         organizations = metadata[:1]
     return [title], companies + organizations
+
+
+def layout_name(lines: list[str], *, prominent: bool) -> str | None:
+    """Interpret a title block with the original line breaks preserved."""
+    if not lines:
+        return None
+    first = re.sub(r"\s+[-–—]\s+(?:\w+ )?r[eé]sum[eé]$", "", lines[0], flags=re.I)
+    first = _name_fragment(first)
+    if len(lines) > 1 and len(first.split()) <= 2 and len(lines[1].split()) == 1:
+        if first.isupper() and lines[1].isupper() and not NON_NAME.search(lines[1]):
+            first += " " + lines[1]
+    if not prominent and not any(PROFESSION.search(line) for line in lines[:2]):
+        return None
+    if re.fullmatch(r"[^,]+(?:, *[A-Z]{2,8}){2,}", first):
+        first = first.partition(",")[0]
+    name = _name(first)
+    if not name or NON_NAME.search(name) or not 2 <= len(name.split()) <= 5:
+        return None
+    if name.islower():
+        name = name.title()
+    return name if _looks_like_name(name) else None
+
+
+def native_resume_header(text: str) -> str | None:
+    """Recover identity using only the first-page heading."""
+    top = _first_heading(_identity_lines(text), RESUME_BANNER)
+    candidates = _resume_heading(top)
+    if candidates:
+        return _labeled_value(candidates, _name)
+    return layout_name(top, prominent=False)
 
 
 def interview_identity(documents: CallContext) -> dict[str, str | None]:

@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 from pytest import mark
 
 from medflow.main import app
-from medflow.ocr_client import LABELS, _listing_headers, _playbook_page
+from medflow.ocr_client import LABELS, _listing_headers, _playbook_page, _restore_resume_heading, _resume_layout
 from medflow.models import CallContext
 from medflow.preparedness import interview_identity, resume_header_identity
 
@@ -167,6 +167,8 @@ def test_uploaded_playbook_recovers_only_matching_pages(monkeypatch):
     writer.write(buffer)
     pdf = buffer.getvalue()
     assert uploaded_pdf_pages(pdf, 1) == []
+    assert uploaded_pdf_pages(pdf, 1, first_only=True) == []
+    assert uploaded_pdf_pages(pdf, 2, first_only=True) == ["Start timing\nAsk Staffing."]
     assert uploaded_pdf_pages(b"%PDF-broken", 1) == []
 
     monkeypatch.setenv("PADDLEOCR_BASE_URL", "http://127.0.0.1:8001")
@@ -190,3 +192,63 @@ def test_uploaded_playbook_recovers_only_matching_pages(monkeypatch):
     assert data["recruitment_flow"] == ("[Recruitment Flow, page 1]\nStart timing\nAsk Staffing.\n\n"
                                         "[Recruitment Flow, page 2]\nScanned instructions.")
     assert "Start timing" not in data["resume"] + data["job_listing"]
+
+
+@mark.parametrize(("markdown", "expected"), [
+    ("Education", "Taylor W. Reed"),
+    ("Dana Wu, RN\nEducation", None),
+])
+def test_native_resume_header_after_ocr(monkeypatch, markdown, expected):
+    import httpx2
+
+    monkeypatch.setenv("PADDLEOCR_BASE_URL", "http://127.0.0.1:8001")
+    monkeypatch.setenv("PADDLEOCR_API_KEY", "synthetic-key")
+    monkeypatch.setattr("medflow.ocr_client.uploaded_pdf_pages",
+                        lambda data, count, first_only: ["Taylor W. Reed\nDNP, CRNP"] if first_only else [])
+
+    async def post(client, url, *, files):
+        return httpx2.Response(200, request=httpx2.Request("POST", url), json={
+            "status": "ok", "page_count": 1, "pages": [{"page": 1, "markdown": markdown}],
+        })
+
+    monkeypatch.setattr(httpx2.AsyncClient, "post", post)
+    with TestClient(app) as client:
+        response = client.post("/recruitment/documents/context", files={
+            field: ("sample.pdf", b"synthetic") for field in LABELS
+        })
+    assert response.status_code == 200
+    assert interview_identity(CallContext(**response.json()))["candidate_name"] == expected
+
+
+@mark.parametrize(("kind", "text", "top", "expected"), [
+    ("doc_title", "TAYLOR SONG\nMechanical Engineer", 50, ["Taylor Song"]),
+    ("doc_title", "MAYA LEE\nPARK", 40, ["Maya Lee Park"]),
+    ("header", "Devin O'Neil\nComposer | Pianist", 30, ["Devin O'Neil"]),
+    ("table", r"<table><tr><td>Rae S. Lopez\nSound Designer</td></tr></table>", 10, ["Rae S. Lopez"]),
+    ("doc_title", "Professional Experience", 24, []),
+    ("doc_title", "Drake Hill", 770, []),
+    ("doc_title", "Old City Hospital", 25, []),
+    ("text", "Sasha Lane", 30, []),
+    ("paragraph_title", "Work History", 50, []),
+])
+def test_first_page_layout_identity(kind, text, top, expected):
+    block = {"block_label": kind, "block_content": text, "block_bbox": [24, top, 300, top + 40]}
+    page = {"result": {"height": 1000, "parsing_res_list": [block]}}
+    assert _resume_layout(page, [text]) == expected
+
+
+@mark.parametrize(("text", "native", "expected"), [
+    ("Talia Green\nTextile Artist", "", "Talia Green"),
+    ("Ines Salas", "Inés Salas, RN", "Inés Salas"),
+    ("Terry Blackwwood", "Terry Blackwood, RN\nterry.blackwood@example.org", "Terry Blackwood"),
+    ("Terry Blackwwood", "Terry Blackwood, RN", None),
+    ("Ali Song", "A L I S O N G\nali.song@example.org", "Ali Song"),
+    ("Sage Lee", "Kai Lane, RN", None),
+])
+def test_layout_name_reconciliation(text, native, expected):
+    block = {"block_label": "doc_title", "block_content": text, "block_bbox": [0, 10, 240, 60]}
+    page = {"result": {"height": 800, "parsing_res_list": [block]}}
+    lines = [text.replace("\n", " "), "Education"]
+    _restore_resume_heading(page, lines, native)
+    context = CallContext(resume="\n".join(lines), job_listing="Engineer", recruitment_flow="Flow")
+    assert interview_identity(context)["candidate_name"] == expected

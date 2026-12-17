@@ -82,6 +82,11 @@ bleed. If playback still triggers the microphone, try `--mic-min-dbfs -38`.
 If your own soft speech gets cut off, try `--mic-min-dbfs -46`. This setting applies
 only to the microphone and does not cancel playback that is loud enough to pass it.
 
+To try the recruiter profile, run
+`medflow-transcribe --profile staffing-mvp --source both --json-lines`.
+It defaults to `ggml-small-q5_1.bin` and manages its own microphone threshold
+and pause settings. Omit `--silence-ms` and `--mic-min-dbfs` with this profile.
+
 Use `--model` and `--whisper-server` for custom install paths. The default
 model is English-only. Use a multilingual model with `--language auto` or a
 specific language code for other languages. The helper sends in-memory audio to a
@@ -398,3 +403,43 @@ uv run --dev python scripts/gemini_smoke.py
 The script sends one synthetic prompt through the Gemini Interactions API with
 `store=False` and prints the reply. It defaults to `gemini-4-hydrogen`. Set
 `GEMINI_MODEL` to override it for the smoke test.
+
+### Headset v3 model comparison
+
+```powershell
+uv run --locked --extra windows-audio python scripts/benchmark_whisper_context.py live-v3 --output reports/whisper-v3.json
+```
+
+Use a fresh report name. Close other playback, click **Start**, and follow the quiet, normal, softer and conversational calibration prompts. Read the 16 recruiter lines once. In review, listen back to individual mic takes and correct any differences between the script and what you said. **Confirm all as shown** accepts the current edit and the remaining displayed references. Pausing or repeating a line causes a baseline replay from accepted takes.
+
+The first 12 exchanges screen fixed and calibrated thresholds, rolling noise estimates, gain, segmentation and vocabulary. Both installed English-decoding models run on CPU. The comparison covers all four Base and Small pairings. Three finalists replay the entire interview in real time, including four exchanges excluded from selection. Allow at least three times the interview duration after review, plus screening and startup time.
+
+Select a dashboard row for per-turn diagnostics. The Markdown and JSON results include the original 12 and held-out scores. Ten correct original contexts is an improvement milestone. A recommendation requires all 16 contexts, accurate critical terms, clean speaker attribution and timing, at most 5% word error per channel and p95 at most one second overall and on held-out turns. The benchmark stores only settings, timings, metrics and fixed error categories. Changes apply only to this benchmark.
+
+### Live Logi USB Headset benchmark
+
+Run this command from the backend checkout with the built Windows desktop app, local .NET 10 SDK, Windows English speech voice and base.en-q8_0 model installed.
+
+```powershell
+uv run --locked --extra windows-audio python scripts/benchmark_whisper_context.py live-mic --output reports/whisper-live-mic.json
+```
+
+Use a fresh report filename. Close unrelated audio playback because the headset loopback captures the entire playback endpoint. Click **Start**, stay quiet for five seconds and read the calibration line. Read each of the 12 recruiter questions at your normal pace. The simulated candidate replies after 1.2 seconds of continuous quiet. Pause or repeat restarts the current line and triggers a fresh baseline replay using the accepted takes. **Stop** discards the session.
+
+Review the wording you actually spoke and select **Compare settings**. The benchmark screens up to 144 combinations of microphone thresholds, silence durations, vocabulary and decoder noise suppression. The two highest-ranked alternatives replay in real time through the desktop and a local inference recorder. Keep the window open through comparison. Microphone and loopback audio, transcript text, corrections and request bodies stay in memory.
+
+The Markdown summary shows errors by turn, calibration and the best measured settings. JSON includes the screening estimates and measured results. A correct request contains the complete new recruiter question, possibly across multiple timestamped lines, and exactly one candidate answer. The test checks critical terms, numbers, speaker labels, request order and session continuity. The p95 target is one second from the aligned end of the recorded candidate voice to local request arrival. Correlation and out-of-turn audio flags indicate possible leakage or background speech. The benchmark leaves workstation settings and production defaults untouched.
+
+### Quick desktop Whisper context benchmark
+
+Run a synthetic microphone and system-audio call at normal speed through the built Windows desktop app. A localhost recorder prepares a session and receives each actual inference request. Run from the backend checkout with the Windows audio extra, the local .NET 10 SDK, installed Windows English speech voices and the two whisper.cpp models.
+
+```powershell
+uv run --locked --extra windows-audio python scripts/benchmark_whisper_context.py quick --output reports/context-quick.json
+uv run --locked --extra windows-audio python scripts/benchmark_whisper_context.py compare --output reports/context-compare.json
+uv run --locked --extra windows-audio python scripts/benchmark_whisper_context.py validate --model small --output reports/context-heldout.json
+```
+
+Use a fresh output name each run. Quick plays one 90-second call, compare plays identical audio through base and small, and validate plays three held-out calls with the selected model. Pass `--desktop`, `--models` or `--dotnet` to select local installations. Try one benchmark-only override per quick run using `--prompt`, `--threads`, `--mic-ms`, `--system-ms`, `--speculate-ms`, `--context-padding-ms` or `--suppress-noise`.
+
+The Markdown summary and JSON diagnostics cover per-channel word errors, turn boundaries, actual submitted context and speech-end-to-request latency. The scorer accepts normalized numeric forms and predefined equivalent wording. Each expected request must contain its new timestamped lines in order, retain the speaker and meaning, and use the prepared session and next turn number. Passing also requires at most 5% WER per speaker and p95 request arrival within one second. Exit code 1 indicates a failed gate. With 12 candidate turns, nearest-rank p95 equals the slowest request.

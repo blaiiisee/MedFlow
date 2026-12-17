@@ -5,3 +5,12 @@ __pycache__/
 .coverage
 htmlcov/
 .env
+.ruff_cache/
+
+# Local recruitment test documents and generated benchmark results
+/output/pdf/*-CV-*.pdf
+/output/pdf/public-*/
+/reports/whisper-*.json
+/reports/whisper-*.md
+/reports/context-*.json
+/reports/context-*.md

@@ -38,6 +38,8 @@ internal static class Runner
     [STAThread]
     private static int Main(string[] args)
     {
+        if (args[0] == "--source")
+            return HeadsetBridge.RunHelper();
         var app = new Application();
         app.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
@@ -91,19 +93,25 @@ internal static class Runner
                 var welcome = (WelcomeView)window.FindName("Welcome");
                 var modes = (ModeSelectionView)window.FindName("Modes");
                 ((Button)welcome.FindName("ContinueButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                ((Button)modes.FindName("RecruitButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ((System.Windows.Controls.Primitives.ButtonBase)modes.FindName("RecruitButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 type.GetField("_sessionId", member)!.SetValue(window, args[0]);
                 type.GetMethod("OnStartCall", member)!.Invoke(window, new object[] { window, new RoutedEventArgs() });
                 var call = (Task)type.GetField("_callTask", member)!.GetValue(window)!;
-                var ready = args[1];
-                using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(35));
-                while (!System.IO.File.Exists(ready) && !call.IsCompleted)
-                    await Task.Delay(50, deadline.Token);
-                if (!call.IsCompleted)
+                if (args.Length == 1)
                 {
-                    await Task.Delay(int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture));
-                    type.GetMethod("OnStopCall", member)!.Invoke(window, new object[] { window, new RoutedEventArgs() });
+                    await HeadsetBridge.Forward(call);
                 }
+                else
+                {
+                    var ready = args[1];
+                    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(35));
+                    while (!System.IO.File.Exists(ready) && !call.IsCompleted)
+                        await Task.Delay(50, deadline.Token);
+                    if (!call.IsCompleted)
+                        await Task.Delay(int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture));
+                }
+                if (!call.IsCompleted)
+                    type.GetMethod("OnStopCall", member)!.Invoke(window, new object[] { window, new RoutedEventArgs() });
                 await call;
                 if (status.Text.StartsWith("Live assistance stopped.", StringComparison.Ordinal))
                     throw new InvalidOperationException(status.Text);
@@ -118,7 +126,7 @@ internal static class Runner
         return app.Run();
     }
 }
-"""
+""" + Path(__file__).with_name("whisper_headset_bridge.cs").read_text(encoding="utf-8")
 
 SUITES = {
     "v1": ("clinic-scheduling", "roster-pay", "access-interview", "credentialing-records",

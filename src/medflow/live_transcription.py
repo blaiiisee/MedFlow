@@ -33,6 +33,7 @@ DEFAULT_MIC_SILENCE_MS = 380
 DEFAULT_SYSTEM_SILENCE_MS = 480
 DEFAULT_THREADS = min(6, os.cpu_count() or 1)
 STAFFING_PROFILE = "staffing-balanced"
+RECRUITER_PROFILE = "staffing-mvp"
 STAFFING_MIC_SILENCE_MS = 370
 STAFFING_SYSTEM_SILENCE_MS = 300
 STAFFING_SPECULATE_MS = 120
@@ -201,13 +202,24 @@ class WindowsAudioInput:
         self.last_chunk = monotonic()
         is_system = device["isLoopbackDevice"]
         mic_floor = None if is_system else options.mic_min_dbfs
-        if options.profile == STAFFING_PROFILE:
+        speculate = brief_silence = None
+        if options.profile == RECRUITER_PROFILE:
+            from medflow.recruiter_audio import RecruiterSettings
+
+            profile = RecruiterSettings()
+            default_silence = profile.system_ms if is_system else profile.mic_ms
+            if is_system:
+                speculate = profile.speculate
+                brief_silence = profile.brief_ms
+        elif options.profile == STAFFING_PROFILE:
             default_silence = STAFFING_SYSTEM_SILENCE_MS if is_system else STAFFING_MIC_SILENCE_MS
+            if is_system and options.json_lines:
+                speculate = STAFFING_SPECULATE_MS
+                if options.silence_ms is None:
+                    brief_silence = STAFFING_BRIEF_SILENCE_MS
         else:
             default_silence = DEFAULT_SYSTEM_SILENCE_MS if is_system else DEFAULT_MIC_SILENCE_MS
         detector = speech_detector(webrtcvad.Vad(2), mic_floor)
-        speculate = STAFFING_SPECULATE_MS if is_system and options.json_lines and options.profile == STAFFING_PROFILE else None
-        brief_silence = STAFFING_BRIEF_SILENCE_MS if speculate and options.silence_ms is None else None
         self.speech = SpeechBuffer(source, detector, options.silence_ms or default_silence, options.partial_ms,
                                    preserve_pauses=options.json_lines, speculate_ms=speculate,
                                    brief_silence_ms=brief_silence)
@@ -352,12 +364,37 @@ def transcribe_job(client, job, *, prompt=None):
     return text, (monotonic_ns() - started) / 1_000_000
 
 
-def emit_segment(job, text, transcription_ms):
-    emit_event("segment", source=job.source, timestamp=job.timestamp, started_ms=job.started_ms,
+def emit_segment(job, text, transcription_ms, emit=None):
+    emit = emit or emit_event
+    emit("segment", source=job.source, timestamp=job.timestamp, started_ms=job.started_ms,
                boundary=job.boundary, text=text, paused_ms=job.paused_ms, transcription_ms=transcription_ms)
 
 
 def listen(client, inputs, streams, stop, *, json_lines, profile="default", finish_requested=None):
+    turns = None
+    emit = emit_event
+    if profile == RECRUITER_PROFILE:
+        from medflow.recruiter_audio import RecruiterSettings, RecruiterTurns
+        channels = {item.speech.source: item for item in inputs}
+        mic, system = channels["Microphone"], channels["System"]
+        turns = RecruiterTurns(RecruiterSettings())
+        turns.configure(mic, system)
+        public_starts = {name: item.speech.on_start for name, item in channels.items()}
+
+        def forward(kind, **fields):
+            if kind == "speech_started":
+                callback = public_starts[fields["source"]]
+                if callback:
+                    callback(fields["source"], fields["started_ms"])
+            else:
+                emit_event(kind, **fields)
+
+        def emit(kind, **fields):
+            turns.dispatch(forward, kind, fields)
+
+        for item in inputs:
+            item.speech.on_start = lambda source, started: emit("speech_started", source=source, started_ms=started)
+
     finals = deque()
     partials = {}  # One pending preview per source, superseded by its next preview or final.
     last_preview = {}
@@ -399,7 +436,7 @@ def listen(client, inputs, streams, stop, *, json_lines, profile="default", fini
                     text, transcription_ms = future.result()
                     current_preview = speech is not None and speech.pause.active and speech.turn == job.turn
                     if json_lines:
-                        emit_segment(job, text, transcription_ms)
+                        emit_segment(job, text, transcription_ms, emit)
                     elif text and (job.final or (current_preview and last_preview.get(job.source) != (job.turn, text))):
                         label = job.source if job.final else f"{job.source} (partial)"
                         print(f"[{job.timestamp}] {label}: {text}", flush=True)
@@ -412,7 +449,7 @@ def listen(client, inputs, streams, stop, *, json_lines, profile="default", fini
                     cached = speculative.pop(job.source, None)
                     if (cached and job.boundary == "pause" and cached[0].turn == job.turn
                             and cached[0].pcm == job.pcm):
-                        emit_segment(job, *cached[1])
+                        emit_segment(job, *cached[1], emit=emit)
                         continue
                 else:
                     source = next(iter(partials))
@@ -420,7 +457,9 @@ def listen(client, inputs, streams, stop, *, json_lines, profile="default", fini
                     if job.boundary == "speculate" and (not speech.pause.active or speech.turn != job.turn
                                                        or speech.pause.quiet_frames < speech.speculation_frames):
                         continue
-                if profile == STAFFING_PROFILE:
+                if turns is not None:
+                    future = worker.submit(turns.decode, client, job)
+                elif profile == STAFFING_PROFILE:
                     future = worker.submit(transcribe_job, client, job, prompt=STAFFING_VOCABULARY)
                 else:
                     future = worker.submit(transcribe_job, client, job)
@@ -441,9 +480,9 @@ def main():
                         help="Emit final segments as JSON. Send S on stdin to finish, or close stdin to abort.")
     parser.add_argument("--speech-events", action="store_true", help="Include speech-start events in JSON output.")
     parser.add_argument("--whisper-server", type=Path, default=install / "bin" / "Release" / "whisper-server.exe")
-    parser.add_argument("--model", type=Path, default=install / "models" / "ggml-base.en-q8_0.bin")
+    parser.add_argument("--model", type=Path, help="Override the model selected by the profile.")
     parser.add_argument("--language", default="en")
-    parser.add_argument("--profile", choices=("default", STAFFING_PROFILE), default="default",
+    parser.add_argument("--profile", choices=("default", STAFFING_PROFILE, RECRUITER_PROFILE), default="default",
                         help="Use the healthcare staffing vocabulary and its audio settings.")
     parser.add_argument("--threads", type=int, help="Override the selected profile's decoder thread count.")
     parser.add_argument("--silence-ms", type=int,
@@ -453,8 +492,17 @@ def main():
                         help=f"Microphone speech level floor in dBFS (default: {DEFAULT_MIC_MIN_DBFS:g})")
     parser.add_argument("--partial-ms", type=int, default=0, help="Optional preview interval. Default: final lines only")
     options = parser.parse_args()
+    if options.profile == RECRUITER_PROFILE:
+        from medflow.recruiter_audio import MODEL
+        if not options.list_devices and (options.source != "both" or not options.json_lines):
+            parser.error("staffing-mvp requires --source both --json-lines.")
+        if options.silence_ms is not None or options.mic_min_dbfs != DEFAULT_MIC_MIN_DBFS:
+            parser.error("staffing-mvp uses its own per-channel silence and microphone thresholds.")
+        options.model = options.model or install / "models" / MODEL
+    else:
+        options.model = options.model or install / "models" / "ggml-base.en-q8_0.bin"
     if options.threads is None:
-        options.threads = STAFFING_THREADS if options.profile == STAFFING_PROFILE else DEFAULT_THREADS
+        options.threads = STAFFING_THREADS if options.profile in (STAFFING_PROFILE, RECRUITER_PROFILE) else DEFAULT_THREADS
     if sys.platform != "win32":
         parser.error("Live playback capture requires Windows WASAPI.")
     silence_ms = options.silence_ms

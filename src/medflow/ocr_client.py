@@ -3,6 +3,8 @@
 import asyncio
 import os
 import re
+import unicodedata
+from difflib import SequenceMatcher
 from ipaddress import ip_address, ip_network
 from urllib.parse import urlsplit
 
@@ -13,7 +15,12 @@ from starlette.datastructures import UploadFile
 
 from medflow.document_text import UNREADABLE_PAGE, uploaded_pdf_pages
 from medflow.models import CallContext
-from medflow.preparedness import listing_header_organization, resume_header_identity
+from medflow.preparedness import (
+    layout_name,
+    listing_header_organization,
+    native_resume_header,
+    resume_header_identity,
+)
 
 router = APIRouter()
 LABELS = {"job_listing": "Job Listing", "recruitment_flow": "Recruitment Flow", "resume": "Resume"}
@@ -78,6 +85,84 @@ def _playbook_page(ocr: list[str], native: str) -> list[str]:
     return ocr
 
 
+def _resume_layout(page: dict, lines: list[str]) -> list[str]:
+    """Recover titles above the body, including sidebars omitted from Markdown."""
+    result = page.get("result")
+    if not isinstance(result, dict):
+        return []
+    height = result.get("height")
+    blocks = result.get("parsing_res_list")
+    if not isinstance(height, (int, float)) or not isinstance(blocks, list):
+        return []
+    names = []
+    first_line = next((line for line in lines if not line.startswith("<")), "")
+    for block in blocks:
+        if not isinstance(block, dict):
+            continue
+        box = block.get("block_bbox")
+        text = block.get("block_content")
+        if (not isinstance(box, list) or len(box) != 4 or not isinstance(box[1], (int, float))
+                or box[1] > height * 0.30 or not isinstance(text, str)):
+            continue
+        kind = block.get("block_label")
+        if kind == "table":
+            cell = re.search(r"<td[^>]*>([^<]+)</td>", text)
+            text = cell[1].replace(r"\n", "\n") if cell else ""
+        parts = [line.strip() for line in text.splitlines() if line.strip()]
+        prominent = box[1] <= height * 0.14 and (
+            kind in ("doc_title", "header") or
+            (kind == "paragraph_title" and text.strip() == first_line)
+        )
+        if box[1] > height * 0.14 and (len(parts) < 2 or " ".join(parts) != first_line):
+            continue
+        if name := layout_name(parts, prominent=bool(prominent)):
+            names.append(name)
+            # Markdown joins title and subtitle into one plausible but incorrect name.
+            if kind == "doc_title" and len(parts) > 1 and parts[0].casefold() == name.casefold():
+                merged = " ".join(parts)
+                if merged in lines[:4]:
+                    index = lines.index(merged)
+                    lines[index:index + 1] = parts
+    return names
+
+
+def _same_heading(ocr: str, embedded: str, native: str) -> bool:
+    """Prefer embedded spelling for accent loss or a contact-backed OCR typo."""
+    def fold(value: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFD", value.casefold())
+                       if not unicodedata.combining(c))
+
+    left, right = fold(ocr), fold(embedded)
+    if left == right:
+        return True
+    if len(right) < 12 or left.split()[:1] != right.split()[:1]:
+        return False
+    surname = right.split()[-1]
+    return (len(surname) >= 5 and SequenceMatcher(None, left, right).ratio() >= 0.95
+            and any(surname in fold(link) for link in re.findall(
+                r"\S+@\S+|(?:https?://|www\.|linkedin\.com/)\S+", native, re.I)))
+
+
+def _restore_resume_heading(page: dict, lines: list[str], native: str) -> None:
+    """Preserve competing names for the identity parser to reject as ambiguous."""
+    names = _resume_layout(page, lines)
+    embedded = native_resume_header(native) if native else None
+    if embedded:
+        # PDF letter spacing can lose word boundaries. Keep OCR's spacing when letters agree.
+        if all(len(word) == 1 for word in embedded.split()):
+            letters = embedded.replace(" ", "").casefold()
+            embedded = next((n for n in names if n.replace(" ", "").casefold() == letters), embedded)
+        for index, name in enumerate(names):
+            if _same_heading(name, embedded, native):
+                names[index] = embedded
+                for i, line in enumerate(lines[:4]):
+                    if line.casefold() == name.casefold():
+                        lines[i] = embedded
+        names.append(embedded)
+    # Keep the first four lines intact for independent heading validation.
+    lines[4:4] = [f"Candidate name: {name}" for name in dict.fromkeys(names)]
+
+
 async def extract_source(client, url, upload, label):
     try:
         response = await client.post(f"{url}/extract", files={
@@ -98,9 +183,11 @@ async def extract_source(client, url, upload, label):
         if data["status"] != "ok" or not pages or len(pages) != data["page_count"]:
             raise ValueError
         native = []
-        if label == LABELS["recruitment_flow"]:
+        if label in (LABELS["recruitment_flow"], LABELS["resume"]):
             await upload.seek(0)
-            native = await asyncio.to_thread(uploaded_pdf_pages, await upload.read(), len(pages))
+            native = await asyncio.to_thread(
+                uploaded_pdf_pages, await upload.read(), len(pages), first_only=label == LABELS["resume"],
+            )
         sections = []
         for number, page in enumerate(pages, 1):
             if page["page"] != number or not isinstance(page["markdown"], str):
@@ -112,7 +199,8 @@ async def extract_source(client, url, upload, label):
                 lines = _listing_headers(page, lines) + lines
             if number == 1 and label == LABELS["resume"]:
                 lines = resume_header_identity(_page_headers(page), lines) + lines
-            if native:
+                _restore_resume_heading(page, lines, native[0] if native else "")
+            if native and label == LABELS["recruitment_flow"]:
                 lines = _playbook_page(lines, native[number - 1])
             content = "\n".join(lines) or UNREADABLE_PAGE
             sections.append(f"[{label}, page {number}]\n{content}")
